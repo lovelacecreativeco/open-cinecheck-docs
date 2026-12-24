@@ -75,6 +75,10 @@ flow('setup', ['setup-school'], 'fresh', async (p) => {
 }, { guest: true });
 
 // ---- A sheet brought in ----
+flow('sheets', ['import-words'], 'rental', async (p) => {
+	await p.goto('/sheets?sheet=items'); await p.locator('#csv').fill('Asset Tag,Item Name,Manufacturer,Serial Number,Status,Daily Rate\nC-01,Cinema camera B,Sony,88121,Available,250.00\nC-02,Cinema camera B,Sony,88122,Checked Out,250.00\nC-03,Cinema camera B,Sony,88123,In Repair,250.00');
+	await press(p, 'Check it'); await shoot(p, 'import-words', { h: 1000 });
+});
 flow('sheets', ['import-paste', 'import-check', 'import-done'], 'rental', async (p) => {
 	await p.goto('/sheets');
 	await p.locator('textarea[name=csv]').fill('2 camera bodies\n6 batteries 98 Wh\nGRIP\n12 C-stands\n40 sandbags\nLENSES\nZoom lens 24-70, serial 88121\nZoom lens 24-70, serial 88122');

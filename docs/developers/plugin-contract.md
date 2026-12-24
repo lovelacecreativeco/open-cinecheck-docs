@@ -316,13 +316,14 @@ interface PluginPage {
   crossing, a `core.use` call from one to the other (a test checks), and the plugin keeps working with the partner
   off: `core.use` answers null then, and the plugin falls back and says so where it matters.
 - **Record fields** (`fields`) put a value of the plugin's on the core's own records: `model`, `kit_model`, `item`
-  or `borrower` (`on`, one or more). Each is `{ key, on, label, type, options?, hint?, unitSetting?, min?, max?,
+  or `borrower` (`on`, one or more). Each is `{ key, on, label, type, options?, hint?, unitSetting?, aliases?, min?, max?,
   admin?, column? }`; `type` is `money` (stored as whole cents), `number`, `text`, `date` (a day, stored as 2026-07-29), `yesno` or `select` (with
   `options`). The core shows them where people already edit those records: in the record's own Edit form (a
   fieldset named for the plugin), in its list's **Change several at once** bar (a blank box leaves each ticked row
   as it is; "Empty it on all of them" empties), and as columns of its spreadsheet (export, check, apply and Undo,
   where `-` empties a value). `column: true` adds it to the list too. `unitSetting` names one of the plugin's
-  settings whose value is shown after the label ("Day rate (USD)"). `admin: true` means only administrators change
+  settings whose value is shown after the label ("Day rate (USD)"). `aliases` are other headings a spreadsheet may
+  have for it ("daily rate"). `admin: true` means only administrators change
   it; everyone else sees it. Values live in the core's `record_fields` table, read back with
   `SELECT value FROM record_fields WHERE plugin = '<id>' AND field = '<key>' AND entity = 'model' AND entity_id = ?`,
   and belong to the record that was there when they were set (its `created_at` is kept beside them), so a deleted

@@ -125,7 +125,7 @@ code,name,kit_model,status
 
 ## Items (`items`)
 
-Every labeled unit of gear. An export has one row each; a list that says how many on one row (“Tripod, 8”) comes in as eight. A plain list pasted with no headings works too: one thing on a line, like “8 tripods”. Inch marks are part of the name. A price at the end of a line (“C-stand $8/day”) is the model’s day rate where there is one, and otherwise kept in the notes. A line like “GRIP” above others is asked about: as a heading, it is the category of the new gear under it.
+Every labeled unit of gear. An export has one row each; a list that says how many on one row (“Tripod, 8”) comes in as eight. A plain list pasted with no headings works too: one thing on a line, like “8 tripods”. Inch marks are part of the name. A price at the end of a line (“C-stand $8/day”) is the model’s day rate where there is one; a price that doesn’t say “a day” is asked about, or kept in the notes. A line like “GRIP” or “Cameras” above others is asked about: as a heading, it is the category of the new gear under it.
 
 **Matching:** By code. A new code adds an item that keeps it, so your old labels still scan. With no code, the row matches the item of that model with that serial number. Otherwise it adds an item with a new code. A file with a code column needs no model column to change items it finds (a stocktake of code and status).
 
@@ -139,7 +139,7 @@ Every labeled unit of gear. An export has one row each; a list that says how man
 | `quantity` | No | A whole number from 1 to 9999; empty means 1 | How many new ones this row is: 8 adds eight items, each with its own code, or eight on hand when Kept as is counted (at most 500 labeled items on one row, and 5,000 from such rows in one file). A row with a code or a serial number is one item. | qty, how many, number of items, number of units |
 | `kept` | No | items or counted | For a model this file adds. Items: each piece gets its own label. Counted: pieces have no labels and are only counted (sandbags, cables). Empty means items. | – |
 | `serial` | No | Text, up to 80 characters; `-` empties it | The maker’s serial number. | serial number, serial no, sn, s/n |
-| `status` | No | in service, maintenance, retired or lost | In service is bookable. Empty means in service for a new item and no change for one that is here. | – |
+| `status` | No | in service, maintenance, retired or lost | In service is bookable. Empty means in service for a new item and no change for one that is here. Available, In stock, In repair, Sold and Missing are read too; the check asks about other words. | – |
 | `option` | No | One of its model’s options, by name; `-` empties it | Which option this item is (“PL”), when its model has options. | variant |
 | `kit` | No | A kit’s code or name; `-` empties it | The kit it lives in. A name that isn’t a kit yet adds one (its kit model is the name without a number at the end). | kit code, kit name, case |
 | `kit_main` | No | yes or no | Yes makes it the main item of its kit (the lamp head of a light kit): the kit shows its picture and category. No stops it being the main one. Empty leaves it. | main item, main, kit main item |
