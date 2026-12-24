@@ -54,7 +54,7 @@ export const LIST = [
 	['plugins/lab-checkin', S, '/p/lab-checkin', { phone: 1 }], ['plugins/lab-checkin-manage', S, '/p/lab-checkin/manage?lab=1', { h: 1700 }], ['plugins/lab-checkin-kiosk', S, '/p/lab-checkin/kiosk?lab=1', { phone: 1, h: 1300, ...L }],
 	['plugins/rosters', S, '/p/rosters', { phone: 1, h: 1600 }], ['plugins/rosters-class', S, '/p/rosters', { h: 1300, prep: first('main a[href*="/p/rosters?class="], main a[href*="/p/rosters/class?"]') }],
 	['plugins/time-tracking', S, '/p/time-tracking', { phone: 1 }], ['plugins/time-tracking-hours', S, '/p/time-tracking/hours', { h: 1300 }],
-	['plugins/staffing', R, '/p/staffing'], ['plugins/staffing-availability', R, '/p/staffing/availability', { phone: 1, h: 1500 }], ['plugins/staffing-busy', R, '/p/staffing/busy', { h: 1500 }], ['plugins/staffing-schedule', R, '/p/staffing/schedule', { phone: 1, h: 1700 }],
+	['plugins/staffing', R, '/p/staffing'], ['plugins/staffing-availability', R, '/p/staffing/availability', { phone: 1, h: 1500 }], ['plugins/staffing-busy', R, '/p/staffing/busy', { phone: 1, h: 1500 }], ['plugins/staffing-schedule', R, '/p/staffing/schedule', { phone: 1, h: 1700 }],
 	['plugins/student-workers', S, '/p/student-workers', { h: 1300 }], ['plugins/student-workers-hours', S, '/p/student-workers/hours', { h: 1300 }],
 	// Reports and gear care
 	['plugins/dashboards', S, '/p/dashboards', { phone: 1, h: 1800 }], ['plugins/dashboards-reports', S, '/p/dashboards/reports', { h: 1500 }], ['plugins/dashboards-default', S, '/p/dashboards/default', { h: 1500 }],

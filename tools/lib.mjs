@@ -57,6 +57,9 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 }
 
 export async function settle(page) {
+	// Charts come when they near the screen, one after another: bring each into view and wait for it.
+	for (const box of await page.locator('.later').all()) { await box.scrollIntoViewIfNeeded().catch(() => {}); await box.locator('.wait').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {}); }
+	await page.evaluate(() => scrollTo(0, 0));
 	await page.waitForLoadState('load').catch(() => {});
 	await page.evaluate(() => Promise.race([Promise.all([document.fonts?.ready, ...[...document.images].filter((i) => !i.complete && i.loading !== 'lazy').map((i) => new Promise((r) => { i.onload = i.onerror = r; }))]), new Promise((r) => setTimeout(r, 2500))]).then(() => 1)).catch(() => {});
 	await page.waitForTimeout(120);
