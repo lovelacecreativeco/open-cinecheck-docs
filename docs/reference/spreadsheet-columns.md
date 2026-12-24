@@ -123,7 +123,7 @@ code,name,kit_model,status
 
 ## Items (`items`)
 
-Every labeled unit of gear. An export has one row each; a list that says how many on one row (“Tripod, 8”) comes in as eight. A plain list pasted with no headings works too: one thing on a line, like “8 tripods”.
+Every labeled unit of gear. An export has one row each; a list that says how many on one row (“Tripod, 8”) comes in as eight. A plain list pasted with no headings works too: one thing on a line, like “8 tripods”. A line like “GRIP” above others is asked about: as a heading, it is the category of the new gear under it.
 
 **Matching:** By code. A new code adds an item that keeps it, so your old labels still scan. With no code, the row matches the item of that model with that serial number. Otherwise it adds an item with a new code. A file with a code column needs no model column to change items it finds (a stocktake of code and status).
 

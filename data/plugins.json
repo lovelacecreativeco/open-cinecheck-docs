@@ -2401,7 +2401,7 @@
     "label": "Weekends count as days",
     "type": "boolean",
     "default": true,
-    "hint": "Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle."
+    "hint": "Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle. Handing gear over early adds no day; a late pickup is charged from the hand-over."
    },
    {
     "key": "min_days",
@@ -4106,7 +4106,7 @@
    "A bell in the top bar with the unread count",
    "A Notifications page with mark read and mark all read",
    "Each person chooses which kinds they get, under the bell and by email",
-   "`core.notify` for other plugins"
+   "Other plugins’ own news in the same list"
   ],
   "worksWith": [],
   "menu": [],
@@ -4553,6 +4553,7 @@
   "adds": [
    "A Class rosters page: each class with its instructor, term and students",
    "Roster import from CSV: the header checked, every row shown with its problem before saving",
+   "A name already here is asked about, so nobody is added twice",
    "Students added from a roster, and their group set to their class",
    "On a student’s page, the classes they are in"
   ],
@@ -4591,7 +4592,7 @@
     "options": [
      {
       "value": "id",
-      "label": "Student ID (every row needs one)"
+      "label": "Student ID (or email, for a file with no IDs)"
      },
      {
       "value": "email",

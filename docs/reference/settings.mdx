@@ -165,7 +165,7 @@ Every setting a plugin has: 120 of them, on 30 plugins. A plugin's settings are 
 | --- | --- | --- |
 | Currency | USD: US Dollar | One of 19 choices. What prices and new invoices are in. An invoice already made keeps its own currency. |
 | A week counts as this many days | 7 | 1 to 7.  |
-| Weekends count as days | On | Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle. |
+| Weekends count as days | On | Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle. Handing gear over early adds no day; a late pickup is charged from the hand-over. |
 | Charge at least this many days | 1 | 0 to 30.  |
 | Grace period (hours) | 1 | 0 to 24, up to 2 decimals. Off the end of a rental before another day counts, and after the return time before a late day counts. |
 | Late fee: percent of the day rate per late day | 100 | 0 to 1,000, up to 2 decimals.  |
@@ -324,7 +324,7 @@ Every setting a plugin has: 120 of them, on 30 plugins. A plugin's settings are 
 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
-| Match students by | Student ID (every row needs one) | Choices: Student ID (every row needs one); Email only. A student ID ties a person to their classes even when their email changes. It is kept scrambled; staff see only the end of it. |
+| Match students by | Student ID (or email, for a file with no IDs) | Choices: Student ID (or email, for a file with no IDs); Email only. A student ID ties a person to their classes even when their email changes. It is kept scrambled; staff see only the end of it. |
 | Set each student’s group to their class | On | Their group shows beside their name on each booking, and group rules (Settings → Rules) follow it. A student in two classes takes the last one imported. |
 
 ## Semesters

@@ -77,9 +77,9 @@ flow('setup', ['setup-school'], 'fresh', async (p) => {
 // ---- A sheet brought in ----
 flow('sheets', ['import-paste', 'import-check', 'import-done'], 'rental', async (p) => {
 	await p.goto('/sheets');
-	await p.locator('textarea[name=csv]').fill('2 camera bodies\n12 C-stands\n40 sandbags\nZoom lens 24-70, serial 88121\nZoom lens 24-70, serial 88122\n6 batteries 98 Wh');
+	await p.locator('textarea[name=csv]').fill('2 camera bodies\n6 batteries 98 Wh\nGRIP\n12 C-stands\n40 sandbags\nLENSES\nZoom lens 24-70, serial 88121\nZoom lens 24-70, serial 88122');
 	await shoot(p, 'import-paste', { h: 800 });
-	await press(p, 'Check it'); await shoot(p, 'import-check', { h: 1700 });
+	await press(p, 'Check it'); await shoot(p, 'import-check', { h: 2000 });
 	await press(p, /^(Apply|Add)/); await top(p); await shoot(p, 'import-done', { h: 900 });
 });
 
