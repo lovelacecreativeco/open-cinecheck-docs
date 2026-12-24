@@ -7,7 +7,7 @@ Open **Scan** and scan what came back. You don't have to find the booking.
 
 <Shot name="flow/checkin-result" alt="A camera just checked in, with whose it was and two questions under it" both />
 
-The answer says whose it was, whether it was late, and what is still out on that booking. **Checked in here today** keeps the list, so you can look back over a busy hour.
+The answer says whose it was, whether it was late (inside a [grace period](/plugins/pricing) it says that instead), and what is still out on that booking. **Checked in here today** keeps the list, so you can look back over a busy hour.
 
 ## Checked in by mistake
 
@@ -22,9 +22,11 @@ Press **Undo** beside it on the Scan page. The piece is out again, as it was. Th
 
 Without a plugin, this marks the piece **In maintenance** or **Lost** so nobody books it. With [Incidents and repairs](/plugins/incidents) it opens an incident with photos, notes and a repair ticket.
 
-<Shot name="core/problem" alt="Saying that something did not come back" />
+<Shot name="core/problem" alt="Missing or damaged: the page asks which before anything is saved" />
 
-**Is the person still taking the rest?** If the broken piece is the only one out and others are still to go, saving would close the booking. The page says so and offers **Hand over the rest first**.
+## When the rest is still to go out
+
+A booking stays open while booked pieces are still to go out, even if everything that went out is back. It closes when it is due back. If nobody is coming for the rest, press **Close this booking** on its page. If they are still coming after the return time, change the return time first.
 
 ## Counted gear
 

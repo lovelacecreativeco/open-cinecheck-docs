@@ -26,7 +26,9 @@ written from the same column lists the app uses (`src/lib/sheets.ts`); `npm test
 - **Brand, value and purchase columns.** Models have a `brand`; models and kit models a `value` (what replacing one costs); items their
   own `value` when it differs, `purchased` (a date), `purchase_price` and `purchase_ref` (an order or invoice number).
 - **Plugins add columns.** A plugin that puts a value on models, kit models, items or borrowers (Pricing’s day rate)
-  adds it to that sheet as a column of its own, with the same rules: empty leaves it, `-` empties it.
+  adds it to that sheet as a column of its own, with the same rules: empty leaves it, `-` empties it. An Items file may
+  carry a model’s own columns too (a gear list with a day rate): they go on a model that has none, and a model that has
+  another keeps it, said on the check.
 - **Custom fields add columns too.** Each field an administrator adds under Settings → Custom fields (a brand, a
   purchase date) is a column of its sheet, named by its key (shown there): text, a whole number, an amount, a date
   like 2026-07-29 or 7/29/2026, yes or no, or one of its choices.

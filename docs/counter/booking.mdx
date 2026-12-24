@@ -44,7 +44,8 @@ Open the booking. Everything is on its page:
 
 - **Change the number** on a line, or **Add gear to this booking**.
 - **Change the pickup time** and **Change the return time**.
-- **Hand it over now** when they come early.
+- **Hand it over now** when they come early. The price stays as booked.
+- **Close this booking** when part of it is back and nobody is coming for the rest.
 - **Cancel this booking** when nothing has gone out.
 
 <Shot name="core/booking-reserved" alt="A reserved booking: what is on it and what can be changed" />
@@ -53,10 +54,10 @@ Open the booking. Everything is on its page:
 
 | State | Meaning |
 | --- | --- |
-| Reserved | Booked, nothing has gone out |
+| Reserved | Booked, and nothing is out now. With **Part is back** beside it, some of it went out and came back, and the rest is still to go |
 | Out | At least one piece is with them |
 | Overdue | Out, and the return time has passed |
-| Returned | Everything is back or accounted for |
+| Returned | Everything that went out is back or accounted for |
 | Cancelled | Never collected, or called off |
 
 <Shot name="core/bookings" alt="The Bookings list, with what is due and what is late" both />

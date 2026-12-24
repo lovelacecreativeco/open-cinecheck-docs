@@ -79,6 +79,7 @@ interface Plugin {
     bookingNotices?(ctx: HookContext, e: BookingEvent): PluginNotice[];        // read-only
     bookingPrice?(ctx: HookContext, e: PriceAsk): BookingPrice | null;         // read-only: rates and a running total on New booking
     problemLink?(ctx: HookContext, e: { itemId: number; itemCode: string; bookingId: number | null }): BlockLink | null; // read-only: where "Came back damaged?" goes
+    lateGrace?(ctx: HookContext): number;                                      // read-only: minutes past the return time before a scan back says "Late"
     bookingLinks?(ctx: HookContext, e: BookingEvent): BlockLink[];             // read-only
     groupField?(ctx: HookContext): { label: string; hint: string; names: string[] } | null; // read-only: the group box on a person's form
     afterGroup?(ctx: HookContext, e: { borrowerIds: number[]; group: string }): void; // staff set a person's group by hand
@@ -154,6 +155,8 @@ interface PluginPage {
 - A page action may return `{ redirect: '/path' }`; only a path inside this app is followed.
 - `latestReturn` is read whenever a booking's return time changes: a later time than the one it gives is refused
   with its `reason`. `null` means no limit.
+- `lateGrace` answers how many minutes past the return time gear may come back before it is late (Pricing's grace
+  period), so the answer to a scan and the late fee agree. The longest answer counts.
 - `bookingLinks` adds same-app links to a booking's page ("Pass it to someone else").
 - `beforeBookingChange` is asked inside the core's transaction before a booking's gear lines change (`what:
   'lines'`: adding, lowering or scanning out more than booked) or its return time moves (`what: 'return'`, with `returnAt` the new time: Opening hours refuses one when the room is closed) or a reservation for a later day is handed over now (`what:
