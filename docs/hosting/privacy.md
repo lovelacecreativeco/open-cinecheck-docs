@@ -15,7 +15,12 @@ the app keeps about people, and who on staff sees it, so the program can write i
   or its own `secret.key` file, which a backup leaves out), to match a roster row or a typed ID, and the end of the ID to show (none of an ID under 6 characters). Student workers
   keeps a worker's ID the same way. See [student-ids.md](/hosting/student-ids).
 - **Staff:** name, email, role and a password hash (or a Google or Microsoft account, with those plugins).
-- **The audit log** says which staff member did what and when, about which record (by id).
+- **The audit log** says which staff member did what and when, about which record (by id). Settings → Activity shows it in
+  words to people with the `settings` permission. A return typed in late keeps both times and the reason picked.
+- **The day on paper** (`/paper`) lists who is late, due and picking up. Phone numbers are on it only for people who may
+  see borrowers. Paper has no sign-in: shred it when the day is done.
+- **An ID card scanned as gear** is refused in words, and its number is never shown back or kept.
+- **Two records of one person** can be merged by an administrator. The second record is then deleted.
 - Staff see borrowers and bookings; administrators change settings, plugins and staff. With custom roles
   ([roles](/settings/roles)) a role may see less; `borrowers` is the permission that shows borrowers.
 - **Pictures from the web** (off until an administrator turns it on under Settings): the words a staff member types

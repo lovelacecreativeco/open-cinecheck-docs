@@ -1,0 +1,21 @@
+---
+title: "System status"
+description: "What runs by itself, and when it last worked."
+---
+
+Reminders, email and backups run without anyone watching. **Settings → System status** says when each last worked, so you find out here and not from a customer.
+
+<Shot name="settings/status" alt="System status: email, background jobs, backup, server key, database and version, each with a word and a time" both />
+
+- What needs a look is at the top, with what is wrong and where to fix it.
+- **Today** shows the same trouble to people who can change settings.
+- **Backup** asks for one when nobody has downloaded a copy here lately. If your server is backed up another way, that copy counts, and you can leave this line.
+
+## Watch it from outside
+
+| Address | Answers `ok` when |
+| --- | --- |
+| `/healthz` | The app and its database answer |
+| `/healthz?jobs` | They answer, and what runs every minute is working |
+
+The second answers 503 when nothing has run for 15 minutes, or one job has failed for an hour. It never says which: the page above does.

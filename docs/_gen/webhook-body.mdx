@@ -1,4 +1,4 @@
-Webhooks (its card on Settings, once it is installed) posts one JSON body per event to each endpoint that wants it,
+Webhooks (its link on Settings, once it is installed) posts one JSON body per event to each endpoint that wants it,
 within a minute of the event. Every body has the same envelope:
 
 ```json
@@ -14,8 +14,8 @@ counts saved with the event. With **Include names and emails** ticked on the end
 | `booking.created` | A booking is made (on its page, by the helper or at the counter; bookings brought in on the Bookings spreadsheet are one `catalog.changed` with `sheet: "bookings"` instead, so an import of 500 old bookings is one post, not 500) | `lines`, `units` |
 | `booking.changed` | Its gear, return time or borrower changes | `qty` when a line changed |
 | `booking.cancelled` | A booking is cancelled | nothing |
-| `gear.out` | An item or kit is scanned out | `item`, or `kit` and `items` |
-| `gear.in` | An item comes back (scanned or marked by hand) | `item` |
+| `gear.out` | An item or kit is scanned out, counted stock is handed over, or a scan-in is undone (the item is out again) | `item`, or `kit` and `items`; counted stock: `model` and `qty` |
+| `gear.in` | An item comes back (scanned or marked by hand), or counted stock is counted back | `item`; counted stock: `model`, `back`, `missing` and `damaged` |
 | `borrower.saved` | A borrower is added or changed | nothing |
 | `catalog.changed` | Gear is added or changed, or a spreadsheet is imported | `items` for added items; `sheet`, `added`, `changed`, `problems` for an import |
 | `invoice.created` | An invoice is made (Pricing) | `booking`, and `followup: true` for a second invoice |

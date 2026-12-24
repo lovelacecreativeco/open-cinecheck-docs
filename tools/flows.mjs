@@ -132,8 +132,7 @@ flow('settings', ['colors-teal', 'words', 'role-counter', 'guide-changes'], 'sch
 	await press(p, 'See what would change'); await shoot(p, 'guide-changes', { h: 1500 });
 });
 flow('settings2', ['plugin-card', 'roster-check', 'roster-which'], 'school', async (p) => {
-	await p.goto('/settings/plugins'); const c = p.locator('main details:has(summary:has-text("More"))').nth(2); await c.locator('summary').click(); await p.waitForTimeout(200);
-	const card = await c.evaluate((e) => { const x = e.closest('li,article,section'); x.id ||= 'the-card'; return '#' + CSS.escape(x.id); }); await shoot(p, 'plugin-card', { clip: card });
+	await p.goto('/settings/plugins/rosters'); await shoot(p, 'plugin-card', { h: 900 });
 	await p.goto('/borrowers/new'); await p.getByLabel('Name').fill('Hana Ito'); await press(p, /^Add/);
 	await p.goto('/p/rosters'); await p.locator('textarea[name=text]').fill('Class,Instructor,Term,Student name,Student email,Student ID\nAudio Basics,Rosa Diaz,Spring,Hana Ito,hana.ito@example.edu,100240\nAudio Basics,Rosa Diaz,Spring,Ivan Cruz,ivan.cruz@example.edu,100241\nAudio Basics,Rosa Diaz,Spring,Cy Lee,cy.lee@example.edu,100233\nAudio Basics,Rosa Diaz,Spring,Jo Park,,');
 	await press(p, 'Check the roster'); await shoot(p, 'roster-check', { h: 1500 });

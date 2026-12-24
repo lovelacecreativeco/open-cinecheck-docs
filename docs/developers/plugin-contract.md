@@ -101,7 +101,7 @@ interface Plugin {
   indexFiles?: string[];                              // publicFiles keys search engines may fetch (product photos)
   provides?: Record<string, (ctx: HookContext, args: unknown) => unknown>; // services other plugins call through core.use(<id>, name, args)
   incoming?: Record<string, IncomingHandler>;         // posts from other services, at /in/<id>/<key>
-  category?: string; bestFor?: PluginAudience[]; icon?: PluginIcon; adds?: string[];  // for its card on Settings → Plugins
+  category?: string; bestFor?: PluginAudience[]; icon?: PluginIcon; adds?: string[];  // for its row and page on Settings → Plugins
   worksWith?: Array<{ id: string; line: string }>;  // partners, and what changes with both on
   files?: Record<string, { admin?: boolean; make(ctx: PageContext): PluginFileOut }>;       // /p/<id>/files/<name>, staff only (`missing`: a 404 in words; a picture: `cache: 'private'`)
   publicFiles?: Record<string, (ctx: PublicContext) => PluginFileOut | { missing: true }>; // /pub/<id>/files/<key>/<rest>, anyone with the link (a picture: `cache: 'long'`)
@@ -234,6 +234,7 @@ interface PluginPage {
   plan; an invoice with a payment recorded on it stays, with its payments, and then so do the quotes, note and plan;
   refused when a contract was made on it; the numbers of invoices removed stay spent), and the CRM `makeSample` (`{ borrowerId, name, contact }`: one
   company with that borrower as its contact) and `removeSample` (`{ companyId, contactId }`), and the Storefront
+  `open` (`{ open }`: is anything on the shop, so its pages are public),
   `listSample` (`{ models: [{ id, blurb }] }`: each model not on the shop yet, listed; answers `{ listed }`) and
   `unlistSample` (`{ listed }`: each listing off the shop while it is as the sample wrote it, same words and no picture).
   For gear that comes and goes: `addItems({ modelId, optionId?, count, serials?, note? })` adds labeled items
@@ -303,15 +304,15 @@ interface PluginPage {
   phone, safety, trash, calendar, film, star, chart, swap, bolt, hands, light, mic, clock, camera, people, alert,
   info, ok, check, box, gear, scan, plug, bookings, checkin, checkout, chat, receipt, bell, who (two people) and
   list (a list of names). A plugin can't bring its own pictures.
-- **Its card on Settings → Plugins** sits under the heading of its `category` (one of Checkout, Spaces, People,
+- **Its row on Settings → Plugins** shows its `category` (one of Checkout, Spaces, People,
   Reports, Agreements, Gear care, Business, Connections, Other), installed ones first, links to its own page, and
   lists `adds`: what installing it adds, one short line each (in the site's words, above). `icon` marks its menu links.
-- **Best for** (`bestFor`) tags its card and its page with who it suits, from `PLUGIN_AUDIENCES`: `everyone`,
+- **Best for** (`bestFor`) tags its row and its page with who it suits, from `PLUGIN_AUDIENCES`: `everyone`,
   `education`, `high-school`, `higher-ed`, `rental` (shown as Everyone, Education, High school, Higher ed, Rental
   house). A school plugin lists `education` and, when it suits only one kind, `high-school` or `higher-ed` too. The
   buttons at the top of Settings → Plugins filter by them (`?for=education`). A plugin with none counts as Everyone.
 - **Works with** (`worksWith`) lists the plugins it does more with, one plain line each of what changes when both are
-  on: `{ id: 'rosters', line: 'pick the class on the form, and its students fill the crew' }`. Its card on Settings →
+  on: `{ id: 'rosters', line: 'pick the class on the form, and its students fill the crew' }`. Its page under Settings →
   Plugins shows them as "Works with Class rosters: …", with Install beside a partner that is off. Each must be a real
   crossing, a `core.use` call from one to the other (a test checks), and the plugin keeps working with the partner
   off: `core.use` answers null then, and the plugin falls back and says so where it matters.
@@ -524,7 +525,7 @@ new version; a signature keeps the version it signed.
 
 ## Webhooks: what is posted
 
-Webhooks (its card on Settings, once it is installed) posts one JSON body per event to each endpoint that wants it,
+Webhooks (its link on Settings, once it is installed) posts one JSON body per event to each endpoint that wants it,
 within a minute of the event. Every body has the same envelope:
 
 ```json
@@ -540,8 +541,8 @@ counts saved with the event. With **Include names and emails** ticked on the end
 | `booking.created` | A booking is made (on its page, by the helper or at the counter; bookings brought in on the Bookings spreadsheet are one `catalog.changed` with `sheet: "bookings"` instead, so an import of 500 old bookings is one post, not 500) | `lines`, `units` |
 | `booking.changed` | Its gear, return time or borrower changes | `qty` when a line changed |
 | `booking.cancelled` | A booking is cancelled | nothing |
-| `gear.out` | An item or kit is scanned out | `item`, or `kit` and `items` |
-| `gear.in` | An item comes back (scanned or marked by hand) | `item` |
+| `gear.out` | An item or kit is scanned out, counted stock is handed over, or a scan-in is undone (the item is out again) | `item`, or `kit` and `items`; counted stock: `model` and `qty` |
+| `gear.in` | An item comes back (scanned or marked by hand), or counted stock is counted back | `item`; counted stock: `model`, `back`, `missing` and `damaged` |
 | `borrower.saved` | A borrower is added or changed | nothing |
 | `catalog.changed` | Gear is added or changed, or a spreadsheet is imported | `items` for added items; `sheet`, `added`, `changed`, `problems` for an import |
 | `invoice.created` | An invoice is made (Pricing) | `booking`, and `followup: true` for a second invoice |
@@ -581,7 +582,7 @@ and nothing else. The cloud metadata address (169.254.169.254 and its IPv6 forms
 
 ## Installing and uninstalling
 
-Settings → Plugins lists every plugin as a card: what it adds and an **Install** / **Uninstall** button. Each
+Settings → Plugins lists every plugin, one row each: what it adds and an **Install** / **Uninstall** button. Each
 plugin also has a page of its own, `/settings/plugins/<id>`, with the same buttons, **Open**, and its settings form
 (administrators only). Every installed plugin has a card under **Plugins** on the Settings page, so its settings are
 one click from there; installing one that needs a key opens its page. Installing runs the plugin's migrations not yet run and switches it on, in one
@@ -594,7 +595,7 @@ plugins keep their own named actions. Each checks again that the plugin is on an
 
 **Migrations after an update.** At start-up, and when an uploaded file is replaced, each installed plugin runs the
 migrations it hasn't run yet, in one transaction. One that fails switches that plugin off (its tables stay) and
-its card says why; the others carry on. Fix it and press **Install** again.
+its row says why; the others carry on. Fix it and press **Install** again.
 
 ## Pages as data (blocks)
 
@@ -722,7 +723,7 @@ a form to post one, a confirmed row action to take one down, its own table in bo
 - Only administrators upload. The file is checked before it is kept: an id of lowercase letters, digits and dashes
   that isn't a bundled plugin's, a name and description, migrations that only touch tables starting `p_<id>_`
   (dashes as underscores), menu links to its own pages. A file with the same id replaces the old one.
-- It loads at once, no restart. Press **Install** on its card. **Delete file** (behind a confirmation) uninstalls it
+- It loads at once, no restart. Press **Install** on its row. **Delete file** (behind a confirmation) uninstalls it
   and removes the file; its tables stay.
 
 ## Colors in a plugin's page

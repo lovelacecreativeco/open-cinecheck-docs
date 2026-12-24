@@ -18,6 +18,8 @@ export const LIST = [
 	['core/booking-out', R, '/bookings/1', { phone: 1, h: 1700 }], ['core/booking-reserved', R, '/bookings/5', { phone: 1, h: 1500 }], ['core/booking-school', S, '/bookings/1', { h: 1500 }],
 	['core/booking-new', R, '/bookings/new', { phone: 1, h: 1500 }], ['core/booking-new-school', S, '/bookings/new', { h: 1500 }],
 	['core/problem', R, '/bookings/1', { prep: first('main a.trouble') }], ['core/kiosk', S, '/p/lab-checkin/kiosk?lab=1', { phone: 1, own: 1, prep: async (p) => { await lock(p); await p.goto('/kiosk'); } }],
+	['core/paper', R, '/paper', { phone: 1, h: 1500 }], ['core/scan-earlier', R, '/scan', { phone: 1, prep: async (p) => { const d = new Date(Date.now() - 3 * 3600e3); await p.goto(`${new URL(p.url()).origin}/scan?came=${new Date(d - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16)}&why=app_down`); } }],
+	['core/person-merge', R, '/borrowers/2/merge?with=3'], ['settings/status', R, '/settings/status', { phone: 1 }], ['settings/activity', R, '/settings/activity?kind=scans', { phone: 1 }],
 	// People
 	['core/people-list', R, '/borrowers', { phone: 1 }], ['core/person', R, '/borrowers/1', { phone: 1, h: 1600 }], ['core/person-school', S, '/borrowers/1', { h: 1600 }], ['core/person-new', R, '/borrowers/new', { phone: 1 }],
 	// Catalog
