@@ -1,0 +1,33 @@
+---
+title: "Opening hours and closures"
+description: "No pickups or returns while you are closed."
+---
+
+import Facts from '../_gen/facts-hours.mdx';
+import Settings from '../_gen/settings-hours.mdx';
+import Works from '../_gen/works-hours.mdx';
+
+Say when you are open, and bookings follow.
+
+<Facts />
+
+<Shot name="plugins/hours" alt="Opening hours: each weekday, and closed days coming up" both />
+
+## How it works
+
+- **Change the weekly hours** sets from and to for each day. A day without a tick is closed.
+- **Close on a day** adds a holiday, or a short day: give a time to close early.
+
+A pickup or return outside those hours is refused under the box it is about, and the message names the next open time to use.
+
+When you close a day that already has returns on it, those returns **move to the next open time**, and each booking's page says from when to when.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/hours" alt="The settings page of Opening hours and closures" />
+
+## Works with
+
+<Works />

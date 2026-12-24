@@ -1,0 +1,31 @@
+---
+title: "Roles"
+description: "Decide what each person at the counter may do."
+---
+
+Everyone who signs in has a role. A role is a list of things they may do.
+
+<Shot name="settings/roles" alt="The roles page: the two built-in roles and the form to make one" />
+
+## Built in
+
+- **Administrator** may do everything, including what plugins add later.
+- **Staff** may do everything except what is kept for administrators.
+
+## Make your own
+
+1. Name it, such as *Counter only*.
+2. Tick what it may do.
+3. Save, then choose it for people under [People](/settings/people).
+
+For student workers at a counter, tick **Check gear out**, **Check gear in**, **Make and change checkouts** and **See and edit people**, and leave the rest.
+
+<Shot name="flow/role-counter" alt="A role called Counter only, with four things ticked" />
+
+Each installed plugin adds two: **Use** opens its pages and **Manage** changes how it works. A few add more, such as **Approve productions**.
+
+Every permission is listed in [the reference](/reference/permissions).
+
+## It is enforced
+
+The menu hides what a person can't use, and the server refuses it as well, so a saved link doesn't get around it. Nobody can hand out more than they have themselves.

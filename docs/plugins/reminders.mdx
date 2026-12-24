@@ -1,0 +1,47 @@
+---
+title: "Reminders"
+description: "Emails before pickup, before it is due, when it is late, and a thank you."
+---
+
+import Facts from '../_gen/facts-reminders.mdx';
+import Settings from '../_gen/settings-reminders.mdx';
+import Works from '../_gen/works-reminders.mdx';
+
+Four emails that chase people so you don't have to.
+
+<Facts />
+
+<Shot name="plugins/reminders" alt="The Reminders page: whether email is on, and the wording of each reminder" />
+
+## How it works
+
+1. Set up [email](/settings/email).
+2. Choose when each goes and which are on, under Settings below.
+3. Change the wording on the **Reminders** page, or keep ours.
+
+They go out by themselves, about once a minute. Each is sent **once** for each booking and time, even after a restart. If the booking's time changes, the reminder for the new time still goes.
+
+| Email | Goes |
+| --- | --- |
+| Pickup soon | Some hours before pickup |
+| Due back soon | Some hours before the return |
+| Overdue | Some hours after it was due |
+| Everything is back | As the last piece is checked in |
+
+## Your own words
+
+Each email has a subject and a text. Use placeholders for what changes: `{{borrower}}`, `{{booking}}`, `{{pickup}}`, `{{return}}`, `{{items}}` and `{{business}}`.
+
+## Good to know
+
+There are no text messages. For alerts to your own team, see [Slack](/plugins/slack) and [Teams](/plugins/teams).
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/reminders" alt="The settings page of Reminders" />
+
+## Works with
+
+<Works />

@@ -1,0 +1,8 @@
+Change these under **Settings → Plugins → Stripe payments** (or its card on Settings).
+
+<Shot name="plugin-settings/stripe" alt="The settings page of Stripe payments" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Secret key | Empty (kept encrypted) | needed. From Stripe: Developers → API keys. A test key (sk_test_…) lets you try it with Stripe’s test cards. |
+| Webhook signing secret (optional) | Empty (kept encrypted) | In Stripe, add an endpoint for &lt;this app’s address&gt;/in/stripe/events with the event checkout.session.completed and paste its whsec_… here, so a payment counts even if they close the page before coming back. |

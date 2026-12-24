@@ -1,0 +1,51 @@
+---
+title: "Try it with sample gear"
+description: "See a working school or rental house in a few minutes, with made-up gear and people."
+---
+
+The quickest look is a copy on your own computer with sample gear in it. You can throw it away afterwards.
+
+## Start it
+
+You need [Node](https://nodejs.org) 22.18 or newer. In a terminal:
+
+```bash
+git clone https://github.com/lovelacecreativeco/open-cinecheck
+cd open-cinecheck
+npm install
+npm run build
+ORIGIN=http://localhost:3000 PORT=3000 BODY_SIZE_LIMIT=25M node build
+```
+
+Open `http://localhost:3000`. The first page asks four questions. You can answer them yourself, or let a script fill in a whole program.
+
+## Fill it with a sample program
+
+Leave the first-run page alone and run one of these in a second terminal. They need a browser to work with, so run `npx playwright install chromium` once first.
+
+A rental house called Harbor Rentals, with rates, a company with a price list, rentals, an invoice, a shop and a kiosk:
+
+```bash
+node scripts/seed-rental.mjs http://localhost:3000
+```
+
+Or a school called Northside High Media, with a checkout, a lab, a room and a certification:
+
+```bash
+node scripts/seed-demo.mjs http://localhost:3000
+node scripts/seed-plugins.mjs http://localhost:3000
+```
+
+Sign in as `owner@example.org` (rental house) or `teacher@example.org` (school). The password is `correct horse battery`. These are the two programs in the pictures on this site.
+
+:::warning Only for trying it
+Everyone who reads this page knows that password. Change it under **Settings → People** before you put a sample copy where others can reach it.
+:::
+
+## Without a script
+
+Rental houses, schools and most other kinds of program also offer a small sample on the [first run](/start/first-run): tick **Start with a few sample items to try**. The app can take that sample out again when you are ready for your own gear.
+
+## Start over
+
+Stop the server and delete the `data` folder. The next start shows the first-run page again.

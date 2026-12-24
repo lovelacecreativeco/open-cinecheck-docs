@@ -1,0 +1,35 @@
+---
+title: Permissions
+description: Everything a role can allow.
+---
+
+Tick these when you [make a role](/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.
+
+## The app's own
+
+| Permission | What it allows |
+| --- | --- |
+| `bookings` | Make and change bookings: new bookings, their gear and return time, cancelling |
+| `allow_once` | Make a checkout that Settings → Rules or a plugin refused, once, with a reason kept on record (administrators' by default) |
+| `checkout` | Scan or count gear out, hand over what waits |
+| `checkin` | Scan or count gear back, mark it back by hand |
+| `catalog` | Add and change models, items, kits and kit models (not their day rates and values: Pricing's administrators set those) |
+| `labels` | Print labels |
+| `borrowers` | The borrowers list and each borrower's page |
+| `reports` | Who has what, and the spreadsheets' exports |
+| `settings.see` | Open Settings and change their own password |
+| `settings` | Change settings, plugins, email, documents, imports and backups (administrators' by default) |
+| `staff` | Add and remove staff, reset passwords, choose roles (administrators' by default) |
+
+## Each plugin's
+
+Every installed plugin adds two:
+
+- **Use** opens its pages (`<plugin>.use`).
+- **Manage** opens its administrator pages and changes how it works (`<plugin>.admin`). Administrators' by default.
+
+Some add more:
+
+| Permission | Plugin | What it allows |
+| --- | --- | --- |
+| Approve productions (`productions.approve`) | [Productions](/plugins/productions) | Approve, send back and take back approvals. Administrators always can. |

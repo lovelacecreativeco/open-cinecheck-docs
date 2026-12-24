@@ -1,0 +1,30 @@
+---
+title: "Postmark email"
+description: "Send the program's email through Postmark."
+---
+
+import Facts from '../_gen/facts-postmark.mdx';
+import Settings from '../_gen/settings-postmark.mdx';
+import Works from '../_gen/works-postmark.mdx';
+
+Use this in place of your own mail server.
+
+<Facts />
+
+## Set it up
+
+1. In Postmark, make a server and copy its **API token**.
+2. Paste it below.
+3. Under **Settings → Email**, choose **Postmark**, fill in a **From** address that Postmark has verified, and send a test.
+
+Reminders, receipts, signed copies and attachments all go through it.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/postmark" alt="The settings page of Postmark email" />
+
+## Works with
+
+<Works />

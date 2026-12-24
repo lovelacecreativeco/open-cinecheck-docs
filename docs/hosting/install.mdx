@@ -1,0 +1,61 @@
+---
+title: "Install it"
+description: "With Docker, or with Node."
+---
+
+## With Docker
+
+```bash
+git clone https://github.com/lovelacecreativeco/open-cinecheck
+cd open-cinecheck
+cp .env.example .env
+```
+
+Open `.env` and set the address people will type:
+
+```ini
+ORIGIN=https://gear.example.org
+```
+
+Then start it:
+
+```bash
+docker compose up -d --build
+```
+
+Your data is in the `cinecheck-data` volume. `/healthz` answers `ok` when it is up.
+
+:::warning `ORIGIN` has to match exactly
+If it says `http://localhost:3000` and people open `http://192.168.1.20:3000`, every form is refused, with a page that says so. Set it to what is in the address bar.
+:::
+
+Every other setting is in [Configuration](/hosting/configuration). With Portainer, Dockhand or another Docker manager, fill in the same names there.
+
+## With Node
+
+```bash
+git clone https://github.com/lovelacecreativeco/open-cinecheck
+cd open-cinecheck
+npm install
+npm run build
+ORIGIN=http://localhost:3000 PORT=3000 BODY_SIZE_LIMIT=25M node build
+```
+
+Your data is in `./data/`. Use a service manager such as systemd so it starts with the computer.
+
+`BODY_SIZE_LIMIT` matters: without it, a spreadsheet over 512 KB is refused.
+
+## With Postgres
+
+Make an empty database and add its address:
+
+```ini
+DATABASE_URL=postgres://cinecheck:password@db.example.org:5432/cinecheck
+SECRET_KEY=the output of: openssl rand -hex 32
+```
+
+The tables are made on the first start. On Postgres, `SECRET_KEY` has to be set.
+
+## Next
+
+Open the address and do [the first run](/start/first-run). Whoever does it becomes the administrator, so do it right away.

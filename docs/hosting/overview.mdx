@@ -1,0 +1,29 @@
+---
+title: "Run it yourself"
+description: "What you need, and which way to choose."
+---
+
+Open CineCheck runs on one computer or server that you look after. Everybody else opens it in a browser.
+
+## What you need
+
+- A computer that stays on: a small server, a mini PC, a NAS or a rented machine. A few hundred bookings a week need very little.
+- [Docker](https://docs.docker.com/get-docker/), or [Node](https://nodejs.org) 22.18 or newer.
+- An address people can type.
+
+## Choose a database
+
+| | SQLite | Postgres |
+| --- | --- | --- |
+| Good for | Almost everyone | A district, or somewhere that runs Postgres already |
+| To set up | Nothing | A Postgres 14+ server and an empty database |
+| Backup | A button in Settings | `pg_dump` |
+
+SQLite is the default and the one tested most. Both behave the same.
+
+## Then
+
+1. [Install it](/hosting/install)
+2. [Put it behind an address with https](/hosting/reverse-proxy)
+3. [Set up backups](/hosting/backups)
+4. Do [the first run](/start/first-run)

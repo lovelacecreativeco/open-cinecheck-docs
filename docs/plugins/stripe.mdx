@@ -1,0 +1,32 @@
+---
+title: "Stripe payments"
+description: "A Pay button on invoices, into your own Stripe account."
+---
+
+import Facts from '../_gen/facts-stripe.mdx';
+import Settings from '../_gen/settings-stripe.mdx';
+import Works from '../_gen/works-stripe.mdx';
+
+Customers pay by card on Stripe's own page. The money goes to you, and this app never sees a card number.
+
+<Facts />
+
+## Set it up
+
+1. In your Stripe dashboard, copy the **secret key**. Use a test key (`sk_test_…`) first.
+2. Paste it below and save.
+3. Optional: add a webhook in Stripe and paste its **signing secret**. A payment is then recorded even if the customer closes the page too soon. The page shows the address to give Stripe.
+
+Every open invoice now has a **Pay** button on the customer's copy. The invoice is marked paid only when Stripe says so, and only once.
+
+It needs [Pricing](/plugins/pricing). Refund a customer in Stripe, then record a credit note here.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/stripe" alt="The settings page of Stripe payments" />
+
+## Works with
+
+<Works />

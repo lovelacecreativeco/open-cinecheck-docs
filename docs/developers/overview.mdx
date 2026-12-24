@@ -1,0 +1,37 @@
+---
+title: "For developers"
+description: "Four ways to connect or extend it."
+---
+
+| You want to | Use |
+| --- | --- |
+| Read or write from another program | [The REST API](/developers/api) |
+| Let an AI assistant work with it | [MCP](/developers/mcp) |
+| Be told when something happens | [Webhooks](/developers/webhooks) |
+| Add a page, a rule or a field | [A plugin](/developers/write-a-plugin) |
+
+## What it is made of
+
+SvelteKit and Svelte, TypeScript, and SQLite or Postgres behind one [database layer](/developers/database). It runs as a single Node process.
+
+## Three promises the code keeps
+
+1. **One piece, one place.** An item is out on one booking at most. The database itself enforces it.
+2. **Never more than you have.** Checking what is free and booking it happen as one step, so two people can't both take the last one.
+3. **A plugin can refuse and never rewrite.** It may stop a booking or a scan. It can't quietly change who has what.
+
+## Work on it
+
+```bash
+git clone https://github.com/lovelacecreativeco/open-cinecheck
+cd open-cinecheck
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Types and Svelte checks |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (`npx playwright install chromium` once) |
+| `npm run ci:local` | All of it, in Docker, on both databases |

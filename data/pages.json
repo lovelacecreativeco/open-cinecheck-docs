@@ -1,0 +1,4392 @@
+{
+ "/": {
+  "rental": {
+   "path": "/",
+   "status": 200,
+   "at": "/",
+   "h1": "Today",
+   "title": "Today • Harbor Rentals",
+   "text": 423
+  },
+  "school": {
+   "path": "/",
+   "status": 200,
+   "at": "/",
+   "h1": "Today",
+   "title": "Today • Northside High Media",
+   "text": 327
+  }
+ },
+ "/bookings": {
+  "rental": {
+   "path": "/bookings",
+   "status": 200,
+   "at": "/bookings",
+   "h1": "Rentals",
+   "title": "Rentals • Harbor Rentals",
+   "text": 530
+  },
+  "school": {
+   "path": "/bookings",
+   "status": 200,
+   "at": "/bookings",
+   "h1": "Checkouts",
+   "title": "Checkouts • Northside High Media",
+   "text": 280
+  }
+ },
+ "/bookings/N": {
+  "rental": {
+   "path": "/bookings/4",
+   "status": 200,
+   "at": "/bookings/4",
+   "h1": "Rental #4: Maya Chen Out",
+   "title": "Rental #4 • Harbor Rentals",
+   "text": 1185
+  },
+  "school": {
+   "path": "/bookings/1",
+   "status": 200,
+   "at": "/bookings/1",
+   "h1": "Checkout #1: Ada Park Out",
+   "title": "Checkout #1 • Northside High Media",
+   "text": 997
+  }
+ },
+ "/bookings/new": {
+  "school": {
+   "path": "/bookings/new",
+   "status": 200,
+   "at": "/bookings/new",
+   "h1": "New checkout",
+   "title": "New checkout • Northside High Media",
+   "text": 986
+  },
+  "rental": {
+   "path": "/bookings/new",
+   "status": 200,
+   "at": "/bookings/new",
+   "h1": "New rental",
+   "title": "New rental • Harbor Rentals",
+   "text": 1211
+  }
+ },
+ "/bookings/new?borrower": {
+  "rental": {
+   "path": "/bookings/new?borrower=1",
+   "status": 200,
+   "at": "/bookings/new",
+   "h1": "New rental",
+   "title": "New rental • Harbor Rentals",
+   "text": 1696
+  },
+  "school": {
+   "path": "/bookings/new?borrower=1",
+   "status": 200,
+   "at": "/bookings/new",
+   "h1": "New checkout",
+   "title": "New checkout • Northside High Media",
+   "text": 941
+  }
+ },
+ "/bookings?show": {
+  "rental": {
+   "path": "/bookings?show=live",
+   "status": 200,
+   "at": "/bookings",
+   "h1": "Rentals",
+   "title": "Rentals • Harbor Rentals",
+   "text": 530
+  },
+  "school": {
+   "path": "/bookings?show=live",
+   "status": 200,
+   "at": "/bookings",
+   "h1": "Checkouts",
+   "title": "Checkouts • Northside High Media",
+   "text": 280
+  }
+ },
+ "/borrowers": {
+  "rental": {
+   "path": "/borrowers",
+   "status": 200,
+   "at": "/borrowers",
+   "h1": "Customers",
+   "title": "Customers • Harbor Rentals",
+   "text": 315
+  },
+  "school": {
+   "path": "/borrowers",
+   "status": 200,
+   "at": "/borrowers",
+   "h1": "Students",
+   "title": "Students • Northside High Media",
+   "text": 230
+  }
+ },
+ "/borrowers/N": {
+  "rental": {
+   "path": "/borrowers/1",
+   "status": 200,
+   "at": "/borrowers/1",
+   "h1": "Ada Park",
+   "title": "Ada Park • Harbor Rentals",
+   "text": 982
+  },
+  "school": {
+   "path": "/borrowers/1",
+   "status": 200,
+   "at": "/borrowers/1",
+   "h1": "Ada Park",
+   "title": "Ada Park • Northside High Media",
+   "text": 697
+  }
+ },
+ "/borrowers/new": {
+  "school": {
+   "path": "/borrowers/new",
+   "status": 200,
+   "at": "/borrowers/new",
+   "h1": "Add a student",
+   "title": "Add a student • Northside High Media",
+   "text": 190
+  },
+  "rental": {
+   "path": "/borrowers/new",
+   "status": 200,
+   "at": "/borrowers/new",
+   "h1": "Add a customer",
+   "title": "Add a customer • Harbor Rentals",
+   "text": 220
+  }
+ },
+ "/borrowers/new?then": {
+  "rental": {
+   "path": "/borrowers/new?then=book",
+   "status": 200,
+   "at": "/borrowers/new",
+   "h1": "Add a customer",
+   "title": "Add a customer • Harbor Rentals",
+   "text": 220
+  },
+  "school": {
+   "path": "/borrowers/new?then=book",
+   "status": 200,
+   "at": "/borrowers/new",
+   "h1": "Add a student",
+   "title": "Add a student • Northside High Media",
+   "text": 190
+  }
+ },
+ "/checkin/problem?booking&item&what": {
+  "rental": {
+   "path": "/checkin/problem?item=52&booking=4&what=missing",
+   "status": 200,
+   "at": "/checkin/problem",
+   "h1": "LED light panel (HYQ79F)",
+   "title": "Damaged or missing: HYQ79F • Harbor Rentals",
+   "text": 325
+  },
+  "school": {
+   "path": "/checkin/problem?item=2&booking=1&what=missing",
+   "status": 200,
+   "at": "/checkin/problem",
+   "h1": "Camcorder (2D4BAK)",
+   "title": "Damaged or missing: 2D4BAK • Northside High Media",
+   "text": 322
+  }
+ },
+ "/items": {
+  "rental": {
+   "path": "/items",
+   "status": 200,
+   "at": "/items",
+   "h1": "Gear",
+   "title": "Items • Harbor Rentals",
+   "text": 5144
+  },
+  "school": {
+   "path": "/items",
+   "status": 200,
+   "at": "/items",
+   "h1": "Gear",
+   "title": "Items • Northside High Media",
+   "text": 5109
+  }
+ },
+ "/items/N": {
+  "rental": {
+   "path": "/items/11",
+   "status": 200,
+   "at": "/items/11",
+   "h1": "Action camera B7PC9B In service",
+   "title": "B7PC9B • Harbor Rentals",
+   "text": 401
+  },
+  "school": {
+   "path": "/items/11",
+   "status": 200,
+   "at": "/items/11",
+   "h1": "Action camera DDKYQ9 In service",
+   "title": "DDKYQ9 • Northside High Media",
+   "text": 401
+  }
+ },
+ "/items/N?edit": {
+  "rental": {
+   "path": "/items/11?edit=details",
+   "status": 200,
+   "at": "/items/11",
+   "h1": "Action camera B7PC9B In service",
+   "title": "B7PC9B • Harbor Rentals",
+   "text": 366
+  },
+  "school": {
+   "path": "/items/11?edit=details",
+   "status": 200,
+   "at": "/items/11",
+   "h1": "Action camera DDKYQ9 In service",
+   "title": "DDKYQ9 • Northside High Media",
+   "text": 366
+  }
+ },
+ "/items?status": {
+  "rental": {
+   "path": "/items?status=in_service",
+   "status": 200,
+   "at": "/items",
+   "h1": "Gear",
+   "title": "Items • Harbor Rentals",
+   "text": 4857
+  },
+  "school": {
+   "path": "/items?status=in_service",
+   "status": 200,
+   "at": "/items",
+   "h1": "Gear",
+   "title": "Items • Northside High Media",
+   "text": 4990
+  }
+ },
+ "/kiosk": {
+  "rental": {
+   "path": "/kiosk",
+   "status": 200,
+   "at": "/",
+   "h1": "Today",
+   "title": "Today • Harbor Rentals",
+   "text": 423
+  },
+  "school": {
+   "path": "/kiosk",
+   "status": 200,
+   "at": "/",
+   "h1": "Today",
+   "title": "Today • Northside High Media",
+   "text": 327
+  }
+ },
+ "/kits": {
+  "rental": {
+   "path": "/kits",
+   "status": 200,
+   "at": "/kits",
+   "h1": "Gear",
+   "title": "Kits • Harbor Rentals",
+   "text": 405
+  },
+  "school": {
+   "path": "/kits",
+   "status": 200,
+   "at": "/kits",
+   "h1": "Gear",
+   "title": "Kits • Northside High Media",
+   "text": 407
+  }
+ },
+ "/kits/N": {
+  "rental": {
+   "path": "/kits/1",
+   "status": 200,
+   "at": "/kits/1",
+   "h1": "Camera kit 1 In service",
+   "title": "Camera kit 1 • Harbor Rentals",
+   "text": 605
+  },
+  "school": {
+   "path": "/kits/1",
+   "status": 200,
+   "at": "/kits/1",
+   "h1": "Camera kit 1 In service",
+   "title": "Camera kit 1 • Northside High Media",
+   "text": 605
+  }
+ },
+ "/kits/models": {
+  "rental": {
+   "path": "/kits/models",
+   "status": 200,
+   "at": "/kits/models",
+   "h1": "Gear",
+   "title": "Kit models • Harbor Rentals",
+   "text": 306
+  },
+  "school": {
+   "path": "/kits/models",
+   "status": 200,
+   "at": "/kits/models",
+   "h1": "Gear",
+   "title": "Kit models • Northside High Media",
+   "text": 292
+  }
+ },
+ "/kits/models/N": {
+  "rental": {
+   "path": "/kits/models/1",
+   "status": 200,
+   "at": "/kits/models/1",
+   "h1": "Camera kit",
+   "title": "Camera kit • Harbor Rentals",
+   "text": 1175
+  },
+  "school": {
+   "path": "/kits/models/1",
+   "status": 200,
+   "at": "/kits/models/1",
+   "h1": "Camera kit",
+   "title": "Camera kit • Northside High Media",
+   "text": 930
+  }
+ },
+ "/labels": {
+  "rental": {
+   "path": "/labels",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Harbor Rentals",
+   "text": 876
+  },
+  "school": {
+   "path": "/labels",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Northside High Media",
+   "text": 987
+  }
+ },
+ "/labels/design": {
+  "school": {
+   "path": "/labels/design",
+   "status": 200,
+   "at": "/labels/design",
+   "h1": "Design labels Prints the built-in layout",
+   "title": "Design labels: US Letter sheet of 30 (2.625 × 1 in, like Avery 5160) • Northside High Media",
+   "text": 858
+  },
+  "rental": {
+   "path": "/labels/design",
+   "status": 200,
+   "at": "/labels/design",
+   "h1": "Design labels Prints the built-in layout",
+   "title": "Design labels: US Letter sheet of 30 (2.625 × 1 in, like Avery 5160) • Harbor Rentals",
+   "text": 827
+  }
+ },
+ "/labels/design?format": {
+  "rental": {
+   "path": "/labels/design?format=sheet30",
+   "status": 200,
+   "at": "/labels/design",
+   "h1": "Design labels Prints the built-in layout",
+   "title": "Design labels: US Letter sheet of 30 (2.625 × 1 in, like Avery 5160) • Harbor Rentals",
+   "text": 827
+  },
+  "school": {
+   "path": "/labels/design?format=sheet30",
+   "status": 200,
+   "at": "/labels/design",
+   "h1": "Design labels Prints the built-in layout",
+   "title": "Design labels: US Letter sheet of 30 (2.625 × 1 in, like Avery 5160) • Northside High Media",
+   "text": 858
+  }
+ },
+ "/labels?item": {
+  "school": {
+   "path": "/labels?item=11",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Northside High Media",
+   "text": 602
+  },
+  "rental": {
+   "path": "/labels?item=11",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Harbor Rentals",
+   "text": 491
+  }
+ },
+ "/labels?kit": {
+  "rental": {
+   "path": "/labels?kit=1",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Harbor Rentals",
+   "text": 518
+  },
+  "school": {
+   "path": "/labels?kit=1",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Northside High Media",
+   "text": 629
+  }
+ },
+ "/labels?model": {
+  "school": {
+   "path": "/labels?model=19",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Northside High Media",
+   "text": 613
+  },
+  "rental": {
+   "path": "/labels?model=24",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Harbor Rentals",
+   "text": 502
+  }
+ },
+ "/labels?what": {
+  "rental": {
+   "path": "/labels?what=kits",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Harbor Rentals",
+   "text": 865
+  },
+  "school": {
+   "path": "/labels?what=kits",
+   "status": 200,
+   "at": "/labels",
+   "h1": "Print labels",
+   "title": "Labels • Northside High Media",
+   "text": 976
+  }
+ },
+ "/models": {
+  "rental": {
+   "path": "/models",
+   "status": 200,
+   "at": "/models",
+   "h1": "Gear",
+   "title": "Models • Harbor Rentals",
+   "text": 1282
+  },
+  "school": {
+   "path": "/models",
+   "status": 200,
+   "at": "/models",
+   "h1": "Gear",
+   "title": "Models • Northside High Media",
+   "text": 1135
+  }
+ },
+ "/models/N": {
+  "rental": {
+   "path": "/models/24",
+   "status": 200,
+   "at": "/models/24",
+   "h1": "Battery charger",
+   "title": "Battery charger • Harbor Rentals",
+   "text": 1569
+  },
+  "school": {
+   "path": "/models/19",
+   "status": 200,
+   "at": "/models/19",
+   "h1": "Battery charger",
+   "title": "Battery charger • Northside High Media",
+   "text": 1458
+  }
+ },
+ "/p/api": {
+  "rental": {
+   "path": "/p/api",
+   "status": 200,
+   "at": "/p/api",
+   "h1": "API keys",
+   "title": "API keys • Harbor Rentals",
+   "text": 2035
+  },
+  "school": {
+   "path": "/p/api",
+   "status": 404,
+   "at": "/p/api",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/assistant": {
+  "rental": {
+   "path": "/p/assistant",
+   "status": 200,
+   "at": "/p/assistant",
+   "h1": "AI helper",
+   "title": "AI helper • Harbor Rentals",
+   "text": 249
+  },
+  "school": {
+   "path": "/p/assistant",
+   "status": 404,
+   "at": "/p/assistant",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/assistant/draft": {
+  "rental": {
+   "path": "/p/assistant/draft",
+   "status": 200,
+   "at": "/p/assistant/draft",
+   "h1": "Draft",
+   "title": "Draft • Harbor Rentals",
+   "text": 90
+  },
+  "school": {
+   "path": "/p/assistant/draft",
+   "status": 404,
+   "at": "/p/assistant/draft",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/assistant/inbox": {
+  "rental": {
+   "path": "/p/assistant/inbox",
+   "status": 200,
+   "at": "/p/assistant/inbox",
+   "h1": "Inbox",
+   "title": "Inbox • Harbor Rentals",
+   "text": 357
+  },
+  "school": {
+   "path": "/p/assistant/inbox",
+   "status": 404,
+   "at": "/p/assistant/inbox",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/audits": {
+  "rental": {
+   "path": "/p/audits",
+   "status": 404,
+   "at": "/p/audits",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/audits",
+   "status": 200,
+   "at": "/p/audits",
+   "h1": "Inventory audits",
+   "title": "Inventory audits • Northside High Media",
+   "text": 859
+  }
+ },
+ "/p/audits/queue": {
+  "rental": {
+   "path": "/p/audits/queue",
+   "status": 404,
+   "at": "/p/audits/queue",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/audits/queue",
+   "status": 200,
+   "at": "/p/audits/queue",
+   "h1": "Reprint queue",
+   "title": "Reprint queue • Northside High Media",
+   "text": 193
+  }
+ },
+ "/p/audits/run": {
+  "rental": {
+   "path": "/p/audits/run",
+   "status": 404,
+   "at": "/p/audits/run",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/audits/run",
+   "status": 200,
+   "at": "/p/audits/run",
+   "h1": "No such audit",
+   "title": "No such audit • Northside High Media",
+   "text": 62
+  }
+ },
+ "/p/audits/run?id": {
+  "school": {
+   "path": "/p/audits/run?id=1",
+   "status": 200,
+   "at": "/p/audits/run",
+   "h1": "Audit: Category: Audio",
+   "title": "Audit: Category: Audio • Northside High Media",
+   "text": 1009
+  }
+ },
+ "/p/calendar": {
+  "rental": {
+   "path": "/p/calendar",
+   "status": 200,
+   "at": "/p/calendar",
+   "h1": "Calendar",
+   "title": "Calendar • Harbor Rentals",
+   "text": 1441
+  },
+  "school": {
+   "path": "/p/calendar",
+   "status": 404,
+   "at": "/p/calendar",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/calendar/feeds": {
+  "rental": {
+   "path": "/p/calendar/feeds",
+   "status": 200,
+   "at": "/p/calendar/feeds",
+   "h1": "Calendar feeds",
+   "title": "Calendar feeds • Harbor Rentals",
+   "text": 398
+  },
+  "school": {
+   "path": "/p/calendar/feeds",
+   "status": 404,
+   "at": "/p/calendar/feeds",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/calendar?week": {
+  "rental": {
+   "path": "/p/calendar?week=2026-12-14",
+   "status": 200,
+   "at": "/p/calendar",
+   "h1": "Calendar",
+   "title": "Calendar • Harbor Rentals",
+   "text": 762
+  }
+ },
+ "/p/certifications": {
+  "rental": {
+   "path": "/p/certifications",
+   "status": 404,
+   "at": "/p/certifications",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/certifications",
+   "status": 200,
+   "at": "/p/certifications",
+   "h1": "Training and certifications",
+   "title": "Training and certifications • Northside High Media",
+   "text": 460
+  }
+ },
+ "/p/certifications/borrower": {
+  "rental": {
+   "path": "/p/certifications/borrower",
+   "status": 404,
+   "at": "/p/certifications/borrower",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/certifications/borrower",
+   "status": 200,
+   "at": "/p/certifications/borrower",
+   "h1": "A student’s certifications",
+   "title": "A student’s certifications • Northside High Media",
+   "text": 143
+  }
+ },
+ "/p/certifications/borrower?borrower": {
+  "school": {
+   "path": "/p/certifications/borrower?borrower=1",
+   "status": 200,
+   "at": "/p/certifications/borrower",
+   "h1": "Ada Park: certifications",
+   "title": "Ada Park: certifications • Northside High Media",
+   "text": 398
+  }
+ },
+ "/p/certifications/cert": {
+  "rental": {
+   "path": "/p/certifications/cert",
+   "status": 404,
+   "at": "/p/certifications/cert",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/certifications/cert",
+   "status": 200,
+   "at": "/p/certifications/cert",
+   "h1": "No such certification",
+   "title": "No such certification • Northside High Media",
+   "text": 91
+  }
+ },
+ "/p/certifications/cert?id": {
+  "school": {
+   "path": "/p/certifications/cert?id=1",
+   "status": 200,
+   "at": "/p/certifications/cert",
+   "h1": "Camera basics",
+   "title": "Camera basics • Northside High Media",
+   "text": 744
+  }
+ },
+ "/p/checkout-agreement": {
+  "rental": {
+   "path": "/p/checkout-agreement",
+   "status": 404,
+   "at": "/p/checkout-agreement",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/checkout-agreement",
+   "status": 200,
+   "at": "/p/checkout-agreement",
+   "h1": "Checkout agreement",
+   "title": "Checkout agreement • Northside High Media",
+   "text": 761
+  }
+ },
+ "/p/checkout-agreement/record": {
+  "rental": {
+   "path": "/p/checkout-agreement/record",
+   "status": 404,
+   "at": "/p/checkout-agreement/record",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/checkout-agreement/record",
+   "status": 200,
+   "at": "/p/checkout-agreement/record",
+   "h1": "Signed checkout agreement",
+   "title": "Signed checkout agreement • Northside High Media",
+   "text": 66
+  }
+ },
+ "/p/checkout-agreement/sign": {
+  "rental": {
+   "path": "/p/checkout-agreement/sign",
+   "status": 404,
+   "at": "/p/checkout-agreement/sign",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/checkout-agreement/sign",
+   "status": 200,
+   "at": "/p/checkout-agreement/sign",
+   "h1": "Sign the checkout agreement",
+   "title": "Sign the checkout agreement • Northside High Media",
+   "text": 217
+  }
+ },
+ "/p/checkout-agreement/sign?booking": {
+  "school": {
+   "path": "/p/checkout-agreement/sign?booking=1",
+   "status": 200,
+   "at": "/p/checkout-agreement/sign",
+   "h1": "Checkout agreement",
+   "title": "Sign the checkout agreement • Northside High Media",
+   "text": 1130
+  }
+ },
+ "/p/counter-screen": {
+  "rental": {
+   "path": "/p/counter-screen",
+   "status": 200,
+   "at": "/p/counter-screen",
+   "h1": "Counter screen",
+   "title": "Counter screen • Harbor Rentals",
+   "text": 436
+  },
+  "school": {
+   "path": "/p/counter-screen",
+   "status": 404,
+   "at": "/p/counter-screen",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/counter-screen/screen": {
+  "rental": {
+   "path": "/p/counter-screen/screen",
+   "status": 200,
+   "at": "/p/counter-screen/screen",
+   "h1": "Today at the counter",
+   "title": "Counter screen • Harbor Rentals",
+   "text": 427
+  },
+  "school": {
+   "path": "/p/counter-screen/screen",
+   "status": 404,
+   "at": "/p/counter-screen/screen",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm": {
+  "rental": {
+   "path": "/p/crm",
+   "status": 200,
+   "at": "/p/crm",
+   "h1": "CRM",
+   "title": "CRM • Harbor Rentals",
+   "text": 365
+  },
+  "school": {
+   "path": "/p/crm",
+   "status": 404,
+   "at": "/p/crm",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm/bill": {
+  "rental": {
+   "path": "/p/crm/bill",
+   "status": 200,
+   "at": "/p/crm/bill",
+   "h1": "Bill a company",
+   "title": "Bill a company • Harbor Rentals",
+   "text": 56
+  },
+  "school": {
+   "path": "/p/crm/bill",
+   "status": 404,
+   "at": "/p/crm/bill",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm/company": {
+  "rental": {
+   "path": "/p/crm/company",
+   "status": 200,
+   "at": "/p/crm/company",
+   "h1": "Add a company",
+   "title": "Add a company • Harbor Rentals",
+   "text": 373
+  },
+  "school": {
+   "path": "/p/crm/company",
+   "status": 404,
+   "at": "/p/crm/company",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm/company?id": {
+  "rental": {
+   "path": "/p/crm/company?id=1",
+   "status": 200,
+   "at": "/p/crm/company",
+   "h1": "Harbor Light Films",
+   "title": "Harbor Light Films • Harbor Rentals",
+   "text": 903
+  }
+ },
+ "/p/crm/contact": {
+  "rental": {
+   "path": "/p/crm/contact",
+   "status": 200,
+   "at": "/p/crm/contact",
+   "h1": "Add a contact",
+   "title": "Add a contact • Harbor Rentals",
+   "text": 243
+  },
+  "school": {
+   "path": "/p/crm/contact",
+   "status": 404,
+   "at": "/p/crm/contact",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm/contact?company": {
+  "rental": {
+   "path": "/p/crm/contact?company=1",
+   "status": 200,
+   "at": "/p/crm/contact",
+   "h1": "Add a contact",
+   "title": "Add a contact • Harbor Rentals",
+   "text": 243
+  }
+ },
+ "/p/crm/contact?id": {
+  "rental": {
+   "path": "/p/crm/contact?id=1",
+   "status": 200,
+   "at": "/p/crm/contact",
+   "h1": "Ada Park",
+   "title": "Ada Park • Harbor Rentals",
+   "text": 708
+  }
+ },
+ "/p/crm/import": {
+  "rental": {
+   "path": "/p/crm/import",
+   "status": 200,
+   "at": "/p/crm/import",
+   "h1": "CRM: import and export",
+   "title": "CRM: import and export • Harbor Rentals",
+   "text": 1089
+  },
+  "school": {
+   "path": "/p/crm/import",
+   "status": 404,
+   "at": "/p/crm/import",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/crm/link": {
+  "rental": {
+   "path": "/p/crm/link",
+   "status": 200,
+   "at": "/p/crm/link",
+   "h1": "Link customers to their companies",
+   "title": "Link customers to their companies • Harbor Rentals",
+   "text": 332
+  },
+  "school": {
+   "path": "/p/crm/link",
+   "status": 404,
+   "at": "/p/crm/link",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/dashboards": {
+  "rental": {
+   "path": "/p/dashboards",
+   "status": 404,
+   "at": "/p/dashboards",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/dashboards",
+   "status": 200,
+   "at": "/p/dashboards",
+   "h1": "Dashboard",
+   "title": "Dashboard • Northside High Media",
+   "text": 402
+  }
+ },
+ "/p/dashboards/default": {
+  "rental": {
+   "path": "/p/dashboards/default",
+   "status": 404,
+   "at": "/p/dashboards/default",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/dashboards/default",
+   "status": 200,
+   "at": "/p/dashboards/default",
+   "h1": "Default dashboard",
+   "title": "Default dashboard • Northside High Media",
+   "text": 425
+  }
+ },
+ "/p/dashboards/default?days": {
+  "school": {
+   "path": "/p/dashboards/default?days=7",
+   "status": 200,
+   "at": "/p/dashboards/default",
+   "h1": "Default dashboard",
+   "title": "Default dashboard • Northside High Media",
+   "text": 424
+  }
+ },
+ "/p/dashboards/reports": {
+  "rental": {
+   "path": "/p/dashboards/reports",
+   "status": 404,
+   "at": "/p/dashboards/reports",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/dashboards/reports",
+   "status": 200,
+   "at": "/p/dashboards/reports",
+   "h1": "Scheduled reports",
+   "title": "Scheduled reports • Northside High Media",
+   "text": 1092
+  }
+ },
+ "/p/dashboards?days": {
+  "school": {
+   "path": "/p/dashboards?days=7",
+   "status": 200,
+   "at": "/p/dashboards",
+   "h1": "Dashboard",
+   "title": "Dashboard • Northside High Media",
+   "text": 401
+  }
+ },
+ "/p/google": {
+  "rental": {
+   "path": "/p/google",
+   "status": 200,
+   "at": "/p/google",
+   "h1": "Google Workspace",
+   "title": "Google Workspace • Harbor Rentals",
+   "text": 353
+  },
+  "school": {
+   "path": "/p/google",
+   "status": 404,
+   "at": "/p/google",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/handoff": {
+  "rental": {
+   "path": "/p/handoff",
+   "status": 404,
+   "at": "/p/handoff",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/handoff",
+   "status": 200,
+   "at": "/p/handoff",
+   "h1": "Handoffs",
+   "title": "Handoffs • Northside High Media",
+   "text": 354
+  }
+ },
+ "/p/handoff/new": {
+  "school": {
+   "path": "/p/handoff/new",
+   "status": 200,
+   "at": "/p/handoff/new",
+   "h1": "No such booking",
+   "title": "No such booking • Northside High Media",
+   "text": 54
+  },
+  "rental": {
+   "path": "/p/handoff/new",
+   "status": 404,
+   "at": "/p/handoff/new",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/handoff/new?booking": {
+  "school": {
+   "path": "/p/handoff/new?booking=1",
+   "status": 200,
+   "at": "/p/handoff/new",
+   "h1": "Pass #1 to someone else",
+   "title": "Pass #1 to someone else • Northside High Media",
+   "text": 324
+  }
+ },
+ "/p/holds": {
+  "rental": {
+   "path": "/p/holds",
+   "status": 404,
+   "at": "/p/holds",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/holds",
+   "status": 200,
+   "at": "/p/holds",
+   "h1": "Holds and strikes",
+   "title": "Holds and strikes • Northside High Media",
+   "text": 277
+  }
+ },
+ "/p/hours": {
+  "rental": {
+   "path": "/p/hours",
+   "status": 404,
+   "at": "/p/hours",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/hours",
+   "status": 200,
+   "at": "/p/hours",
+   "h1": "Opening hours",
+   "title": "Opening hours • Northside High Media",
+   "text": 568
+  }
+ },
+ "/p/incidents": {
+  "rental": {
+   "path": "/p/incidents",
+   "status": 404,
+   "at": "/p/incidents",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/incidents",
+   "status": 200,
+   "at": "/p/incidents",
+   "h1": "Incidents",
+   "title": "Incidents • Northside High Media",
+   "text": 401
+  }
+ },
+ "/p/incidents/board": {
+  "rental": {
+   "path": "/p/incidents/board",
+   "status": 404,
+   "at": "/p/incidents/board",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/incidents/board",
+   "status": 200,
+   "at": "/p/incidents/board",
+   "h1": "Incidents by status",
+   "title": "Incidents by status • Northside High Media",
+   "text": 416
+  }
+ },
+ "/p/incidents/incident": {
+  "rental": {
+   "path": "/p/incidents/incident",
+   "status": 404,
+   "at": "/p/incidents/incident",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/incidents/incident",
+   "status": 200,
+   "at": "/p/incidents/incident",
+   "h1": "Incident",
+   "title": "Incident • Northside High Media",
+   "text": 63
+  }
+ },
+ "/p/incidents/incident?id": {
+  "school": {
+   "path": "/p/incidents/incident?id=1",
+   "status": 200,
+   "at": "/p/incidents/incident",
+   "h1": "Incident #1: Tripod (RYWH3F)",
+   "title": "Incident #1: Tripod (RYWH3F) • Northside High Media",
+   "text": 981
+  }
+ },
+ "/p/incidents/returned": {
+  "rental": {
+   "path": "/p/incidents/returned",
+   "status": 404,
+   "at": "/p/incidents/returned",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/incidents/returned",
+   "status": 200,
+   "at": "/p/incidents/returned",
+   "h1": "Report damage on returned gear",
+   "title": "Report damage on returned gear • Northside High Media",
+   "text": 85
+  }
+ },
+ "/p/incidents?booking&report": {
+  "school": {
+   "path": "/p/incidents?report=1&booking=1",
+   "status": 200,
+   "at": "/p/incidents",
+   "h1": "Incidents",
+   "title": "Incidents • Northside High Media",
+   "text": 869
+  }
+ },
+ "/p/incidents?show": {
+  "school": {
+   "path": "/p/incidents?show=open",
+   "status": 200,
+   "at": "/p/incidents",
+   "h1": "Incidents",
+   "title": "Incidents • Northside High Media",
+   "text": 395
+  }
+ },
+ "/p/insurance": {
+  "rental": {
+   "path": "/p/insurance",
+   "status": 200,
+   "at": "/p/insurance",
+   "h1": "Insurance certificates",
+   "title": "Insurance certificates • Harbor Rentals",
+   "text": 594
+  },
+  "school": {
+   "path": "/p/insurance",
+   "status": 404,
+   "at": "/p/insurance",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/insurance?borrower": {
+  "rental": {
+   "path": "/p/insurance?borrower=1",
+   "status": 200,
+   "at": "/p/insurance",
+   "h1": "Insurance certificates",
+   "title": "Insurance certificates • Harbor Rentals",
+   "text": 475
+  }
+ },
+ "/p/kiosks": {
+  "rental": {
+   "path": "/p/kiosks",
+   "status": 200,
+   "at": "/p/kiosks",
+   "h1": "Kiosks",
+   "title": "Kiosks • Harbor Rentals",
+   "text": 508
+  },
+  "school": {
+   "path": "/p/kiosks",
+   "status": 200,
+   "at": "/p/kiosks",
+   "h1": "Kiosks",
+   "title": "Kiosks • Northside High Media",
+   "text": 183
+  }
+ },
+ "/p/kiosks/open": {
+  "rental": {
+   "path": "/p/kiosks/open",
+   "status": 200,
+   "at": "/p/kiosks/open",
+   "h1": "This kiosk isn’t set up",
+   "title": "Kiosk • Harbor Rentals",
+   "text": 202
+  },
+  "school": {
+   "path": "/p/kiosks/open",
+   "status": 200,
+   "at": "/p/kiosks/open",
+   "h1": "This kiosk isn’t set up",
+   "title": "Kiosk • Northside High Media",
+   "text": 202
+  }
+ },
+ "/p/kiosks/open?k": {
+  "rental": {
+   "path": "/p/kiosks/open?k=1",
+   "status": 200,
+   "at": "/p/kiosks/open",
+   "h1": "What would you like to do?",
+   "title": "Front counter • Harbor Rentals",
+   "text": 378
+  }
+ },
+ "/p/kiosks/setup": {
+  "rental": {
+   "path": "/p/kiosks/setup",
+   "status": 200,
+   "at": "/p/kiosks/setup",
+   "h1": "No such kiosk",
+   "title": "No such kiosk • Harbor Rentals",
+   "text": 77
+  },
+  "school": {
+   "path": "/p/kiosks/setup",
+   "status": 200,
+   "at": "/p/kiosks/setup",
+   "h1": "No such kiosk",
+   "title": "No such kiosk • Northside High Media",
+   "text": 77
+  }
+ },
+ "/p/kiosks/setup?k": {
+  "rental": {
+   "path": "/p/kiosks/setup?k=1",
+   "status": 200,
+   "at": "/p/kiosks/setup",
+   "h1": "Set up Front counter",
+   "title": "Set up Front counter • Harbor Rentals",
+   "text": 1253
+  }
+ },
+ "/p/kiosks/status": {
+  "rental": {
+   "path": "/p/kiosks/status",
+   "status": 200,
+   "at": "/p/kiosks/status",
+   "h1": "Find my booking",
+   "title": "Find my booking • Harbor Rentals",
+   "text": 248
+  },
+  "school": {
+   "path": "/p/kiosks/status",
+   "status": 200,
+   "at": "/p/kiosks/status",
+   "h1": "Find my booking",
+   "title": "Find my booking • Northside High Media",
+   "text": 248
+  }
+ },
+ "/p/lab-checkin": {
+  "rental": {
+   "path": "/p/lab-checkin",
+   "status": 404,
+   "at": "/p/lab-checkin",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/lab-checkin",
+   "status": 200,
+   "at": "/p/lab-checkin",
+   "h1": "Labs",
+   "title": "Labs • Northside High Media",
+   "text": 334
+  }
+ },
+ "/p/lab-checkin/kiosk": {
+  "rental": {
+   "path": "/p/lab-checkin/kiosk",
+   "status": 404,
+   "at": "/p/lab-checkin/kiosk",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/lab-checkin/kiosk",
+   "status": 200,
+   "at": "/p/lab-checkin/kiosk",
+   "h1": "No such lab",
+   "title": "No such lab • Northside High Media",
+   "text": 174
+  }
+ },
+ "/p/lab-checkin/kiosk?lab": {
+  "school": {
+   "path": "/p/lab-checkin/kiosk?lab=1",
+   "status": 200,
+   "at": "/p/lab-checkin/kiosk",
+   "h1": "Check in to Edit lab",
+   "title": "Check in to Edit lab • Northside High Media",
+   "text": 371
+  }
+ },
+ "/p/lab-checkin/manage": {
+  "rental": {
+   "path": "/p/lab-checkin/manage",
+   "status": 404,
+   "at": "/p/lab-checkin/manage",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/lab-checkin/manage",
+   "status": 200,
+   "at": "/p/lab-checkin/manage",
+   "h1": "Labs and their rules",
+   "title": "Labs and their rules • Northside High Media",
+   "text": 1070
+  }
+ },
+ "/p/label-stocks": {
+  "rental": {
+   "path": "/p/label-stocks",
+   "status": 404,
+   "at": "/p/label-stocks",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/label-stocks",
+   "status": 200,
+   "at": "/p/label-stocks",
+   "h1": "Label stocks",
+   "title": "Label stocks • Northside High Media",
+   "text": 1015
+  }
+ },
+ "/p/label-stocks/edit": {
+  "rental": {
+   "path": "/p/label-stocks/edit",
+   "status": 404,
+   "at": "/p/label-stocks/edit",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/label-stocks/edit",
+   "status": 200,
+   "at": "/p/label-stocks/edit",
+   "h1": "Label stock not found",
+   "title": "Label stock not found • Northside High Media",
+   "text": 86
+  }
+ },
+ "/p/label-stocks/edit?id": {
+  "school": {
+   "path": "/p/label-stocks/edit?id=1",
+   "status": 200,
+   "at": "/p/label-stocks/edit",
+   "h1": "Change Shipping labels 2 × 4 in",
+   "title": "Change Shipping labels 2 × 4 in • Northside High Media",
+   "text": 676
+  }
+ },
+ "/p/maintenance": {
+  "rental": {
+   "path": "/p/maintenance",
+   "status": 404,
+   "at": "/p/maintenance",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/maintenance",
+   "status": 200,
+   "at": "/p/maintenance",
+   "h1": "Maintenance",
+   "title": "Northside High Media",
+   "text": 203
+  }
+ },
+ "/p/maintenance/service": {
+  "rental": {
+   "path": "/p/maintenance/service",
+   "status": 404,
+   "at": "/p/maintenance/service",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/maintenance/service",
+   "status": 200,
+   "at": "/p/maintenance/service",
+   "h1": "Service due",
+   "title": "Service due • Northside High Media",
+   "text": 493
+  }
+ },
+ "/p/microsoft": {
+  "rental": {
+   "path": "/p/microsoft",
+   "status": 200,
+   "at": "/p/microsoft",
+   "h1": "Microsoft Entra",
+   "title": "Microsoft Entra • Harbor Rentals",
+   "text": 370
+  },
+  "school": {
+   "path": "/p/microsoft",
+   "status": 404,
+   "at": "/p/microsoft",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/notify": {
+  "rental": {
+   "path": "/p/notify",
+   "status": 404,
+   "at": "/p/notify",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/notify",
+   "status": 200,
+   "at": "/p/notify",
+   "h1": "Notifications",
+   "title": "Notifications • Northside High Media",
+   "text": 164
+  }
+ },
+ "/p/notify/choices": {
+  "rental": {
+   "path": "/p/notify/choices",
+   "status": 404,
+   "at": "/p/notify/choices",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/notify/choices",
+   "status": 200,
+   "at": "/p/notify/choices",
+   "h1": "Choose what you get",
+   "title": "Choose what you get • Northside High Media",
+   "text": 700
+  }
+ },
+ "/p/notify?show": {
+  "school": {
+   "path": "/p/notify?show=all",
+   "status": 200,
+   "at": "/p/notify",
+   "h1": "Notifications",
+   "title": "Notifications • Northside High Media",
+   "text": 174
+  }
+ },
+ "/p/portal": {
+  "rental": {
+   "path": "/p/portal",
+   "status": 200,
+   "at": "/p/portal",
+   "h1": "Customer portal",
+   "title": "Customer portal • Harbor Rentals",
+   "text": 350
+  },
+  "school": {
+   "path": "/p/portal",
+   "status": 404,
+   "at": "/p/portal",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/portal?borrower": {
+  "rental": {
+   "path": "/p/portal?borrower=1",
+   "status": 200,
+   "at": "/p/portal",
+   "h1": "Customer portal",
+   "title": "Customer portal • Harbor Rentals",
+   "text": 112
+  }
+ },
+ "/p/pricing": {
+  "rental": {
+   "path": "/p/pricing",
+   "status": 200,
+   "at": "/p/pricing",
+   "h1": "Invoices",
+   "title": "Invoices • Harbor Rentals",
+   "text": 1023
+  },
+  "school": {
+   "path": "/p/pricing",
+   "status": 404,
+   "at": "/p/pricing",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/cash": {
+  "rental": {
+   "path": "/p/pricing/cash",
+   "status": 200,
+   "at": "/p/pricing/cash",
+   "h1": "Cash drawer",
+   "title": "Cash drawer • Harbor Rentals",
+   "text": 480
+  },
+  "school": {
+   "path": "/p/pricing/cash",
+   "status": 404,
+   "at": "/p/pricing/cash",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/contract": {
+  "rental": {
+   "path": "/p/pricing/contract",
+   "status": 200,
+   "at": "/p/pricing/contract",
+   "h1": "New contract",
+   "title": "New contract • Harbor Rentals",
+   "text": 106
+  },
+  "school": {
+   "path": "/p/pricing/contract",
+   "status": 404,
+   "at": "/p/pricing/contract",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/contract?booking": {
+  "rental": {
+   "path": "/p/pricing/contract?booking=4",
+   "status": 200,
+   "at": "/p/pricing/contract",
+   "h1": "New contract for rental #4",
+   "title": "New contract for rental #4 • Harbor Rentals",
+   "text": 398
+  }
+ },
+ "/p/pricing/invoice": {
+  "rental": {
+   "path": "/p/pricing/invoice",
+   "status": 200,
+   "at": "/p/pricing/invoice",
+   "h1": "Invoice",
+   "title": "Invoice • Harbor Rentals",
+   "text": 91
+  },
+  "school": {
+   "path": "/p/pricing/invoice",
+   "status": 404,
+   "at": "/p/pricing/invoice",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/invoice?booking": {
+  "rental": {
+   "path": "/p/pricing/invoice?booking=4",
+   "status": 200,
+   "at": "/p/pricing/invoice",
+   "h1": "Invoice for rental #4",
+   "title": "Invoice for rental #4 • Harbor Rentals",
+   "text": 213
+  }
+ },
+ "/p/pricing/invoice?id&pay": {
+  "rental": {
+   "path": "/p/pricing/invoice?id=1&pay=1",
+   "status": 200,
+   "at": "/p/pricing/invoice",
+   "h1": "Invoice INV-2026-0001",
+   "title": "Invoice INV-2026-0001 • Harbor Rentals",
+   "text": 974
+  }
+ },
+ "/p/pricing/invoice?id": {
+  "rental": {
+   "path": "/p/pricing/invoice?id=1",
+   "status": 200,
+   "at": "/p/pricing/invoice",
+   "h1": "Invoice INV-2026-0001",
+   "title": "Invoice INV-2026-0001 • Harbor Rentals",
+   "text": 850
+  }
+ },
+ "/p/pricing/methods": {
+  "rental": {
+   "path": "/p/pricing/methods",
+   "status": 200,
+   "at": "/p/pricing/methods",
+   "h1": "Payment methods",
+   "title": "Payment methods • Harbor Rentals",
+   "text": 715
+  },
+  "school": {
+   "path": "/p/pricing/methods",
+   "status": 404,
+   "at": "/p/pricing/methods",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/numbering": {
+  "rental": {
+   "path": "/p/pricing/numbering",
+   "status": 200,
+   "at": "/p/pricing/numbering",
+   "h1": "Document numbers",
+   "title": "Document numbers • Harbor Rentals",
+   "text": 676
+  },
+  "school": {
+   "path": "/p/pricing/numbering",
+   "status": 404,
+   "at": "/p/pricing/numbering",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/parts": {
+  "rental": {
+   "path": "/p/pricing/parts",
+   "status": 200,
+   "at": "/p/pricing/parts",
+   "h1": "Bill in parts",
+   "title": "Bill in parts • Harbor Rentals",
+   "text": 84
+  },
+  "school": {
+   "path": "/p/pricing/parts",
+   "status": 404,
+   "at": "/p/pricing/parts",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/parts?booking": {
+  "rental": {
+   "path": "/p/pricing/parts?booking=4",
+   "status": 200,
+   "at": "/p/pricing/parts",
+   "h1": "Bill rental #4 in parts",
+   "title": "Bill rental #4 in parts • Harbor Rentals",
+   "text": 488
+  }
+ },
+ "/p/pricing/price-lists": {
+  "rental": {
+   "path": "/p/pricing/price-lists",
+   "status": 200,
+   "at": "/p/pricing/price-lists",
+   "h1": "Price lists",
+   "title": "Price lists • Harbor Rentals",
+   "text": 865
+  },
+  "school": {
+   "path": "/p/pricing/price-lists",
+   "status": 404,
+   "at": "/p/pricing/price-lists",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/price-lists?borrower": {
+  "rental": {
+   "path": "/p/pricing/price-lists?borrower=1",
+   "status": 200,
+   "at": "/p/pricing/price-lists",
+   "h1": "Price lists",
+   "title": "Price lists • Harbor Rentals",
+   "text": 857
+  }
+ },
+ "/p/pricing/price-lists?company": {
+  "rental": {
+   "path": "/p/pricing/price-lists?company=1",
+   "status": 200,
+   "at": "/p/pricing/price-lists",
+   "h1": "Price lists",
+   "title": "Price lists • Harbor Rentals",
+   "text": 865
+  }
+ },
+ "/p/pricing/price-lists?id": {
+  "rental": {
+   "path": "/p/pricing/price-lists?id=1",
+   "status": 200,
+   "at": "/p/pricing/price-lists",
+   "h1": "Price list: Production house 15%",
+   "title": "Price list: Production house 15% • Harbor Rentals",
+   "text": 395
+  }
+ },
+ "/p/pricing/prices": {
+  "rental": {
+   "path": "/p/pricing/prices",
+   "status": 200,
+   "at": "/p/pricing/prices",
+   "h1": "Prices",
+   "title": "Prices • Harbor Rentals",
+   "text": 308
+  },
+  "school": {
+   "path": "/p/pricing/prices",
+   "status": 404,
+   "at": "/p/pricing/prices",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/quote": {
+  "rental": {
+   "path": "/p/pricing/quote",
+   "status": 200,
+   "at": "/p/pricing/quote",
+   "h1": "Make a quote",
+   "title": "Make a quote • Harbor Rentals",
+   "text": 316
+  },
+  "school": {
+   "path": "/p/pricing/quote",
+   "status": 404,
+   "at": "/p/pricing/quote",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/quote?booking": {
+  "rental": {
+   "path": "/p/pricing/quote?booking=4",
+   "status": 200,
+   "at": "/p/pricing/quote",
+   "h1": "Quote for rental #4",
+   "title": "Quote for rental #4 • Harbor Rentals",
+   "text": 184
+  }
+ },
+ "/p/pricing/quote?new": {
+  "rental": {
+   "path": "/p/pricing/quote?new=1",
+   "status": 200,
+   "at": "/p/pricing/quote",
+   "h1": "Make a quote",
+   "title": "Make a quote • Harbor Rentals",
+   "text": 316
+  }
+ },
+ "/p/pricing/quotes": {
+  "rental": {
+   "path": "/p/pricing/quotes",
+   "status": 200,
+   "at": "/p/pricing/quotes",
+   "h1": "Quotes",
+   "title": "Quotes • Harbor Rentals",
+   "text": 255
+  },
+  "school": {
+   "path": "/p/pricing/quotes",
+   "status": 404,
+   "at": "/p/pricing/quotes",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/pricing/quotes?status": {
+  "rental": {
+   "path": "/p/pricing/quotes?status=draft",
+   "status": 200,
+   "at": "/p/pricing/quotes",
+   "h1": "Quotes",
+   "title": "Quotes • Harbor Rentals",
+   "text": 255
+  }
+ },
+ "/p/pricing?status": {
+  "rental": {
+   "path": "/p/pricing?status=draft",
+   "status": 200,
+   "at": "/p/pricing",
+   "h1": "Invoices",
+   "title": "Invoices • Harbor Rentals",
+   "text": 973
+  }
+ },
+ "/p/productions": {
+  "rental": {
+   "path": "/p/productions",
+   "status": 404,
+   "at": "/p/productions",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions",
+   "status": 404,
+   "at": "/p/productions",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/draft": {
+  "rental": {
+   "path": "/p/productions/draft",
+   "status": 404,
+   "at": "/p/productions/draft",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/draft",
+   "status": 404,
+   "at": "/p/productions/draft",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/form": {
+  "rental": {
+   "path": "/p/productions/form",
+   "status": 404,
+   "at": "/p/productions/form",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/form",
+   "status": 404,
+   "at": "/p/productions/form",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/link": {
+  "rental": {
+   "path": "/p/productions/link",
+   "status": 404,
+   "at": "/p/productions/link",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/link",
+   "status": 404,
+   "at": "/p/productions/link",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/preview": {
+  "rental": {
+   "path": "/p/productions/preview",
+   "status": 404,
+   "at": "/p/productions/preview",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/preview",
+   "status": 404,
+   "at": "/p/productions/preview",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/question": {
+  "rental": {
+   "path": "/p/productions/question",
+   "status": 404,
+   "at": "/p/productions/question",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/question",
+   "status": 404,
+   "at": "/p/productions/question",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/scene": {
+  "rental": {
+   "path": "/p/productions/scene",
+   "status": 404,
+   "at": "/p/productions/scene",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/scene",
+   "status": 404,
+   "at": "/p/productions/scene",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/productions/view": {
+  "rental": {
+   "path": "/p/productions/view",
+   "status": 404,
+   "at": "/p/productions/view",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/productions/view",
+   "status": 404,
+   "at": "/p/productions/view",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects": {
+  "rental": {
+   "path": "/p/projects",
+   "status": 200,
+   "at": "/p/projects",
+   "h1": "Projects",
+   "title": "Projects • Harbor Rentals",
+   "text": 570
+  },
+  "school": {
+   "path": "/p/projects",
+   "status": 404,
+   "at": "/p/projects",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects/job": {
+  "rental": {
+   "path": "/p/projects/job",
+   "status": 200,
+   "at": "/p/projects/job",
+   "h1": "No such booking",
+   "title": "No such booking • Harbor Rentals",
+   "text": 66
+  },
+  "school": {
+   "path": "/p/projects/job",
+   "status": 404,
+   "at": "/p/projects/job",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects/job?booking": {
+  "rental": {
+   "path": "/p/projects/job?booking=4",
+   "status": 200,
+   "at": "/p/projects/job",
+   "h1": "Rental #4: project, delivery and services",
+   "title": "Rental #4: project, delivery and services • Harbor Rentals",
+   "text": 576
+  }
+ },
+ "/p/projects/project": {
+  "rental": {
+   "path": "/p/projects/project",
+   "status": 200,
+   "at": "/p/projects/project",
+   "h1": "No such project",
+   "title": "No such project • Harbor Rentals",
+   "text": 121
+  },
+  "school": {
+   "path": "/p/projects/project",
+   "status": 404,
+   "at": "/p/projects/project",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects/runs": {
+  "rental": {
+   "path": "/p/projects/runs",
+   "status": 200,
+   "at": "/p/projects/runs",
+   "h1": "Run sheet",
+   "title": "Run sheet • Harbor Rentals",
+   "text": 402
+  },
+  "school": {
+   "path": "/p/projects/runs",
+   "status": 404,
+   "at": "/p/projects/runs",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects/runs?day": {
+  "rental": {
+   "path": "/p/projects/runs?day=2026-12-23",
+   "status": 200,
+   "at": "/p/projects/runs",
+   "h1": "Run sheet",
+   "title": "Run sheet • Harbor Rentals",
+   "text": 402
+  }
+ },
+ "/p/projects/services": {
+  "rental": {
+   "path": "/p/projects/services",
+   "status": 200,
+   "at": "/p/projects/services",
+   "h1": "Services",
+   "title": "Services • Harbor Rentals",
+   "text": 293
+  },
+  "school": {
+   "path": "/p/projects/services",
+   "status": 404,
+   "at": "/p/projects/services",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/projects?status": {
+  "rental": {
+   "path": "/p/projects?status=enquiry",
+   "status": 200,
+   "at": "/p/projects",
+   "h1": "Projects",
+   "title": "Projects • Harbor Rentals",
+   "text": 568
+  }
+ },
+ "/p/quick-checkout": {
+  "rental": {
+   "path": "/p/quick-checkout",
+   "status": 404,
+   "at": "/p/quick-checkout",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/quick-checkout",
+   "status": 200,
+   "at": "/p/quick-checkout",
+   "h1": "Quick checkout",
+   "title": "Quick checkout • Northside High Media",
+   "text": 443
+  }
+ },
+ "/p/reminders": {
+  "rental": {
+   "path": "/p/reminders",
+   "status": 404,
+   "at": "/p/reminders",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/reminders",
+   "status": 200,
+   "at": "/p/reminders",
+   "h1": "Reminders",
+   "title": "Reminders • Northside High Media",
+   "text": 535
+  }
+ },
+ "/p/rooms": {
+  "rental": {
+   "path": "/p/rooms",
+   "status": 404,
+   "at": "/p/rooms",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/rooms",
+   "status": 200,
+   "at": "/p/rooms",
+   "h1": "Room bookings",
+   "title": "Room bookings • Northside High Media",
+   "text": 459
+  }
+ },
+ "/p/rooms/manage": {
+  "rental": {
+   "path": "/p/rooms/manage",
+   "status": 404,
+   "at": "/p/rooms/manage",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/rooms/manage",
+   "status": 200,
+   "at": "/p/rooms/manage",
+   "h1": "Manage rooms",
+   "title": "Manage rooms • Northside High Media",
+   "text": 261
+  }
+ },
+ "/p/rosters": {
+  "rental": {
+   "path": "/p/rosters",
+   "status": 404,
+   "at": "/p/rosters",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/rosters",
+   "status": 404,
+   "at": "/p/rosters",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/semesters": {
+  "rental": {
+   "path": "/p/semesters",
+   "status": 404,
+   "at": "/p/semesters",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/semesters",
+   "status": 404,
+   "at": "/p/semesters",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/semesters/term": {
+  "rental": {
+   "path": "/p/semesters/term",
+   "status": 404,
+   "at": "/p/semesters/term",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/semesters/term",
+   "status": 404,
+   "at": "/p/semesters/term",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/slack": {
+  "rental": {
+   "path": "/p/slack",
+   "status": 200,
+   "at": "/p/slack",
+   "h1": "Slack alerts",
+   "title": "Slack alerts • Harbor Rentals",
+   "text": 784
+  },
+  "school": {
+   "path": "/p/slack",
+   "status": 404,
+   "at": "/p/slack",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/staffing": {
+  "rental": {
+   "path": "/p/staffing",
+   "status": 200,
+   "at": "/p/staffing",
+   "h1": "Your shifts",
+   "title": "Your shifts • Harbor Rentals",
+   "text": 305
+  },
+  "school": {
+   "path": "/p/staffing",
+   "status": 200,
+   "at": "/p/staffing",
+   "h1": "Your shifts",
+   "title": "Your shifts • Northside High Media",
+   "text": 305
+  }
+ },
+ "/p/staffing/availability": {
+  "rental": {
+   "path": "/p/staffing/availability",
+   "status": 200,
+   "at": "/p/staffing/availability",
+   "h1": "Your availability",
+   "title": "Your availability • Harbor Rentals",
+   "text": 2351
+  },
+  "school": {
+   "path": "/p/staffing/availability",
+   "status": 200,
+   "at": "/p/staffing/availability",
+   "h1": "Your availability",
+   "title": "Your availability • Northside High Media",
+   "text": 2260
+  }
+ },
+ "/p/staffing/availability?who": {
+  "rental": {
+   "path": "/p/staffing/availability?who=1",
+   "status": 200,
+   "at": "/p/staffing/availability",
+   "h1": "Your availability",
+   "title": "Your availability • Harbor Rentals",
+   "text": 2351
+  },
+  "school": {
+   "path": "/p/staffing/availability?who=1",
+   "status": 200,
+   "at": "/p/staffing/availability",
+   "h1": "Your availability",
+   "title": "Your availability • Northside High Media",
+   "text": 2260
+  }
+ },
+ "/p/staffing/busy": {
+  "rental": {
+   "path": "/p/staffing/busy",
+   "status": 200,
+   "at": "/p/staffing/busy",
+   "h1": "How busy it gets",
+   "title": "How busy it gets • Harbor Rentals",
+   "text": 1238
+  },
+  "school": {
+   "path": "/p/staffing/busy",
+   "status": 200,
+   "at": "/p/staffing/busy",
+   "h1": "How busy it gets",
+   "title": "How busy it gets • Northside High Media",
+   "text": 1958
+  }
+ },
+ "/p/staffing/schedule": {
+  "rental": {
+   "path": "/p/staffing/schedule",
+   "status": 200,
+   "at": "/p/staffing/schedule",
+   "h1": "Staffing schedule",
+   "title": "Staffing schedule • Harbor Rentals",
+   "text": 1910
+  },
+  "school": {
+   "path": "/p/staffing/schedule",
+   "status": 200,
+   "at": "/p/staffing/schedule",
+   "h1": "Staffing schedule",
+   "title": "Staffing schedule • Northside High Media",
+   "text": 1196
+  }
+ },
+ "/p/staffing/schedule?suggest": {
+  "rental": {
+   "path": "/p/staffing/schedule?suggest=1",
+   "status": 200,
+   "at": "/p/staffing/schedule",
+   "h1": "Staffing schedule",
+   "title": "Staffing schedule • Harbor Rentals",
+   "text": 2589
+  },
+  "school": {
+   "path": "/p/staffing/schedule?suggest=1",
+   "status": 200,
+   "at": "/p/staffing/schedule",
+   "h1": "Staffing schedule",
+   "title": "Staffing schedule • Northside High Media",
+   "text": 1452
+  }
+ },
+ "/p/storefront": {
+  "rental": {
+   "path": "/p/storefront",
+   "status": 200,
+   "at": "/p/storefront",
+   "h1": "Storefront",
+   "title": "Storefront • Harbor Rentals",
+   "text": 2386
+  },
+  "school": {
+   "path": "/p/storefront",
+   "status": 404,
+   "at": "/p/storefront",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/storefront/kiosk": {
+  "rental": {
+   "path": "/p/storefront/kiosk",
+   "status": 200,
+   "at": "/p/storefront/kiosk",
+   "h1": "Rent gear from Harbor Rentals",
+   "title": "Rent from Harbor Rentals • Harbor Rentals",
+   "text": 368
+  },
+  "school": {
+   "path": "/p/storefront/kiosk",
+   "status": 404,
+   "at": "/p/storefront/kiosk",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/storefront?edit": {
+  "rental": {
+   "path": "/p/storefront?edit=m6",
+   "status": 200,
+   "at": "/p/storefront",
+   "h1": "Storefront",
+   "title": "Storefront • Harbor Rentals",
+   "text": 2651
+  }
+ },
+ "/p/student-workers": {
+  "rental": {
+   "path": "/p/student-workers",
+   "status": 404,
+   "at": "/p/student-workers",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/student-workers",
+   "status": 200,
+   "at": "/p/student-workers",
+   "h1": "Student workers",
+   "title": "Student workers • Northside High Media",
+   "text": 225
+  }
+ },
+ "/p/student-workers/hours": {
+  "rental": {
+   "path": "/p/student-workers/hours",
+   "status": 404,
+   "at": "/p/student-workers/hours",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/student-workers/hours",
+   "status": 200,
+   "at": "/p/student-workers/hours",
+   "h1": "Hours and time cards",
+   "title": "Hours and time cards • Northside High Media",
+   "text": 460
+  }
+ },
+ "/p/student-workers/hours?week": {
+  "school": {
+   "path": "/p/student-workers/hours?week=2026-12-14",
+   "status": 200,
+   "at": "/p/student-workers/hours",
+   "h1": "Hours and time cards",
+   "title": "Hours and time cards • Northside High Media",
+   "text": 297
+  }
+ },
+ "/p/student-workers?who": {
+  "school": {
+   "path": "/p/student-workers?who=1",
+   "status": 200,
+   "at": "/p/student-workers",
+   "h1": "Your student worker details",
+   "title": "Your student worker details • Northside High Media",
+   "text": 360
+  }
+ },
+ "/p/supply": {
+  "rental": {
+   "path": "/p/supply",
+   "status": 200,
+   "at": "/p/supply",
+   "h1": "Subrentals",
+   "title": "Subrentals • Harbor Rentals",
+   "text": 888
+  },
+  "school": {
+   "path": "/p/supply",
+   "status": 404,
+   "at": "/p/supply",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/consignment": {
+  "rental": {
+   "path": "/p/supply/consignment",
+   "status": 200,
+   "at": "/p/supply/consignment",
+   "h1": "Consignment",
+   "title": "Consignment • Harbor Rentals",
+   "text": 94
+  },
+  "school": {
+   "path": "/p/supply/consignment",
+   "status": 404,
+   "at": "/p/supply/consignment",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/consignments": {
+  "rental": {
+   "path": "/p/supply/consignments",
+   "status": 200,
+   "at": "/p/supply/consignments",
+   "h1": "Consignments",
+   "title": "Consignments • Harbor Rentals",
+   "text": 1242
+  },
+  "school": {
+   "path": "/p/supply/consignments",
+   "status": 404,
+   "at": "/p/supply/consignments",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/consignor": {
+  "rental": {
+   "path": "/p/supply/consignor",
+   "status": 200,
+   "at": "/p/supply/consignor",
+   "h1": "Consignor statement",
+   "title": "Consignor statement • Harbor Rentals",
+   "text": 102
+  },
+  "school": {
+   "path": "/p/supply/consignor",
+   "status": 404,
+   "at": "/p/supply/consignor",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/order": {
+  "rental": {
+   "path": "/p/supply/order",
+   "status": 200,
+   "at": "/p/supply/order",
+   "h1": "Purchase order",
+   "title": "Purchase order • Harbor Rentals",
+   "text": 138
+  },
+  "school": {
+   "path": "/p/supply/order",
+   "status": 404,
+   "at": "/p/supply/order",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/orders": {
+  "rental": {
+   "path": "/p/supply/orders",
+   "status": 200,
+   "at": "/p/supply/orders",
+   "h1": "Purchase orders",
+   "title": "Purchase orders • Harbor Rentals",
+   "text": 407
+  },
+  "school": {
+   "path": "/p/supply/orders",
+   "status": 404,
+   "at": "/p/supply/orders",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/subrental": {
+  "rental": {
+   "path": "/p/supply/subrental",
+   "status": 200,
+   "at": "/p/supply/subrental",
+   "h1": "Subrental",
+   "title": "Subrental • Harbor Rentals",
+   "text": 132
+  },
+  "school": {
+   "path": "/p/supply/subrental",
+   "status": 404,
+   "at": "/p/supply/subrental",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/subrental?id": {
+  "rental": {
+   "path": "/p/supply/subrental?id=1",
+   "status": 200,
+   "at": "/p/supply/subrental",
+   "h1": "Subrental SR-1",
+   "title": "Subrental SR-1 • Harbor Rentals",
+   "text": 555
+  }
+ },
+ "/p/supply/supplier": {
+  "rental": {
+   "path": "/p/supply/supplier",
+   "status": 200,
+   "at": "/p/supply/supplier",
+   "h1": "Supplier",
+   "title": "Supplier • Harbor Rentals",
+   "text": 129
+  },
+  "school": {
+   "path": "/p/supply/supplier",
+   "status": 404,
+   "at": "/p/supply/supplier",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply/supplier?id": {
+  "rental": {
+   "path": "/p/supply/supplier?id=1",
+   "status": 200,
+   "at": "/p/supply/supplier",
+   "h1": "Bayside Camera Supply",
+   "title": "Bayside Camera Supply • Harbor Rentals",
+   "text": 583
+  }
+ },
+ "/p/supply/suppliers": {
+  "rental": {
+   "path": "/p/supply/suppliers",
+   "status": 200,
+   "at": "/p/supply/suppliers",
+   "h1": "Suppliers",
+   "title": "Suppliers • Harbor Rentals",
+   "text": 562
+  },
+  "school": {
+   "path": "/p/supply/suppliers",
+   "status": 404,
+   "at": "/p/supply/suppliers",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/supply?booking": {
+  "rental": {
+   "path": "/p/supply?booking=4",
+   "status": 200,
+   "at": "/p/supply",
+   "h1": "Subrentals",
+   "title": "Subrentals • Harbor Rentals",
+   "text": 1066
+  }
+ },
+ "/p/teams": {
+  "rental": {
+   "path": "/p/teams",
+   "status": 404,
+   "at": "/p/teams",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/teams",
+   "status": 404,
+   "at": "/p/teams",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/terms": {
+  "rental": {
+   "path": "/p/terms",
+   "status": 200,
+   "at": "/p/terms",
+   "h1": "Terms",
+   "title": "Terms • Harbor Rentals",
+   "text": 1348
+  },
+  "school": {
+   "path": "/p/terms",
+   "status": 404,
+   "at": "/p/terms",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/terms?edit": {
+  "rental": {
+   "path": "/p/terms?edit=1",
+   "status": 200,
+   "at": "/p/terms",
+   "h1": "Terms",
+   "title": "Terms • Harbor Rentals",
+   "text": 1420
+  }
+ },
+ "/p/time-tracking": {
+  "rental": {
+   "path": "/p/time-tracking",
+   "status": 404,
+   "at": "/p/time-tracking",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/time-tracking",
+   "status": 200,
+   "at": "/p/time-tracking",
+   "h1": "Time clock",
+   "title": "Time clock • Northside High Media",
+   "text": 345
+  }
+ },
+ "/p/time-tracking/edit": {
+  "rental": {
+   "path": "/p/time-tracking/edit",
+   "status": 404,
+   "at": "/p/time-tracking/edit",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/time-tracking/edit",
+   "status": 200,
+   "at": "/p/time-tracking/edit",
+   "h1": "No such shift",
+   "title": "No such shift • Northside High Media",
+   "text": 58
+  }
+ },
+ "/p/time-tracking/hours": {
+  "rental": {
+   "path": "/p/time-tracking/hours",
+   "status": 404,
+   "at": "/p/time-tracking/hours",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/time-tracking/hours",
+   "status": 200,
+   "at": "/p/time-tracking/hours",
+   "h1": "Hours",
+   "title": "Hours • Northside High Media",
+   "text": 358
+  }
+ },
+ "/p/user-agreement": {
+  "rental": {
+   "path": "/p/user-agreement",
+   "status": 404,
+   "at": "/p/user-agreement",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/user-agreement",
+   "status": 200,
+   "at": "/p/user-agreement",
+   "h1": "User agreement",
+   "title": "User agreement • Northside High Media",
+   "text": 926
+  }
+ },
+ "/p/user-agreement/kiosk": {
+  "rental": {
+   "path": "/p/user-agreement/kiosk",
+   "status": 404,
+   "at": "/p/user-agreement/kiosk",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/user-agreement/kiosk",
+   "status": 200,
+   "at": "/p/user-agreement/kiosk",
+   "h1": "Sign the user agreement",
+   "title": "Sign the user agreement • Northside High Media",
+   "text": 251
+  }
+ },
+ "/p/user-agreement/record": {
+  "rental": {
+   "path": "/p/user-agreement/record",
+   "status": 404,
+   "at": "/p/user-agreement/record",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/user-agreement/record",
+   "status": 200,
+   "at": "/p/user-agreement/record",
+   "h1": "Signed user agreements",
+   "title": "Signed user agreements • Northside High Media",
+   "text": 62
+  }
+ },
+ "/p/user-agreement/sign": {
+  "rental": {
+   "path": "/p/user-agreement/sign",
+   "status": 404,
+   "at": "/p/user-agreement/sign",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/user-agreement/sign",
+   "status": 200,
+   "at": "/p/user-agreement/sign",
+   "h1": "Sign the user agreement",
+   "title": "Sign the user agreement • Northside High Media",
+   "text": 212
+  }
+ },
+ "/p/user-agreement/sign?back&borrower": {
+  "school": {
+   "path": "/p/user-agreement/sign?borrower=1&back=/p/user-agreement",
+   "status": 200,
+   "at": "/p/user-agreement/sign",
+   "h1": "User agreement",
+   "title": "Sign the user agreement • Northside High Media",
+   "text": 1042
+  }
+ },
+ "/p/user-agreement?show": {
+  "school": {
+   "path": "/p/user-agreement?show=todo",
+   "status": 200,
+   "at": "/p/user-agreement",
+   "h1": "User agreement",
+   "title": "User agreement • Northside High Media",
+   "text": 926
+  }
+ },
+ "/p/waitlist": {
+  "rental": {
+   "path": "/p/waitlist",
+   "status": 200,
+   "at": "/p/waitlist",
+   "h1": "Waitlist",
+   "title": "Waitlist • Harbor Rentals",
+   "text": 711
+  },
+  "school": {
+   "path": "/p/waitlist",
+   "status": 404,
+   "at": "/p/waitlist",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/p/walk-in": {
+  "rental": {
+   "path": "/p/walk-in",
+   "status": 404,
+   "at": "/p/walk-in",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  },
+  "school": {
+   "path": "/p/walk-in",
+   "status": 200,
+   "at": "/p/walk-in",
+   "h1": "Walk-in checkout",
+   "title": "Walk-in checkout • Northside High Media",
+   "text": 261
+  }
+ },
+ "/p/webhooks": {
+  "rental": {
+   "path": "/p/webhooks",
+   "status": 200,
+   "at": "/p/webhooks",
+   "h1": "Webhooks",
+   "title": "Webhooks • Harbor Rentals",
+   "text": 547
+  },
+  "school": {
+   "path": "/p/webhooks",
+   "status": 404,
+   "at": "/p/webhooks",
+   "h1": "We can’t find that page",
+   "title": "Not found",
+   "text": 188
+  }
+ },
+ "/pictures/2-5b2771157c8ff561.jpg": {
+  "school": {
+   "path": "/pictures/2-5b2771157c8ff561.jpg",
+   "status": 200,
+   "at": "/pictures/2-5b2771157c8ff561.jpg",
+   "title": "2-5b2771157c8ff561.jpg (960×720)"
+  },
+  "rental": {
+   "path": "/pictures/2-5b2771157c8ff561.jpg",
+   "status": 200,
+   "at": "/pictures/2-5b2771157c8ff561.jpg",
+   "title": "2-5b2771157c8ff561.jpg (960×720)"
+  }
+ },
+ "/pub/pricing/invoice/641a8f6c0c6842c1de4a8ffd6cbedcfe9de5b4f46220a349": {
+  "rental": {
+   "path": "/pub/pricing/invoice/641a8f6c0c6842c1de4a8ffd6cbedcfe9de5b4f46220a349",
+   "status": 200,
+   "at": "/pub/pricing/invoice/641a8f6c0c6842c1de4a8ffd6cbedcfe9de5b4f46220a349",
+   "h1": "Invoice INV-2026-0001",
+   "title": "Invoice INV-2026-0001 • Harbor Rentals",
+   "text": 729
+  }
+ },
+ "/pub/storefront/cart": {
+  "rental": {
+   "path": "/pub/storefront/cart",
+   "status": 200,
+   "at": "/pub/storefront/cart",
+   "h1": "Your cart",
+   "title": "Your cart • Harbor Rentals • Harbor Rentals",
+   "text": 118
+  }
+ },
+ "/pub/storefront/shop": {
+  "rental": {
+   "path": "/pub/storefront/shop",
+   "status": 200,
+   "at": "/pub/storefront/shop",
+   "h1": "Harbor Rentals",
+   "title": "Harbor Rentals: Cameras, grip and sound for crews in Long Beach • Harbor Rentals",
+   "text": 1284
+  }
+ },
+ "/pub/storefront/shop/about": {
+  "rental": {
+   "path": "/pub/storefront/shop/about",
+   "status": 200,
+   "at": "/pub/storefront/shop/about",
+   "h1": "About Harbor Rentals",
+   "title": "About Harbor Rentals • Harbor Rentals",
+   "text": 160
+  }
+ },
+ "/pub/storefront/shop/gear/m12-gimbal-stabilizer": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m12-gimbal-stabilizer",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m12-gimbal-stabilizer",
+   "h1": "Gimbal stabilizer",
+   "title": "Gimbal stabilizer: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 344
+  }
+ },
+ "/pub/storefront/shop/gear/m13-shotgun-microphone": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m13-shotgun-microphone",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m13-shotgun-microphone",
+   "h1": "Shotgun microphone",
+   "title": "Shotgun microphone: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 336
+  }
+ },
+ "/pub/storefront/shop/gear/m19-led-light-panel": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m19-led-light-panel",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m19-led-light-panel",
+   "h1": "LED light panel",
+   "title": "LED light panel: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 335
+  }
+ },
+ "/pub/storefront/shop/gear/m6-camcorder": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m6-camcorder",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m6-camcorder",
+   "h1": "Camcorder",
+   "title": "Camcorder: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 332
+  }
+ },
+ "/pub/storefront/shop/gear/m7-mirrorless-camera": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m7-mirrorless-camera",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m7-mirrorless-camera",
+   "h1": "Mirrorless camera",
+   "title": "Mirrorless camera: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 342
+  }
+ },
+ "/pub/storefront/shop/gear/m9-tripod": {
+  "rental": {
+   "path": "/pub/storefront/shop/gear/m9-tripod",
+   "status": 200,
+   "at": "/pub/storefront/shop/gear/m9-tripod",
+   "h1": "Tripod",
+   "title": "Tripod: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 333
+  }
+ },
+ "/pub/storefront/shop/locations": {
+  "rental": {
+   "path": "/pub/storefront/shop/locations",
+   "status": 200,
+   "at": "/pub/storefront/shop/locations",
+   "h1": "Where to find us",
+   "title": "Harbor Rentals locations and hours • Harbor Rentals",
+   "text": 217
+  }
+ },
+ "/scan": {
+  "rental": {
+   "path": "/scan",
+   "status": 200,
+   "at": "/scan",
+   "h1": "Scan",
+   "title": "Scan • Harbor Rentals",
+   "text": 309
+  },
+  "school": {
+   "path": "/scan",
+   "status": 200,
+   "at": "/scan",
+   "h1": "Scan",
+   "title": "Scan • Northside High Media",
+   "text": 313
+  }
+ },
+ "/settings": {
+  "rental": {
+   "path": "/settings",
+   "status": 200,
+   "at": "/settings",
+   "h1": "Settings",
+   "title": "Settings • Harbor Rentals",
+   "text": 1133
+  },
+  "school": {
+   "path": "/settings",
+   "status": 200,
+   "at": "/settings",
+   "h1": "Settings",
+   "title": "Settings • Northside High Media",
+   "text": 984
+  }
+ },
+ "/settings/backup": {
+  "rental": {
+   "path": "/settings/backup",
+   "status": "ERR page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating",
+   "at": "/pub/storefront/shop/gear/m19-led-light-panel",
+   "h1": "LED light panel",
+   "title": "LED light panel: rent it from Harbor Rentals • Harbor Rentals",
+   "text": 335
+  },
+  "school": {
+   "path": "/settings/backup",
+   "status": "ERR page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating",
+   "at": "/p/incidents",
+   "h1": "Incidents",
+   "title": "Incidents • Northside High Media",
+   "text": 869
+  }
+ },
+ "/settings/backups": {
+  "rental": {
+   "path": "/settings/backups",
+   "status": 200,
+   "at": "/settings/backups",
+   "h1": "Backup",
+   "title": "Backup • Settings • Harbor Rentals",
+   "text": 875
+  },
+  "school": {
+   "path": "/settings/backups",
+   "status": 200,
+   "at": "/settings/backups",
+   "h1": "Backup",
+   "title": "Backup • Settings • Northside High Media",
+   "text": 877
+  }
+ },
+ "/settings/colors": {
+  "rental": {
+   "path": "/settings/colors",
+   "status": 200,
+   "at": "/settings/colors",
+   "h1": "Colors",
+   "title": "Colors • Settings • Harbor Rentals",
+   "text": 659
+  },
+  "school": {
+   "path": "/settings/colors",
+   "status": 200,
+   "at": "/settings/colors",
+   "h1": "Colors",
+   "title": "Colors • Settings • Northside High Media",
+   "text": 659
+  }
+ },
+ "/settings/documents": {
+  "rental": {
+   "path": "/settings/documents",
+   "status": 200,
+   "at": "/settings/documents",
+   "h1": "Documents",
+   "title": "Documents • Harbor Rentals",
+   "text": 315
+  },
+  "school": {
+   "path": "/settings/documents",
+   "status": 200,
+   "at": "/settings/documents",
+   "h1": "Documents",
+   "title": "Documents • Northside High Media",
+   "text": 402
+  }
+ },
+ "/settings/email": {
+  "school": {
+   "path": "/settings/email",
+   "status": 200,
+   "at": "/settings/email",
+   "h1": "Email",
+   "title": "Email • Northside High Media",
+   "text": 537
+  },
+  "rental": {
+   "path": "/settings/email",
+   "status": 200,
+   "at": "/settings/email",
+   "h1": "Email",
+   "title": "Email • Harbor Rentals",
+   "text": 694
+  }
+ },
+ "/settings/fields": {
+  "rental": {
+   "path": "/settings/fields",
+   "status": 200,
+   "at": "/settings/fields",
+   "h1": "Custom fields",
+   "title": "Custom fields • Harbor Rentals",
+   "text": 647
+  },
+  "school": {
+   "path": "/settings/fields",
+   "status": 200,
+   "at": "/settings/fields",
+   "h1": "Custom fields",
+   "title": "Custom fields • Northside High Media",
+   "text": 646
+  }
+ },
+ "/settings/general": {
+  "rental": {
+   "path": "/settings/general",
+   "status": 200,
+   "at": "/settings/general",
+   "h1": "General",
+   "title": "General • Settings • Harbor Rentals",
+   "text": 4470
+  },
+  "school": {
+   "path": "/settings/general",
+   "status": 200,
+   "at": "/settings/general",
+   "h1": "General",
+   "title": "General • Settings • Northside High Media",
+   "text": 4476
+  }
+ },
+ "/settings/guide": {
+  "rental": {
+   "path": "/settings/guide",
+   "status": 200,
+   "at": "/settings/guide",
+   "h1": "Set-up guide",
+   "title": "Set-up guide • Harbor Rentals",
+   "text": 1974
+  },
+  "school": {
+   "path": "/settings/guide",
+   "status": 200,
+   "at": "/settings/guide",
+   "h1": "Set-up guide",
+   "title": "Set-up guide • Northside High Media",
+   "text": 1974
+  }
+ },
+ "/settings/locations": {
+  "rental": {
+   "path": "/settings/locations",
+   "status": 200,
+   "at": "/settings/locations",
+   "h1": "Locations",
+   "title": "Locations • Harbor Rentals",
+   "text": 324
+  },
+  "school": {
+   "path": "/settings/locations",
+   "status": 200,
+   "at": "/settings/locations",
+   "h1": "Locations",
+   "title": "Locations • Northside High Media",
+   "text": 324
+  }
+ },
+ "/settings/people": {
+  "rental": {
+   "path": "/settings/people",
+   "status": 200,
+   "at": "/settings/people",
+   "h1": "People",
+   "title": "People • Settings • Harbor Rentals",
+   "text": 214
+  },
+  "school": {
+   "path": "/settings/people",
+   "status": 200,
+   "at": "/settings/people",
+   "h1": "People",
+   "title": "People • Settings • Northside High Media",
+   "text": 216
+  }
+ },
+ "/settings/plugins": {
+  "rental": {
+   "path": "/settings/plugins",
+   "status": 200,
+   "at": "/settings/plugins",
+   "h1": "Plugins",
+   "title": "Plugins • Harbor Rentals",
+   "text": 8264
+  },
+  "school": {
+   "path": "/settings/plugins",
+   "status": 200,
+   "at": "/settings/plugins",
+   "h1": "Plugins",
+   "title": "Plugins • Northside High Media",
+   "text": 8123
+  }
+ },
+ "/settings/plugins/api": {
+  "rental": {
+   "path": "/settings/plugins/api",
+   "status": 200,
+   "at": "/settings/plugins/api",
+   "h1": "API Installed",
+   "title": "API • Settings • Harbor Rentals",
+   "text": 586
+  },
+  "school": {
+   "path": "/settings/plugins/api",
+   "status": 200,
+   "at": "/settings/plugins/api",
+   "h1": "API Not installed",
+   "title": "API • Settings • Northside High Media",
+   "text": 512
+  }
+ },
+ "/settings/plugins/assistant": {
+  "rental": {
+   "path": "/settings/plugins/assistant",
+   "status": 200,
+   "at": "/settings/plugins/assistant",
+   "h1": "AI booking helper Needs its model address (OpenAI-style)",
+   "title": "AI booking helper • Settings • Harbor Rentals",
+   "text": 1118
+  },
+  "school": {
+   "path": "/settings/plugins/assistant",
+   "status": 200,
+   "at": "/settings/plugins/assistant",
+   "h1": "AI booking helper Not installed",
+   "title": "AI booking helper • Settings • Northside High Media",
+   "text": 1156
+  }
+ },
+ "/settings/plugins/audits": {
+  "rental": {
+   "path": "/settings/plugins/audits",
+   "status": 200,
+   "at": "/settings/plugins/audits",
+   "h1": "Inventory audits Not installed",
+   "title": "Inventory audits • Settings • Harbor Rentals",
+   "text": 482
+  },
+  "school": {
+   "path": "/settings/plugins/audits",
+   "status": 200,
+   "at": "/settings/plugins/audits",
+   "h1": "Inventory audits Installed",
+   "title": "Inventory audits • Settings • Northside High Media",
+   "text": 583
+  }
+ },
+ "/settings/plugins/borrowing-limits": {
+  "rental": {
+   "path": "/settings/plugins/borrowing-limits",
+   "status": 200,
+   "at": "/settings/plugins/borrowing-limits",
+   "h1": "Borrowing limits Not installed",
+   "title": "Borrowing limits • Settings • Harbor Rentals",
+   "text": 621
+  },
+  "school": {
+   "path": "/settings/plugins/borrowing-limits",
+   "status": 200,
+   "at": "/settings/plugins/borrowing-limits",
+   "h1": "Borrowing limits Installed",
+   "title": "Borrowing limits • Settings • Northside High Media",
+   "text": 546
+  }
+ },
+ "/settings/plugins/calendar": {
+  "rental": {
+   "path": "/settings/plugins/calendar",
+   "status": 200,
+   "at": "/settings/plugins/calendar",
+   "h1": "Calendar Installed",
+   "title": "Calendar • Settings • Harbor Rentals",
+   "text": 437
+  },
+  "school": {
+   "path": "/settings/plugins/calendar",
+   "status": 200,
+   "at": "/settings/plugins/calendar",
+   "h1": "Calendar Not installed",
+   "title": "Calendar • Settings • Northside High Media",
+   "text": 352
+  }
+ },
+ "/settings/plugins/certifications": {
+  "rental": {
+   "path": "/settings/plugins/certifications",
+   "status": 200,
+   "at": "/settings/plugins/certifications",
+   "h1": "Training and certifications Not installed",
+   "title": "Training and certifications • Settings • Harbor Rentals",
+   "text": 882
+  },
+  "school": {
+   "path": "/settings/plugins/certifications",
+   "status": 200,
+   "at": "/settings/plugins/certifications",
+   "h1": "Training and certifications Installed",
+   "title": "Training and certifications • Settings • Northside High Media",
+   "text": 827
+  }
+ },
+ "/settings/plugins/checkout-agreement": {
+  "rental": {
+   "path": "/settings/plugins/checkout-agreement",
+   "status": 200,
+   "at": "/settings/plugins/checkout-agreement",
+   "h1": "Checkout agreement Not installed",
+   "title": "Checkout agreement • Settings • Harbor Rentals",
+   "text": 899
+  },
+  "school": {
+   "path": "/settings/plugins/checkout-agreement",
+   "status": 200,
+   "at": "/settings/plugins/checkout-agreement",
+   "h1": "Checkout agreement Installed",
+   "title": "Checkout agreement • Settings • Northside High Media",
+   "text": 842
+  }
+ },
+ "/settings/plugins/counter-screen": {
+  "rental": {
+   "path": "/settings/plugins/counter-screen",
+   "status": 200,
+   "at": "/settings/plugins/counter-screen",
+   "h1": "Counter screen Installed",
+   "title": "Counter screen • Settings • Harbor Rentals",
+   "text": 716
+  },
+  "school": {
+   "path": "/settings/plugins/counter-screen",
+   "status": 200,
+   "at": "/settings/plugins/counter-screen",
+   "h1": "Counter screen Not installed",
+   "title": "Counter screen • Settings • Northside High Media",
+   "text": 777
+  }
+ },
+ "/settings/plugins/crm": {
+  "rental": {
+   "path": "/settings/plugins/crm",
+   "status": 200,
+   "at": "/settings/plugins/crm",
+   "h1": "CRM Installed",
+   "title": "CRM • Settings • Harbor Rentals",
+   "text": 702
+  },
+  "school": {
+   "path": "/settings/plugins/crm",
+   "status": 200,
+   "at": "/settings/plugins/crm",
+   "h1": "CRM Not installed",
+   "title": "CRM • Settings • Northside High Media",
+   "text": 630
+  }
+ },
+ "/settings/plugins/dashboards": {
+  "rental": {
+   "path": "/settings/plugins/dashboards",
+   "status": 200,
+   "at": "/settings/plugins/dashboards",
+   "h1": "Dashboards and scheduled reports Not installed",
+   "title": "Dashboards and scheduled reports • Settings • Harbor Rentals",
+   "text": 485
+  },
+  "school": {
+   "path": "/settings/plugins/dashboards",
+   "status": 200,
+   "at": "/settings/plugins/dashboards",
+   "h1": "Dashboards and scheduled reports Installed",
+   "title": "Dashboards and scheduled reports • Settings • Northside High Media",
+   "text": 618
+  }
+ },
+ "/settings/plugins/emailit": {
+  "rental": {
+   "path": "/settings/plugins/emailit",
+   "status": 200,
+   "at": "/settings/plugins/emailit",
+   "h1": "EmailIt email Needs its API key",
+   "title": "EmailIt email • Settings • Harbor Rentals",
+   "text": 335
+  },
+  "school": {
+   "path": "/settings/plugins/emailit",
+   "status": 200,
+   "at": "/settings/plugins/emailit",
+   "h1": "EmailIt email Not installed",
+   "title": "EmailIt email • Settings • Northside High Media",
+   "text": 405
+  }
+ },
+ "/settings/plugins/google": {
+  "rental": {
+   "path": "/settings/plugins/google",
+   "status": 200,
+   "at": "/settings/plugins/google",
+   "h1": "Google Workspace sign-in Needs its OAuth client ID",
+   "title": "Google Workspace sign-in • Settings • Harbor Rentals",
+   "text": 874
+  },
+  "school": {
+   "path": "/settings/plugins/google",
+   "status": 200,
+   "at": "/settings/plugins/google",
+   "h1": "Google Workspace sign-in Not installed",
+   "title": "Google Workspace sign-in • Settings • Northside High Media",
+   "text": 917
+  }
+ },
+ "/settings/plugins/guide/notice-board.mjs": {
+  "rental": {
+   "path": "/settings/plugins/guide/notice-board.mjs",
+   "status": "ERR page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating",
+   "at": "/settings/roles",
+   "h1": "Roles",
+   "title": "Roles • Harbor Rentals",
+   "text": 1734
+  },
+  "school": {
+   "path": "/settings/plugins/guide/notice-board.mjs",
+   "status": "ERR page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating",
+   "at": "/settings/rules",
+   "h1": "Rules",
+   "title": "Rules • Northside High Media",
+   "text": 3910
+  }
+ },
+ "/settings/plugins/guide/plugins.md": {
+  "rental": {
+   "path": "/settings/plugins/guide/plugins.md",
+   "status": 200,
+   "at": "/settings/plugins/guide/plugins.md",
+   "h1": "Plugins: the contract",
+   "title": "Plugin guide",
+   "text": 117623
+  },
+  "school": {
+   "path": "/settings/plugins/guide/plugins.md",
+   "status": 200,
+   "at": "/settings/plugins/guide/plugins.md",
+   "h1": "Plugins: the contract",
+   "title": "Plugin guide",
+   "text": 117623
+  }
+ },
+ "/settings/plugins/handoff": {
+  "rental": {
+   "path": "/settings/plugins/handoff",
+   "status": 200,
+   "at": "/settings/plugins/handoff",
+   "h1": "Equipment handoff Not installed",
+   "title": "Equipment handoff • Settings • Harbor Rentals",
+   "text": 472
+  },
+  "school": {
+   "path": "/settings/plugins/handoff",
+   "status": 200,
+   "at": "/settings/plugins/handoff",
+   "h1": "Equipment handoff Installed",
+   "title": "Equipment handoff • Settings • Northside High Media",
+   "text": 577
+  }
+ },
+ "/settings/plugins/holds": {
+  "rental": {
+   "path": "/settings/plugins/holds",
+   "status": 200,
+   "at": "/settings/plugins/holds",
+   "h1": "Holds, strikes and no-shows Not installed",
+   "title": "Holds, strikes and no-shows • Settings • Harbor Rentals",
+   "text": 975
+  },
+  "school": {
+   "path": "/settings/plugins/holds",
+   "status": 200,
+   "at": "/settings/plugins/holds",
+   "h1": "Holds, strikes and no-shows Installed",
+   "title": "Holds, strikes and no-shows • Settings • Northside High Media",
+   "text": 915
+  }
+ },
+ "/settings/plugins/hours": {
+  "rental": {
+   "path": "/settings/plugins/hours",
+   "status": 200,
+   "at": "/settings/plugins/hours",
+   "h1": "Opening hours and closures Not installed",
+   "title": "Opening hours and closures • Settings • Harbor Rentals",
+   "text": 549
+  },
+  "school": {
+   "path": "/settings/plugins/hours",
+   "status": 200,
+   "at": "/settings/plugins/hours",
+   "h1": "Opening hours and closures Installed",
+   "title": "Opening hours and closures • Settings • Northside High Media",
+   "text": 674
+  }
+ },
+ "/settings/plugins/incidents": {
+  "rental": {
+   "path": "/settings/plugins/incidents",
+   "status": 200,
+   "at": "/settings/plugins/incidents",
+   "h1": "Incidents and repairs Not installed",
+   "title": "Incidents and repairs • Settings • Harbor Rentals",
+   "text": 826
+  },
+  "school": {
+   "path": "/settings/plugins/incidents",
+   "status": 200,
+   "at": "/settings/plugins/incidents",
+   "h1": "Incidents and repairs Installed",
+   "title": "Incidents and repairs • Settings • Northside High Media",
+   "text": 939
+  }
+ },
+ "/settings/plugins/insights": {
+  "rental": {
+   "path": "/settings/plugins/insights",
+   "status": 200,
+   "at": "/settings/plugins/insights",
+   "h1": "Insights Not installed",
+   "title": "Insights • Settings • Harbor Rentals",
+   "text": 518
+  },
+  "school": {
+   "path": "/settings/plugins/insights",
+   "status": 200,
+   "at": "/settings/plugins/insights",
+   "h1": "Insights Installed",
+   "title": "Insights • Settings • Northside High Media",
+   "text": 556
+  }
+ },
+ "/settings/plugins/insurance": {
+  "rental": {
+   "path": "/settings/plugins/insurance",
+   "status": 200,
+   "at": "/settings/plugins/insurance",
+   "h1": "Insurance certificates Installed",
+   "title": "Insurance certificates • Settings • Harbor Rentals",
+   "text": 862
+  },
+  "school": {
+   "path": "/settings/plugins/insurance",
+   "status": 200,
+   "at": "/settings/plugins/insurance",
+   "h1": "Insurance certificates Not installed",
+   "title": "Insurance certificates • Settings • Northside High Media",
+   "text": 920
+  }
+ },
+ "/settings/plugins/kiosks": {
+  "rental": {
+   "path": "/settings/plugins/kiosks",
+   "status": 200,
+   "at": "/settings/plugins/kiosks",
+   "h1": "Kiosks Installed",
+   "title": "Kiosks • Settings • Harbor Rentals",
+   "text": 569
+  },
+  "school": {
+   "path": "/settings/plugins/kiosks",
+   "status": 200,
+   "at": "/settings/plugins/kiosks",
+   "h1": "Kiosks Installed",
+   "title": "Kiosks • Settings • Northside High Media",
+   "text": 574
+  }
+ },
+ "/settings/plugins/lab-checkin": {
+  "rental": {
+   "path": "/settings/plugins/lab-checkin",
+   "status": 200,
+   "at": "/settings/plugins/lab-checkin",
+   "h1": "Lab check in and out Not installed",
+   "title": "Lab check in and out • Settings • Harbor Rentals",
+   "text": 599
+  },
+  "school": {
+   "path": "/settings/plugins/lab-checkin",
+   "status": 200,
+   "at": "/settings/plugins/lab-checkin",
+   "h1": "Lab check in and out Installed",
+   "title": "Lab check in and out • Settings • Northside High Media",
+   "text": 540
+  }
+ },
+ "/settings/plugins/label-stocks": {
+  "rental": {
+   "path": "/settings/plugins/label-stocks",
+   "status": 200,
+   "at": "/settings/plugins/label-stocks",
+   "h1": "Label stocks Not installed",
+   "title": "Label stocks • Settings • Harbor Rentals",
+   "text": 459
+  },
+  "school": {
+   "path": "/settings/plugins/label-stocks",
+   "status": 200,
+   "at": "/settings/plugins/label-stocks",
+   "h1": "Label stocks Installed",
+   "title": "Label stocks • Settings • Northside High Media",
+   "text": 552
+  }
+ },
+ "/settings/plugins/maintenance": {
+  "rental": {
+   "path": "/settings/plugins/maintenance",
+   "status": 200,
+   "at": "/settings/plugins/maintenance",
+   "h1": "Maintenance flags Not installed",
+   "title": "Maintenance flags • Settings • Harbor Rentals",
+   "text": 420
+  },
+  "school": {
+   "path": "/settings/plugins/maintenance",
+   "status": 200,
+   "at": "/settings/plugins/maintenance",
+   "h1": "Maintenance flags Installed",
+   "title": "Maintenance flags • Settings • Northside High Media",
+   "text": 523
+  }
+ },
+ "/settings/plugins/microsoft": {
+  "rental": {
+   "path": "/settings/plugins/microsoft",
+   "status": 200,
+   "at": "/settings/plugins/microsoft",
+   "h1": "Microsoft Entra sign-in Needs its directory (tenant) ID",
+   "title": "Microsoft Entra sign-in • Settings • Harbor Rentals",
+   "text": 821
+  },
+  "school": {
+   "path": "/settings/plugins/microsoft",
+   "status": 200,
+   "at": "/settings/plugins/microsoft",
+   "h1": "Microsoft Entra sign-in Not installed",
+   "title": "Microsoft Entra sign-in • Settings • Northside High Media",
+   "text": 858
+  }
+ },
+ "/settings/plugins/notify": {
+  "rental": {
+   "path": "/settings/plugins/notify",
+   "status": 200,
+   "at": "/settings/plugins/notify",
+   "h1": "Notifications Not installed",
+   "title": "Notifications • Settings • Harbor Rentals",
+   "text": 588
+  },
+  "school": {
+   "path": "/settings/plugins/notify",
+   "status": 200,
+   "at": "/settings/plugins/notify",
+   "h1": "Notifications Installed",
+   "title": "Notifications • Settings • Northside High Media",
+   "text": 685
+  }
+ },
+ "/settings/plugins/paypal": {
+  "rental": {
+   "path": "/settings/plugins/paypal",
+   "status": 200,
+   "at": "/settings/plugins/paypal",
+   "h1": "PayPal payments Needs its client ID",
+   "title": "PayPal payments • Settings • Harbor Rentals",
+   "text": 730
+  },
+  "school": {
+   "path": "/settings/plugins/paypal",
+   "status": 200,
+   "at": "/settings/plugins/paypal",
+   "h1": "PayPal payments Not installed",
+   "title": "PayPal payments • Settings • Northside High Media",
+   "text": 799
+  }
+ },
+ "/settings/plugins/portal": {
+  "rental": {
+   "path": "/settings/plugins/portal",
+   "status": 200,
+   "at": "/settings/plugins/portal",
+   "h1": "Customer portal Installed",
+   "title": "Customer portal • Settings • Harbor Rentals",
+   "text": 724
+  },
+  "school": {
+   "path": "/settings/plugins/portal",
+   "status": 200,
+   "at": "/settings/plugins/portal",
+   "h1": "Customer portal Not installed",
+   "title": "Customer portal • Settings • Northside High Media",
+   "text": 626
+  }
+ },
+ "/settings/plugins/postmark": {
+  "rental": {
+   "path": "/settings/plugins/postmark",
+   "status": 200,
+   "at": "/settings/plugins/postmark",
+   "h1": "Postmark email Needs its server API token",
+   "title": "Postmark email • Settings • Harbor Rentals",
+   "text": 377
+  },
+  "school": {
+   "path": "/settings/plugins/postmark",
+   "status": 200,
+   "at": "/settings/plugins/postmark",
+   "h1": "Postmark email Not installed",
+   "title": "Postmark email • Settings • Northside High Media",
+   "text": 439
+  }
+ },
+ "/settings/plugins/pricing": {
+  "rental": {
+   "path": "/settings/plugins/pricing",
+   "status": 200,
+   "at": "/settings/plugins/pricing",
+   "h1": "Pricing and invoices Installed",
+   "title": "Pricing and invoices • Settings • Harbor Rentals",
+   "text": 1948
+  },
+  "school": {
+   "path": "/settings/plugins/pricing",
+   "status": 200,
+   "at": "/settings/plugins/pricing",
+   "h1": "Pricing and invoices Not installed",
+   "title": "Pricing and invoices • Settings • Northside High Media",
+   "text": 2009
+  }
+ },
+ "/settings/plugins/productions": {
+  "rental": {
+   "path": "/settings/plugins/productions",
+   "status": 200,
+   "at": "/settings/plugins/productions",
+   "h1": "Productions Not installed",
+   "title": "Productions • Settings • Harbor Rentals",
+   "text": 1663
+  },
+  "school": {
+   "path": "/settings/plugins/productions",
+   "status": 200,
+   "at": "/settings/plugins/productions",
+   "h1": "Productions Not installed",
+   "title": "Productions • Settings • Northside High Media",
+   "text": 1669
+  }
+ },
+ "/settings/plugins/projects": {
+  "rental": {
+   "path": "/settings/plugins/projects",
+   "status": 200,
+   "at": "/settings/plugins/projects",
+   "h1": "Projects and jobs Installed",
+   "title": "Projects and jobs • Settings • Harbor Rentals",
+   "text": 694
+  },
+  "school": {
+   "path": "/settings/plugins/projects",
+   "status": 200,
+   "at": "/settings/plugins/projects",
+   "h1": "Projects and jobs Not installed",
+   "title": "Projects and jobs • Settings • Northside High Media",
+   "text": 757
+  }
+ },
+ "/settings/plugins/quick-checkout": {
+  "rental": {
+   "path": "/settings/plugins/quick-checkout",
+   "status": 200,
+   "at": "/settings/plugins/quick-checkout",
+   "h1": "Quick checkout Not installed",
+   "title": "Quick checkout • Settings • Harbor Rentals",
+   "text": 622
+  },
+  "school": {
+   "path": "/settings/plugins/quick-checkout",
+   "status": 200,
+   "at": "/settings/plugins/quick-checkout",
+   "h1": "Quick checkout Installed",
+   "title": "Quick checkout • Settings • Northside High Media",
+   "text": 565
+  }
+ },
+ "/settings/plugins/reminders": {
+  "rental": {
+   "path": "/settings/plugins/reminders",
+   "status": 200,
+   "at": "/settings/plugins/reminders",
+   "h1": "Reminders Not installed",
+   "title": "Reminders • Settings • Harbor Rentals",
+   "text": 679
+  },
+  "school": {
+   "path": "/settings/plugins/reminders",
+   "status": 200,
+   "at": "/settings/plugins/reminders",
+   "h1": "Reminders Installed",
+   "title": "Reminders • Settings • Northside High Media",
+   "text": 621
+  }
+ },
+ "/settings/plugins/rooms": {
+  "rental": {
+   "path": "/settings/plugins/rooms",
+   "status": 200,
+   "at": "/settings/plugins/rooms",
+   "h1": "Room bookings Not installed",
+   "title": "Room bookings • Settings • Harbor Rentals",
+   "text": 522
+  },
+  "school": {
+   "path": "/settings/plugins/rooms",
+   "status": 200,
+   "at": "/settings/plugins/rooms",
+   "h1": "Room bookings Installed",
+   "title": "Room bookings • Settings • Northside High Media",
+   "text": 463
+  }
+ },
+ "/settings/plugins/rosters": {
+  "rental": {
+   "path": "/settings/plugins/rosters",
+   "status": 200,
+   "at": "/settings/plugins/rosters",
+   "h1": "Class rosters Not installed",
+   "title": "Class rosters • Settings • Harbor Rentals",
+   "text": 994
+  },
+  "school": {
+   "path": "/settings/plugins/rosters",
+   "status": 200,
+   "at": "/settings/plugins/rosters",
+   "h1": "Class rosters Not installed",
+   "title": "Class rosters • Settings • Northside High Media",
+   "text": 996
+  }
+ },
+ "/settings/plugins/semesters": {
+  "rental": {
+   "path": "/settings/plugins/semesters",
+   "status": 200,
+   "at": "/settings/plugins/semesters",
+   "h1": "Semesters Not installed",
+   "title": "Semesters • Settings • Harbor Rentals",
+   "text": 1011
+  },
+  "school": {
+   "path": "/settings/plugins/semesters",
+   "status": 200,
+   "at": "/settings/plugins/semesters",
+   "h1": "Semesters Not installed",
+   "title": "Semesters • Settings • Northside High Media",
+   "text": 1011
+  }
+ },
+ "/settings/plugins/slack": {
+  "rental": {
+   "path": "/settings/plugins/slack",
+   "status": 200,
+   "at": "/settings/plugins/slack",
+   "h1": "Slack alerts Needs its slack webhook address",
+   "title": "Slack alerts • Settings • Harbor Rentals",
+   "text": 990
+  },
+  "school": {
+   "path": "/settings/plugins/slack",
+   "status": 200,
+   "at": "/settings/plugins/slack",
+   "h1": "Slack alerts Not installed",
+   "title": "Slack alerts • Settings • Northside High Media",
+   "text": 1034
+  }
+ },
+ "/settings/plugins/staffing": {
+  "rental": {
+   "path": "/settings/plugins/staffing",
+   "status": 200,
+   "at": "/settings/plugins/staffing",
+   "h1": "Staffing schedule Installed",
+   "title": "Staffing schedule • Settings • Harbor Rentals",
+   "text": 1352
+  },
+  "school": {
+   "path": "/settings/plugins/staffing",
+   "status": 200,
+   "at": "/settings/plugins/staffing",
+   "h1": "Staffing schedule Installed",
+   "title": "Staffing schedule • Settings • Northside High Media",
+   "text": 1354
+  }
+ },
+ "/settings/plugins/storefront": {
+  "rental": {
+   "path": "/settings/plugins/storefront",
+   "status": 200,
+   "at": "/settings/plugins/storefront",
+   "h1": "Storefront Installed",
+   "title": "Storefront • Settings • Harbor Rentals",
+   "text": 956
+  },
+  "school": {
+   "path": "/settings/plugins/storefront",
+   "status": 200,
+   "at": "/settings/plugins/storefront",
+   "h1": "Storefront Not installed",
+   "title": "Storefront • Settings • Northside High Media",
+   "text": 1019
+  }
+ },
+ "/settings/plugins/stripe": {
+  "rental": {
+   "path": "/settings/plugins/stripe",
+   "status": 200,
+   "at": "/settings/plugins/stripe",
+   "h1": "Stripe payments Needs its secret key",
+   "title": "Stripe payments • Settings • Harbor Rentals",
+   "text": 448
+  },
+  "school": {
+   "path": "/settings/plugins/stripe",
+   "status": 200,
+   "at": "/settings/plugins/stripe",
+   "h1": "Stripe payments Not installed",
+   "title": "Stripe payments • Settings • Northside High Media",
+   "text": 517
+  }
+ },
+ "/settings/plugins/student-workers": {
+  "rental": {
+   "path": "/settings/plugins/student-workers",
+   "status": 200,
+   "at": "/settings/plugins/student-workers",
+   "h1": "Student workers Not installed",
+   "title": "Student workers • Settings • Harbor Rentals",
+   "text": 622
+  },
+  "school": {
+   "path": "/settings/plugins/student-workers",
+   "status": 200,
+   "at": "/settings/plugins/student-workers",
+   "h1": "Student workers Installed",
+   "title": "Student workers • Settings • Northside High Media",
+   "text": 563
+  }
+ },
+ "/settings/plugins/supply": {
+  "rental": {
+   "path": "/settings/plugins/supply",
+   "status": 200,
+   "at": "/settings/plugins/supply",
+   "h1": "Suppliers and subrentals Installed",
+   "title": "Suppliers and subrentals • Settings • Harbor Rentals",
+   "text": 947
+  },
+  "school": {
+   "path": "/settings/plugins/supply",
+   "status": 200,
+   "at": "/settings/plugins/supply",
+   "h1": "Suppliers and subrentals Not installed",
+   "title": "Suppliers and subrentals • Settings • Northside High Media",
+   "text": 1010
+  }
+ },
+ "/settings/plugins/teams": {
+  "rental": {
+   "path": "/settings/plugins/teams",
+   "status": 200,
+   "at": "/settings/plugins/teams",
+   "h1": "Microsoft Teams alerts Not installed",
+   "title": "Microsoft Teams alerts • Settings • Harbor Rentals",
+   "text": 1092
+  },
+  "school": {
+   "path": "/settings/plugins/teams",
+   "status": 200,
+   "at": "/settings/plugins/teams",
+   "h1": "Microsoft Teams alerts Not installed",
+   "title": "Microsoft Teams alerts • Settings • Northside High Media",
+   "text": 1099
+  }
+ },
+ "/settings/plugins/terms": {
+  "rental": {
+   "path": "/settings/plugins/terms",
+   "status": 200,
+   "at": "/settings/plugins/terms",
+   "h1": "Terms Installed",
+   "title": "Terms • Settings • Harbor Rentals",
+   "text": 512
+  },
+  "school": {
+   "path": "/settings/plugins/terms",
+   "status": 200,
+   "at": "/settings/plugins/terms",
+   "h1": "Terms Not installed",
+   "title": "Terms • Settings • Northside High Media",
+   "text": 433
+  }
+ },
+ "/settings/plugins/time-tracking": {
+  "rental": {
+   "path": "/settings/plugins/time-tracking",
+   "status": 200,
+   "at": "/settings/plugins/time-tracking",
+   "h1": "Time tracking Not installed",
+   "title": "Time tracking • Settings • Harbor Rentals",
+   "text": 396
+  },
+  "school": {
+   "path": "/settings/plugins/time-tracking",
+   "status": 200,
+   "at": "/settings/plugins/time-tracking",
+   "h1": "Time tracking Installed",
+   "title": "Time tracking • Settings • Northside High Media",
+   "text": 491
+  }
+ },
+ "/settings/plugins/user-agreement": {
+  "rental": {
+   "path": "/settings/plugins/user-agreement",
+   "status": 200,
+   "at": "/settings/plugins/user-agreement",
+   "h1": "User agreement Not installed",
+   "title": "User agreement • Settings • Harbor Rentals",
+   "text": 703
+  },
+  "school": {
+   "path": "/settings/plugins/user-agreement",
+   "status": 200,
+   "at": "/settings/plugins/user-agreement",
+   "h1": "User agreement Installed",
+   "title": "User agreement • Settings • Northside High Media",
+   "text": 638
+  }
+ },
+ "/settings/plugins/waitlist": {
+  "rental": {
+   "path": "/settings/plugins/waitlist",
+   "status": 200,
+   "at": "/settings/plugins/waitlist",
+   "h1": "Waitlist Installed",
+   "title": "Waitlist • Settings • Harbor Rentals",
+   "text": 504
+  },
+  "school": {
+   "path": "/settings/plugins/waitlist",
+   "status": 200,
+   "at": "/settings/plugins/waitlist",
+   "h1": "Waitlist Not installed",
+   "title": "Waitlist • Settings • Northside High Media",
+   "text": 419
+  }
+ },
+ "/settings/plugins/walk-in": {
+  "rental": {
+   "path": "/settings/plugins/walk-in",
+   "status": 200,
+   "at": "/settings/plugins/walk-in",
+   "h1": "Walk-in checkout Not installed",
+   "title": "Walk-in checkout • Settings • Harbor Rentals",
+   "text": 571
+  },
+  "school": {
+   "path": "/settings/plugins/walk-in",
+   "status": 200,
+   "at": "/settings/plugins/walk-in",
+   "h1": "Walk-in checkout Installed",
+   "title": "Walk-in checkout • Settings • Northside High Media",
+   "text": 512
+  }
+ },
+ "/settings/plugins/webhooks": {
+  "rental": {
+   "path": "/settings/plugins/webhooks",
+   "status": 200,
+   "at": "/settings/plugins/webhooks",
+   "h1": "Webhooks Installed",
+   "title": "Webhooks • Settings • Harbor Rentals",
+   "text": 517
+  },
+  "school": {
+   "path": "/settings/plugins/webhooks",
+   "status": 200,
+   "at": "/settings/plugins/webhooks",
+   "h1": "Webhooks Not installed",
+   "title": "Webhooks • Settings • Northside High Media",
+   "text": 434
+  }
+ },
+ "/settings/plugins?for": {
+  "rental": {
+   "path": "/settings/plugins?for=everyone",
+   "status": 200,
+   "at": "/settings/plugins",
+   "h1": "Plugins",
+   "title": "Plugins • Harbor Rentals",
+   "text": 4329
+  },
+  "school": {
+   "path": "/settings/plugins?for=everyone",
+   "status": 200,
+   "at": "/settings/plugins",
+   "h1": "Plugins",
+   "title": "Plugins • Northside High Media",
+   "text": 4246
+  }
+ },
+ "/settings/roles": {
+  "rental": {
+   "path": "/settings/roles",
+   "status": 200,
+   "at": "/settings/roles",
+   "h1": "Roles",
+   "title": "Roles • Harbor Rentals",
+   "text": 1734
+  },
+  "school": {
+   "path": "/settings/roles",
+   "status": 200,
+   "at": "/settings/roles",
+   "h1": "Roles",
+   "title": "Roles • Northside High Media",
+   "text": 1739
+  }
+ },
+ "/settings/rules": {
+  "rental": {
+   "path": "/settings/rules",
+   "status": 200,
+   "at": "/settings/rules",
+   "h1": "Rules",
+   "title": "Rules • Harbor Rentals",
+   "text": 2968
+  },
+  "school": {
+   "path": "/settings/rules",
+   "status": 200,
+   "at": "/settings/rules",
+   "h1": "Rules",
+   "title": "Rules • Northside High Media",
+   "text": 3910
+  }
+ },
+ "/sheets": {
+  "rental": {
+   "path": "/sheets",
+   "status": 200,
+   "at": "/sheets",
+   "h1": "Spreadsheets",
+   "title": "Spreadsheets • Harbor Rentals",
+   "text": 1133
+  },
+  "school": {
+   "path": "/sheets",
+   "status": 200,
+   "at": "/sheets",
+   "h1": "Spreadsheets",
+   "title": "Spreadsheets • Northside High Media",
+   "text": 1134
+  }
+ },
+ "/sheets?sheet": {
+  "rental": {
+   "path": "/sheets?sheet=models",
+   "status": 200,
+   "at": "/sheets",
+   "h1": "Spreadsheets",
+   "title": "Spreadsheets • Harbor Rentals",
+   "text": 630
+  },
+  "school": {
+   "path": "/sheets?sheet=models",
+   "status": 200,
+   "at": "/sheets",
+   "h1": "Spreadsheets",
+   "title": "Spreadsheets • Northside High Media",
+   "text": 631
+  }
+ },
+ "/who": {
+  "school": {
+   "path": "/who",
+   "status": 200,
+   "at": "/who",
+   "h1": "Who has what",
+   "title": "Who has what • Northside High Media",
+   "text": 192
+  },
+  "rental": {
+   "path": "/who",
+   "status": 200,
+   "at": "/who",
+   "h1": "Who has what",
+   "title": "Who has what • Harbor Rentals",
+   "text": 368
+  }
+ }
+}

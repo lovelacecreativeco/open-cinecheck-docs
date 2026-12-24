@@ -1,0 +1,36 @@
+---
+title: "Microsoft Entra sign-in"
+description: "Staff sign in with their Microsoft work or school account."
+---
+
+import Facts from '../_gen/facts-microsoft.mdx';
+import Settings from '../_gen/settings-microsoft.mdx';
+import Works from '../_gen/works-microsoft.mdx';
+
+A **Sign in with Microsoft** button on the sign-in page. Passwords go on working too.
+
+<Facts />
+
+<Shot name="plugins/microsoft" alt="The Microsoft page: what is set and what is missing" />
+
+## Set it up
+
+1. In the Entra admin center, register an application.
+2. Add the return address shown on the plugin's page.
+3. Paste the **tenant ID**, **application ID** and a **client secret** below.
+
+Somebody can sign in only if their staff account here has the **same email** and is in your tenant.
+
+## Email as well
+
+Tick **Email features** to connect one mailbox for sending, and for the [AI booking helper](/plugins/assistant) to read.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/microsoft" alt="The settings page of Microsoft Entra sign-in" />
+
+## Works with
+
+<Works />

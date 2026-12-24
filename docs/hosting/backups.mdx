@@ -1,0 +1,53 @@
+---
+title: "Backups and getting back in"
+description: "One file, somewhere else, regularly."
+---
+
+<Shot name="settings/backups" alt="The Backup page: download everything as one file" />
+
+## With SQLite
+
+**Settings → Backup → Download a backup** gives you one file with everything. Keep copies on another computer.
+
+:::danger Don't just copy the database file
+While the app runs, recent changes are in a second file beside it. A copy of `cinecheck.db` alone can miss them. Use the button, or stop the app first.
+:::
+
+Two things aren't in that file:
+
+- **`secret.key`**, beside the database. Copy it once and keep it safe. It opens the saved passwords and matches student IDs. If you set `SECRET_KEY` yourself, keep that instead.
+- **Plugins you uploaded**, in `data/plugins`.
+
+## Put one back
+
+1. Stop the app.
+2. Delete `cinecheck.db-wal` and `cinecheck.db-shm` if they are there.
+3. Put the backup in place as `data/cinecheck.db`.
+4. Start the app.
+
+If `secret.key` is gone, everything else still works. **Settings → Backup** offers to start with a new key, and you type the saved passwords again and import your class rosters again.
+
+## With Postgres
+
+```bash
+pg_dump -Fc "$DATABASE_URL" > cinecheck.dump
+pg_restore -d "$DATABASE_URL" cinecheck.dump
+```
+
+## Try it once
+
+A backup you never opened is a guess. Start a second copy of the app with it on another port and look.
+
+## Locked out
+
+Reset an administrator's password from the server:
+
+```bash
+node scripts/reset-admin.mjs teacher@example.org 'a new password'
+```
+
+With Docker:
+
+```bash
+docker compose exec cinecheck node scripts/reset-admin.mjs teacher@example.org 'a new password'
+```

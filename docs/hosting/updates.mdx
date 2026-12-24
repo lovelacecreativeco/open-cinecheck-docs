@@ -1,0 +1,30 @@
+---
+title: "Updates"
+description: "Get the new version, build, restart."
+---
+
+Take a [backup](/hosting/backups) first. Then:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+Or with Node:
+
+```bash
+git pull
+npm ci && npm run build
+```
+
+and restart the server.
+
+The database is brought up to date when the app starts. Your records and settings stay.
+
+## Going back
+
+An older version can't always read a newer database. To go back, use the older code **and** the backup you took before the update.
+
+## If you changed the code
+
+The license is AGPL-3.0. If other people use your changed copy over a network, offer them its source: set `SOURCE_URL` to your repository, and the link in the app's footer points there.

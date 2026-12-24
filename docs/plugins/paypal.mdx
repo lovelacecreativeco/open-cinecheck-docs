@@ -1,0 +1,34 @@
+---
+title: "PayPal payments"
+description: "A Pay button on invoices, into your own PayPal account."
+---
+
+import Facts from '../_gen/facts-paypal.mdx';
+import Settings from '../_gen/settings-paypal.mdx';
+import Works from '../_gen/works-paypal.mdx';
+
+Customers pay on PayPal's own page, and the money goes to you.
+
+<Facts />
+
+## Set it up
+
+1. In PayPal's developer pages, make an app and copy its **client ID** and **secret**.
+2. Paste both below. Leave **Live payments** off and try it with PayPal's sandbox.
+3. When it works, paste the live ones and turn it on.
+
+It needs [Pricing](/plugins/pricing).
+
+## Good to know
+
+PayPal doesn't call back. If a customer closes the page right after paying, the invoice stays open until you record the payment yourself.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/paypal" alt="The settings page of PayPal payments" />
+
+## Works with
+
+<Works />

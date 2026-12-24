@@ -1,0 +1,10 @@
+Change these under **Settings → Plugins → Google Workspace sign-in** (or its card on Settings).
+
+<Shot name="plugin-settings/google" alt="The settings page of Google Workspace sign-in" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| OAuth client ID | Empty | needed. Google Cloud console → APIs & Services → Credentials → a Web application client. Authorized redirect URI: &lt;this app’s address&gt;/signin/with/google/back |
+| OAuth client secret | Empty (kept encrypted) | needed.  |
+| Workspace domain (only these accounts) | Empty | Like example.edu. Leave empty to allow any Google account whose email is a staff account’s. |
+| Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email. |

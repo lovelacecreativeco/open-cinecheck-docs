@@ -1,0 +1,10 @@
+Change these under **Settings → Plugins → Microsoft Entra sign-in** (or its card on Settings).
+
+<Shot name="plugin-settings/microsoft" alt="The settings page of Microsoft Entra sign-in" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Directory (tenant) ID | Empty | needed. Entra admin center → Overview. Only accounts in this tenant can sign in, matched by their sign-in name (user principal name): give each staff member that address here. |
+| Application (client) ID | Empty | needed. App registrations → your app. Redirect URI (Web): &lt;this app’s address&gt;/signin/with/microsoft/back |
+| Client secret | Empty (kept encrypted) | needed. Certificates & secrets → New client secret (its Value). |
+| Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox. |

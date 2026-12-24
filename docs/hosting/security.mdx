@@ -1,0 +1,29 @@
+---
+title: "Keeping it safe"
+description: "What the app does for you, and what is left to you."
+---
+
+## What the app does
+
+- **Passwords** are kept as hashes. Wrong ones are limited.
+- **Keys and passwords you type into Settings** are encrypted with the server's own key.
+- **Every page and action is checked on the server** against the person's [role](/settings/roles).
+- **Forms from other sites are refused.**
+- **Nothing is loaded from elsewhere**: no outside fonts, scripts or trackers.
+- **An audit log** keeps who did what, by number and without names.
+
+## What is left to you
+
+- Use [https](/hosting/reverse-proxy).
+- Set `SECRET_KEY`, or keep a copy of `secret.key`.
+- Give each person their own account with only [what they need](/settings/roles).
+- [Update](/hosting/updates) it.
+- Leave `PLUGIN_UPLOADS` off unless you write your own plugins. An uploaded plugin can read and change everything.
+
+## Pages without a sign-in
+
+Only a few, and only if you install the plugin behind them: the shop, the customer portal's sign-in, and links to a single invoice, quote or contract. Those links are long and random, so send them only to the person they are for.
+
+## Found a hole?
+
+Report it privately, so it can be fixed before it is known: on the [source code page](https://github.com/lovelacecreativeco/open-cinecheck), open **Security** and press **Report a vulnerability**.

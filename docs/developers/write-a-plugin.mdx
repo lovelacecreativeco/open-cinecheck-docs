@@ -1,0 +1,70 @@
+---
+title: "Write a plugin"
+description: "One file that adds a rule, a page or a field."
+---
+
+import Hooks from '../_gen/hooks.mdx';
+
+A plugin is one `.mjs` file. An administrator uploads it and it works at once, without a restart.
+
+:::danger A plugin can do anything the app can
+It can read and change every record. Upload only code you wrote or have read.
+:::
+
+## Turn uploads on
+
+Start the server with `PLUGIN_UPLOADS=on`. **Settings → Plugins** then has a place to upload a file.
+
+## Your first one
+
+This one refuses bookings that start on a Sunday:
+
+```js title="no-sundays.mjs"
+export default {
+  id: 'no-sundays',
+  name: 'No Sunday pickups',
+  description: 'Refuses a booking that starts on a Sunday, when we are closed.',
+  version: 1,
+  migrations: [],
+  hooks: {
+    beforeBooking(ctx, e) {
+      const day = e.pickupAt.toLocaleDateString('en-US', { weekday: 'long', timeZone: ctx.zone });
+      return day === 'Sunday'
+        ? { ok: false, reason: 'We are closed on Sundays. Choose another pickup day.' }
+        : { ok: true };
+    }
+  }
+};
+```
+
+Upload it, press **Install**, and try to book for Sunday. The reason shows on the form, word for word.
+
+## What a plugin can do
+
+- **Refuse** a booking, a scan or a handoff, with a reason. Or make a scan wait for something, such as a signature.
+- **React** after a booking, a checkout, a return, a cancellation or a payment, or once a minute.
+- **Show** its own pages, notices on bookings and people, a count on Today, and choices on a kiosk.
+- **Add fields** to models, items or people. They appear on the page, in bulk edit and in the spreadsheet.
+- **Keep data** in its own tables, made by its own migrations.
+- **Have settings**, drawn for you as a form.
+- **Talk to other plugins** through services they offer.
+
+Pages are data: you return forms, tables and facts, and the app draws them in its own style, with a phone layout and dark mode.
+
+## Hooks, and who uses them
+
+The best way to learn one is to read a plugin that uses it.
+
+<Hooks />
+
+## Go deeper
+
+- [The plugin contract](/developers/plugin-contract) has every hook, page block and service.
+- [The example plugin](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/examples/plugins/notice-board.mjs) has a page, a table and a setting.
+
+## Good manners
+
+- Prefix your tables with `p_<your id>_`.
+- Write SQL that both SQLite and Postgres understand.
+- Put values in `?` parameters, never in the text.
+- Write refusals that say what to do next.

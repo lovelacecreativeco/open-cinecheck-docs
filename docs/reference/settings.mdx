@@ -1,0 +1,337 @@
+---
+title: Every plugin setting
+description: Each setting of each plugin, what it starts as and what it does.
+toc_max_heading_level: 2
+---
+
+Every setting a plugin has: 120 of them, on 30 plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).
+
+## Quick checkout
+
+[About Quick checkout](/plugins/quick-checkout)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Most items in a quick checkout | 5 | 1 to 50. A kit counts as one. |
+| Back within this many days | 3 | 0 to 30. 0 means the same day. |
+| Due back at this hour (0 to 23) | 17 | 0 to 23.  |
+
+## Walk-in checkout
+
+[About Walk-in checkout](/plugins/walk-in)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Due back after this many days | 1 | 0 to 60.  |
+| Due back at this hour (0 to 23) | 15 | 0 to 23.  |
+
+## Borrowing limits
+
+[About Borrowing limits](/plugins/borrowing-limits)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Most bookings one person holds at once | 3 | 1 to 50. Reserved and out bookings count. Staff see the refusal in words. |
+| Most of one model per person over the same days | 0 | 0 to 99. 0 means no limit. Counts every booking of theirs that overlaps. |
+
+## Reminders
+
+[About Reminders](/plugins/reminders)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Pick-up reminder, hours before | 24 | 1 to 168.  |
+| Due-back reminder, hours before | 24 | 1 to 168.  |
+| Overdue email, hours after it was due | 1 | 0 to 72.  |
+| Send pick-up reminders | On |  |
+| Send due-back reminders | On |  |
+| Send overdue emails | On |  |
+| Send a thank-you when everything is back | On |  |
+
+## Holds, strikes and no-shows
+
+[About Holds, strikes and no-shows](/plugins/holds)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Let go of an uncollected booking this many hours after pick-up | 2 | 1 to 72.  |
+| Strike weight for a booking nobody collected (0: no strike) | 1 | 0 to 10.  |
+| Grace period before a return counts as late (minutes) | 60 | 0 to 1,440.  |
+| Strike weight for a late return (0: no strike) | 1 | 0 to 10.  |
+| Points that place a hold (0: never) | 3 | 0 to 50.  |
+| Days that hold lasts (0: until lifted) | 30 | 0 to 365.  |
+
+## Training and certifications
+
+[About Training and certifications](/plugins/certifications)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Refuse the booking too, not only checkout | Off | Off: the booking is made and its page says which certification is missing, so there is time to train before pickup. Checkout is refused either way. |
+
+## Productions
+
+[About Productions](/plugins/productions)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Require an approved production before anything goes out | Off | A scan on a booking with none linked waits, with a link to link one. |
+| Who approves | Anyone whose role has Approve productions | Choices: Anyone whose role has Approve productions; The class’s instructor (with Class rosters). Administrators always can. Give a role Approve productions under Settings → Roles. |
+| A flagged production needs two approvers | Off | Two different people approve one with a flagged answer. Where only one person besides the sender can approve, one approval is enough, and the production says so. |
+| Number prefix | P | Letters before the number, like P-26-4817. |
+| Who is told when one is sent | Empty | Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their Today list. |
+| Email the sender when it is approved or sent back | On |  |
+| An approver’s own production is approved as they send it | On | Never one with a flagged answer. Off: someone else always approves, so every production gets a second look. |
+| The first and last day are required | Off |  |
+| “What it is” is required | Off |  |
+
+## Room bookings
+
+[About Room bookings](/plugins/rooms)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| What you call them | room | One word, like room, studio or stage. |
+
+## Lab check in and out
+
+[About Lab check in and out](/plugins/lab-checkin)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Check people out after this many hours | 12 | 0 to 72. For someone who forgot. 0 keeps them in until checked out. |
+
+## Staffing schedule
+
+[About Staffing schedule](/plugins/staffing)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Days to schedule | Monday to Friday | Choices: Monday to Friday; Monday to Saturday; Every day.  |
+| The counter opens at | 9:00 am | One of 32 choices. Busy times ask for at least one person from then. |
+| The counter closes at | 5:00 pm | One of 32 choices.  |
+| Pick-ups and returns an hour one person handles | 6 | 1 to 100.  |
+| People in a lab one person looks after | 20 | 1 to 500.  |
+| Most hours a week, when none is set for someone | 20 | 1 to 80.  |
+
+## Student workers
+
+[About Student workers](/plugins/student-workers)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Worker types | Work-study, Department-paid | Separated by commas. Each worker is one of them. Left empty, the list is Work-study and Department-paid. |
+
+## Checkout agreement
+
+[About Checkout agreement](/plugins/checkout-agreement)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Staff sign off before anything goes out | Off | On: after the borrower signs, a staff member presses Sign off (and may draw their own signature) before the first scan out. Off: sign-off is offered but not needed. |
+| Email the borrower their signed copy | On | A PDF of what they signed, sent when they sign (and again with the return sign-off). Needs email set up under Settings → Email and an address on the borrower. |
+
+## User agreement
+
+[About User agreement](/plugins/user-agreement)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Borrowers sign again every year on | 08-01 | A month and day. Month and day, like 08-01 for August 1. Leave it empty to sign once, ever. |
+| Email the borrower their signed copy | On | A PDF of what they signed, when they sign. Needs email set up under Settings → Email and an address on the borrower. |
+
+## Postmark email
+
+[About Postmark email](/plugins/postmark)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Server API token | Empty (kept encrypted) | needed. From Postmark: your server → API Tokens. |
+| Message stream | outbound | Leave as outbound unless you made another transactional stream. |
+
+## EmailIt email
+
+[About EmailIt email](/plugins/emailit)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| API key | Empty (kept encrypted) | needed. From EmailIt: Credentials → API. |
+
+## Pricing and invoices
+
+[About Pricing and invoices](/plugins/pricing)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Currency | USD: US Dollar | One of 19 choices. What prices and new invoices are in. An invoice already made keeps its own currency. |
+| A week counts as this many days | 7 | 1 to 7.  |
+| Weekends count as days | On | Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle. |
+| Charge at least this many days | 1 | 0 to 30.  |
+| Grace period (hours) | 1 | 0 to 24, up to 2 decimals. Off the end of a rental before another day counts, and after the return time before a late day counts. |
+| Late fee: percent of the day rate per late day | 100 | 0 to 1,000, up to 2 decimals.  |
+| Suggest a damage charge of this percent of the replacement value | 0 | 0 to 100, up to 2 decimals. For gear flagged for repair after a booking (Maintenance plugin). 0 suggests nothing. Staff keep or drop each suggestion. |
+| Tax (percent) | 0 | 0 to 50, up to 3 decimals. Up to three decimals, like 8.875. |
+| Due this many days after it is issued | 14 | 0 to 120.  |
+| Your address and tax number on invoices | Empty | Shown after your name under From, like “12 Harbor St, Long Beach CA 90802 • Tax ID 12-3456789”, and printed under your name on invoice, quote, credit note and contract PDFs. Lines set in Settings → Documents take its place on PDFs. Leave empty for the name alone. |
+| A note on every invoice | Empty | How else to pay, say. Each invoice takes the note as it is when the invoice is issued, and keeps it. |
+| Who to ask about an invoice | Empty | An email address or phone number, printed on every invoice, quote and credit note. |
+| Quotes are good for this many days | 30 | 1 to 365. The “valid until” day a new quote starts with. It can be changed on each quote before it is sent. |
+| A note on every quote | Empty | What a quote includes or leaves out, say. Each new quote starts with it. |
+| Damage waiver: percent of the rental | 0 | 0 to 100, up to 2 decimals. A charge on an invoice for accidental damage, worked out from its rental charges and taxed with them. 0 turns it off. Staff add it to or take it off a draft invoice. The Storefront and its kiosks offer this same waiver. |
+| Name of the damage waiver | Damage waiver | Printed on the invoice line, like “Damage waiver (10% of the rental, $270.00)”. |
+| Add the damage waiver to new invoices by itself | Off | Not for a customer with a valid certificate of insurance on file (with the Insurance plugin). Staff can still take it off a draft. |
+
+## Projects and jobs
+
+[About Projects and jobs](/plugins/projects)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Statuses, in order | Enquiry Confirmed On hire Returned Invoiced Closed | One a line. A new project starts on the first; the last is the closed one, reached only with Close and lock. |
+| Project types | Feature film Commercial Music video TV series Event Other | One a line. |
+
+## Insurance certificates
+
+[About Insurance certificates](/plugins/insurance)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Refuse checkout without a valid certificate | Off | Coverage is compared with the gear’s value (each model’s Value, or an item’s own). |
+| Email the holder this many days before a certificate expires (0: never) | 30 | 0 to 180.  |
+
+## Storefront
+
+[About Storefront](/plugins/storefront)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Company name on the shop | Empty | Leave empty for the program’s name. |
+| Tagline | Empty | One line under the name, like “Camera and lighting rentals in Harbor City”. |
+| About the company | Empty | Shown on the home and about pages. A blank line starts a new paragraph. |
+| How customers reach you | Empty | An email address or phone number, shown on every shop page and in emails. |
+| Pick-up time | 10:00 | On the first day of a rental, 24-hour clock. |
+| Return time | 16:00 | On the last day. Later than the pick-up time allows a same-day rental. |
+| Longest rental online (days) | 30 | 1 to 90.  |
+| Deposit: percent of the total, paid online | 25 | 0 to 100, up to 2 decimals. 0 asks for no deposit: the invoice is paid in full. The damage waiver the shop offers is the one in Pricing’s settings. |
+| Staff confirm each order before it is paid | Off | On: the booking holds the gear, and the customer gets the link to pay once you confirm it here. |
+
+## Stripe payments
+
+[About Stripe payments](/plugins/stripe)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Secret key | Empty (kept encrypted) | needed. From Stripe: Developers → API keys. A test key (sk_test_…) lets you try it with Stripe’s test cards. |
+| Webhook signing secret (optional) | Empty (kept encrypted) | In Stripe, add an endpoint for &lt;this app’s address&gt;/in/stripe/events with the event checkout.session.completed and paste its whsec_… here, so a payment counts even if they close the page before coming back. |
+
+## PayPal payments
+
+[About PayPal payments](/plugins/paypal)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Client ID | Empty | needed. From developer.paypal.com: Apps & Credentials → your app. |
+| Secret | Empty (kept encrypted) | needed.  |
+| Live payments (off means PayPal’s sandbox, for trying it) | Off | A PayPal payment is taken when the borrower comes back from PayPal to this app. If they approve it and close the page instead, nothing is taken and the invoice stays open: they can pay again from its link. |
+
+## Google Workspace sign-in
+
+[About Google Workspace sign-in](/plugins/google)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| OAuth client ID | Empty | needed. Google Cloud console → APIs & Services → Credentials → a Web application client. Authorized redirect URI: &lt;this app’s address&gt;/signin/with/google/back |
+| OAuth client secret | Empty (kept encrypted) | needed.  |
+| Workspace domain (only these accounts) | Empty | Like example.edu. Leave empty to allow any Google account whose email is a staff account’s. |
+| Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email. |
+
+## Microsoft Entra sign-in
+
+[About Microsoft Entra sign-in](/plugins/microsoft)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Directory (tenant) ID | Empty | needed. Entra admin center → Overview. Only accounts in this tenant can sign in, matched by their sign-in name (user principal name): give each staff member that address here. |
+| Application (client) ID | Empty | needed. App registrations → your app. Redirect URI (Web): &lt;this app’s address&gt;/signin/with/microsoft/back |
+| Client secret | Empty (kept encrypted) | needed. Certificates & secrets → New client secret (its Value). |
+| Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox. |
+
+## AI booking helper
+
+[About AI booking helper](/plugins/assistant)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Model address (OpenAI-style) | Empty | needed. Ollama: http://localhost:11434/v1 • vLLM: <code>http&#58;//&lt;host&gt;:8000/v1</code> • or a hosted service’s /v1 address. |
+| Model name | Empty | needed. As the endpoint knows it, like llama3.1:8b or qwen2.5:14b. |
+| API key (if the endpoint needs one) | Empty (kept encrypted) |  |
+| Pickup time when a request names only the day | 10:00 | Like 10:00 or 9:30 am. The draft says it was filled in. |
+| Return time when a request names only the day | 16:00 | Like 16:00 or 4 pm. |
+| Wait this long for an answer (seconds) | 90 | 10 to 300.  |
+| Staff who aren’t administrators can read the inbox | Off | Off: only administrators see the connected mailboxes and draft from them, since an inbox holds other people’s mail. Everyone on staff can still type a request. |
+| Postmark inbound password (optional) | Empty (kept encrypted) | At least 16 characters. In Postmark, set the inbound webhook to <code>https&#58;//postmark:&lt;this password&gt;@&lt;this app’s address&gt;/in/assistant/postmark</code> |
+
+## Suppliers and subrentals
+
+[About Suppliers and subrentals](/plugins/supply)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Currency of costs and orders | USD | Three letters, like USD or EUR. Use the same as Pricing to see margins. |
+
+## Counter screen
+
+[About Counter screen](/plugins/counter-screen)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Show first names only | Off | For a screen people walking by can see: “Ada” instead of “Ada Park”. |
+| Names to list in each panel | 8 | 0 to 20. The rest are counted (“and 4 more”). 0 shows the counts only. A locked wall screen lists at most 3, so the type can fill the screen. |
+
+## Slack alerts
+
+[About Slack alerts](/plugins/slack)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Slack webhook address | Empty (kept encrypted) | needed. In Slack: your app → Incoming Webhooks → Add New Webhook, choose the channel, copy the address. It starts with https://hooks.slack.com/services/. |
+| Post when a booking is made | On |  |
+| Post when gear goes out | On |  |
+| Post when gear comes back | On |  |
+| Post when gear is overdue (once per booking) | On |  |
+| Post when a payment is received | On | Needs Pricing and invoices. |
+| Post when an incident is reported | On | Needs Incidents and repairs. |
+| Put the borrower’s name in messages | Off | Off: messages give the booking number only. Anyone in the channel reads them. |
+
+## Microsoft Teams alerts
+
+[About Microsoft Teams alerts](/plugins/teams)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Teams webhook address | Empty (kept encrypted) | needed. In Teams: the channel’s … menu → Workflows → “Post to a channel when a webhook request is received”, pick the team and channel, copy the address it gives. An older channel Incoming Webhook address works too. |
+| Post when a booking is made | On |  |
+| Post when gear goes out | On |  |
+| Post when gear comes back | On |  |
+| Post when gear is overdue (once per booking) | On |  |
+| Post when a payment is received | On | Needs Pricing and invoices. |
+| Post when an incident is reported | On | Needs Incidents and repairs. |
+| Put the borrower’s name in messages | Off | Off: messages give the booking number only. Everyone in the channel reads them. |
+
+## Class rosters
+
+[About Class rosters](/plugins/rosters)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Match students by | Student ID (every row needs one) | Choices: Student ID (every row needs one); Email only. A student ID ties a person to their classes even when their email changes. It is kept scrambled; staff see only the end of it. |
+| Set each student’s group to their class | On | Their group shows beside their name on each booking, and group rules (Settings → Rules) follow it. A student in two classes takes the last one imported. |
+
+## Semesters
+
+[About Semesters](/plugins/semesters)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Remind people this many days before everything is due back | 3 | 0 to 30. 0 sends no reminder. |
+| Hold anyone still out after the term (with Holds and strikes) | Off | They can’t book or take gear out until it is back and the hold is lifted. |

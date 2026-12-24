@@ -1,0 +1,9 @@
+Change these under **Settings → Plugins → PayPal payments** (or its card on Settings).
+
+<Shot name="plugin-settings/paypal" alt="The settings page of PayPal payments" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Client ID | Empty | needed. From developer.paypal.com: Apps & Credentials → your app. |
+| Secret | Empty (kept encrypted) | needed.  |
+| Live payments (off means PayPal’s sandbox, for trying it) | Off | A PayPal payment is taken when the borrower comes back from PayPal to this app. If they approve it and close the page instead, nothing is taken and the invoice stays open: they can pay again from its link. |

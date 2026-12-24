@@ -1,0 +1,14 @@
+Change these under **Settings → Plugins → AI booking helper** (or its card on Settings).
+
+<Shot name="plugin-settings/assistant" alt="The settings page of AI booking helper" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Model address (OpenAI-style) | Empty | needed. Ollama: http://localhost:11434/v1 • vLLM: <code>http&#58;//&lt;host&gt;:8000/v1</code> • or a hosted service’s /v1 address. |
+| Model name | Empty | needed. As the endpoint knows it, like llama3.1:8b or qwen2.5:14b. |
+| API key (if the endpoint needs one) | Empty (kept encrypted) |  |
+| Pickup time when a request names only the day | 10:00 | Like 10:00 or 9:30 am. The draft says it was filled in. |
+| Return time when a request names only the day | 16:00 | Like 16:00 or 4 pm. |
+| Wait this long for an answer (seconds) | 90 | 10 to 300.  |
+| Staff who aren’t administrators can read the inbox | Off | Off: only administrators see the connected mailboxes and draft from them, since an inbox holds other people’s mail. Everyone on staff can still type a request. |
+| Postmark inbound password (optional) | Empty (kept encrypted) | At least 16 characters. In Postmark, set the inbound webhook to <code>https&#58;//postmark:&lt;this password&gt;@&lt;this app’s address&gt;/in/assistant/postmark</code> |

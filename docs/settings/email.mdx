@@ -1,0 +1,30 @@
+---
+title: "Email"
+description: "Choose how it is sent. Until then, nothing is."
+---
+
+The app sends no email until you set this up. Reminders, receipts and sign-in links all need it.
+
+<Shot name="settings/email" alt="Email settings: how it is sent, who it is from, and a test" />
+
+## Set it up
+
+1. Choose how to send it:
+   - **SMTP**, your own mail server or your school's. You need its address, port, user name and password.
+   - [Postmark](/plugins/postmark) or [EmailIt](/plugins/emailit), once their plugin is installed.
+   - A connected [Google](/plugins/google) or [Microsoft](/plugins/microsoft) mailbox.
+2. Fill in **From**. Use an address your mail server may send as.
+3. **Save**, then press **Send a test**.
+
+If your server's settings come from the environment, the page shows them and they are changed [there](/hosting/configuration#email).
+
+## What gets sent
+
+| Email | When | Turn it on |
+| --- | --- | --- |
+| Your booking is made | As it is booked | The tick box on this page |
+| Pickup soon, due soon, overdue, thank you | By the clock | [Reminders](/plugins/reminders) |
+| A signed copy | On signing | The agreement plugins |
+| Invoice and quote links | When you send them | [Pricing](/plugins/pricing) |
+| Gear is free | As it frees up | [Waitlist](/plugins/waitlist) |
+| Sign-in links | When a customer asks | [Customer portal](/plugins/portal) |

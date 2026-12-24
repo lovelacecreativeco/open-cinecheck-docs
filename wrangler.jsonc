@@ -1,0 +1,12 @@
+{
+	// Cloudflare Workers, static assets only: `npm run deploy` builds the site and sends build/ up.
+	// On Cloudflare Pages, leave this file as it is and set: build command `npm run build`, output folder `build`.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "open-cinecheck-docs",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./build",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}

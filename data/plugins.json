@@ -1,0 +1,4739 @@
+[
+ {
+  "id": "quick-checkout",
+  "name": "Quick checkout",
+  "description": "A short checkout of a few things, built by scanning. Limits on how many items and how many days, set here.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Quick checkout page: choose who, when it’s back, then scan",
+   "A scan past the item limit is refused",
+   "Quick checkouts are marked on their booking"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Quick checkout",
+    "href": "/p/quick-checkout",
+    "group": "counter",
+    "icon": "bolt"
+   }
+  ],
+  "settings": [
+   {
+    "key": "maxItems",
+    "label": "Most items in a quick checkout",
+    "type": "number",
+    "default": 5,
+    "min": 1,
+    "max": 50,
+    "hint": "A kit counts as one."
+   },
+   {
+    "key": "maxDays",
+    "label": "Back within this many days",
+    "type": "number",
+    "default": 3,
+    "min": 0,
+    "max": 30,
+    "hint": "0 means the same day."
+   },
+   {
+    "key": "returnHour",
+    "label": "Due back at this hour (0 to 23)",
+    "type": "number",
+    "default": 17,
+    "min": 0,
+    "max": 23
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "latestReturn",
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "walk-in",
+  "name": "Walk-in checkout",
+  "description": "For someone at the counter with nothing booked: choose them and start scanning. It’s due back the next day at a set time.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Walk-in page: choose who, then scan each label",
+   "Due back the next day at the hour you set",
+   "Today’s walk-ins in one list"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Walk-in",
+    "href": "/p/walk-in",
+    "group": "counter",
+    "icon": "scan"
+   }
+  ],
+  "settings": [
+   {
+    "key": "returnDays",
+    "label": "Due back after this many days",
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 60
+   },
+   {
+    "key": "returnHour",
+    "label": "Due back at this hour (0 to 23)",
+    "type": "number",
+    "default": 15,
+    "min": 0,
+    "max": 23
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "borrowing-limits",
+  "name": "Borrowing limits",
+  "description": "Cap how many bookings one person holds at once, and how many of one thing they can have over the same days.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "rental"
+  ],
+  "adds": [
+   "A person can hold at most a set number of bookings at once",
+   "At most a set number of one model per person over the same days",
+   "A webhook event when someone reaches their limit"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "max_bookings",
+    "label": "Most bookings one person holds at once",
+    "type": "number",
+    "default": 3,
+    "min": 1,
+    "max": 50,
+    "hint": "Reserved and out bookings count. Staff see the refusal in words."
+   },
+   {
+    "key": "max_each",
+    "label": "Most of one model per person over the same days",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 99,
+    "hint": "0 means no limit. Counts every booking of theirs that overlaps."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "reached",
+    "label": "Someone reaches their booking limit (Borrowing limits plugin)",
+    "actions": [
+     "borrowing_limit_reached"
+    ]
+   }
+  ],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBooking",
+   "availabilityRules",
+   "afterBooking"
+  ]
+ },
+ {
+  "id": "hours",
+  "name": "Opening hours and closures",
+  "description": "Your weekly opening hours, holidays and closed days. Pick-ups and returns outside them are refused, with the reason and the next open time. A return already due on a day you close later moves to the next open day.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Weekly hours, holidays and part-day closures",
+   "Bookings and return changes outside hours refused with the reason",
+   "Returns already due on a day closed later move to the next open day, and the booking says so"
+  ],
+  "worksWith": [
+   {
+    "id": "semesters",
+    "line": "break days become closures in one press"
+   },
+   {
+    "id": "storefront",
+    "line": "the website offers only times you are open"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Opening hours",
+    "href": "/p/hours",
+    "group": "program",
+    "icon": "clock"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "week",
+     "close",
+     "reopen"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBooking",
+   "beforeBookingChange",
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "reminders",
+  "name": "Reminders",
+  "description": "Emails borrowers before a pick-up, before gear is due back, once it is overdue, and when everything is back. You write the words.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Pick-up soon, due soon, overdue and thank-you emails",
+   "Each sent once per booking and time",
+   "Wording you edit, with a reset"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Reminders",
+    "href": "/p/reminders",
+    "group": "program",
+    "icon": "clock",
+    "admin": true
+   }
+  ],
+  "settings": [
+   {
+    "key": "pickup_hours",
+    "label": "Pick-up reminder, hours before",
+    "type": "number",
+    "default": 24,
+    "min": 1,
+    "max": 168
+   },
+   {
+    "key": "due_hours",
+    "label": "Due-back reminder, hours before",
+    "type": "number",
+    "default": 24,
+    "min": 1,
+    "max": 168
+   },
+   {
+    "key": "overdue_hours",
+    "label": "Overdue email, hours after it was due",
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 72
+   },
+   {
+    "key": "send_pickup_soon",
+    "label": "Send pick-up reminders",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "send_due_soon",
+    "label": "Send due-back reminders",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "send_overdue",
+    "label": "Send overdue emails",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "send_returned",
+    "label": "Send a thank-you when everything is back",
+    "type": "boolean",
+    "default": true
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "reset",
+     "now"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "afterCheckin"
+  ]
+ },
+ {
+  "id": "holds",
+  "name": "Holds, strikes and no-shows",
+  "description": "Put someone on hold so they can’t book or take gear out. Late returns and bookings nobody collected add strikes; enough strikes place a hold. Uncollected bookings are let go so the gear is free.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "rental"
+  ],
+  "adds": [
+   "Holds that refuse booking and checkout, with an end date or until lifted",
+   "Strikes for late returns and no-shows, with weights; a hold after N points",
+   "Uncollected bookings let go after a grace period"
+  ],
+  "worksWith": [
+   {
+    "id": "semesters",
+    "line": "anyone with gear still out after a term is held until it is back"
+   },
+   {
+    "id": "portal",
+    "line": "a held borrower sees until when, and why, when they sign in"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Holds and strikes",
+    "href": "/p/holds",
+    "group": "people",
+    "icon": "alert"
+   }
+  ],
+  "settings": [
+   {
+    "key": "no_show_hours",
+    "label": "Let go of an uncollected booking this many hours after pick-up",
+    "type": "number",
+    "default": 2,
+    "min": 1,
+    "max": 72
+   },
+   {
+    "key": "no_show_weight",
+    "label": "Strike weight for a booking nobody collected (0: no strike)",
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 10
+   },
+   {
+    "key": "late_minutes",
+    "label": "Grace period before a return counts as late (minutes)",
+    "type": "number",
+    "default": 60,
+    "min": 0,
+    "max": 1440
+   },
+   {
+    "key": "late_weight",
+    "label": "Strike weight for a late return (0: no strike)",
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 10
+   },
+   {
+    "key": "strikes_to_hold",
+    "label": "Points that place a hold (0: never)",
+    "type": "number",
+    "default": 3,
+    "min": 0,
+    "max": 50
+   },
+   {
+    "key": "hold_days",
+    "label": "Days that hold lasts (0: until lifted)",
+    "type": "number",
+    "default": 30,
+    "min": 0,
+    "max": 365
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "hold_placed",
+    "label": "Someone is put on hold (Holds plugin)",
+    "actions": [
+     "hold_placed"
+    ]
+   },
+   {
+    "type": "strike_added",
+    "label": "A strike is added (Holds plugin)",
+    "actions": [
+     "strike_added"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "hold",
+     "lift",
+     "strike",
+     "unstrike"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBooking",
+   "beforeCheckout",
+   "borrowerNotices",
+   "tick"
+  ]
+ },
+ {
+  "id": "certifications",
+  "name": "Training and certifications",
+  "description": "Name the certifications your program gives (drone pilot, lighting safety), say which gear needs which, and record who holds them. Gear that needs one goes out only to someone who holds it.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "higher-ed",
+   "rental"
+  ],
+  "adds": [
+   "Certifications, each valid for a number of months or for good",
+   "Models and kit models that need one",
+   "Grants and revokes per person, kept on record",
+   "Checkout refused without the certification the gear needs"
+  ],
+  "worksWith": [
+   {
+    "id": "rosters",
+    "line": "grant one to a whole class after a training, until the end of its term with Semesters"
+   },
+   {
+    "id": "productions",
+    "line": "a production warns when someone on it lacks one its gear needs"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Certifications",
+    "href": "/p/certifications",
+    "group": "people",
+    "icon": "safety"
+   }
+  ],
+  "settings": [
+   {
+    "key": "at_booking",
+    "label": "Refuse the booking too, not only checkout",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: the booking is made and its page says which certification is missing, so there is time to train before pickup. Checkout is refused either way."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "cert",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "edit",
+     "need",
+     "unneed"
+    ]
+   },
+   {
+    "key": "borrower",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "grant",
+     "revoke"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBooking",
+   "beforeCheckout",
+   "beforeTransfer",
+   "bookingNotices",
+   "borrowerNotices"
+  ]
+ },
+ {
+  "id": "calendar",
+  "name": "Calendar",
+  "description": "A week of pick-ups and returns for staff, and a private calendar feed to subscribe to from a phone or calendar app.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A week view of pick-ups and returns, filtered by model",
+   "Private calendar feed links (iCalendar), shown once and revocable"
+  ],
+  "worksWith": [
+   {
+    "id": "productions",
+    "line": "shoot days show on the week"
+   },
+   {
+    "id": "projects",
+    "line": "deliveries and collections show on the week"
+   },
+   {
+    "id": "semesters",
+    "line": "term days and breaks show on the week"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Calendar",
+    "href": "/p/calendar",
+    "group": "counter",
+    "icon": "calendar"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "feeds",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "make",
+     "revoke"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "waitlist",
+  "name": "Waitlist",
+  "description": "Put someone on a waitlist for gear that isn’t free. When it frees up the entry says so and they are emailed; staff book it with one press.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A waitlist per model, quantity and dates, oldest first",
+   "An email once when the gear is free (nothing booked by itself)",
+   "Book it in one press, through the usual checks"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Waitlist",
+    "href": "/p/waitlist",
+    "group": "counter",
+    "icon": "clock"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "book",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "borrowerNotices",
+   "bookingNotices",
+   "waiting"
+  ]
+ },
+ {
+  "id": "handoff",
+  "name": "Equipment handoff",
+  "description": "Pass a booking from one borrower to another on a planned day: asked by staff, approved by an administrator, then handed over with one press.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "“Pass it to someone else” on each reserved or out booking",
+   "Approve or turn down handoffs (administrators)",
+   "Hand over in one press. With the checkout agreement on, the new borrower signs"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Handoffs",
+    "href": "/p/handoff",
+    "group": "counter",
+    "icon": "swap"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "approve",
+     "deny",
+     "handOver",
+     "cancel"
+    ]
+   },
+   {
+    "key": "new",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "ask"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "waiting",
+   "bookingLinks",
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "productions",
+  "name": "Productions",
+  "description": "Staff send a production for approval on a form the program shapes: questions once and for each scene, follow-ups, and answers that flag it for review. An approver gives it a number. Optionally, nothing goes out on a booking until an approved production is linked to it.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Productions page: send one, see what’s waiting",
+   "The form: questions of seven kinds, asked once or for each scene, follow-ups, and answers that flag a production for review; ready-made sets to start from",
+   "Who approves: anyone with Approve productions, or the class’s instructor (with Class rosters); two approvers for a flagged one",
+   "Link a production to a booking, and optionally require one before checkout"
+  ],
+  "worksWith": [
+   {
+    "id": "calendar",
+    "line": "shoot days show on the week"
+   },
+   {
+    "id": "rosters",
+    "line": "pick the class on the form: its students fill the crew, and its instructor can approve"
+   },
+   {
+    "id": "certifications",
+    "line": "a production warns when someone on it lacks a certification its gear needs"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Productions",
+    "href": "/p/productions",
+    "icon": "film"
+   }
+  ],
+  "settings": [
+   {
+    "key": "require",
+    "label": "Require an approved production before anything goes out",
+    "type": "boolean",
+    "default": false,
+    "hint": "A scan on a booking with none linked waits, with a link to link one."
+   },
+   {
+    "key": "approvers",
+    "label": "Who approves",
+    "type": "text",
+    "default": "any",
+    "options": [
+     {
+      "value": "any",
+      "label": "Anyone whose role has Approve productions"
+     },
+     {
+      "value": "instructor",
+      "label": "The class’s instructor (with Class rosters)"
+     }
+    ],
+    "hint": "Administrators always can. Give a role Approve productions under Settings → Roles."
+   },
+   {
+    "key": "twoForFlagged",
+    "label": "A flagged production needs two approvers",
+    "type": "boolean",
+    "default": false,
+    "hint": "Two different people approve one with a flagged answer. Where only one person besides the sender can approve, one approval is enough, and the production says so."
+   },
+   {
+    "key": "prefix",
+    "label": "Number prefix",
+    "type": "text",
+    "default": "P",
+    "hint": "Letters before the number, like P-26-4817."
+   },
+   {
+    "key": "notify",
+    "label": "Who is told when one is sent",
+    "type": "text",
+    "default": "",
+    "hint": "Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their Today list."
+   },
+   {
+    "key": "tellSender",
+    "label": "Email the sender when it is approved or sent back",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "ownApproved",
+    "label": "An approver’s own production is approved as they send it",
+    "type": "boolean",
+    "default": true,
+    "hint": "Never one with a flagged answer. Off: someone else always approves, so every production gets a second look."
+   },
+   {
+    "key": "needDates",
+    "label": "The first and last day are required",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "key": "needAbout",
+    "label": "“What it is” is required",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "fields": [],
+  "permissions": [
+   {
+    "key": "productions.approve",
+    "label": "Approve productions",
+    "hint": "Approve, send back and take back approvals. Administrators always can.",
+    "admin": true
+   }
+  ],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "approve",
+     "open",
+     "resendOpen",
+     "create"
+    ]
+   },
+   {
+    "key": "draft",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "addScene",
+     "editScene",
+     "removeScene",
+     "details",
+     "discard",
+     "send"
+    ]
+   },
+   {
+    "key": "form",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "preset",
+     "edit",
+     "clearAll",
+     "remove",
+     "move"
+    ]
+   },
+   {
+    "key": "question",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "change"
+    ]
+   },
+   {
+    "key": "scene",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveScene"
+    ]
+   },
+   {
+    "key": "preview",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "none"
+    ]
+   },
+   {
+    "key": "view",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "approve",
+     "takeBack",
+     "withdraw",
+     "crew",
+     "sendBack",
+     "editScene",
+     "dropScene",
+     "putScene",
+     "resend"
+    ]
+   },
+   {
+    "key": "link",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "link",
+     "unlink"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "waiting",
+   "beforeCheckout",
+   "bookingNotices",
+   "bookingLinks"
+  ]
+ },
+ {
+  "id": "rooms",
+  "name": "Room bookings",
+  "description": "Book rooms and stages for a time. Staff request, an administrator approves, and two approved times never overlap.",
+  "category": "Spaces",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Rooms page: every approved time and request from now on",
+   "Approve or turn down requests (administrators)",
+   "A list of rooms to manage"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Rooms",
+    "href": "/p/rooms",
+    "group": "spaces",
+    "icon": "calendar"
+   }
+  ],
+  "settings": [
+   {
+    "key": "word",
+    "label": "What you call them",
+    "type": "text",
+    "default": "room",
+    "hint": "One word, like room, studio or stage."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "request",
+     "approve",
+     "deny",
+     "cancel"
+    ]
+   },
+   {
+    "key": "manage",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "rename",
+     "toggle"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "waiting"
+  ]
+ },
+ {
+  "id": "lab-checkin",
+  "name": "Lab check in and out",
+  "description": "People check in to a lab at a kiosk, agreeing to that lab’s rules, and check out when they leave. Staff see who’s in each lab now.",
+  "category": "Spaces",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Labs page: who’s in each lab now",
+   "A check-in screen per lab with its rules as cards",
+   "Rules per lab: an icon, a title and a line each (administrators)"
+  ],
+  "worksWith": [
+   {
+    "id": "rosters",
+    "line": "a lab can be for one class: only its students check in"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Labs",
+    "href": "/p/lab-checkin",
+    "group": "spaces",
+    "icon": "door"
+   }
+  ],
+  "settings": [
+   {
+    "key": "autoOutHours",
+    "label": "Check people out after this many hours",
+    "type": "number",
+    "default": 12,
+    "min": 0,
+    "max": 72,
+    "hint": "For someone who forgot. 0 keeps them in until checked out."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "out"
+    ]
+   },
+   {
+    "key": "kiosk",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "in",
+     "out"
+    ]
+   },
+   {
+    "key": "manage",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "addLab",
+     "addRule",
+     "dropRule",
+     "moveRule",
+     "editLab",
+     "setClass",
+     "editRule",
+     "toggleLab"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "visits"
+  ],
+  "kiosk": [
+   {
+    "label": "Check in to a lab",
+    "description": "People find their name, agree to the lab’s rules and check in, or check out when they leave.",
+    "needs": []
+   }
+  ],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "time-tracking",
+  "name": "Time tracking",
+  "description": "Staff clock in and out. Administrators see hours per person for any dates and download them as a spreadsheet.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Time clock page: clock in and out, your own hours",
+   "Hours per person for any dates, and a CSV (administrators)",
+   "Fix a shift with a reason (administrators)"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Time clock",
+    "href": "/p/time-tracking",
+    "group": "people",
+    "icon": "clock"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "in",
+     "out"
+    ]
+   },
+   {
+    "key": "hours",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "range",
+     "go",
+     "add"
+    ]
+   },
+   {
+    "key": "edit",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "hours"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "staffing",
+  "name": "Staffing schedule",
+  "description": "Schedule staff to cover the counter (and labs) in a repeating week. Staff say when they can work; the app suggests shifts from how busy each half hour has been.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "rental"
+  ],
+  "adds": [
+   "Your availability: tick the half hours you can work",
+   "Your shifts, once a week is published",
+   "A schedule: needs, suggested shifts, publish (administrators)",
+   "How busy it gets, learned from bookings and lab visits (counts only)"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Your shifts",
+    "href": "/p/staffing",
+    "group": "people",
+    "icon": "calendar"
+   },
+   {
+    "label": "Your availability",
+    "href": "/p/staffing/availability",
+    "group": "people",
+    "icon": "clock"
+   },
+   {
+    "label": "Staffing schedule",
+    "href": "/p/staffing/schedule",
+    "group": "people",
+    "admin": true,
+    "icon": "who"
+   }
+  ],
+  "settings": [
+   {
+    "key": "days",
+    "label": "Days to schedule",
+    "type": "text",
+    "default": "mon-fri",
+    "options": [
+     {
+      "value": "mon-fri",
+      "label": "Monday to Friday"
+     },
+     {
+      "value": "mon-sat",
+      "label": "Monday to Saturday"
+     },
+     {
+      "value": "all",
+      "label": "Every day"
+     }
+    ]
+   },
+   {
+    "key": "openFrom",
+    "label": "The counter opens at",
+    "type": "text",
+    "default": "09:00",
+    "options": [
+     {
+      "value": "07:00",
+      "label": "7:00 am"
+     },
+     {
+      "value": "07:30",
+      "label": "7:30 am"
+     },
+     {
+      "value": "08:00",
+      "label": "8:00 am"
+     },
+     {
+      "value": "08:30",
+      "label": "8:30 am"
+     },
+     {
+      "value": "09:00",
+      "label": "9:00 am"
+     },
+     {
+      "value": "09:30",
+      "label": "9:30 am"
+     },
+     {
+      "value": "10:00",
+      "label": "10:00 am"
+     },
+     {
+      "value": "10:30",
+      "label": "10:30 am"
+     },
+     {
+      "value": "11:00",
+      "label": "11:00 am"
+     },
+     {
+      "value": "11:30",
+      "label": "11:30 am"
+     },
+     {
+      "value": "12:00",
+      "label": "12:00 pm"
+     },
+     {
+      "value": "12:30",
+      "label": "12:30 pm"
+     },
+     {
+      "value": "13:00",
+      "label": "1:00 pm"
+     },
+     {
+      "value": "13:30",
+      "label": "1:30 pm"
+     },
+     {
+      "value": "14:00",
+      "label": "2:00 pm"
+     },
+     {
+      "value": "14:30",
+      "label": "2:30 pm"
+     },
+     {
+      "value": "15:00",
+      "label": "3:00 pm"
+     },
+     {
+      "value": "15:30",
+      "label": "3:30 pm"
+     },
+     {
+      "value": "16:00",
+      "label": "4:00 pm"
+     },
+     {
+      "value": "16:30",
+      "label": "4:30 pm"
+     },
+     {
+      "value": "17:00",
+      "label": "5:00 pm"
+     },
+     {
+      "value": "17:30",
+      "label": "5:30 pm"
+     },
+     {
+      "value": "18:00",
+      "label": "6:00 pm"
+     },
+     {
+      "value": "18:30",
+      "label": "6:30 pm"
+     },
+     {
+      "value": "19:00",
+      "label": "7:00 pm"
+     },
+     {
+      "value": "19:30",
+      "label": "7:30 pm"
+     },
+     {
+      "value": "20:00",
+      "label": "8:00 pm"
+     },
+     {
+      "value": "20:30",
+      "label": "8:30 pm"
+     },
+     {
+      "value": "21:00",
+      "label": "9:00 pm"
+     },
+     {
+      "value": "21:30",
+      "label": "9:30 pm"
+     },
+     {
+      "value": "22:00",
+      "label": "10:00 pm"
+     },
+     {
+      "value": "22:30",
+      "label": "10:30 pm"
+     }
+    ],
+    "hint": "Busy times ask for at least one person from then."
+   },
+   {
+    "key": "openUntil",
+    "label": "The counter closes at",
+    "type": "text",
+    "default": "17:00",
+    "options": [
+     {
+      "value": "07:30",
+      "label": "7:30 am"
+     },
+     {
+      "value": "08:00",
+      "label": "8:00 am"
+     },
+     {
+      "value": "08:30",
+      "label": "8:30 am"
+     },
+     {
+      "value": "09:00",
+      "label": "9:00 am"
+     },
+     {
+      "value": "09:30",
+      "label": "9:30 am"
+     },
+     {
+      "value": "10:00",
+      "label": "10:00 am"
+     },
+     {
+      "value": "10:30",
+      "label": "10:30 am"
+     },
+     {
+      "value": "11:00",
+      "label": "11:00 am"
+     },
+     {
+      "value": "11:30",
+      "label": "11:30 am"
+     },
+     {
+      "value": "12:00",
+      "label": "12:00 pm"
+     },
+     {
+      "value": "12:30",
+      "label": "12:30 pm"
+     },
+     {
+      "value": "13:00",
+      "label": "1:00 pm"
+     },
+     {
+      "value": "13:30",
+      "label": "1:30 pm"
+     },
+     {
+      "value": "14:00",
+      "label": "2:00 pm"
+     },
+     {
+      "value": "14:30",
+      "label": "2:30 pm"
+     },
+     {
+      "value": "15:00",
+      "label": "3:00 pm"
+     },
+     {
+      "value": "15:30",
+      "label": "3:30 pm"
+     },
+     {
+      "value": "16:00",
+      "label": "4:00 pm"
+     },
+     {
+      "value": "16:30",
+      "label": "4:30 pm"
+     },
+     {
+      "value": "17:00",
+      "label": "5:00 pm"
+     },
+     {
+      "value": "17:30",
+      "label": "5:30 pm"
+     },
+     {
+      "value": "18:00",
+      "label": "6:00 pm"
+     },
+     {
+      "value": "18:30",
+      "label": "6:30 pm"
+     },
+     {
+      "value": "19:00",
+      "label": "7:00 pm"
+     },
+     {
+      "value": "19:30",
+      "label": "7:30 pm"
+     },
+     {
+      "value": "20:00",
+      "label": "8:00 pm"
+     },
+     {
+      "value": "20:30",
+      "label": "8:30 pm"
+     },
+     {
+      "value": "21:00",
+      "label": "9:00 pm"
+     },
+     {
+      "value": "21:30",
+      "label": "9:30 pm"
+     },
+     {
+      "value": "22:00",
+      "label": "10:00 pm"
+     },
+     {
+      "value": "22:30",
+      "label": "10:30 pm"
+     },
+     {
+      "value": "23:00",
+      "label": "11:00 pm"
+     }
+    ]
+   },
+   {
+    "key": "perPerson",
+    "label": "Pick-ups and returns an hour one person handles",
+    "type": "number",
+    "default": 6,
+    "min": 1,
+    "max": 100
+   },
+   {
+    "key": "labPerPerson",
+    "label": "People in a lab one person looks after",
+    "type": "number",
+    "default": 20,
+    "min": 1,
+    "max": 500
+   },
+   {
+    "key": "defaultMax",
+    "label": "Most hours a week, when none is set for someone",
+    "type": "number",
+    "default": 20,
+    "min": 1,
+    "max": 80
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "availability",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save"
+    ]
+   },
+   {
+    "key": "schedule",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "accept",
+     "acceptAll",
+     "addShift",
+     "removeShift",
+     "addNeed",
+     "removeNeed",
+     "setMax",
+     "publish",
+     "fromBusy"
+    ]
+   },
+   {
+    "key": "busy",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "fromBusy"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "shifts"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "student-workers",
+  "name": "Student workers",
+  "description": "Keep each student worker’s details for the school’s paperwork and download their weekly time card, from Time tracking’s shifts.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "higher-ed"
+  ],
+  "adds": [
+   "Each worker’s type, student ID, assignment, dates and most hours a week",
+   "What is left to fill in, per worker (administrators)",
+   "Weekly hours, rounded to 15 minutes, flagged shifts set apart",
+   "A time card per week: PDF to sign, and CSV"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Student workers",
+    "href": "/p/student-workers",
+    "group": "people",
+    "icon": "hands"
+   }
+  ],
+  "settings": [
+   {
+    "key": "kinds",
+    "label": "Worker types",
+    "type": "text",
+    "default": "Work-study, Department-paid",
+    "hint": "Separated by commas. Each worker is one of them. Left empty, the list is Work-study and Department-paid."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "add",
+     "remove"
+    ]
+   },
+   {
+    "key": "hours",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   }
+  ],
+  "public": [],
+  "files": [
+   "workers",
+   "timecard",
+   "timecard-pdf"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "insights",
+  "name": "Insights",
+  "description": "The count cards for Dashboards and scheduled reports: bookings made and gone out, what’s out, what’s overdue, what’s borrowed most. Install it with Dashboards; it has no page of its own. Counts only, never names.",
+  "category": "Reports",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Count cards for the Dashboard, for the last 7, 30, 90 or 365 days",
+   "A report of every card, or one, for scheduled reports",
+   "Lab, hours, room and production cards when those plugins are installed"
+  ],
+  "worksWith": [
+   {
+    "id": "dashboards",
+    "line": "its counts go on a dashboard and in scheduled reports"
+   }
+  ],
+  "menu": [],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "maintenance",
+  "name": "Maintenance flags",
+  "description": "Flag an item that needs service. A flagged item can’t go out until someone clears the flag.",
+  "category": "Gear care",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Maintenance page: flag an item and say what’s wrong",
+   "A flagged item can’t go out until its flag is cleared",
+   "Service intervals per model (every N checkouts or days), a list of what’s due and a service log"
+  ],
+  "worksWith": [
+   {
+    "id": "incidents",
+    "line": "a finished repair is written in the service log"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Maintenance",
+    "href": "/p/maintenance",
+    "group": "catalog",
+    "icon": "safety"
+   },
+   {
+    "label": "Service due",
+    "href": "/p/maintenance/service",
+    "group": "catalog",
+    "icon": "clock"
+   }
+  ],
+  "settings": [],
+  "fields": [
+   {
+    "key": "service_checkouts",
+    "on": [
+     "model"
+    ],
+    "label": "Service every (checkouts)",
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "hint": "Each item of this model comes due after this many checkouts since its last service. Leave empty for none."
+   },
+   {
+    "key": "service_days",
+    "on": [
+     "model"
+    ],
+    "label": "Service every (days)",
+    "type": "number",
+    "min": 1,
+    "max": 3650,
+    "hint": "Or after this many days since its last service, whichever comes first."
+   }
+  ],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "flag",
+     "clear"
+    ]
+   },
+   {
+    "key": "service",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "log",
+     "every",
+     "unset"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "audits",
+  "name": "Inventory audits",
+  "description": "Scan every label in a model, kit, category or the whole room, and see what’s there, what’s missing and what turned up. Queue new labels for the missing or worn and print them together.",
+  "category": "Gear care",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Audits by model, kit, category or everything",
+   "Found, missing and unexpected, as you scan",
+   "A reprint queue: tick items (or every one not scanned), print their labels as one PDF"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Audits",
+    "href": "/p/audits",
+    "group": "catalog",
+    "icon": "scan"
+   },
+   {
+    "label": "Reprint queue",
+    "href": "/p/audits/queue",
+    "group": "catalog",
+    "icon": "box"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start"
+    ]
+   },
+   {
+    "key": "run",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "scan",
+     "queue",
+     "close"
+    ]
+   },
+   {
+    "key": "queue",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "drop",
+     "printed"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "queue.pdf"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "checkout-agreement",
+  "name": "Checkout agreement",
+  "description": "The borrower signs at the counter for what’s on a booking before anything goes out. Adding or removing anything means signing again.",
+  "category": "Agreements",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A sign step before a booking’s first item goes out",
+   "Wording you edit, with versions",
+   "A signed record for each booking"
+  ],
+  "worksWith": [
+   {
+    "id": "user-agreement",
+    "line": "both are signed in one visit"
+   },
+   {
+    "id": "terms",
+    "line": "a signature records the terms it agreed to"
+   },
+   {
+    "id": "portal",
+    "line": "borrowers download what they signed"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Checkout agreement",
+    "href": "/p/checkout-agreement",
+    "icon": "check"
+   }
+  ],
+  "settings": [
+   {
+    "key": "require_signoff",
+    "label": "Staff sign off before anything goes out",
+    "type": "boolean",
+    "default": false,
+    "hint": "On: after the borrower signs, a staff member presses Sign off (and may draw their own signature) before the first scan out. Off: sign-off is offered but not needed."
+   },
+   {
+    "key": "email_copy",
+    "label": "Email the borrower their signed copy",
+    "type": "boolean",
+    "default": true,
+    "hint": "A PDF of what they signed, sent when they sign (and again with the return sign-off). Needs email set up under Settings → Email and an address on the borrower."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveText"
+    ]
+   },
+   {
+    "key": "sign",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "sign"
+    ]
+   },
+   {
+    "key": "record",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "signoff"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "record.pdf"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "bookingNotices"
+  ]
+ },
+ {
+  "id": "user-agreement",
+  "name": "User agreement",
+  "description": "Each borrower signs the program’s rules once a year (or once ever) before their first checkout. Staff can record a paper signature.",
+  "category": "Agreements",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A yearly agreement each borrower signs once",
+   "Nothing goes out until it’s signed",
+   "A signed record on each borrower’s page"
+  ],
+  "worksWith": [
+   {
+    "id": "checkout-agreement",
+    "line": "both are signed in one visit"
+   },
+   {
+    "id": "terms",
+    "line": "a signature records the terms it agreed to"
+   }
+  ],
+  "menu": [
+   {
+    "label": "User agreement",
+    "href": "/p/user-agreement",
+    "group": "people",
+    "icon": "key"
+   }
+  ],
+  "settings": [
+   {
+    "key": "renews",
+    "label": "Borrowers sign again every year on",
+    "hint": "Month and day, like 08-01 for August 1. Leave it empty to sign once, ever.",
+    "type": "monthday",
+    "default": "08-01"
+   },
+   {
+    "key": "email_copy",
+    "label": "Email the borrower their signed copy",
+    "type": "boolean",
+    "default": true,
+    "hint": "A PDF of what they signed, when they sign. Needs email set up under Settings → Email and an address on the borrower."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveText",
+     "paper"
+    ]
+   },
+   {
+    "key": "kiosk",
+    "admin": false,
+    "kiosk": true,
+    "actions": []
+   },
+   {
+    "key": "sign",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "sign"
+    ]
+   },
+   {
+    "key": "record",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   }
+  ],
+  "public": [],
+  "files": [
+   "record.pdf"
+  ],
+  "kiosk": [
+   {
+    "label": "Sign the user agreement",
+    "description": "People find their name, read the agreement, tick each part and sign. Their signature shows on their page at once.",
+    "needs": []
+   }
+  ],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "beforeTransfer",
+   "bookingNotices",
+   "borrowerNotices"
+  ]
+ },
+ {
+  "id": "terms",
+  "name": "Terms",
+  "description": "Write your terms, cancellation policy or house rules once, and choose which documents print them: invoices, quotes, refunds, signed agreements.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A Terms page where administrators write terms with placeholders like {{borrower}}",
+   "Each terms document prints on the documents you choose",
+   "Every change is a new version, kept"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "each invoice keeps the version of your terms it was made under"
+   },
+   {
+    "id": "checkout-agreement",
+    "line": "a signature records the terms it agreed to"
+   },
+   {
+    "id": "user-agreement",
+    "line": "a signature records the terms it agreed to"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Terms",
+    "href": "/p/terms",
+    "group": "program",
+    "icon": "key"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "sample.pdf"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "pdfSections"
+  ]
+ },
+ {
+  "id": "postmark",
+  "name": "Postmark email",
+  "description": "Send the program’s email through your Postmark account instead of an SMTP server.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Postmark as a choice under Settings → Email",
+   "Uses your own server token, stored encrypted"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "token",
+    "label": "Server API token",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "From Postmark: your server → API Tokens."
+   },
+   {
+    "key": "stream",
+    "label": "Message stream",
+    "type": "text",
+    "default": "outbound",
+    "hint": "Leave as outbound unless you made another transactional stream."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": true,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "emailit",
+  "name": "EmailIt email",
+  "description": "Send the program’s email through your EmailIt account instead of an SMTP server.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "EmailIt as a choice under Settings → Email",
+   "Uses your own API key, stored encrypted"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "key",
+    "label": "API key",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "From EmailIt: Credentials → API."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": true,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "webhooks",
+  "name": "Webhooks",
+  "description": "Post bookings, checkouts, returns and catalog changes to other systems as signed JSON, with retries and a delivery log.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Webhooks page (administrators: in the menu and Settings): endpoints, events, a delivery log",
+   "Signed posts (HMAC-SHA256), retried with backoff",
+   "Ids and counts only, unless an endpoint asks for names"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Webhooks",
+    "href": "/p/webhooks",
+    "group": "program",
+    "icon": "plug",
+    "admin": true
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "toggle",
+     "rotate",
+     "remove",
+     "retry",
+     "test",
+     "sendNow"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "pricing",
+  "name": "Pricing and invoices",
+  "description": "Day rates on models and kit models, rules for counting days, late fees, damage and loss charges, quotes, invoices made from bookings, deposits and credit notes.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A day rate and replacement value per model and kit model",
+   "Invoices from a booking: rental, late fee, damage and loss, discounts",
+   "Quotes a borrower accepts or declines from a link; deposits; credit notes for refunds",
+   "A week as N days, weekends free or not, grace hours, tax",
+   "A borrower’s invoice page with Pay buttons (with Stripe or PayPal)"
+  ],
+  "worksWith": [
+   {
+    "id": "crm",
+    "line": "a company’s price list and billing go on its people’s invoices"
+   },
+   {
+    "id": "insurance",
+    "line": "a valid certificate on file drops the damage waiver"
+   },
+   {
+    "id": "terms",
+    "line": "each invoice keeps the version of your terms it was made under"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Invoices",
+    "href": "/p/pricing",
+    "group": "counter",
+    "icon": "receipt"
+   },
+   {
+    "label": "Quotes",
+    "href": "/p/pricing/quotes",
+    "group": "counter",
+    "icon": "chat"
+   }
+  ],
+  "settings": [
+   {
+    "key": "currency",
+    "label": "Currency",
+    "type": "text",
+    "default": "USD",
+    "options": [
+     {
+      "value": "USD",
+      "label": "USD: US Dollar"
+     },
+     {
+      "value": "CAD",
+      "label": "CAD: Canadian Dollar"
+     },
+     {
+      "value": "MXN",
+      "label": "MXN: Mexican Peso"
+     },
+     {
+      "value": "EUR",
+      "label": "EUR: Euro"
+     },
+     {
+      "value": "GBP",
+      "label": "GBP: British Pound"
+     },
+     {
+      "value": "CHF",
+      "label": "CHF: Swiss Franc"
+     },
+     {
+      "value": "SEK",
+      "label": "SEK: Swedish Krona"
+     },
+     {
+      "value": "NOK",
+      "label": "NOK: Norwegian Krone"
+     },
+     {
+      "value": "DKK",
+      "label": "DKK: Danish Krone"
+     },
+     {
+      "value": "PLN",
+      "label": "PLN: Polish Zloty"
+     },
+     {
+      "value": "CZK",
+      "label": "CZK: Czech Koruna"
+     },
+     {
+      "value": "AUD",
+      "label": "AUD: Australian Dollar"
+     },
+     {
+      "value": "NZD",
+      "label": "NZD: New Zealand Dollar"
+     },
+     {
+      "value": "JPY",
+      "label": "JPY: Japanese Yen"
+     },
+     {
+      "value": "SGD",
+      "label": "SGD: Singapore Dollar"
+     },
+     {
+      "value": "HKD",
+      "label": "HKD: Hong Kong Dollar"
+     },
+     {
+      "value": "ZAR",
+      "label": "ZAR: South African Rand"
+     },
+     {
+      "value": "BRL",
+      "label": "BRL: Brazilian Real"
+     },
+     {
+      "value": "INR",
+      "label": "INR: Indian Rupee"
+     }
+    ],
+    "hint": "What prices and new invoices are in. An invoice already made keeps its own currency."
+   },
+   {
+    "key": "week_days",
+    "label": "A week counts as this many days",
+    "type": "number",
+    "default": 7,
+    "min": 1,
+    "max": 7
+   },
+   {
+    "key": "weekends",
+    "label": "Weekends count as days",
+    "type": "boolean",
+    "default": true,
+    "hint": "Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle."
+   },
+   {
+    "key": "min_days",
+    "label": "Charge at least this many days",
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 30
+   },
+   {
+    "key": "grace_hours",
+    "label": "Grace period (hours)",
+    "type": "number",
+    "decimals": 2,
+    "default": 1,
+    "min": 0,
+    "max": 24,
+    "hint": "Off the end of a rental before another day counts, and after the return time before a late day counts."
+   },
+   {
+    "key": "late_pct",
+    "label": "Late fee: percent of the day rate per late day",
+    "type": "number",
+    "decimals": 2,
+    "default": 100,
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "key": "damage_pct",
+    "label": "Suggest a damage charge of this percent of the replacement value",
+    "type": "number",
+    "decimals": 2,
+    "default": 0,
+    "min": 0,
+    "max": 100,
+    "hint": "For gear flagged for repair after a booking (Maintenance plugin). 0 suggests nothing. Staff keep or drop each suggestion."
+   },
+   {
+    "key": "tax_pct",
+    "label": "Tax (percent)",
+    "type": "number",
+    "decimals": 3,
+    "default": 0,
+    "min": 0,
+    "max": 50,
+    "hint": "Up to three decimals, like 8.875."
+   },
+   {
+    "key": "due_days",
+    "label": "Due this many days after it is issued",
+    "type": "number",
+    "default": 14,
+    "min": 0,
+    "max": 120
+   },
+   {
+    "key": "from_details",
+    "label": "Your address and tax number on invoices",
+    "type": "text",
+    "default": "",
+    "hint": "Shown after your name under From, like “12 Harbor St, Long Beach CA 90802 • Tax ID 12-3456789”, and printed under your name on invoice, quote, credit note and contract PDFs. Lines set in Settings → Documents take its place on PDFs. Leave empty for the name alone."
+   },
+   {
+    "key": "invoice_note",
+    "label": "A note on every invoice",
+    "type": "text",
+    "default": "",
+    "hint": "How else to pay, say. Each invoice takes the note as it is when the invoice is issued, and keeps it."
+   },
+   {
+    "key": "contact",
+    "label": "Who to ask about an invoice",
+    "type": "text",
+    "default": "",
+    "hint": "An email address or phone number, printed on every invoice, quote and credit note."
+   },
+   {
+    "key": "quote_days",
+    "label": "Quotes are good for this many days",
+    "type": "number",
+    "default": 30,
+    "min": 1,
+    "max": 365,
+    "hint": "The “valid until” day a new quote starts with. It can be changed on each quote before it is sent."
+   },
+   {
+    "key": "quote_note",
+    "label": "A note on every quote",
+    "type": "text",
+    "default": "",
+    "hint": "What a quote includes or leaves out, say. Each new quote starts with it."
+   },
+   {
+    "key": "waiver_pct",
+    "label": "Damage waiver: percent of the rental",
+    "type": "number",
+    "decimals": 2,
+    "default": 0,
+    "min": 0,
+    "max": 100,
+    "hint": "A charge on an invoice for accidental damage, worked out from its rental charges and taxed with them. 0 turns it off. Staff add it to or take it off a draft invoice. The Storefront and its kiosks offer this same waiver."
+   },
+   {
+    "key": "waiver_label",
+    "label": "Name of the damage waiver",
+    "type": "text",
+    "default": "Damage waiver",
+    "hint": "Printed on the invoice line, like “Damage waiver (10% of the rental, $270.00)”."
+   },
+   {
+    "key": "waiver_auto",
+    "label": "Add the damage waiver to new invoices by itself",
+    "type": "boolean",
+    "default": false,
+    "hint": "Not for a customer with a valid certificate of insurance on file (with the Insurance plugin). Staff can still take it off a draft."
+   }
+  ],
+  "fields": [
+   {
+    "key": "day_rate",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "label": "Day rate",
+    "type": "money",
+    "unitSetting": "currency",
+    "column": true,
+    "hint": "What one costs a day. 0.00 if it is free.",
+    "admin": true
+   }
+  ],
+  "permissions": [],
+  "events": [
+   {
+    "type": "quote.sent",
+    "label": "A quote is sent (Pricing plugin)",
+    "actions": [
+     "quote_sent"
+    ]
+   },
+   {
+    "type": "quote.accepted",
+    "label": "A quote is accepted (Pricing plugin)",
+    "actions": [
+     "quote_accepted"
+    ]
+   },
+   {
+    "type": "credit_note.issued",
+    "label": "A credit note (refund) is issued (Pricing plugin)",
+    "actions": [
+     "credit_note_issued"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "prices",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "quotes",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "quote",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "addVersion",
+     "removeVersion",
+     "create",
+     "addLine",
+     "removeLine",
+     "deposit",
+     "details",
+     "send",
+     "email",
+     "invoice",
+     "linkBooking"
+    ]
+   },
+   {
+    "key": "parts",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "part",
+     "deletePart"
+    ]
+   },
+   {
+    "key": "contract",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "make",
+     "countersign",
+     "void"
+    ]
+   },
+   {
+    "key": "numbering",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "rule"
+    ]
+   },
+   {
+    "key": "cash",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "open",
+     "close"
+    ]
+   },
+   {
+    "key": "methods",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "rename",
+     "toggle"
+    ]
+   },
+   {
+    "key": "price-lists",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "make",
+     "save",
+     "cat",
+     "uncat",
+     "remove",
+     "give"
+    ]
+   },
+   {
+    "key": "invoice",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "create",
+     "fromquote",
+     "followup",
+     "recalc",
+     "addLine",
+     "keep",
+     "removeLine",
+     "issue",
+     "email",
+     "unpay",
+     "record",
+     "credit",
+     "proforma",
+     "unproforma",
+     "deletePart",
+     "deposit",
+     "waiver",
+     "void"
+    ]
+   }
+  ],
+  "public": [
+   "quote",
+   "contract",
+   "invoice"
+  ],
+  "files": [
+   "invoice.pdf",
+   "quote.pdf",
+   "credit.pdf",
+   "proforma.pdf",
+   "payments-by-method.csv",
+   "receipt.pdf",
+   "delivery.pdf",
+   "contract.pdf",
+   "invoices.csv",
+   "payments.csv"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingPrice",
+   "bookingLinks",
+   "bookingNotices",
+   "paymentReceived",
+   "borrowerNotices"
+  ]
+ },
+ {
+  "id": "crm",
+  "name": "CRM",
+  "description": "Companies and the people at them, linked to the people who borrow: a timeline of their bookings, invoices and notes, and invoices billed to a company.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Companies (billing address, tax ID, phone, email, website) and contacts, each optionally one of your borrowers",
+   "A timeline per company and contact: bookings, invoices, payments and dated notes",
+   "Invoices billed to a company, with its name, address and tax ID (with Pricing and invoices)",
+   "Search, CSV import and export, and deleting a contact for good (administrators)"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "a company’s price list and billing go on its people’s invoices"
+   },
+   {
+    "id": "insurance",
+    "line": "one certificate covers everyone at a company"
+   },
+   {
+    "id": "supply",
+    "line": "suppliers are companies on file"
+   },
+   {
+    "id": "projects",
+    "line": "a project shows its company"
+   }
+  ],
+  "menu": [
+   {
+    "label": "CRM",
+    "href": "/p/crm",
+    "group": "people",
+    "icon": "chat"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "company_saved",
+    "label": "A CRM company is added or changed (CRM plugin)",
+    "actions": [
+     "crm_company_saved"
+    ]
+   },
+   {
+    "type": "contact_saved",
+    "label": "A CRM contact is added or changed (CRM plugin)",
+    "actions": [
+     "crm_contact_saved"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "deleteContact"
+    ]
+   },
+   {
+    "key": "company",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveCompany",
+     "addNote",
+     "deleteCompany"
+    ]
+   },
+   {
+    "key": "contact",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveContact",
+     "addNote",
+     "deleteContact"
+    ]
+   },
+   {
+    "key": "link",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "link"
+    ]
+   },
+   {
+    "key": "bill",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "bill"
+    ]
+   },
+   {
+    "key": "import",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "importCompanies",
+     "importContacts"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "companies.csv",
+   "contacts.csv",
+   "contact.json",
+   "contact.csv"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "groupField",
+   "afterGroup",
+   "borrowerNotices",
+   "bookingLinks",
+   "billTo"
+  ]
+ },
+ {
+  "id": "projects",
+  "name": "Projects and jobs",
+  "description": "Group several bookings (prep, shoot, wrap) into one project for a customer, with deliveries and collections, billable services and job results.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Projects with a type and a status list you set, grouping bookings as jobs",
+   "Deliveries and collections with an address, a window and a driver; a printable run sheet per day",
+   "Services (a technician day, delivery) priced on quotes and invoices with Pricing",
+   "Job results: income against costs; Close and lock freezes them"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "a project’s rental total from your prices"
+   },
+   {
+    "id": "crm",
+    "line": "a project shows its company"
+   },
+   {
+    "id": "calendar",
+    "line": "deliveries and collections show on the week"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Projects",
+    "href": "/p/projects",
+    "group": "counter",
+    "icon": "film"
+   }
+  ],
+  "settings": [
+   {
+    "key": "statuses",
+    "label": "Statuses, in order",
+    "type": "textarea",
+    "maxLength": 1500,
+    "default": "Enquiry\nConfirmed\nOn hire\nReturned\nInvoiced\nClosed",
+    "hint": "One a line. A new project starts on the first; the last is the closed one, reached only with Close and lock."
+   },
+   {
+    "key": "types",
+    "label": "Project types",
+    "type": "textarea",
+    "maxLength": 1500,
+    "default": "Feature film\nCommercial\nMusic video\nTV series\nEvent\nOther",
+    "hint": "One a line."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "closed",
+    "label": "A project is closed and locked",
+    "actions": [
+     "project_closed"
+    ]
+   },
+   {
+    "type": "reopened",
+    "label": "A closed project is reopened",
+    "actions": [
+     "project_reopened"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "create"
+    ]
+   },
+   {
+    "key": "project",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "status",
+     "details",
+     "makeJob",
+     "attach",
+     "detach",
+     "addService",
+     "removeService",
+     "addDelivery",
+     "deliveryDone",
+     "deliveryRemove",
+     "addCost",
+     "removeCost",
+     "close",
+     "reopen"
+    ]
+   },
+   {
+    "key": "job",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "attach",
+     "addDelivery",
+     "deliveryDone",
+     "deliveryRemove"
+    ]
+   },
+   {
+    "key": "runs",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "deliveryDone"
+    ]
+   },
+   {
+    "key": "services",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "change",
+     "toggle"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBookingChange",
+   "extraCharges",
+   "bookingNotices",
+   "bookingLinks",
+   "afterCancel"
+  ]
+ },
+ {
+  "id": "insurance",
+  "name": "Insurance certificates",
+  "description": "Keep certificates of insurance for borrowers (and companies, with the CRM). Optionally refuse checkout without a valid one, or with too little coverage for the gear going out.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Certificates: insurer, policy, coverage, expiry and the file",
+   "Checkout refused without a valid certificate, or with coverage below the gear’s value (setting)",
+   "A Coverage needed field on models and kit models: a floor whatever the gear is worth",
+   "An email before a certificate expires"
+  ],
+  "worksWith": [
+   {
+    "id": "crm",
+    "line": "one certificate covers everyone at a company"
+   },
+   {
+    "id": "pricing",
+    "line": "a valid certificate on file drops the damage waiver"
+   },
+   {
+    "id": "portal",
+    "line": "borrowers upload and see their certificates"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Insurance",
+    "href": "/p/insurance",
+    "group": "people",
+    "icon": "receipt"
+   }
+  ],
+  "settings": [
+   {
+    "key": "require",
+    "label": "Refuse checkout without a valid certificate",
+    "type": "boolean",
+    "default": false,
+    "hint": "Coverage is compared with the gear’s value (each model’s Value, or an item’s own)."
+   },
+   {
+    "key": "remind_days",
+    "label": "Email the holder this many days before a certificate expires (0: never)",
+    "type": "number",
+    "default": 30,
+    "min": 0,
+    "max": 180
+   }
+  ],
+  "fields": [
+   {
+    "key": "min_coverage",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "label": "Coverage needed",
+    "type": "money",
+    "hint": "With checkout refused without a certificate: one goes out only to someone insured for at least this, whatever it is worth.",
+    "admin": true
+   }
+  ],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "cert"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "borrowerNotices",
+   "tick"
+  ]
+ },
+ {
+  "id": "storefront",
+  "name": "Storefront",
+  "description": "A public rental website: your gear with pictures and day rates, and what is free for the dates a customer picks. A cart and checkout with a damage waiver or their own insurance, and a deposit paid online. About and locations pages, made for search engines.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A public catalog with dates, free counts and day rates",
+   "Cart and checkout: booking, waiver or own certificate, invoice with a deposit",
+   "About (founders and staff) and locations pages, with search-engine data and a sitemap"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "prices, tax, the damage waiver and invoices for website orders"
+   },
+   {
+    "id": "hours",
+    "line": "only times you are open are offered"
+   },
+   {
+    "id": "portal",
+    "line": "a signed-in customer orders without typing their details again"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Storefront",
+    "href": "/p/storefront",
+    "group": "program",
+    "icon": "box"
+   }
+  ],
+  "settings": [
+   {
+    "key": "company",
+    "label": "Company name on the shop",
+    "type": "text",
+    "default": "",
+    "hint": "Leave empty for the program’s name."
+   },
+   {
+    "key": "tagline",
+    "label": "Tagline",
+    "type": "text",
+    "default": "",
+    "maxLength": 120,
+    "hint": "One line under the name, like “Camera and lighting rentals in Harbor City”."
+   },
+   {
+    "key": "about",
+    "label": "About the company",
+    "type": "textarea",
+    "default": "",
+    "maxLength": 4000,
+    "hint": "Shown on the home and about pages. A blank line starts a new paragraph."
+   },
+   {
+    "key": "contact",
+    "label": "How customers reach you",
+    "type": "text",
+    "default": "",
+    "hint": "An email address or phone number, shown on every shop page and in emails."
+   },
+   {
+    "key": "pickup_time",
+    "label": "Pick-up time",
+    "type": "text",
+    "default": "10:00",
+    "shape": {
+     "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+     "message": "Write it as HH:MM, like 10:00."
+    },
+    "hint": "On the first day of a rental, 24-hour clock."
+   },
+   {
+    "key": "return_time",
+    "label": "Return time",
+    "type": "text",
+    "default": "16:00",
+    "shape": {
+     "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+     "message": "Write it as HH:MM, like 16:00."
+    },
+    "hint": "On the last day. Later than the pick-up time allows a same-day rental."
+   },
+   {
+    "key": "max_days",
+    "label": "Longest rental online (days)",
+    "type": "number",
+    "default": 30,
+    "min": 1,
+    "max": 90
+   },
+   {
+    "key": "deposit_pct",
+    "label": "Deposit: percent of the total, paid online",
+    "type": "number",
+    "decimals": 2,
+    "default": 25,
+    "min": 0,
+    "max": 100,
+    "hint": "0 asks for no deposit: the invoice is paid in full. The damage waiver the shop offers is the one in Pricing’s settings."
+   },
+   {
+    "key": "approval",
+    "label": "Staff confirm each order before it is paid",
+    "type": "boolean",
+    "default": false,
+    "hint": "On: the booking holds the gear, and the customer gets the link to pay once you confirm it here."
+   }
+  ],
+  "fields": [
+   {
+    "key": "online",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "label": "On the shop",
+    "type": "yesno",
+    "hint": "Offered on the website. Its words and picture are set on the Storefront page.",
+    "admin": true
+   }
+  ],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "kiosk",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "start",
+     "add",
+     "update",
+     "checkout",
+     "over"
+    ]
+   },
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "list",
+     "unlist",
+     "person",
+     "unperson",
+     "place",
+     "unplace",
+     "approve",
+     "decline"
+    ]
+   }
+  ],
+  "public": [
+   "shop",
+   "cart",
+   "order",
+   "confirm"
+  ],
+  "files": [],
+  "kiosk": [
+   {
+    "label": "Rent gear",
+    "description": "Customers pick their dates, add gear to a list with what is free shown, see the invoice with tax, the damage waiver and the deposit, and book. They pay the deposit on their phone or at the counter.",
+    "needs": [
+     "pricing"
+    ]
+   }
+  ],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "waiting"
+  ]
+ },
+ {
+  "id": "kiosks",
+  "name": "Kiosks",
+  "description": "Self-service screens. Make a kiosk and choose what it offers: rent gear, check in to a lab, sign an agreement, find a booking. Then open it on a staff device and lock it.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "rental"
+  ],
+  "adds": [
+   "A Kiosks page: your kiosks and their addresses",
+   "A start screen of big buttons for each kiosk, or straight to its one choice",
+   "Find my booking: a borrower checks a booking by its number and email"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "a walk-in borrower sees the invoice and pays on their phone"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Kiosks",
+    "href": "/p/kiosks",
+    "group": "program",
+    "icon": "scan"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "setup",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "choices",
+     "rename",
+     "remove"
+    ]
+   },
+   {
+    "key": "open",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "open"
+    ]
+   },
+   {
+    "key": "status",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "find"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [
+   {
+    "label": "Find my booking",
+    "description": "Borrowers type their booking number and email to see if it is booked, out or returned, when it is due and what is still to pay.",
+    "needs": []
+   }
+  ],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "portal",
+  "name": "Customer portal",
+  "description": "Borrowers sign in with a link emailed to them (no password). They see their bookings, invoices, quotes and insurance, pay what they owe, book the same gear again and keep their details up to date.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A sign-in page for borrowers: a one-time link by email, no password",
+   "Their bookings, invoices and quotes (with Pricing), and certificates (with Insurance)",
+   "Book again (with the Storefront), their details and a download of their records",
+   "On each borrower’s page: whether they have used it, and Sign them out"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "borrowers see and pay their quotes and invoices"
+   },
+   {
+    "id": "insurance",
+    "line": "borrowers upload and see their certificates"
+   },
+   {
+    "id": "checkout-agreement",
+    "line": "borrowers download what they signed"
+   },
+   {
+    "id": "crm",
+    "line": "everyone at a company sees its bookings"
+   },
+   {
+    "id": "holds",
+    "line": "a held borrower sees until when, and why"
+   }
+  ],
+  "menu": [
+   {
+    "label": "{borrower} portal",
+    "href": "/p/portal",
+    "group": "people",
+    "icon": "key"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "signout"
+    ]
+   }
+  ],
+  "public": [
+   "signin",
+   "link",
+   "me"
+  ],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "borrowerNotices",
+   "tick"
+  ]
+ },
+ {
+  "id": "stripe",
+  "name": "Stripe payments",
+  "description": "A Pay button on invoices (from the Pricing plugin) that takes card payments into your own Stripe account.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Pay with card (Stripe) on each open invoice",
+   "Marked paid only when Stripe confirms it",
+   "Your own secret key, stored encrypted"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "secret_key",
+    "label": "Secret key",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "From Stripe: Developers → API keys. A test key (sk_test_…) lets you try it with Stripe’s test cards."
+   },
+   {
+    "key": "webhook_secret",
+    "label": "Webhook signing secret (optional)",
+    "type": "secret",
+    "default": "",
+    "hint": "In Stripe, add an endpoint for <this app’s address>/in/stripe/events with the event checkout.session.completed and paste its whsec_… here, so a payment counts even if they close the page before coming back."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": true,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "paypal",
+  "name": "PayPal payments",
+  "description": "A Pay button on invoices (from the Pricing plugin) that takes PayPal payments into your own PayPal business account.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Pay with PayPal on each open invoice",
+   "Marked paid only when PayPal confirms the capture",
+   "Your own app keys, stored encrypted; sandbox until you switch to live"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "client_id",
+    "label": "Client ID",
+    "type": "text",
+    "required": true,
+    "default": "",
+    "hint": "From developer.paypal.com: Apps & Credentials → your app."
+   },
+   {
+    "key": "secret",
+    "label": "Secret",
+    "type": "secret",
+    "required": true,
+    "default": ""
+   },
+   {
+    "key": "live",
+    "label": "Live payments (off means PayPal’s sandbox, for trying it)",
+    "type": "boolean",
+    "default": false,
+    "hint": "A PayPal payment is taken when the borrower comes back from PayPal to this app. If they approve it and close the page instead, nothing is taken and the invoice stays open: they can pay again from its link."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": true,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "google",
+  "name": "Google Workspace sign-in",
+  "description": "Staff sign in with their Google Workspace account. Optionally, connect one Gmail mailbox to send the program’s email and let the AI helper read its inbox.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Sign in with Google button for staff who already have an account",
+   "Only your Workspace domain, if you set one",
+   "Email features (a tick): send through Gmail and read one inbox"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "client_id",
+    "label": "OAuth client ID",
+    "type": "text",
+    "required": true,
+    "default": "",
+    "hint": "Google Cloud console → APIs & Services → Credentials → a Web application client. Authorized redirect URI: <this app’s address>/signin/with/google/back"
+   },
+   {
+    "key": "client_secret",
+    "label": "OAuth client secret",
+    "type": "secret",
+    "required": true,
+    "default": ""
+   },
+   {
+    "key": "domain",
+    "label": "Workspace domain (only these accounts)",
+    "type": "text",
+    "default": "",
+    "hint": "Like example.edu. Leave empty to allow any Google account whose email is a staff account’s."
+   },
+   {
+    "key": "mail",
+    "label": "Email features: let an administrator connect a mailbox for sending and reading email",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "disconnect"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": true,
+  "payments": false,
+  "signIn": true,
+  "hooks": []
+ },
+ {
+  "id": "microsoft",
+  "name": "Microsoft Entra sign-in",
+  "description": "Staff sign in with their Microsoft 365 work account. Optionally, connect one Outlook mailbox to send the program’s email and let the AI helper read its inbox.",
+  "category": "Connections",
+  "bestFor": [
+   "education",
+   "rental"
+  ],
+  "adds": [
+   "A Sign in with Microsoft button for staff who already have an account",
+   "Only your organization’s tenant",
+   "Email features (a tick): send through Outlook and read one inbox"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [
+   {
+    "key": "tenant",
+    "label": "Directory (tenant) ID",
+    "type": "text",
+    "required": true,
+    "default": "",
+    "shape": {
+     "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+     "message": "copy the Directory (tenant) ID from the Overview page in Entra: 36 characters, like 0f1e2d3c-…"
+    },
+    "hint": "Entra admin center → Overview. Only accounts in this tenant can sign in, matched by their sign-in name (user principal name): give each staff member that address here."
+   },
+   {
+    "key": "client_id",
+    "label": "Application (client) ID",
+    "type": "text",
+    "required": true,
+    "default": "",
+    "shape": {
+     "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+     "message": "copy the Application (client) ID from the app’s Overview page in Entra: 36 characters, like 0f1e2d3c-…"
+    },
+    "hint": "App registrations → your app. Redirect URI (Web): <this app’s address>/signin/with/microsoft/back"
+   },
+   {
+    "key": "client_secret",
+    "label": "Client secret",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "Certificates & secrets → New client secret (its Value)."
+   },
+   {
+    "key": "mail",
+    "label": "Email features: let an administrator connect a mailbox for sending and reading email",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "disconnect"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": true,
+  "payments": false,
+  "signIn": true,
+  "hooks": []
+ },
+ {
+  "id": "assistant",
+  "name": "AI booking helper",
+  "description": "Drafts bookings from a typed request or an email, using a language model you run or choose (Ollama, vLLM or any OpenAI-style endpoint). Staff check every draft and make the booking themselves.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Type “two C70s Friday to Monday for Avery” and get a draft booking",
+   "An inbox: emails from Gmail or Outlook (sign-in plugins) or Postmark, each one press from a draft",
+   "Never books on its own: a person checks and presses Make this booking"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "AI helper",
+    "href": "/p/assistant",
+    "group": "counter",
+    "icon": "chat"
+   }
+  ],
+  "settings": [
+   {
+    "key": "endpoint",
+    "label": "Model address (OpenAI-style)",
+    "type": "text",
+    "default": "",
+    "required": true,
+    "hint": "Ollama: http://localhost:11434/v1 • vLLM: http://<host>:8000/v1 • or a hosted service’s /v1 address."
+   },
+   {
+    "key": "model",
+    "label": "Model name",
+    "type": "text",
+    "default": "",
+    "required": true,
+    "hint": "As the endpoint knows it, like llama3.1:8b or qwen2.5:14b."
+   },
+   {
+    "key": "api_key",
+    "label": "API key (if the endpoint needs one)",
+    "type": "secret",
+    "default": ""
+   },
+   {
+    "key": "pickup_default",
+    "label": "Pickup time when a request names only the day",
+    "type": "text",
+    "default": "10:00",
+    "hint": "Like 10:00 or 9:30 am. The draft says it was filled in."
+   },
+   {
+    "key": "return_default",
+    "label": "Return time when a request names only the day",
+    "type": "text",
+    "default": "16:00",
+    "hint": "Like 16:00 or 4 pm."
+   },
+   {
+    "key": "timeout_s",
+    "label": "Wait this long for an answer (seconds)",
+    "type": "number",
+    "default": 90,
+    "min": 10,
+    "max": 300
+   },
+   {
+    "key": "inbox_staff",
+    "label": "Staff who aren’t administrators can read the inbox",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: only administrators see the connected mailboxes and draft from them, since an inbox holds other people’s mail. Everyone on staff can still type a request."
+   },
+   {
+    "key": "inbound_secret",
+    "label": "Postmark inbound password (optional)",
+    "type": "secret",
+    "default": "",
+    "hint": "At least 16 characters. In Postmark, set the inbound webhook to https://postmark:<this password>@<this app’s address>/in/assistant/postmark"
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "draft"
+    ]
+   },
+   {
+    "key": "inbox",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "fromMail"
+    ]
+   },
+   {
+    "key": "draft",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "book",
+     "drop"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "supply",
+  "name": "Suppliers and subrentals",
+  "description": "Suppliers with their terms and documents. Subrentals that fill a shortfall, counted only inside their dates and returned to the supplier, with their cost on the booking. Purchase orders that add gear to the catalog when received. Consignments: gear someone else owns, with their share of what it earns.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "Suppliers: contact, payment terms, documents, optionally a CRM company",
+   "Subrentals: gear borrowed for set dates, labeled on arrival, returned to the supplier",
+   "“Short by N” on a booking, with Subrent N from a supplier",
+   "Purchase orders with a PDF; receiving one adds the gear to the catalog",
+   "Consignments: gear someone else owns, rented out, with their share owed once an invoice is paid; statements and payouts"
+  ],
+  "worksWith": [
+   {
+    "id": "crm",
+    "line": "suppliers are companies on file"
+   },
+   {
+    "id": "pricing",
+    "line": "consignment owners are paid from paid invoices"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Subrentals and suppliers",
+    "href": "/p/supply",
+    "group": "catalog",
+    "icon": "box"
+   }
+  ],
+  "settings": [
+   {
+    "key": "currency",
+    "label": "Currency of costs and orders",
+    "type": "text",
+    "default": "USD",
+    "hint": "Three letters, like USD or EUR. Use the same as Pricing to see margins."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "subrental_made",
+    "label": "Gear is subrented from a supplier (Suppliers and subrentals)",
+    "actions": [
+     "supply_subrental_made"
+    ]
+   },
+   {
+    "type": "subrental_returned",
+    "label": "Subrented gear goes back to its supplier (Suppliers and subrentals)",
+    "actions": [
+     "supply_subrental_returned"
+    ]
+   },
+   {
+    "type": "order_received",
+    "label": "A purchase order is received into the catalog (Suppliers and subrentals)",
+    "actions": [
+     "supply_order_receive"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "subrent"
+    ]
+   },
+   {
+    "key": "subrental",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "receive",
+     "return",
+     "cancel",
+     "change",
+     "order"
+    ]
+   },
+   {
+    "key": "consignments",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "consign"
+    ]
+   },
+   {
+    "key": "consignment",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "end"
+    ]
+   },
+   {
+    "key": "consignor",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "payout"
+    ]
+   },
+   {
+    "key": "suppliers",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveSupplier"
+    ]
+   },
+   {
+    "key": "supplier",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "saveSupplier",
+     "activeSupplier",
+     "addDoc",
+     "removeDoc"
+    ]
+   },
+   {
+    "key": "orders",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "newOrder"
+    ]
+   },
+   {
+    "key": "order",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "addLine",
+     "removeLine",
+     "send",
+     "receive",
+     "pay",
+     "cancelOrder"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "statement.pdf",
+   "labels.pdf",
+   "po.pdf",
+   "doc"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "stockSupply",
+   "bookingCosts",
+   "beforeCheckout",
+   "bookingNotices",
+   "bookingLinks",
+   "waiting"
+  ]
+ },
+ {
+  "id": "incidents",
+  "name": "Incidents and repairs",
+  "description": "Report damage, a loss or a problem with gear, follow it up and repair it. While an incident is open the gear can’t be booked or go out.",
+  "category": "Gear care",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Incidents: damage, losses and problems on items, kits and counted stock, linked to the booking and borrower",
+   "A list and a board by status, with staff-only follow-up notes",
+   "Gear with an open incident is out of service: it can’t be booked, and bookings it leaves short are named and flagged",
+   "Repair tickets (in house or a supplier) with costs and parts; closing one puts the gear back in service",
+   "Damage at a return opens an incident with one press; a repair can go on the borrower’s invoice (Pricing)",
+   "Photos of the damage on each incident, up to 24, seen by staff only"
+  ],
+  "worksWith": [
+   {
+    "id": "maintenance",
+    "line": "closing a repair writes the gear’s service log"
+   },
+   {
+    "id": "pricing",
+    "line": "charge the damage to the booking’s invoice"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Incidents",
+    "href": "/p/incidents",
+    "group": "catalog",
+    "icon": "alert"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "report"
+    ]
+   },
+   {
+    "key": "board",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "incident",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "status",
+     "note",
+     "ticket",
+     "saveTicket",
+     "ticketStatus",
+     "charge",
+     "order",
+     "addPhotos",
+     "removePhoto"
+    ]
+   },
+   {
+    "key": "returned",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "fromReturn",
+     "reportReturned"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "photo"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeCheckout",
+   "afterCheckin",
+   "bookingNotices",
+   "problemLink",
+   "bookingLinks",
+   "waiting"
+  ]
+ },
+ {
+  "id": "api",
+  "name": "API",
+  "description": "For other programs and AI assistants: the catalog, availability, bookings, check-out and check-in, borrowers and invoices, with keys administrators make, each with its own scopes.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "JSON endpoints at /api/v1/ with an OpenAPI document",
+   "An MCP address, so an AI assistant can use the same things as tools",
+   "API keys with scopes, shown once, turned off at once",
+   "A limit per key and every write in the audit log"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "invoices can be read over the API"
+   }
+  ],
+  "menu": [],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "make",
+     "revoke"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "notify",
+  "name": "Notifications",
+  "description": "A bell in the top bar with the unread count, and a page of what happened that matters to you. It lists a booking made online, gear overdue, an incident opened, a payment received, and other plugins’ own news. Each person chooses which kinds they get, and by email too.",
+  "category": "Other",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A bell in the top bar with the unread count",
+   "A Notifications page with mark read and mark all read",
+   "Each person chooses which kinds they get, under the bell and by email",
+   "`core.notify` for other plugins"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "read",
+     "readAll"
+    ]
+   },
+   {
+    "key": "choices",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "prefs"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bell",
+   "tick"
+  ]
+ },
+ {
+  "id": "dashboards",
+  "name": "Dashboards and scheduled reports",
+  "description": "A dashboard of cards from Insights that each person arranges, starting from a default an administrator sets. Reports are emailed as a CSV to chosen staff every day or week.",
+  "category": "Reports",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Dashboard page of cards each person adds, removes and orders",
+   "A default dashboard set by an administrator",
+   "Scheduled reports emailed as CSV to staff accounts, with Send now"
+  ],
+  "worksWith": [
+   {
+    "id": "insights",
+    "line": "its counts go on a dashboard and in scheduled reports"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Dashboard",
+    "href": "/p/dashboards",
+    "group": "reports",
+    "icon": "chart"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "move",
+     "add",
+     "remove",
+     "reset"
+    ]
+   },
+   {
+    "key": "default",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "move",
+     "add",
+     "remove"
+    ]
+   },
+   {
+    "key": "reports",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "sendNow",
+     "toggle",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "label-stocks",
+  "name": "Label stocks",
+  "description": "Describe the label sheets and rolls you buy by their numbers, choose what prints on them, and print on them from the Labels page.",
+  "category": "Gear care",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Your own label sheets and rolls: page size, rows, columns, label size, margins and gaps",
+   "The QR size and which words print (code, name, serial)",
+   "A test page for each, and each stock offered wherever labels print"
+  ],
+  "worksWith": [],
+  "menu": [],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "remove"
+    ]
+   },
+   {
+    "key": "edit",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "test.pdf"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "labelFormats"
+  ]
+ },
+ {
+  "id": "counter-screen",
+  "name": "Counter screen",
+  "description": "A screen for the office or the counter, readable from across the room. It shows today’s pickups, what is due back today and what is overdue, with counts and the first few names. It updates itself every minute.",
+  "category": "Reports",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A Counter screen page: pickups today, due back today and overdue, in large type",
+   "Reloads itself every minute; lock it as a kiosk on a wall screen",
+   "Names and booking numbers only (first names only if you choose)"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Counter screen",
+    "href": "/p/counter-screen",
+    "group": "counter",
+    "icon": "clock"
+   }
+  ],
+  "settings": [
+   {
+    "key": "firstNames",
+    "label": "Show first names only",
+    "type": "boolean",
+    "default": false,
+    "hint": "For a screen people walking by can see: “Ada” instead of “Ada Park”."
+   },
+   {
+    "key": "rows",
+    "label": "Names to list in each panel",
+    "type": "number",
+    "default": 8,
+    "min": 0,
+    "max": 20,
+    "hint": "The rest are counted (“and 4 more”). 0 shows the counts only. A locked wall screen lists at most 3, so the type can fill the screen."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "screen",
+    "admin": false,
+    "kiosk": true,
+    "actions": []
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": []
+ },
+ {
+  "id": "slack",
+  "name": "Slack alerts",
+  "description": "Post a short message to a Slack channel when a booking is made, or gear goes out, comes back or is overdue. Also when a payment comes in or an incident is reported. Sent in the background, retried, with a log.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Messages in one Slack channel for the events you tick",
+   "A Slack alerts page (administrators): a test message, recent sends and failures",
+   "Sent in the background with retries: a checkout never waits on Slack"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Slack alerts",
+    "href": "/p/slack",
+    "group": "program",
+    "icon": "chat",
+    "admin": true
+   }
+  ],
+  "settings": [
+   {
+    "key": "url",
+    "label": "Slack webhook address",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "In Slack: your app → Incoming Webhooks → Add New Webhook, choose the channel, copy the address. It starts with https://hooks.slack.com/services/."
+   },
+   {
+    "key": "onBooking",
+    "label": "Post when a booking is made",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onOut",
+    "label": "Post when gear goes out",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onBack",
+    "label": "Post when gear comes back",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onOverdue",
+    "label": "Post when gear is overdue (once per booking)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onPayment",
+    "label": "Post when a payment is received",
+    "type": "boolean",
+    "default": true,
+    "hint": "Needs Pricing and invoices."
+   },
+   {
+    "key": "onIncident",
+    "label": "Post when an incident is reported",
+    "type": "boolean",
+    "default": true,
+    "hint": "Needs Incidents and repairs."
+   },
+   {
+    "key": "names",
+    "label": "Put the borrower’s name in messages",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: messages give the booking number only. Anyone in the channel reads them."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "test",
+     "retry",
+     "sendNow"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "teams",
+  "name": "Microsoft Teams alerts",
+  "description": "Post a short card to a Microsoft Teams channel when a booking is made, or gear goes out, comes back or is overdue. Also when a payment comes in or an incident is reported. Sent in the background, retried, with a log.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Cards in one Teams channel for the events you tick, each with an Open it button",
+   "A Teams alerts page (administrators): a test message, recent sends and failures",
+   "Sent in the background with retries: a checkout never waits on Teams"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Teams alerts",
+    "href": "/p/teams",
+    "group": "program",
+    "icon": "chat",
+    "admin": true
+   }
+  ],
+  "settings": [
+   {
+    "key": "url",
+    "label": "Teams webhook address",
+    "type": "secret",
+    "required": true,
+    "default": "",
+    "hint": "In Teams: the channel’s … menu → Workflows → “Post to a channel when a webhook request is received”, pick the team and channel, copy the address it gives. An older channel Incoming Webhook address works too."
+   },
+   {
+    "key": "onBooking",
+    "label": "Post when a booking is made",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onOut",
+    "label": "Post when gear goes out",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onBack",
+    "label": "Post when gear comes back",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onOverdue",
+    "label": "Post when gear is overdue (once per booking)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "onPayment",
+    "label": "Post when a payment is received",
+    "type": "boolean",
+    "default": true,
+    "hint": "Needs Pricing and invoices."
+   },
+   {
+    "key": "onIncident",
+    "label": "Post when an incident is reported",
+    "type": "boolean",
+    "default": true,
+    "hint": "Needs Incidents and repairs."
+   },
+   {
+    "key": "names",
+    "label": "Put the borrower’s name in messages",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: messages give the booking number only. Everyone in the channel reads them."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "test",
+     "retry",
+     "sendNow"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "rosters",
+  "name": "Class rosters",
+  "description": "Bring in your classes and who is in each from a spreadsheet: checked column by column and row by row before anything is saved. New students are added, everyone joins their class, and their group follows it.",
+  "category": "People",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Class rosters page: each class with its instructor, term and students",
+   "Roster import from CSV: the header checked, every row shown with its problem before saving",
+   "Students added from a roster, and their group set to their class",
+   "On a student’s page, the classes they are in"
+  ],
+  "worksWith": [
+   {
+    "id": "productions",
+    "line": "a production names its class, its students fill the crew, and its instructor can approve it"
+   },
+   {
+    "id": "semesters",
+    "line": "a term can take only students in one of its classes"
+   },
+   {
+    "id": "certifications",
+    "line": "grant a certification to a whole class after a training, and see who holds what"
+   },
+   {
+    "id": "lab-checkin",
+    "line": "a lab can be for one class: only its students check in"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Class rosters",
+    "href": "/p/rosters",
+    "group": "people",
+    "icon": "list"
+   }
+  ],
+  "settings": [
+   {
+    "key": "matchBy",
+    "label": "Match students by",
+    "type": "text",
+    "default": "id",
+    "options": [
+     {
+      "value": "id",
+      "label": "Student ID (every row needs one)"
+     },
+     {
+      "value": "email",
+      "label": "Email only"
+     }
+    ],
+    "hint": "A student ID ties a person to their classes even when their email changes. It is kept scrambled; staff see only the end of it."
+   },
+   {
+    "key": "groupFromClass",
+    "label": "Set each student’s group to their class",
+    "type": "boolean",
+    "default": true,
+    "hint": "Their group shows beside their name on each booking, and group rules (Settings → Rules) follow it. A student in two classes takes the last one imported."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "check",
+     "import",
+     "grantClass",
+     "removeMember",
+     "removeClass"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "template.csv",
+   "roster.csv"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "borrowerNotices"
+  ]
+ },
+ {
+  "id": "semesters",
+  "name": "Semesters",
+  "description": "Your school’s terms: first and last days, breaks, the last day gear goes out and the day everything must be back. A checkout that would run past the term, or longer than it allows, is refused in words; everyone with gear out is reminded before the end.",
+  "category": "Checkout",
+  "bestFor": [
+   "education",
+   "high-school",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Semesters page: each term with its dates and breaks",
+   "Checkouts refused past the term’s return-by day, after its last day out, longer than its longest checkout, or in a break",
+   "One “everything back by” email to each person with gear out, a few days before",
+   "Who still has gear out after the term"
+  ],
+  "worksWith": [
+   {
+    "id": "calendar",
+    "line": "term days and breaks show on the week"
+   },
+   {
+    "id": "hours",
+    "line": "one press closes the room on every break day"
+   },
+   {
+    "id": "rosters",
+    "line": "a term can take only students in one of its classes"
+   },
+   {
+    "id": "holds",
+    "line": "anyone with gear still out after the term can be held"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Semesters",
+    "href": "/p/semesters",
+    "icon": "calendar"
+   }
+  ],
+  "settings": [
+   {
+    "key": "remindDays",
+    "label": "Remind people this many days before everything is due back",
+    "type": "number",
+    "default": 3,
+    "min": 0,
+    "max": 30,
+    "hint": "0 sends no reminder."
+   },
+   {
+    "key": "holdAfter",
+    "label": "Hold anyone still out after the term (with Holds and strikes)",
+    "type": "boolean",
+    "default": false,
+    "hint": "They can’t book or take gear out until it is back and the hold is lifted."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "term",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "edit",
+     "remove",
+     "addBreak",
+     "removeBreak",
+     "closeBreaks"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "beforeBooking",
+   "latestReturn",
+   "bookingNotices",
+   "tick"
+  ]
+ }
+]

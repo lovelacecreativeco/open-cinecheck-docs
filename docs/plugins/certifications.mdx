@@ -1,0 +1,53 @@
+---
+title: "Training and certifications"
+description: "Some gear goes only to people trained on it."
+---
+
+import Facts from '../_gen/facts-certifications.mdx';
+import Settings from '../_gen/settings-certifications.mdx';
+import Works from '../_gen/works-certifications.mdx';
+
+Name a certification, say which gear needs it, and grant it to people. Nobody has to remember who did the drone class.
+
+<Facts />
+
+<Shot name="plugins/certifications" alt="Certifications: each with how long it lasts, who holds it and what needs it" both />
+
+## Set one up
+
+1. Under **Add a certification**, name it (*Camera basics*) and say how many months it lasts. Leave that empty for good.
+2. Open it and add the models and kit models that **need** it.
+
+<Shot name="plugins/certifications-one" alt="One certification: who holds it and the gear that needs it" />
+
+## Grant it
+
+Open a person and choose **Certifications**, or go there from the refused scan. Pick the certification and the day. A note can say who trained them.
+
+<Shot name="plugins/certifications-person" alt="A person's certifications, with the form to grant one" />
+
+With [Class rosters](/plugins/rosters) you can grant it to a whole class after a training day.
+
+## What happens at the counter
+
+Someone without it **can still book**, which leaves time to train. The booking says what is missing. At the counter the scan is refused, with a button to grant it.
+
+<Shot name="flow/scan-refused" alt="A scan refused because Camera basics is missing, with a Grant button" />
+
+To refuse the booking as well, turn that on in the settings.
+
+## Good to know
+
+- **Expiring in the next 30 days** lists whose is about to run out. Nobody is emailed about it.
+- **Revoke** takes one away. It stays on record as revoked.
+- Kits need what their parts need.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/certifications" alt="The settings page of Training and certifications" />
+
+## Works with
+
+<Works />

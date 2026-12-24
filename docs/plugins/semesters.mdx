@@ -1,0 +1,42 @@
+---
+title: "Semesters"
+description: "Nothing goes out past the end of term."
+---
+
+import Facts from '../_gen/facts-semesters.mdx';
+import Settings from '../_gen/settings-semesters.mdx';
+import Works from '../_gen/works-semesters.mdx';
+
+Give each term its dates, and bookings stay inside them.
+
+<Facts />
+
+<Shot name="plugins/semesters" alt="Terms with their dates and the form to add one" />
+
+## Add a term
+
+| Box | What it does |
+| --- | --- |
+| First and last day | Which bookings belong to this term |
+| Last day gear goes out | No pickups after it |
+| Everything back by | No return after it, even with an extension |
+| Longest checkout | A limit for this term only |
+| Only students in one of its classes | Needs [Class rosters](/plugins/rosters) |
+
+Add **breaks** on the term's own page. Nothing starts or ends on a break day. With [Opening hours](/plugins/hours), one press closes the room on all of them.
+
+<Shot name="plugins/semesters-term" alt="One term: its breaks, and what is still out" />
+
+## The end of term
+
+A few days before everything is due, each person with gear out gets one email. After the term, its page lists **who still has gear**. With [Holds](/plugins/holds), they can be held until it is back.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/semesters" alt="The settings page of Semesters" />
+
+## Works with
+
+<Works />

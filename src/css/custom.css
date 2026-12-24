@@ -1,0 +1,63 @@
+/* The same type and colors as the app itself (src/lib/styles/tokens.css there), so the pictures sit in their own world. */
+@font-face { font-family: 'Overpass Variable'; font-style: normal; font-display: swap; font-weight: 100 900; ascent-override: 97%; descent-override: 29%; line-gap-override: 0%; src: url('/fonts/overpass-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Overpass Variable'; font-style: normal; font-display: swap; font-weight: 100 900; ascent-override: 97%; descent-override: 29%; line-gap-override: 0%; src: url('/fonts/overpass-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --ifm-color-primary: #1e5bc6; --ifm-color-primary-dark: #1b52b2; --ifm-color-primary-darker: #194da8; --ifm-color-primary-darkest: #15408b;
+  --ifm-color-primary-light: #2164da; --ifm-color-primary-lighter: #2a6cdf; --ifm-color-primary-lightest: #4a82e4;
+  --ifm-font-family-base: 'Overpass Variable', system-ui, sans-serif;
+  --ifm-heading-font-weight: 700; --ifm-font-size-base: 16px; --ifm-line-height-base: 1.6; --ifm-code-font-size: 0.875em;
+  --ifm-font-color-base: #15181d; --ifm-heading-color: #15181d; --ifm-color-content-secondary: #5b6270;
+  --ifm-background-color: #ffffff; --ifm-navbar-background-color: #ffffff; --ifm-navbar-shadow: none; --ifm-footer-background-color: #f4f5f7;
+  --ifm-global-radius: 6px; --ifm-code-background: #f1f3f6; --ifm-code-border-radius: 4px;
+  --ifm-table-stripe-background: transparent; --ifm-table-border-color: #dcdfe5; --ifm-table-head-background: #f4f5f7;
+  --ifm-h1-font-size: 2.125rem; --ifm-h2-font-size: 1.5rem; --ifm-h3-font-size: 1.1875rem;
+  --ifm-menu-color: #40464f; --ifm-toc-border-color: #dcdfe5; --ifm-spacing-horizontal: 1rem;
+  --oc-line: #dcdfe5; --oc-quiet: #f4f5f7; --oc-btn: #15181d; --oc-btn-text: #ffffff; --oc-btn-hover: #2c313a;
+}
+html[data-theme='dark'] {
+  --ifm-color-primary: #8fb3ff; --ifm-color-primary-dark: #6b9aff; --ifm-color-primary-darker: #598dff; --ifm-color-primary-darkest: #2368ff;
+  --ifm-color-primary-light: #b3ccff; --ifm-color-primary-lighter: #c5d8ff; --ifm-color-primary-lightest: #fbfcff;
+  --ifm-font-color-base: #f5f1ea; --ifm-heading-color: #f5f1ea; --ifm-color-content-secondary: #a9a192;
+  --ifm-background-color: #1b1916; --ifm-background-surface-color: #1f1c18; --ifm-navbar-background-color: #1b1916; --ifm-footer-background-color: #131210;
+  --ifm-code-background: #2b2721; --ifm-table-border-color: #45403a; --ifm-table-head-background: #24211c; --ifm-menu-color: #d3ccc0; --ifm-toc-border-color: #45403a;
+  --oc-line: #45403a; --oc-quiet: #24211c; --oc-btn: #8fb3ff; --oc-btn-text: #0e0d0c; --oc-btn-hover: #a5c2ff;
+}
+
+.navbar { border-bottom: 1px solid var(--oc-line); }
+.navbar__title { font-weight: 700; }
+.footer { border-top: 1px solid var(--oc-line); }
+.theme-doc-sidebar-container { border-right-color: var(--oc-line) !important; }
+h1, h2, h3 { text-wrap: balance; }
+.markdown { overflow-wrap: break-word; }
+.markdown > p, .markdown > ul, .markdown > ol { max-width: 72ch; }
+.markdown h2 { margin-top: 2.5rem; }
+.markdown a:not(.shot) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.markdown a:hover { text-decoration-thickness: 2px; }
+.tablebox { overflow-x: auto; margin: 0 0 var(--ifm-spacing-vertical); }
+.markdown table { display: table; width: 100%; margin: 0; font-size: 0.9375rem; }
+.markdown table th { text-align: left; white-space: nowrap; }
+.markdown table td { vertical-align: top; }
+.alert { --ifm-alert-shadow: none; border-left-width: 1px; border-width: 1px; }
+:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; }
+
+/* Pictures of the app */
+.shotfig { margin: 1.5rem 0 2rem; }
+.shotfig figcaption { margin-top: 0.5rem; max-width: 72ch; font-size: 0.875rem; line-height: 1.45; color: var(--ifm-color-content-secondary); }
+.shot { display: block; border: 1px solid var(--oc-line); border-radius: 6px; overflow: hidden; background: var(--ifm-background-color); }
+.shot img { display: block; width: 100%; height: auto; }
+.shotphone { max-width: 320px; }
+.shotpair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 1rem; align-items: start; }
+[data-theme='dark'] .only-light, [data-theme='light'] .only-dark, html:not([data-theme]) .only-dark { display: none; }
+/* On a phone, the phone picture alone: the desk one is too small to read there. */
+@media (max-width: 700px) { .shotpair { grid-template-columns: minmax(0, 1fr); } .shotpair > :first-child { display: none; } .shotpair .shotphone { max-width: 320px; } }
+
+/* What a plugin is, in a line */
+.factline { display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; padding: 0; margin: 0 0 1.5rem; list-style: none; font-size: 0.9375rem; color: var(--ifm-color-content-secondary); }
+.markdown .factline { padding: 0; }
+.factline li, .factline li + li { margin: 0; }
+.factline b { color: var(--ifm-font-color-base); font-weight: 600; }
+.setlist td:first-child { min-width: 14rem; }
+kbd { font-family: inherit; }
+.navbar kbd { color: var(--ifm-color-content-secondary) !important; border-color: var(--oc-line) !important; }
+[data-theme='dark'] .navbar kbd { color: #e8e2d8 !important; }

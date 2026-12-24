@@ -1,0 +1,44 @@
+---
+title: "API"
+description: "Let other programs, and AI assistants, read and write."
+---
+
+import Facts from '../_gen/facts-api.mdx';
+import Settings from '../_gen/settings-api.mdx';
+import Works from '../_gen/works-api.mdx';
+
+<Shot name="flow/api-key" alt="A key just made, shown once, with the keys in use" />
+
+<Facts />
+
+## Make a key
+
+1. Under **Settings → Plugins → API**, press **Open**.
+2. Name the key after what will use it.
+3. Tick only what it needs.
+4. Copy the key. **It is shown once.**
+
+<Shot name="plugins/api" alt="Making a key: what it may read and change" />
+
+**Turn off** stops a key at once. Each shows when it was last used.
+
+## What for
+
+- A dashboard or a school system that reads bookings: see [the REST API](/developers/api).
+- An AI assistant that answers “who has the gimbal?”: see [AI assistants](/developers/mcp).
+
+:::warning
+A key that can write acts without anybody pressing a button here. Give out read-only keys first.
+:::
+
+Uninstalling this plugin turns every key off for good.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/api" alt="The settings page of API" />
+
+## Works with
+
+<Works />

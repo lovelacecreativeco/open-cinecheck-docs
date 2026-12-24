@@ -1,0 +1,47 @@
+---
+title: "An address with https"
+description: "Put nginx, Caddy or Traefik in front."
+---
+
+Passwords and signatures should travel over `https`. A proxy in front of the app takes care of that.
+
+## Caddy
+
+Caddy gets a certificate by itself:
+
+```text
+gear.example.org {
+    reverse_proxy localhost:3000
+}
+```
+
+## nginx
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name gear.example.org;
+    client_max_body_size 25m;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+## Tell the app about it
+
+In `.env`:
+
+```ini
+ORIGIN=https://gear.example.org
+ADDRESS_HEADER=x-forwarded-for
+XFF_DEPTH=1
+```
+
+Without the last two, every visitor seems to come from the proxy. The limit on wrong passwords then counts everybody together, and one person's typos could lock out the rest.
+
+`XFF_DEPTH` is how many proxies are in front. The server says at start which address it counts.

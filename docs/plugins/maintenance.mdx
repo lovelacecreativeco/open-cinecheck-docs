@@ -1,0 +1,36 @@
+---
+title: "Maintenance flags"
+description: "Stop a piece going out until somebody has looked at it."
+---
+
+import Facts from '../_gen/facts-maintenance.mdx';
+import Settings from '../_gen/settings-maintenance.mdx';
+import Works from '../_gen/works-maintenance.mdx';
+
+Lighter than an [incident](/plugins/incidents): scan it, say what is wrong, done.
+
+<Facts />
+
+<Shot name="plugins/maintenance" alt="Flagging an item, and what is flagged now" both />
+
+## Flag a piece
+
+Scan its code, say what is wrong and press **Flag it**. It can't go out until somebody presses **Clear flag**.
+
+## Service on a schedule
+
+Give a model an interval: every so many **checkouts**, or every so many **days**. When a piece reaches it, it is listed under **Service due**.
+
+<Shot name="plugins/maintenance-service" alt="Service due, the service log, and setting an interval" />
+
+**Log a service** starts the count again. Being due doesn't stop a piece going out: it is a list to work from.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/maintenance" alt="The settings page of Maintenance flags" />
+
+## Works with
+
+<Works />

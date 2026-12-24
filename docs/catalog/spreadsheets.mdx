@@ -1,0 +1,40 @@
+---
+title: "Spreadsheets"
+description: "Every table out as a file, edited, and back in."
+---
+
+Everything you have can go out as a CSV file and come back in, so a big change can be made in the program you already use.
+
+<Shot name="core/sheets" alt="The Spreadsheets page: paste a list or choose a file" both />
+
+There is a sheet for categories, models, kit models, kits, items, people and bookings.
+
+## Change a lot at once
+
+1. Choose the sheet and press **Export**.
+2. Edit it in any spreadsheet program and save it as CSV.
+3. Choose the file and press **Check it**.
+4. Read what would change, then press **Apply**.
+
+<Shot name="core/sheets-items" alt="The Items spreadsheet: its columns and the file to start from" />
+
+<Shot name="core/sheets-people" alt="The people spreadsheet" />
+
+## It is hard to get wrong
+
+- **Nothing is saved until you press Apply**, and then everything is, or nothing.
+- **An empty cell changes nothing.** A dash (`-`) empties a value.
+- **A sheet never deletes anything.**
+- **Problems are named by row**, so you can fix them in the file.
+- **Undo** takes an import back for 24 hours.
+- An export brought straight back in changes nothing.
+
+<Shot name="flow/import-check" alt="A checked file: what it would add, and what needs an answer" />
+
+## How rows are matched
+
+Items and kits match by **code**. People match by **email**. Models match by **name**. The page says it for each sheet, and [spreadsheet columns](/reference/spreadsheet-columns) has the full rules.
+
+## Limits
+
+A file can be 20 MB and 20,000 rows. A file that long takes a few seconds to check.

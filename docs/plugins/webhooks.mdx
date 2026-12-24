@@ -1,0 +1,36 @@
+---
+title: "Webhooks"
+description: "Tell your other systems what happens here, as it happens."
+---
+
+import Facts from '../_gen/facts-webhooks.mdx';
+import Settings from '../_gen/settings-webhooks.mdx';
+import Works from '../_gen/works-webhooks.mdx';
+
+<Shot name="plugins/webhooks" alt="Webhook endpoints, the events to choose from, and the log" />
+
+<Facts />
+
+## How it works
+
+1. **Add an endpoint**: the address to post to.
+2. Tick the events it should get, or every one.
+3. Copy the signing secret. It is shown once.
+
+Each event is posted as JSON, signed, and tried again if your server doesn't answer. The page lists what was sent and what failed.
+
+What an event looks like, how to check the signature and the full list are in [Webhooks for developers](/developers/webhooks).
+
+## Good to know
+
+Addresses have to be `https`, unless your server allows plain `http` on [your own network](/hosting/configuration#plugins).
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/webhooks" alt="The settings page of Webhooks" />
+
+## Works with
+
+<Works />

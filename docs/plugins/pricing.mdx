@@ -1,0 +1,115 @@
+---
+title: "Pricing and invoices"
+description: "Day rates, quotes, invoices, deposits and payments."
+---
+
+import Facts from '../_gen/facts-pricing.mdx';
+import Settings from '../_gen/settings-pricing.mdx';
+import Works from '../_gen/works-pricing.mdx';
+
+Put a price on your gear and the rest is worked out: a total while you book, a quote to send, an invoice with tax and a PDF with your logo.
+
+<Facts />
+
+<Shot name="plugins/pricing-invoice" alt="An invoice made from a rental: lines, waiver, tax and what is owed" both />
+
+## Put prices on your gear
+
+Give each model and kit model a **Day rate** on its page. To set many at once, tick them on the list and open **Change several at once**, or use the [Models sheet](/catalog/spreadsheets).
+
+Then look at the settings below: your currency, tax, how a week and a weekend count, and late fees.
+
+:::tip How days are counted
+A day is 24 hours from the pickup time. Friday 9 AM to Monday 5 PM is 4 days, or 2 with weekends set as free. The grace period lets somebody be an hour late without paying for another day.
+
+Handing gear over early adds no day. If they collect late, the days start when they do. A piece that never went out is still charged as booked, and the invoice says so, so you can take it off.
+:::
+
+<Shot name="flow/bulk-models" alt="Setting one day rate on several models at once" />
+
+
+## From booking to paid
+
+1. **While you book**, each line shows its rate and the form keeps a total.
+2. On the booking, press **Make an invoice**. It starts as a draft.
+3. Add a discount or a charge if you need to. Late fees, damage and lost pieces are suggested, and you keep or drop them. A lost piece is offered at its value and owes no late fee.
+4. **Issue it.** It gets a number and can't be changed.
+5. Send the customer the link, or the PDF.
+6. **Record a payment taken here**, or let them pay online with [Stripe](/plugins/stripe) or [PayPal](/plugins/paypal).
+
+<Shot name="flow/invoice-draft" alt="A draft invoice: lines worked out from the booking, ready to change" />
+
+<Shot name="plugins/pricing-invoice-customer" alt="What the customer sees when they open the link" both />
+
+<Shot name="flow/invoice-pdf" alt="The invoice as a PDF" />
+
+<Shot name="plugins/pricing" alt="Invoices, and what is owed on each" both />
+
+<Shot name="plugins/pricing-methods" alt="The ways a customer can pay" />
+
+## Quotes
+
+Make a quote from a booking, or from nothing. Send it, and the customer accepts or declines from a link. Accepting one that isn't booked yet books the gear.
+
+<Shot name="plugins/pricing-quote" alt="A draft quote with its lines, deposit and details" />
+
+- **Versions** offer a choice: a bigger light kit at another price. The customer picks one.
+- A **deposit** can be an amount or a percent.
+- The invoice made from an accepted quote keeps its prices.
+
+<Shot name="plugins/pricing-quotes" alt="Every quote" />
+
+## Price lists
+
+A price list takes a percent off your day rates for the people and companies you give it to, such as *Production house 15%*. A category can have its own percent.
+
+<Shot name="plugins/pricing-price-lists" alt="Price lists and who has one" />
+
+New invoices and quotes for them use it, and each line says so. A person's own list comes before their company's.
+
+<Shot name="plugins/pricing-price-list" alt="One price list and who gets it" />
+
+## The damage waiver
+
+A percent of the rental that covers accidents. Set it once here and it is used on invoices, on the [Storefront](/plugins/storefront) and at kiosks. Someone with a valid [insurance certificate](/plugins/insurance) needn't pay it.
+
+## Long and split rentals
+
+**Bill in parts** splits a rental: half now and half later, or month by month. The parts always add up to the whole.
+
+<Shot name="plugins/pricing-parts" alt="Billing a rental in parts" />
+
+## Contracts and other papers
+
+- **Contract**: made from the booking, signed by the customer online and by you. A PDF with a fingerprint.
+- **Proforma**: a bill before the bill.
+- **Delivery note** and **counter receipt**.
+- **Credit note**: when you give money back.
+
+<Shot name="plugins/pricing-contract" alt="Making a contract from a rental" />
+
+Each kind has its own numbers, under **Document numbers**. A number is never used twice.
+
+<Shot name="plugins/pricing-numbering" alt="The next number of each kind of document" />
+
+## The counter's cash
+
+Under **Payment methods**, list how people pay you. **Cash drawer** opens with a float, counts the cash payments, and tells you the difference when you close it.
+
+<Shot name="plugins/pricing-cash" alt="Opening the cash drawer with a float" />
+
+## Good to know
+
+- There is **one tax rate**.
+- A refund is recorded here, and you send the money back yourself. It isn't sent to Stripe or PayPal.
+- Greek, Chinese and Japanese letters can't be printed on PDFs yet. The page says so first.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/pricing" alt="The settings page of Pricing and invoices" />
+
+## Works with
+
+<Works />

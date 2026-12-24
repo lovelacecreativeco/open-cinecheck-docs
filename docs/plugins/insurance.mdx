@@ -1,0 +1,33 @@
+---
+title: "Insurance certificates"
+description: "Keep them on file, and stop gear going out without one."
+---
+
+import Facts from '../_gen/facts-insurance.mdx';
+import Settings from '../_gen/settings-insurance.mdx';
+import Works from '../_gen/works-insurance.mdx';
+
+<Shot name="plugins/insurance" alt="Certificates on file, and the form to add one" />
+
+<Facts />
+
+## How it works
+
+Add a certificate for a person or, with the [CRM](/plugins/crm), for a whole company: the insurer, policy number, coverage, the day it runs out and the file.
+
+Turn on **Refuse checkout without a valid certificate** and it is checked at the counter. Checkout is refused when:
+
+- there isn't one, or it has run out;
+- its coverage is less than the gear is worth, or less than the **Coverage needed** you set on a model.
+
+The holder can be emailed some days before it runs out. With the [Customer portal](/plugins/portal) they upload the new one themselves.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/insurance" alt="The settings page of Insurance certificates" />
+
+## Works with
+
+<Works />

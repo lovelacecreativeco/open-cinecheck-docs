@@ -1,0 +1,31 @@
+Change these under **Settings → Plugins → Pricing and invoices** (or its card on Settings).
+
+<Shot name="plugin-settings/pricing" alt="The settings page of Pricing and invoices" />
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Currency | USD: US Dollar | One of 19 choices. What prices and new invoices are in. An invoice already made keeps its own currency. |
+| A week counts as this many days | 7 | 1 to 7.  |
+| Weekends count as days | On | Off: a Saturday or Sunday in a rental isn’t charged, and a full week counts as at most 5 days (or the number above, if it is less). A day is the 24 hours from the pickup time, judged by the weekday of its middle. |
+| Charge at least this many days | 1 | 0 to 30.  |
+| Grace period (hours) | 1 | 0 to 24, up to 2 decimals. Off the end of a rental before another day counts, and after the return time before a late day counts. |
+| Late fee: percent of the day rate per late day | 100 | 0 to 1,000, up to 2 decimals.  |
+| Suggest a damage charge of this percent of the replacement value | 0 | 0 to 100, up to 2 decimals. For gear flagged for repair after a booking (Maintenance plugin). 0 suggests nothing. Staff keep or drop each suggestion. |
+| Tax (percent) | 0 | 0 to 50, up to 3 decimals. Up to three decimals, like 8.875. |
+| Due this many days after it is issued | 14 | 0 to 120.  |
+| Your address and tax number on invoices | Empty | Shown after your name under From, like “12 Harbor St, Long Beach CA 90802 • Tax ID 12-3456789”, and printed under your name on invoice, quote, credit note and contract PDFs. Lines set in Settings → Documents take its place on PDFs. Leave empty for the name alone. |
+| A note on every invoice | Empty | How else to pay, say. Each invoice takes the note as it is when the invoice is issued, and keeps it. |
+| Who to ask about an invoice | Empty | An email address or phone number, printed on every invoice, quote and credit note. |
+| Quotes are good for this many days | 30 | 1 to 365. The “valid until” day a new quote starts with. It can be changed on each quote before it is sent. |
+| A note on every quote | Empty | What a quote includes or leaves out, say. Each new quote starts with it. |
+| Damage waiver: percent of the rental | 0 | 0 to 100, up to 2 decimals. A charge on an invoice for accidental damage, worked out from its rental charges and taxed with them. 0 turns it off. Staff add it to or take it off a draft invoice. The Storefront and its kiosks offer this same waiver. |
+| Name of the damage waiver | Damage waiver | Printed on the invoice line, like “Damage waiver (10% of the rental, $270.00)”. |
+| Add the damage waiver to new invoices by itself | Off | Not for a customer with a valid certificate of insurance on file (with the Insurance plugin). Staff can still take it off a draft. |
+
+### What it adds to a record
+
+| Box | On | What it is |
+| --- | --- | --- |
+| Day rate | models, kit models | What one costs a day. 0.00 if it is free. |
+
+Each is also in “Change several at once” on the list, and a column of its spreadsheet.

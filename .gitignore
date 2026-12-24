@@ -1,0 +1,8 @@
+node_modules
+build
+.docusaurus
+.wrangler
+.cache
+.audit
+.env*
+.DS_Store

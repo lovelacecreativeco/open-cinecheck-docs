@@ -1,0 +1,52 @@
+---
+title: "Class rosters"
+description: "Bring in classes and their students from your school's system."
+---
+
+import Facts from '../_gen/facts-rosters.mdx';
+import Settings from '../_gen/settings-rosters.mdx';
+import Works from '../_gen/works-rosters.mdx';
+
+<Shot name="plugins/rosters" alt="Classes with their instructor, term and students, and the import form" both />
+
+<Facts />
+
+## Bring in a roster
+
+1. Export the classes from your school's system as CSV, one row for each student in a class. Or use the template.
+2. Choose the file, or paste the rows, and press **Check the roster**.
+3. Read what it would do, then press **Import**.
+
+<Shot name="flow/roster-check" alt="A checked roster: classes, who is on file already, and rows that are left out" />
+
+| Column | Needed? |
+| --- | --- |
+| Class | Yes |
+| Student name, or First name and Last name | Yes |
+| Student ID | Yes, unless you match by email |
+| Student email | Only when there is no ID |
+| Instructor, Term | No |
+
+Importing again next week adds who is new and doubles nobody.
+
+## Student IDs
+
+An ID matches a student even when their email changes. It is [scrambled before it is saved](/hosting/student-ids): you see only its last few characters, and so does anybody who gets hold of the database.
+
+## A class's page
+
+<Shot name="plugins/rosters-class" alt="A class: its students, what they have out and their certifications" />
+
+It shows what each student has out. From here you can grant a [certification](/plugins/certifications) to the whole class.
+
+Removing a class never removes its students.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/rosters" alt="The settings page of Class rosters" />
+
+## Works with
+
+<Works />

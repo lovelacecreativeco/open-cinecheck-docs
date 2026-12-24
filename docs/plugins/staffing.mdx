@@ -1,0 +1,41 @@
+---
+title: "Staffing schedule"
+description: "A weekly schedule, suggested from how busy you really are."
+---
+
+import Facts from '../_gen/facts-staffing.mdx';
+import Settings from '../_gen/settings-staffing.mdx';
+import Works from '../_gen/works-staffing.mdx';
+
+<Shot name="plugins/staffing-schedule" alt="The schedule: shifts, what each place needs and people" both />
+
+<Facts />
+
+## How it works
+
+1. Everyone ticks when they can work, under **Your availability**.
+2. **Set needs from busy times** looks at the last year of pickups, returns and lab visits, and works out how many people each half hour needs. Change any of it.
+3. **Suggest shifts** fills the needs. Accept the ones you like, or add your own.
+4. **Publish the week**. Staff see their shifts under **Your shifts**.
+
+<Shot name="plugins/staffing-availability" alt="Ticking the half hours you can work" both />
+
+<Shot name="plugins/staffing-busy" alt="How busy each half hour gets, from real pickups and returns" />
+
+It is one repeating week.
+
+<Shot name="plugins/staffing" alt="Jobs that need people" />
+
+## Good to know
+
+The suggestions are a starting point and not the best possible schedule. Look for gaps before you publish. Holidays aren't taken into account.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/staffing" alt="The settings page of Staffing schedule" />
+
+## Works with
+
+<Works />

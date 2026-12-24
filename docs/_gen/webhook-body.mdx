@@ -1,0 +1,60 @@
+Webhooks (its card on Settings, once it is installed) posts one JSON body per event to each endpoint that wants it,
+within a minute of the event. Every body has the same envelope:
+
+```json
+{ "id": "evt_412", "type": "booking.created", "at": "2026-12-05T17:02:11.000Z", "data": { "booking_id": 37, "lines": 2, "units": 3 } }
+```
+
+`data` always holds the record's id (`booking_id`, `borrower_id`, `model_id`, `invoice_id`, `import_id`), then the
+counts saved with the event. With **Include names and emails** ticked on the endpoint, booking events also carry
+`data.booking`: `{ "status", "pickup_at", "return_at", "borrower": { "id", "name", "email" } }`.
+
+| Type | When | `data` besides the id |
+|---|---|---|
+| `booking.created` | A booking is made (on its page, by the helper or at the counter; bookings brought in on the Bookings spreadsheet are one `catalog.changed` with `sheet: "bookings"` instead, so an import of 500 old bookings is one post, not 500) | `lines`, `units` |
+| `booking.changed` | Its gear, return time or borrower changes | `qty` when a line changed |
+| `booking.cancelled` | A booking is cancelled | nothing |
+| `gear.out` | An item or kit is scanned out | `item`, or `kit` and `items` |
+| `gear.in` | An item comes back (scanned or marked by hand) | `item` |
+| `borrower.saved` | A borrower is added or changed | nothing |
+| `catalog.changed` | Gear is added or changed, or a spreadsheet is imported | `items` for added items; `sheet`, `added`, `changed`, `problems` for an import |
+| `invoice.created` | An invoice is made (Pricing) | `booking`, and `followup: true` for a second invoice |
+| `invoice.paid` | An invoice is paid in full (Pricing) | `total_cents` |
+| `pricing.quote.sent` | A quote is sent (Pricing) | `total_cents` |
+| `pricing.quote.accepted` | A quote is accepted on the borrower's page (Pricing) | `booking` (0 when nothing was booked) |
+| `pricing.credit_note.issued` | A credit note (a refund) is issued on an invoice (Pricing) | `credit_note`, `amount_cents` |
+| `test` | **Send a test** on the page | `message` |
+
+## The same event can arrive twice
+
+For example, (a receiver that answered after the time-out, or a server restarted in the middle
+of a send). Keep the `id` of what you have handled and ignore a repeat. Deliveries to one endpoint go in order; different
+endpoints are sent at the same time, so a receiver that is down doesn't hold up the others. A post that doesn't answer
+2xx within 10 seconds is tried again after 1, 5, 30, 120 and 360 minutes, then marked failed in the log. Redirects are
+not followed.
+
+## Check the signature
+
+Do this before you trust a body. `X-CineCheck-Signature` is `t=<unix seconds>,v1=<hex>`, where `<hex>`
+is the HMAC-SHA256 of `<t>.<the raw body>` with the endpoint's secret (`whsec_…`, shown once when it is added). In Node:
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+export function verified(rawBody, header, secret, toleranceSeconds = 300) {
+	const t = Number(/(?:^|,)t=(\d+)/.exec(header ?? '')?.[1]);
+	const v1 = /(?:^|,)v1=([0-9a-f]{64})/.exec(header ?? '')?.[1];
+	if (!t || !v1 || Math.abs(Date.now() / 1000 - t) > toleranceSeconds) return false;
+	const want = createHmac('sha256', secret).update(`${t}.${rawBody}`).digest();
+	return timingSafeEqual(want, Buffer.from(v1, 'hex'));
+}
+```
+
+Use the body exactly as it arrived (not parsed and written out again).
+
+## Addresses
+
+An endpoint must be https, except `localhost` and `127.x` on the server itself. A receiver on your own
+network with no certificate (n8n at `http://n8n:5678/…`, Home Assistant at `http://192.168.1.20:8123/…`) needs the server
+started with `WEBHOOKS_ALLOW_HTTP=1`, which allows plain http to 10.x, 172.16–31.x, 192.168.x and names with no dots,
+and nothing else. The cloud metadata address (169.254.169.254 and its IPv6 forms) is always refused.
