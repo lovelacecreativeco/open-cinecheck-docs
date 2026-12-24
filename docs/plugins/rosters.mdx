@@ -23,15 +23,23 @@ import Works from '../_gen/works-rosters.mdx';
 
 | Column | Needed? |
 | --- | --- |
-| Class | Yes |
+| Class (or Course, Section, Period) | Yes. A file without it is asked which class it is |
 | Student name, or First name and Last name | Yes |
-| Student ID | Best to have. A file without this column is matched by email |
+| Student ID (or SIS User ID) | Best to have. A file without this column is matched by email |
 | Student email | Only when there is no ID |
 | Instructor, Term | No |
 
 A row needs an ID or an email: a list of names alone can’t come in.
 
-Importing again next week adds who is new and doubles nobody.
+Importing again next week adds who is new and doubles nobody. A name written `Lopez, Ana` comes in as Ana Lopez.
+
+### When the file is laid out another way
+
+**A list of one class**, with no Class column: type the class's name, and everyone in the file goes in it.
+
+<Shot name="flow/roster-which" alt="A list with no class column: a box for the class's name, and a question about a column it doesn't know" />
+
+**A column it doesn't know**: say what it is, such as **Read “Sec” as** Class, and choose the file again. Nothing from an unknown column is saved, because it could hold anybody's ID. Your answer is remembered for the next file, and **Stop reading them this way** forgets it.
 
 ## Student IDs
 

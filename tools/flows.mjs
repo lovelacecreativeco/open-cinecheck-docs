@@ -127,12 +127,13 @@ flow('settings', ['colors-teal', 'words', 'role-counter', 'guide-changes'], 'sch
 	for (const l of ['High school media program', 'No, it’s lent for free', 'The rules, once a year', 'Email them, and after a few late returns stop them booking', 'Some things only go to people trained on them', 'Class lists and terms', 'They book ahead', 'Write up what happened and follow the repair', 'A person can only hold so many bookings at once', 'A Slack channel']) await p.getByLabel(l).first().check();
 	await press(p, 'See what would change'); await shoot(p, 'guide-changes', { h: 1500 });
 });
-flow('settings2', ['plugin-card', 'roster-check'], 'school', async (p) => {
+flow('settings2', ['plugin-card', 'roster-check', 'roster-which'], 'school', async (p) => {
 	await p.goto('/settings/plugins'); const c = p.locator('main details:has(summary:has-text("More"))').nth(2); await c.locator('summary').click(); await p.waitForTimeout(200);
 	const card = await c.evaluate((e) => { const x = e.closest('li,article,section'); x.id ||= 'the-card'; return '#' + CSS.escape(x.id); }); await shoot(p, 'plugin-card', { clip: card });
 	await p.goto('/borrowers/new'); await p.getByLabel('Name').fill('Hana Ito'); await press(p, /^Add/);
 	await p.goto('/p/rosters'); await p.locator('textarea[name=text]').fill('Class,Instructor,Term,Student name,Student email,Student ID\nAudio Basics,Rosa Diaz,Spring,Hana Ito,hana.ito@example.edu,100240\nAudio Basics,Rosa Diaz,Spring,Ivan Cruz,ivan.cruz@example.edu,100241\nAudio Basics,Rosa Diaz,Spring,Cy Lee,cy.lee@example.edu,100233\nAudio Basics,Rosa Diaz,Spring,Jo Park,,');
 	await press(p, 'Check the roster'); await shoot(p, 'roster-check', { h: 1500 });
+	await p.goto('/p/rosters'); await p.locator('textarea[name=text]').first().fill('Name,Email,Sec\nHana Ito,hana.ito@example.edu,Audio Basics\nIvan Cruz,ivan.cruz@example.edu,Audio Basics'); await press(p, 'Check the roster'); await shoot(p, 'roster-which', { h: 900 });
 });
 flow('settings2', ['picture-search'], 'school', async (p) => {
 	const id = (n) => `00000000-0000-4000-8000-00000000000${n}`, pics = readdirPics();
