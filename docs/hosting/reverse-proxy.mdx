@@ -42,6 +42,6 @@ ADDRESS_HEADER=x-forwarded-for
 XFF_DEPTH=1
 ```
 
-Without the last two, every visitor seems to come from the proxy. The limit on wrong passwords then counts everybody together, and one person's typos could lock out the rest.
+Without the last two, every visitor seems to come from the proxy. The limit on wrong passwords then counts everybody together, and one person's typos could lock out the rest. A busy minute on your home page could shut visitors out too. **Settings → System status** says so when it sees a proxy.
 
 `XFF_DEPTH` is how many proxies are in front. The server says at start which address it counts.
