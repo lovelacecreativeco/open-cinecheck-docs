@@ -154,6 +154,20 @@ const rental = async () => {
 		await p.goto('/p/supply/orders'); if (await p.locator('main table tbody tr').count()) return;
 		const f = p.locator('form[id^=f-newOrder]'); await f.locator('[name=note]').fill('For the spring season'); await press(f, 'Start the order'); const l = p.locator('form[id^=f-addLine]'); if (await l.count()) { await pick(l.locator('[name=gear]'), 'SD card'); for (const [k, v] of [['qty', '10'], ['cost', '24.00'], ['unit', '24.00'], ['price', '24.00']]) if (await l.locator(`[name=${k}]`).count()) await l.locator(`[name=${k}]`).fill(v); await press(l, 'Add the line'); }
 	});
+	await step('rental: packages', async () => {
+		await install(p, ['packages']);
+		const made = [];
+		for (const [name, price, about, gear, copy] of [
+			['Interview package', '140', 'One camera, one light and clean sound for a two-person crew.', { Camcorder: 1, Tripod: 1, 'LED light panel': 1, 'Light stand': 1, 'Wireless lavalier kit': 1, Headphones: 1 }],
+			['Two-camera package', '260', 'Two angles and two lights, for a panel or a live show.', { Camcorder: 2, Tripod: 2, 'LED light panel': 2, 'Light stand': 2, 'Shotgun microphone': 1 }, 'Interview package'],
+			['Small stage package', '390', 'Lights, stands and sound for a day on a small stage.', { 'LED light panel': 3, 'Light stand': 4, 'Reflector 5-in-1': 2, 'Green screen backdrop': 1, 'XLR cable 25 ft': 6, 'Boom pole': 1 }, 'Two-camera package']
+		]) {
+			await p.goto('/p/packages'); if (await p.getByRole('link', { name, exact: true }).count()) continue;
+			const f = p.locator('form:has(button:text-is("Make the package"))'); await f.locator('[name=name]').fill(name); await f.locator('[name=price]').fill(price); if (copy) await pick(f.locator('[name=copy]'), copy); await press(f, 'Make the package'); await p.waitForURL(/package\?id=/);
+			for (const [thing, n] of Object.entries(gear)) { const g = p.locator('form:has(button:text-is("Add to the package"))'); await pick(g.locator('[name=part]'), thing); await g.locator('[name=qty]').fill(String(n)); await press(g, 'Add to the package'); }
+			const d = p.locator('form:has([name=online])'); await d.locator('[name=words]').fill(about); await d.locator('[name=online]').check(); await press(d, /^Save/); made.push(name);
+		}
+	});
 	await step('rental: a consignment', async () => {
 		await p.goto('/p/supply/consignments'); if (await p.locator('main table tbody tr').count()) return;
 		const f = p.locator('form[id^=f-consign]'); await pick(f.locator('[name=owner]'), 'Harbor Light Films'); await pick(f.locator('[name=gear]'), 'Gimbal');

@@ -5,6 +5,21 @@ const R = 'rental', S = 'school';
 const first = (sel) => async (page) => { await page.locator(sel).first().click(); await page.waitForLoadState('load'); };
 /** As the people in front of it see it: locked, with no menu (o.own: its own sign-in, so no other picture is locked). */
 const lock = async (page) => { await page.getByRole('button', { name: /^Lock this screen/ }).first().click(); await page.waitForLoadState('load'); await page.waitForTimeout(300); };
+/** New booking with the second package opened. */
+const opened = async (page) => {
+	const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+	await page.goto(`/bookings/new?pickup=${d(24)}T10:00&return=${d(26)}T15:00`);
+	const t = page.locator('details.inside > summary'); await t.nth(1).click();
+};
+/** A cart with a package, opened, and a thing beside it. */
+const packed = async (page) => {
+	const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+	for (const [name, i] of [['Two-camera package', 0], ['Gimbal stabilizer', 1]]) {
+		await page.goto(`/pub/storefront/shop?from=${d(24)}&to=${d(26)}`);
+		await page.locator('li.product', { hasText: name }).getByRole('button').first().click(); await page.waitForURL(/cart/);
+	}
+	await page.goto('/pub/storefront/cart'); await page.locator('li.line summary').first().click();
+};
 const firstLock = (sel) => async (page) => { await first(sel)(page); await lock(page); };
 const L = { own: 1, prep: lock };
 export const LIST = [
@@ -68,6 +83,7 @@ export const LIST = [
 	['plugins/pricing', R, '/p/pricing', { phone: 1, h: 1300 }], ['plugins/pricing-invoice', R, '/p/pricing/invoice?id=1', { phone: 1, h: 2000 }], ['plugins/pricing-quotes', R, '/p/pricing/quotes'], ['plugins/pricing-quote', R, '/p/pricing/quote?id=1', { h: 1900 }], ['plugins/pricing-price-lists', R, '/p/pricing/price-lists', { h: 1300 }], ['plugins/pricing-price-list', R, '/p/pricing/price-lists?id=1', { h: 1500 }], ['plugins/pricing-methods', R, '/p/pricing/methods', { h: 1300 }], ['plugins/pricing-cash', R, '/p/pricing/cash', { h: 1300 }], ['plugins/pricing-numbering', R, '/p/pricing/numbering', { h: 1500 }], ['plugins/pricing-parts', R, '/p/pricing/parts?booking=4', { h: 1500 }], ['plugins/pricing-contract', R, '/p/pricing/contract?booking=4', { h: 1300 }],
 	['plugins/pricing-invoice-customer', R, '/p/pricing/invoice?id=1', { phone: 1, h: 1500, own: 1, prep: async (p) => { const l = await p.locator('a[href*="/pub/pricing/invoice/"], input[value*="/pub/pricing/invoice/"]').first().evaluate((e) => e.href ?? e.value); await p.context().clearCookies(); await p.goto(new URL(l).pathname); } }],
 	['plugins/crm', R, '/p/crm', { phone: 1, h: 1300 }], ['plugins/crm-company', R, '/p/crm/company?id=1', { phone: 1, h: 1900 }], ['plugins/crm-contact', R, '/p/crm/contact?id=1', { h: 1500 }], ['plugins/crm-import', R, '/p/crm/import', { h: 1300 }],
+	['plugins/packages', R, '/p/packages', { phone: 1, h: 1300 }], ['plugins/packages-one', R, '/p/packages/package?id=2', { phone: 1, h: 1900 }], ['plugins/packages-booking', R, '/bookings/new', { h: 1500, prep: opened }], ['plugins/packages-shop', R, '/pub/storefront/shop', { phone: 1, h: 1500, guest: 1 }], ['plugins/packages-cart', R, '/pub/storefront/shop', { phone: 1, h: 1300, guest: 1, prep: packed }],
 	['plugins/projects', R, '/p/projects', { phone: 1, h: 1300 }], ['plugins/projects-one', R, '/p/projects/project?id=1', { phone: 1, h: 1900 }], ['plugins/projects-job', R, '/p/projects/job?booking=1', { h: 1900 }], ['plugins/projects-runs', R, '/p/projects/runs'], ['plugins/projects-services', R, '/p/projects/services', { h: 1300 }],
 	['plugins/supply', R, '/p/supply', { h: 1400 }], ['plugins/supply-subrental', R, '/p/supply/subrental?id=1', { h: 1500 }], ['plugins/supply-suppliers', R, '/p/supply/suppliers', { h: 1300 }], ['plugins/supply-supplier', R, '/p/supply/supplier?id=1', { h: 1300 }], ['plugins/supply-orders', R, '/p/supply/orders', { h: 1200 }], ['plugins/supply-order', R, '/p/supply/order?id=1', { h: 1500 }], ['plugins/supply-consignments', R, '/p/supply/consignments', { h: 1500 }],
 	['plugins/insurance', R, '/p/insurance', { h: 1500 }],
@@ -77,5 +93,5 @@ export const LIST = [
 	['plugins/webhooks', R, '/p/webhooks', { h: 1500 }], ['plugins/slack', R, '/p/slack', { h: 1300 }], ['plugins/teams', S, '/p/teams', { h: 1300 }], ['plugins/api', R, '/p/api', { h: 1700 }], ['plugins/google', R, '/p/google', { h: 1300 }], ['plugins/microsoft', R, '/p/microsoft', { h: 1300 }]
 ];
 /** Which sample program shows each plugin's own settings page. */
-export const HOME = { rental: 'assistant api calendar counter-screen crm emailit google insurance kiosks microsoft paypal portal postmark pricing projects slack staffing storefront stripe supply terms webhooks'.split(' ') };
+export const HOME = { rental: 'assistant api calendar counter-screen crm emailit google insurance kiosks microsoft packages paypal portal postmark pricing projects slack staffing storefront stripe supply terms webhooks'.split(' ') };
 export const settingsShots = (plugins) => plugins.map((p) => [`plugin-settings/${p.id}`, HOME.rental.includes(p.id) ? R : S, `/settings/plugins/${p.id}`, { h: 2000 }]);

@@ -1597,6 +1597,7 @@
   ],
   "public": [],
   "files": [
+   "busy",
    "shifts"
   ],
   "kiosk": [],
@@ -2284,6 +2285,10 @@
     "line": "a valid certificate on file drops the damage waiver"
    },
    {
+    "id": "packages",
+    "line": "a package is one line at its one price"
+   },
+   {
     "id": "terms",
     "line": "each invoice keeps the version of your terms it was made under"
    }
@@ -2530,6 +2535,19 @@
     "label": "Day rate",
     "type": "money",
     "unitSetting": "currency",
+    "aliases": [
+     "daily rate",
+     "rental rate",
+     "rate",
+     "rate per day",
+     "day price",
+     "daily price",
+     "price per day",
+     "rental price",
+     "rate/day",
+     "price/day",
+     "per day"
+    ],
     "column": true,
     "hint": "What one costs a day. 0.00 if it is free.",
     "admin": true
@@ -2704,10 +2722,91 @@
   "signIn": false,
   "hooks": [
    "bookingPrice",
+   "lateGrace",
    "bookingLinks",
    "bookingNotices",
    "paymentReceived",
    "borrowerNotices"
+  ]
+ },
+ {
+  "id": "packages",
+  "name": "Packages",
+  "description": "Gear that rents together under one name at one price, like a 3-ton grip and electric package. Customers take it whole and can add other gear beside it.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A list of packages, each with its gear and one day price",
+   "Packages at the top of New booking",
+   "Every piece still checked for the dates, scanned out and scanned in"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "quotes and invoices charge the package’s one price, not each piece"
+   },
+   {
+    "id": "storefront",
+    "line": "customers book packages on your website"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Packages",
+    "href": "/p/packages",
+    "group": "catalog",
+    "icon": "box"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "make",
+     "back"
+    ]
+   },
+   {
+    "key": "package",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "part",
+     "unpart",
+     "remove"
+    ]
+   },
+   {
+    "key": "booking",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "on",
+     "off"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "gearSets",
+   "gearSetsBooked",
+   "beforeBookingChange",
+   "bookingNotices",
+   "bookingLinks"
   ]
  },
  {
@@ -3099,6 +3198,10 @@
    {
     "id": "pricing",
     "line": "prices, tax, the damage waiver and invoices for website orders"
+   },
+   {
+    "id": "packages",
+    "line": "packages at one price, first on the shop"
    },
    {
     "id": "hours",
@@ -4619,6 +4722,9 @@
     "kiosk": false,
     "actions": [
      "check",
+     "match",
+     "forget",
+     "nameClass",
      "import",
      "grantClass",
      "removeMember",
