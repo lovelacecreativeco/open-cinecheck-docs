@@ -29,7 +29,7 @@ Any client that can send a header to a remote MCP server works the same way. One
 
 ## What it can do
 
-The tools are the API's addresses, named the same way: `list_items`, `get_booking`, `availability`, `create_booking`,
+The tools are the API's addresses, the ones installed plugins add included, named the same way: `list_items`, `get_booking`, `availability`, `create_booking`,
 `check_out`, `suggest_setup`. The list a client sees holds only the tools its key may use. Tools that only read are
 marked so, and so are the ones that change or take away what is there, so a client can ask before using them. An
 `Idempotency-Key` header on a call does its tool once, as it does for an address ([The REST API](/developers/api)). A refusal by the

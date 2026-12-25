@@ -23,6 +23,6 @@ const sidebars: SidebarsConfig = {
     plugin('Connections', ['api', 'webhooks', 'slack', 'teams', 'postmark', 'emailit', 'google', 'microsoft']),
   ],
   hosting: ['hosting/overview', 'hosting/install', 'hosting/reverse-proxy', 'hosting/configuration', 'hosting/backups', 'hosting/updates', 'hosting/security', 'hosting/privacy', 'hosting/student-ids', 'hosting/troubleshooting'],
-  developers: ['developers/overview', 'developers/api', 'developers/mcp', 'developers/webhooks', 'developers/write-a-plugin', 'developers/plugin-contract', 'developers/database'],
+  developers: ['developers/overview', 'developers/extending', 'developers/api', 'developers/mcp', 'developers/webhooks', 'developers/write-a-plugin', 'developers/plugin-contract', 'developers/database'],
 };
 export default sidebars;

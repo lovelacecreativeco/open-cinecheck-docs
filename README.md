@@ -25,8 +25,12 @@ previews are right.
 app's own code. After the app changes, with its repository beside this one:
 
 ```bash
+npm run plugins
 npm run reference
 ```
+
+It also copies the app's own developer docs (API, MCP, plugins, extending) into `docs/developers/`. Change those in the
+app's repository, not here.
 
 Write around them, not in them.
 

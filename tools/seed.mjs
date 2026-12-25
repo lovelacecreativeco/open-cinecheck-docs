@@ -95,6 +95,10 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		await p.goto('/admin/p/semesters/term?id=1'); if (await has(p, 'No breaks')) { await open(p); const f = p.locator('form:has(button:text-is("Add the break"))'); await f.locator('[name=name]').fill('Spring break'); await f.locator('[name=first_day]').fill(day(60)); await f.locator('[name=last_day]').fill(day(67)); await press(f, 'Add the break'); }
 		await p.goto('/admin/p/hours'); if (await has(p, 'None coming up')) { const f = p.locator('#close'); await f.locator('[name=date]').fill(day(8)); await f.locator('[name=name]').fill('New Year’s Day'); await press(f, 'Close it'); }
 	});
+	await step('school: gear to look through', async () => {
+		await p.goto('/admin/settings/home'); if (await p.locator('#showList').isChecked()) return;
+		await p.locator('#showGear').check(); await p.locator('#showList').check(); await press(p, 'Save the home page'); await need(p, 'Saved');
+	});
 	await step('school: a service interval', async () => {
 		await p.goto('/admin/p/maintenance/service'); if (!(await has(p, 'None set'))) return;
 		await open(p); const f = p.locator('form[id^=f-every]'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=checkouts]').fill('25'); await f.locator('[name=days]').fill('180'); await press(f, 'Save the interval');
@@ -179,6 +183,13 @@ const rental = async () => {
 			for (const [thing, n] of Object.entries(gear)) { const g = p.locator('form:has(button:text-is("Add to the package"))'); await pick(g.locator('[name=part]'), thing); await g.locator('[name=qty]').fill(String(n)); await press(g, 'Add to the package'); }
 			const d = p.locator('form:has([name=online])'); await d.locator('[name=words]').fill(about); await d.locator('[name=online]').check(); await press(d, /^Save/); made.push(name);
 		}
+	});
+	await step('rental: a phone signed in', async () => {
+		await p.goto('/admin/settings/plugins/api'); const on = p.getByLabel('People can sign in from an app');
+		if (!(await on.isChecked())) { await on.check(); await press(p, /^Save API/); await need(p, 'settings saved'); }
+		await p.goto('/admin/p/api/connect'); if (await has(p, 'Counter phone')) return;
+		await press(p, 'Make a code'); const code = await p.locator('#reveal-value').inputValue();
+		const r = await p.request.post('/api/v1/connect', { data: { code, device: 'Counter phone' } }); if (!r.ok()) throw new Error('answered ' + r.status());
 	});
 	await step('rental: a consignment', async () => {
 		await p.goto('/admin/p/supply/consignments'); if (await p.locator('main table tbody tr').count()) return;

@@ -31,7 +31,9 @@ the app keeps about people, and who on staff sees it, so the program can write i
 
 - Keeps each key's name, scopes, who made it, when it was made, last used and turned off, and the SHA-256 of its
   secret (never the key). A key with `borrowers:read` reads borrowers' name, email, phone and group, nothing more.
-- Keeps no record of each request; writes are in the audit log with the key's id.
+- **Phones and apps** (off until an administrator turns it on): keeps for each app signed in whose it is, what they called the
+  phone, when it was connected and last used, and the SHA-256 of its token (never the token). Signing it out removes the row.
+- Keeps no record of each request; writes are in the audit log with the key's id, or under the person whose app it was.
 
 ## The CRM plugin
 

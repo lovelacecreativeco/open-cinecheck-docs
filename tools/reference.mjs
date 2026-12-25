@@ -77,16 +77,17 @@ const COPIED = {
 	'configuration.md': ['docs/hosting/configuration.md', 'Configuration', 'Every environment variable, with its default.'],
 	'api.md': ['docs/developers/api.md', 'The REST API', 'Keys, scopes, addresses, errors and limits.'],
 	'mcp.md': ['docs/developers/mcp.md', 'AI assistants (MCP)', 'Connect an assistant that speaks the Model Context Protocol.'],
+	'extending.md': ['docs/developers/extending.md', 'Made to be extended', 'The rules the code keeps, and where to go for each kind of change.'],
 	'plugins.md': ['docs/developers/plugin-contract.md', 'The plugin contract', 'Every hook, page block and service a plugin can use.'],
 	'privacy.md': ['docs/hosting/privacy.md', 'What it keeps about people', 'What the app and each plugin store, who sees it, and how to answer a request.'],
 	'student-ids.md': ['docs/hosting/student-ids.md', 'How student IDs are kept', 'Scrambled with the server’s key, never readable.'],
 	'database.md': ['docs/developers/database.md', 'The database layer', 'How SQLite and Postgres sit behind one store, and how custody is kept right.']
 };
-const TO = { ...Object.fromEntries(Object.entries(COPIED).map(([k, v]) => [k, '/' + v[0].replace(/^docs\//, '').replace(/\.md$/, '')])), 'outage.md': '/counter/when-it-is-down', 'lessons.md': `${REPO}/blob/main/docs/lessons.md`, 'rules.md': '/settings/rules', 'roles.md': '/settings/roles', 'stock.md': '/catalog/counted-stock', 'setup-guide.md': '/settings/setup-guide', 'plugin-crossings.md': '/plugins', 'plugin-audiences.md': '/plugins', 'gallery.md': '/plugins', 'plugin-outcomes.md': '/plugins' };
+const TO = { ...Object.fromEntries(Object.entries(COPIED).map(([k, v]) => [k, '/' + v[0].replace(/^docs\//, '').replace(/\.md$/, '')])), 'outage.md': '/counter/when-it-is-down', 'home-page.md': '/settings/home-page', 'lessons.md': `${REPO}/blob/main/docs/lessons.md`, 'rules.md': '/settings/rules', 'roles.md': '/settings/roles', 'stock.md': '/catalog/counted-stock', 'setup-guide.md': '/settings/setup-guide', 'plugin-crossings.md': '/plugins', 'plugin-audiences.md': '/plugins', 'gallery.md': '/plugins', 'plugin-outcomes.md': '/plugins' };
 for (const [file, [out, title, description]] of Object.entries(COPIED)) {
 	let t = readFileSync(join(APP, 'docs', file), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n+/, '');
 	t = t.replace(/\]\((?:docs\/)?([a-z-]+\.md)(#[a-z0-9-]+)?\)/g, (m, f, h) => (TO[f] ? `](${TO[f]}${COPIED[f] && h ? h : ''})` : `](${REPO}/blob/main/docs/${f}${h ?? ''})`));
-	t = t.replace(/`?\bdocs\/([a-z-]+\.md)`?/g, (m, f) => (m.includes('](') ? m : `[${COPIED[f]?.[1] ?? f.replace('.md', '').replaceAll('-', ' ')}](${TO[f] ?? `${REPO}/blob/main/docs/${f}`})`));
+	t = t.replace(/(?<![/[`])`?\bdocs\/([a-z-]+\.md)`?(?!\]|#)/g, (m, f) => (m.includes('](') ? m : `[${COPIED[f]?.[1] ?? f.replace('.md', '').replaceAll('-', ' ')}](${TO[f] ?? `${REPO}/blob/main/docs/${f}`})`));
 	t = t.replace(/\]\(\.\.\/([^)]+)\)/g, `](${REPO}/blob/main/$1)`);
 	mkdirSync(join(out, '..'), { recursive: true });
 	writeFileSync(out, head(title, description, `custom_edit_url: ${REPO}/blob/main/docs/${file}\n`) + t);

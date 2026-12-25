@@ -22,16 +22,31 @@ import Works from '../_gen/works-api.mdx';
 
 **Turn off** stops a key at once. Each shows when it was last used.
 
+## Phones and apps
+
+People can sign in to an app as themselves. It can do what their role allows, and no more. This is off until you turn it on:
+
+1. In this plugin's settings, tick **People can sign in from an app**.
+2. **Phones and apps** appears in the menu. Each person opens it and makes a code.
+3. They scan or type the code in the app. It works once.
+
+<Shot name="plugins/api-phones" alt="Phones and apps: making a code, and the phone signed in" both />
+
+The same page lists each app signed in and signs it out. An administrator sees everyone's.
+
+No phone app comes with CineCheck yet. This is what somebody needs to [build one](/developers/api#building-a-phone-app-on-it).
+
 ## What for
 
 - A dashboard or a school system that reads bookings: see [the REST API](/developers/api).
+- A phone app that staff sign in to as themselves: see [building a phone app](/developers/api#building-a-phone-app-on-it).
 - An AI assistant that answers “who has the gimbal?”: see [AI assistants](/developers/mcp).
 
 :::warning
 A key that can write acts without anybody pressing a button here. Give out read-only keys first.
 :::
 
-Uninstalling this plugin turns every key off for good.
+Uninstalling this plugin turns every key off for good, and signs every app out.
 
 ## Settings
 

@@ -10,6 +10,8 @@ labels and setup. Everything else (rooms, lab check-in, time tracking, productio
 An administrator can also **upload their own** plugin file, if the server's owner allows it (see "Write your own").
 Nothing is ever downloaded: no marketplace, no code fetched at run time.
 
+Why it is built this way, and which part to use for what you want to change: [extending.md](/developers/extending).
+
 ## Rules
 
 1. **The core never imports a plugin.** Plugins import types from `src/lib/plugin-api.ts`. The app's entry
@@ -19,7 +21,8 @@ Nothing is ever downloaded: no marketplace, no code fetched at run time.
 2. **A plugin is a folder** under `src/plugins/<id>/`:
    - `index.ts` exports its `Plugin` object (below), including its migrations as plain SQL strings;
    - `Page.svelte` (optional) draws its page; `src/plugins/components.ts` maps `<id>` to it.
-   Its pages are served at `/p/<id>` and `/p/<id>/<sub>` by the core's route `src/routes/p/[plugin]/[[sub]]`, which
+   Its pages are served at `/admin/p/<id>` and `/admin/p/<id>/<sub>` (a plugin writes `/p/<id>`, and the app adds `/admin`)
+   by the core's route `src/routes/admin/p/[plugin]/[[sub]]`, which
    404s while it is off. Most pages are **data** ("blocks", below) that the core draws; a page that blocks can't draw
    (the signature pad) may have a Svelte component instead.
 3. **Switched off means invisible and inert.** Its menu entries, page and hooks are skipped. Its tables stay
@@ -362,6 +365,13 @@ of the core without them leaves them `undefined`; a plugin checks before calling
   checks; answers what is wrong by name, empty when saved.
 - `scanOut(bookingId, code)` and `scanIn(code)` check gear out and in by its label code, by the scan pages' own rules
   (`held`: it waits on something and hasn't gone out).
+- `scanIn(code, { bookingId?, earlier? })` takes the booking being checked in and, for a scan sent late, `earlier: { at, why }`
+  (up to 48 hours back, by the core's own rule). `countOut({ bookingId, lineId, qty, optionId? })` and
+  `countIn({ bookingId, lineId, optionId?, back, missing?, damaged?, note?, earlier? })` do the same for counted stock.
+  When a person has to finish something first, `scanOut` and `countOut` answer `held: true` with an `action` (`{ label, href }`).
+- `findByCode(code)` says what a label is: `{ kind: 'item' | 'kit' | 'model', id, optionId }`, or null. `dayAtCounter(day)` is
+  one day's pick-ups, returns and what is late. `fieldsOf(kind, id)` reads the value, purchase, custom and plugin fields of a record.
+- `apps` is signing in from a phone or app: `code()` for the signed-in person, `list(everyone?)` and `end(ref, everyone?)`.
 - `setupNow(plugin?)`, `setupQuestions()`, `proposeSetup({ source, summary?, answers?, changes? })` and `setupProposal(id)` read
   how the program is set up and suggest changes, which only a person applies ([setup guide](/settings/setup-guide)).
 - `setServiceStatus({ itemId | kitId, to: 'in_service' | 'maintenance' | 'retired' | 'lost', force? })` sets an item's or a
@@ -475,13 +485,13 @@ portal, public files) are httpOnly, SameSite Lax, named `pc_<id>_<name>` and sen
 plugin can't read them. A plugin with short addresses has them named `ps_<id>_<name>` and sent to the whole site, since its
 pages and its links in the menu are all over it. `ctx.network` is the visitor's network as a 32-hex HMAC with the server's secret, never the
 address, for a plugin's own per-network limits. A public page's `load` may answer `{ redirect: '/pub/<id>/…' }` to
-send the browser on within the same plugin (a signed-in portal's sign-in page; a one-time handoff that set a cookie);
+send the browser on within the same plugin, or home with `'/'` (a signed-in portal's sign-in page; a one-time handoff that set a cookie);
 anything else is an error.
 
 ## The program's front (home page, menu, short addresses)
 
 Everything staff use is under `/admin`; the rest of the site is public. The main address `/` is the program's
-[home page](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/[home page](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/home-page.md)), a core page. A plugin may add to it in three ways, each optional, and the core names no
+[home page](/settings/home-page), a core page. A plugin may add to it in three ways, each optional, and the core names no
 plugin:
 
 - **`addresses`** gives its public pages short addresses: `{ '/gear': 'shop', '/about': 'shop/about' }` opens
@@ -492,7 +502,7 @@ plugin:
   `signIn` for the visitor's own sign-in or account) for the menu on top of the home page and of every page with a short
   address. It is asked on each of those pages, so keep it quick.
 - **`home`** answers a `HomePart`: a pick-up and return date form (`dates`), titled `sections` of cards or tiles,
-  three `steps`, an `intro` (headline, words, name), `places` and opening `hours`. Of dates, steps, intro, places and
+  three `steps`, an `intro` (headline, words, name), `places` and opening `hours` (mark today's row with `today`). Of dates, steps, intro, places and
   hours the first plugin's is shown; every plugin's sections are. An administrator's own words come before a plugin's.
 
 What they answer is cleaned (`src/lib/home.ts`): links and pictures stay on this site and off `/admin`, text is cut,
@@ -544,9 +554,9 @@ how many of something there are. `tests/unit/home.test.ts` does all of it with a
 | `kiosks` | Named self-service screens (Kiosks, menu Program). An administrator adds a kiosk, ticks what it offers from every plugin's `kioskModes` (each with what it does; one from a plugin not installed reads **Install X to use this**), sets their order and copies its address, `/p/kiosks/open?k=<id>`. Several choices make a start screen of big buttons; one opens straight to it once locked. Staff open the address on the device, press **Lock this screen as a kiosk**, and the lock opens the start screen and its choices' pages only (`kioskPaths`). Its own choice, **Find my booking**: a booking number and the email on it (posted, never in the address; the same words for a wrong number and a wrong email; 8 wrong tries per 10 minutes) answer its state, dates, how much gear and what is owed. Created, changed, removed and each press are audited by kiosk and choice only. Uninstalling stops every kiosk (a locked screen goes back to the sign-in) and keeps them. |
 | `packages` | Gear that rents together under one name and one day price (/p/packages): administrators name a package, list its gear (models, options, kit models, how many of each), price it and, with the Storefront, put it on the shop; a new one can start as a copy of another. On New booking (the `gearSets` hook) and in the shop it is one line that opens to show what is inside and can’t be changed; other gear goes beside it. It is offered only as many times as all its gear is free. Booked, its gear is ordinary lines, scanned as always; the booking keeps the name, price and gear it was booked with. A line can’t go below what came with a package (`beforeBookingChange`); its Packages page adds one or takes it off whole. Services: `onBooking`, `prices`, `onShop`. |
 | `storefront` | A public rental website (`/gear`, `/packages`, `/about`, `/locations` and `/cart`, with its dates, packages and kinds of gear on the home page): a catalog with a pick-up and return date picker and how many are free (`core.available`, less what is already in the cart, never more; never who has the rest), a page per product with its picture, description and day rate (Pricing), an about page (founders and staff, with photos) and locations (address, phone, hours; LocalBusiness data with the Opening hours plugin's week). Indexable, with titles, descriptions, canonical links, Product, Organization, ItemList and LocalBusiness data and a sitemap. A cart kept on the server behind a random token in a cookie (`ps_storefront_cart`, its SHA-256 kept); checkout takes name, email, phone and company, and a damage waiver (a percent of the rental: Pricing's one waiver setting, through its `waiver` service; with it at 0 the choice reads "No damage waiver") or the customer's own certificate of insurance (kept through Insurance's `addCertificate`, refused in words without it). One transaction: `core.findOrCreateBorrower`, `core.createBooking` (its refusals in words; Opening hours' `checkTimes` first), the certificate, and Pricing's `invoiceForBooking` with the waiver line and a deposit (a percent of the total, a setting), issued so its pay page opens. The confirmation (`/pub/storefront/order/<48 hex>`, noindex) shows rental, waiver, tax, total, the deposit due now and the balance, and **Pay the deposit** opens Pricing's pay page. Optionally staff confirm each order first (the booking holds the gear; the pay link is emailed on confirming; declining cancels it and voids the draft invoice). A hidden box stops robots; each cart gets 10 checkout tries an hour on top of the core's per-address limit. **An email already on file is held**: nothing is booked or invoiced; the order (gear, dates, insurance choice, a certificate's file) waits in `p_storefront_held` and a link goes to that address (`/pub/storefront/confirm/<48 hex>`, 24 hours, once; opening it changes nothing, its button books inside one transaction and re-checks the dates and what is free). A cart that came from the Customer portal (`/pub/storefront/cart/portal/<token>`, one use, 10 minutes) carries the portal session, and an order whose email is that signed-in customer's books at once (`orderRoute` in `shop.ts`). A new email books as before. **At a counter kiosk** (`/p/storefront/kiosk`, a kiosk page, offered to Kiosks as **Rent gear**): dates, then the gear list with what is free, then the invoice (both insurance choices side by side), then name, email, phone, insurance (the damage waiver, or their own certificate shown at pick-up: no upload on a shared screen) and, with Terms installed, its rental terms with a tick (their print kept on the order). The same `checkoutCart` and `placeOrder` as the website; the order says Kiosk. The cart's token rides in the page's address (a staff session carries no shop cookie); a kiosk cart untouched for 20 minutes goes, and its page goes back to the dates after 3 quiet minutes. Done shows the booking number, the invoice, and a code to scan that opens Pricing's pay page on the customer's own phone (when a pay way is ready and the app's address is set), else **Pay at the counter**. An email on file is held as on the website. The audit log has ids and counts only; no address carries anything about a person. |
-| `portal` | A customer portal at `/account` (sign-in at `/account/signin`), noindex and never stored by the browser. **Sign in by email, no password**: a typed address that is on file gets a link (`/pub/portal/link/<48 hex>`), only its SHA-256 kept, single use, 15 minutes; the page answers the same words whether or not the address is on file (and whether or not its limit was reached); 3 links an hour per address (counted under a hash) and 10 per network (`ctx.network`). Opening the link changes nothing (mail scanners); its button signs in. The session is the portal's own httpOnly cookie (`ps_portal_session`, a hash kept), never a staff session, 30 days, ended by **Sign out**, **Sign out everywhere** or staff. Pages: **Your rentals** (out now, coming up, past; dates, gear, status in words; the signed checkout record's PDF through the Checkout agreement; **Book again** with the Storefront), **Invoices and quotes** (with Pricing: lines, tax, total, deposit, paid, balance, PDFs, credit notes, a Pay button to Pricing's pay page, Accept on a sent quote), **Insurance** (with Insurance: expiry in words, upload a renewal through `addCertificate`), **Your details** (name and phone; a new email address is used only once a link sent to it is pressed, and the old one is told), **Download your records** (JSON, their own record only). With the CRM, a contact at a company also sees colleagues' rentals and invoices billed to the company, and the page says so. Every record, page and file is checked against the signed-in customer (`mayOpen`); another's is the same 404 as one that doesn't exist. Staff: a notice on each borrower's page (used it or not, last sign-in, devices signed in) and **Sign them out everywhere** at `/p/portal?borrower=<id>`. See [[What it keeps about people](/hosting/privacy)](/hosting/privacy). |
+| `portal` | A customer portal at `/account` (sign-in at `/account/signin`), noindex and never stored by the browser. **Sign in by email, no password**: a typed address that is on file gets a link (`/pub/portal/link/<48 hex>`), only its SHA-256 kept, single use, 15 minutes; the page answers the same words whether or not the address is on file (and whether or not its limit was reached); 3 links an hour per address (counted under a hash) and 10 per network (`ctx.network`). Opening the link changes nothing (mail scanners); its button signs in. The session is the portal's own httpOnly cookie (`ps_portal_session`, a hash kept), never a staff session, 30 days, ended by **Sign out**, **Sign out everywhere** or staff. Pages: **Your rentals** (out now, coming up, past; dates, gear, status in words; the signed checkout record's PDF through the Checkout agreement; **Book again** with the Storefront), **Invoices and quotes** (with Pricing: lines, tax, total, deposit, paid, balance, PDFs, credit notes, a Pay button to Pricing's pay page, Accept on a sent quote), **Insurance** (with Insurance: expiry in words, upload a renewal through `addCertificate`), **Your details** (name and phone; a new email address is used only once a link sent to it is pressed, and the old one is told), **Download your records** (JSON, their own record only). With the CRM, a contact at a company also sees colleagues' rentals and invoices billed to the company, and the page says so. Every record, page and file is checked against the signed-in customer (`mayOpen`); another's is the same 404 as one that doesn't exist. Staff: a notice on each borrower's page (used it or not, last sign-in, devices signed in) and **Sign them out everywhere** at `/p/portal?borrower=<id>`. See [docs/privacy.md](/hosting/privacy). |
 | `projects` | Projects group several bookings as jobs (prep, shoot, wrap) for a customer, and a CRM company when the CRM is installed, with a type and statuses administrators list in order (Settings → Plugins; the last is the closed one). A job is made from the project (a new booking through `core.createBooking`) or a booking already made is added from its page. **Deliveries and collections** per booking: address, a window inside the booking's times, a driver from staff (never two windows at once), a cost; the **Run sheet** lists a day's in time order, printable. **Services** (administrators: name, priced by the hour, day or each, a price and an internal cost) are added to the project or one of its jobs; a job's go on its quote and invoice through `extraCharges`. **Job results**: income (Pricing's issued invoices, else an estimate of the gear at its day rates plus services; services on the project at their price) against costs (services' internal cost, deliveries, cost lines staff add, other plugins' `bookingCosts`). **Close and lock** freezes the results and refuses the jobs' gear and return-time changes (`beforeBookingChange`) and the project's own changes until an administrator reopens it. Audited with ids and counts only. Events `projects.closed`, `projects.reopened`. |
-| `crm` | Companies (billing address, tax ID, phone, email, website, notes) and contacts (role, phone, email, notes, an optional company, and optionally one borrower: one borrower is one contact). A timeline per company and per contact: the linked borrowers' bookings, their invoices and payments while Pricing is installed (it works without it), and dated notes staff add. Search across both. A linked borrower's page and bookings link to their contact. With Pricing, a draft invoice or quote can be billed to a company (`billTo`): its name, billing address and tax ID print under Bill to, with the borrower as "Attn:"; an issued invoice and a sent quote keep what they printed. A new invoice or quote of a borrower who is a contact at a company starts billed to that company (`billByDefault`), and the draft offers **Bill <person> instead, or another company**; an invoice made from a quote, and a quote's next version, are billed as the quote was. Administrators import and export companies and contacts as CSV (formula cells start with `'`), export one contact (JSON or CSV) and delete one for good (the contact and its notes; nothing of them stays in `p_crm_*`). Contact details are never in the audit log (ids and counts only). See [[What it keeps about people](/hosting/privacy)](/hosting/privacy). |
+| `crm` | Companies (billing address, tax ID, phone, email, website, notes) and contacts (role, phone, email, notes, an optional company, and optionally one borrower: one borrower is one contact). A timeline per company and per contact: the linked borrowers' bookings, their invoices and payments while Pricing is installed (it works without it), and dated notes staff add. Search across both. A linked borrower's page and bookings link to their contact. With Pricing, a draft invoice or quote can be billed to a company (`billTo`): its name, billing address and tax ID print under Bill to, with the borrower as "Attn:"; an issued invoice and a sent quote keep what they printed. A new invoice or quote of a borrower who is a contact at a company starts billed to that company (`billByDefault`), and the draft offers **Bill <person> instead, or another company**; an invoice made from a quote, and a quote's next version, are billed as the quote was. Administrators import and export companies and contacts as CSV (formula cells start with `'`), export one contact (JSON or CSV) and delete one for good (the contact and its notes; nothing of them stays in `p_crm_*`). Contact details are never in the audit log (ids and counts only). See [docs/privacy.md](/hosting/privacy). |
 | `stripe` | A Pay button on open invoices through Stripe Checkout, with the admin's own secret key (stored encrypted). Paid only when Stripe says so: on the way back (`/in/stripe/return`, the session is fetched from Stripe) or from Stripe's signed `checkout.session.completed` post to `/in/stripe/events`. Once per session. |
 | `paypal` | A Pay button on open invoices through PayPal (Orders v2), with the admin's own client ID and secret, sandbox until switched to live. The order is captured from the server on the way back (`/in/paypal/return`) and counts only when PayPal answers COMPLETED. Once per order. |
 | `google` | Sign in with Google Workspace (your OAuth client; optionally one Workspace domain only). Only an existing staff account with the same email signs in; nobody is given an account. With **Email features** ticked, an administrator connects one Gmail mailbox (read and send scopes, offline token stored encrypted): it becomes a choice under Settings → Email and an inbox the AI helper can read. |
@@ -616,7 +626,7 @@ and nothing else. The cloud metadata address (169.254.169.254 and its IPv6 forms
 ## Installing and uninstalling
 
 Settings → Plugins lists every plugin, one row each: what it adds and an **Install** / **Uninstall** button. Each
-plugin also has a page of its own, `/settings/plugins/<id>`, with the same buttons, **Open**, and its settings form
+plugin also has a page of its own, `/admin/settings/plugins/<id>`, with the same buttons, **Open**, and its settings form
 (administrators only). Every installed plugin has a card under **Plugins** on the Settings page, so its settings are
 one click from there; installing one that needs a key opens its page. Installing runs the plugin's migrations not yet run and switches it on, in one
 transaction, so a failing migration leaves it off. Uninstalling switches it off and **keeps its tables**: installing
@@ -685,8 +695,9 @@ to set it.
 
 An action gets `ctx.form` and returns `{ ok, message, errors?: { field: words }, values?: { field: typed } }`,
 shown on the form that sent it (errors under their fields, what was typed kept), or `{ redirect: '/a/path' }`.
-`reveal: { label, value, hint? }` shows a value this once at the top of the page with Copy (a new secret, a feed
-link); it is never shown again, so keep only a hash of it.
+`reveal: { label, value, hint?, qr? }` shows a value this once at the top of the page with Copy (a new secret, a feed
+link); it is never shown again, so keep only a hash of it. With `qr` (text) it also draws a QR code of that text for a phone
+to scan.
 
 ## Kiosk pages
 
@@ -745,6 +756,8 @@ name, then the sign page), and `kiosks` **Find my booking**. A counter screen fo
 way. The Kiosks plugin (below) is what uses them.
 
 ## Write your own
+
+
 
 An uploaded plugin is **one `.mjs` file** that `export default`s a plugin object, with pages as blocks only (no
 Svelte, no imports from the app). The worked example is `examples/plugins/notice-board.mjs`: a table of notices,
@@ -873,13 +886,69 @@ plugin's id (others are dropped), at most 20. Every plugin also has `<id>.use` (
 Pages get `ctx.can(permission)`; `ctx.staffRole` stays `'admin'` for someone holding `<id>.admin`. Guards run on the
 server. See [roles](/settings/roles).
 
+A menu entry may also say where it stands among the links plugins add to its group (`place: 'first' | 'last'`) and be
+shown only while one of the plugin's yes-or-no settings is on (`whileSetting: 'apps'`).
+
+## Money and notices, said by whichever plugin has them
+
+- `currency(settings)` answers the currency this program keeps its prices in (`USD`). The first installed plugin with an
+  answer says it for the core's own money fields too. Pricing is the bundled one.
+- `deliverNotice(ctx, { staffIds | role, title, href, kind })` delivers what `ctx.core.notify` sends. The first installed
+  plugin with it has the job; with none, notices go nowhere. Notifications is the bundled one.
+
+## Adding to the API
+
+A plugin gives its own records addresses under `/api/v1/` by listing them. Nothing else has to be changed: while the API
+plugin is installed they are answered, appear in the OpenAPI document, and are tools for assistants.
+
+```ts
+import { fields, notFound, ok, S, textField } from '../../lib/api-kit.ts';
+
+apiScopes: [{ key: 'loans:write', label: 'Close loans', hint: 'Close a long loan.', permission: 'loans.admin' }],
+apiSchemas: {
+  Loan: { type: 'object', properties: { id: S.id, note: S.str } },
+  LoanNote: { type: 'object', required: ['note'], properties: { note: S.str } }
+},
+apiRoutes: [
+  {
+    op: 'closeLoan', method: 'POST', path: '/loans/{id}/close', scope: 'loans:write', writes: true,
+    summary: 'Close a loan', body: 'LoanNote', ok: { status: 200, schema: 'Loan' },
+    async run(ctx, { id, body, by }) {
+      const note = textField(fields(body, ['note']), 'note', 500, true);
+      const r = await ctx.db.run('UPDATE p_loans_loans SET note = ?, closed_at = ? WHERE id = ?', note, ctx.now.toISOString(), id);
+      if (!r.changes) return notFound('loan');
+      await ctx.core.audit('loan_closed', 'loan', id, by);
+      return ok({ id, note });
+    }
+  }
+]
+```
+
+- **`apiRoutes`**: one row for each address. `run` gets this plugin's own context (its settings and tables) and the call:
+  `{ id, query, body, may, by }`. The key or the person, the limits, `Idempotency-Key` and the scope are dealt with
+  before it runs. `writes: true` on one that changes something, `undoes: true` on one that takes something away,
+  `tool: false` on one assistants shouldn't be offered. Two plugins can't have the same address or `op`: the first
+  one has it, and the app's own always win.
+- **`apiScopes`**: what a key can be ticked for, when none of the API's own fits. `permission` is what a person signed in from
+  an app needs for the same thing; use one of your plugin's own (`loans.use`, `loans.admin`).
+- **`apiSchemas`**: the shapes your addresses take and answer, as JSON Schema, by name.
+- **`src/lib/api-kit.ts`** reads a request and refuses in the API's one shape: `fields`, `textField`, `intField`, `isoTime`,
+  `page` and `paged` for lists, `ok`, `fault` and `notFound`. A mistake it finds is a 400 that names the field.
+- A list takes `...PAGE` in its `query` and answers `{ data, next_after }`, with `updated_since`, so an app syncs yours as it
+  syncs the rest.
+- While your plugin isn't installed its addresses answer 404 `not_installed` with its name.
+- Pricing's invoices are the bundled example: `src/plugins/pricing/api-invoices.ts`. An address, once released, keeps its
+  name and its fields ([extending.md](/developers/extending)).
+
 ## An API handler (optional core route)
 
-`api?: (ctx: HookContext & { origin }, req: ApiRequest) => ApiAnswer` answers `/api/v1/…`: the core's route
+`api?: (ctx: HookContext & ApiHost, req: ApiRequest) => ApiAnswer` (to add an address, use `apiRoutes` above instead) answers `/api/v1/…`: the core's route
 (`src/routes/api/v1/[...path]`) hands every request to the first installed plugin with one, and answers 404 when none
 is installed. The bundled API plugin also answers AI assistants there ([AI assistants (MCP)](/developers/mcp)). `req` is `{ method, path, query, headers, body, network }` (body at most 1 MB, `network` a keyed hash
 of the address). The answer is `{ status, json, headers? }` (no `json`: no body); only `allow`, `retry-after`, `www-authenticate` and `x-ratelimit-*` headers pass,
-and no CORS headers are ever sent. No sign-in is read: the handler checks its own credentials. The bundled API
+and no CORS headers are ever sent. No cookie is read: the handler checks its own keys. An app's token (`cca_…`) is read by the core, which
+hands the handler the person in `ctx.person` (what they may do is asked again on every request), with `ctx.origin`, `ctx.connect(code, device)` and
+`ctx.signOut()` to sign an app in and out, `ctx.core.apiParts()` for what installed plugins add, and `ctx.runPart(op, call)` to run one. The bundled API
 plugin ([The REST API](/developers/api)) is the one user.
 
 ## Not built yet

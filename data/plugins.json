@@ -277,6 +277,7 @@
     "label": "Reminders",
     "href": "/p/reminders",
     "group": "program",
+    "place": "last",
     "icon": "clock",
     "admin": true
    }
@@ -2226,6 +2227,7 @@
     "label": "Webhooks",
     "href": "/p/webhooks",
     "group": "program",
+    "place": "last",
     "icon": "plug",
     "admin": true
    }
@@ -3217,6 +3219,7 @@
     "label": "Storefront",
     "href": "/p/storefront",
     "group": "program",
+    "place": "first",
     "icon": "box"
    }
   ],
@@ -4156,7 +4159,7 @@
  {
   "id": "api",
   "name": "API",
-  "description": "For other programs and AI assistants: the catalog, availability, bookings, check-out and check-in, borrowers and invoices, with keys administrators make, each with its own scopes.",
+  "description": "For other programs, phone apps and AI assistants: the catalog, availability, bookings, check-out and check-in and borrowers, and what other plugins add. Programs use keys administrators make; people sign in from an app as themselves.",
   "category": "Connections",
   "bestFor": [
    "everyone"
@@ -4165,20 +4168,47 @@
    "JSON endpoints at /api/v1/ with an OpenAPI document",
    "An MCP address, so an AI assistant can use the same things as tools",
    "API keys with scopes, shown once, turned off at once",
+   "“Phones and apps”: people sign in from an app with a code, with what their role allows",
    "A limit per key and every write in the audit log"
   ],
-  "worksWith": [
+  "worksWith": [],
+  "menu": [
    {
-    "id": "pricing",
-    "line": "invoices can be read over the API"
+    "label": "Phones and apps",
+    "href": "/p/api/connect",
+    "group": "program",
+    "icon": "phone",
+    "whileSetting": "apps"
    }
   ],
-  "menu": [],
-  "settings": [],
+  "settings": [
+   {
+    "key": "apps",
+    "label": "People can sign in from an app",
+    "hint": "Anyone who signs in here can make a code under “Phones and apps” and use an app as themselves. Off: no app is let in, and the ones connected are refused until it is on again.",
+    "type": "boolean",
+    "default": false
+   }
+  ],
   "fields": [],
-  "permissions": [],
+  "permissions": [
+   {
+    "key": "api.connect",
+    "label": "Sign in from a phone or app",
+    "hint": "Make a code for an app of their own. It can do only what their role allows."
+   }
+  ],
   "events": [],
   "pages": [
+   {
+    "key": "connect",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "code",
+     "signout"
+    ]
+   },
    {
     "key": "",
     "admin": true,
@@ -4456,6 +4486,7 @@
     "label": "Slack alerts",
     "href": "/p/slack",
     "group": "program",
+    "place": "last",
     "icon": "chat",
     "admin": true
    }
@@ -4559,6 +4590,7 @@
     "label": "Teams alerts",
     "href": "/p/teams",
     "group": "program",
+    "place": "last",
     "icon": "chat",
     "admin": true
    }

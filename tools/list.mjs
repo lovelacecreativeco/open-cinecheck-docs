@@ -27,7 +27,7 @@ export const LIST = [
 	['core/setup', 'fresh', '/admin/setup', { phone: 1, guest: 1, h: 1500 }],
 	['core/signin', R, '/admin/signin', { phone: 1, guest: 1 }],
 	// The counter
-	['core/home', R, '/', { phone: 1, guest: 1, h: 2200 }], ['core/home-school', S, '/', { phone: 1, guest: 1, h: 1500 }], ['settings/home-page', S, '/admin/settings/home', { h: 1900 }],
+	['core/home', R, '/', { phone: 1, guest: 1, h: 2200 }], ['core/home-school', S, '/', { phone: 1, guest: 1, h: 1500 }], ['core/gear-list', S, '/gear', { phone: 1, guest: 1, h: 1300 }], ['settings/home-page', S, '/admin/settings/home', { h: 2100 }],
 	['core/today', R, '/admin', { phone: 1 }], ['core/today-school', S, '/admin', { phone: 1 }],
 	['core/scan', R, '/admin/scan', { phone: 1 }], ['core/who', R, '/admin/who', { phone: 1 }], ['core/who-school', S, '/admin/who'],
 	['core/bookings', R, '/admin/bookings', { phone: 1 }], ['core/bookings-all', R, '/admin/bookings?show=all'],
@@ -91,7 +91,7 @@ export const LIST = [
 	['plugins/storefront', R, '/admin/p/storefront', { h: 1900 }], ['plugins/storefront-shop', R, '/gear', { phone: 1, h: 1700, guest: 1 }], ['plugins/storefront-product', R, '/gear/m6-camcorder', { phone: 1, h: 1500, guest: 1 }], ['plugins/storefront-about', R, '/about', { guest: 1 }], ['plugins/storefront-locations', R, '/locations', { guest: 1 }],
 	['plugins/portal', R, '/admin/p/portal', { h: 1300 }],
 	// Connections
-	['plugins/webhooks', R, '/admin/p/webhooks', { h: 1500 }], ['plugins/slack', R, '/admin/p/slack', { h: 1300 }], ['plugins/teams', S, '/admin/p/teams', { h: 1300 }], ['plugins/api', R, '/admin/p/api', { h: 1700 }], ['plugins/google', R, '/admin/p/google', { h: 1300 }], ['plugins/microsoft', R, '/admin/p/microsoft', { h: 1300 }]
+	['plugins/webhooks', R, '/admin/p/webhooks', { h: 1500 }], ['plugins/slack', R, '/admin/p/slack', { h: 1300 }], ['plugins/teams', S, '/admin/p/teams', { h: 1300 }], ['plugins/api', R, '/admin/p/api', { h: 1700 }], ['plugins/api-phones', R, '/admin/p/api/connect', { phone: 1, h: 1000 }], ['plugins/google', R, '/admin/p/google', { h: 1300 }], ['plugins/microsoft', R, '/admin/p/microsoft', { h: 1300 }]
 ];
 /** Which sample program shows each plugin's own settings page. */
 export const HOME = { rental: 'assistant api calendar counter-screen crm emailit google insurance kiosks microsoft packages paypal portal postmark pricing projects slack staffing storefront stripe supply terms webhooks'.split(' ') };
