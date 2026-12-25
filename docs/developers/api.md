@@ -125,6 +125,7 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /bookings/{id}/cancel` | bookings:write | Cancel one, by the core's rules (gear out can't be cancelled) |
 | `GET /borrowers`, `GET /borrowers/{id}` | borrowers:read | Borrowers; `q` filters by name or email |
 | `POST /borrowers`, `PATCH /borrowers/{id}` | borrowers:write | Add one (409 `exists` when the email is on file), or change one |
+| `GET /shop/products` | catalog:read | What the shop shows (Storefront adds this one): packages and gear with words, pictures and day prices; `kind` filters, and with `from` and `to` (days) how many are free. Days the shop is closed are refused with the next open day |
 | `GET /invoices`, `GET /invoices/{id}` | invoices:read | Invoices with their lines; `status`, `borrower_id` and `booking_id` filter |
 | `GET /deleted` | any | What was deleted, for a program that keeps a copy |
 | `GET /setup`, `GET /setup/questions` | setup:suggest | How the program is set up, and the set-up guide's questions |
@@ -238,4 +239,5 @@ Every refusal is JSON in one shape:
 - **Borrowers signing in from an app.** Only staff can. A customer's own page is the portal, on the web.
 - **Notices sent to a phone.** An app asks `/today`, or a program listens with the Webhooks plugin.
 - Signing in to connect an assistant (OAuth), and pages on other sites calling the API from a browser (CORS).
+- Ordering from the shop: an app can show it (`GET /shop/products`) and send the customer to a product's `url` to order.
 - Adding and deleting models and items, adding pictures, and writes to invoices.

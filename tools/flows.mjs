@@ -157,8 +157,8 @@ flow('settings2', ['picture-search'], 'school', async (p) => {
 
 // ---- Certifications, agreements, the lab ----
 flow('agree', ['scan-refused'], 'school', async (p) => {
-	const d = await today(p);
-	await book(p, 'Cy Lee', plus(d, 0, '16:00'), plus(d, 1, '15:00'), [['Mirrorless camera', 1]]);
+	const d = await today(p), next = [5, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()) ? 3 : 1; // the room is closed at the weekend
+	await book(p, 'Cy Lee', plus(d, 0, '16:00'), plus(d, next, '15:00'), [['Mirrorless camera', 1]]);
 	for (const c of await codesOf(p, 'Mirrorless camera')) { await scan(p, c); if (await p.getByText(/Camera basics/).count()) break; }
 	await top(p); await shoot(p, 'scan-refused', { h: 1100 });
 });
