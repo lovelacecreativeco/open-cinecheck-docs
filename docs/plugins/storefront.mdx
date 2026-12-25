@@ -20,13 +20,13 @@ import Works from '../_gen/works-storefront.mdx';
 
 <Shot name="plugins/storefront" alt="The Storefront page: orders, gear on the shop, people and locations" />
 
-To rent whole loadouts at one price, make [packages](/plugins/packages): they come first in the shop.
+To rent whole loadouts at one price, make [packages](/plugins/packages): they have their own page in the shop, at `/packages`.
 
-Its address is `/pub/storefront/shop` on your own site. Link to it from your website. Search engines can read it.
+Your [home page](/settings/home-page) then opens with dates to choose, your packages and the kinds of gear you rent. All of it is at `/gear`, with a search. Search engines can read both.
 
 ## What a customer does
 
-They choose dates and see how many of each are free.
+They choose dates and see how many of each are free. The dates stay with them on every page.
 
 <Shot name="flow/shop-dates" alt="The shop with dates chosen: how many are free and a price for each" />
 
@@ -55,6 +55,7 @@ The order is a booking like any other, with its invoice. New ones are listed und
 
 ## Good to know
 
+- With [Pricing](/plugins/pricing), gear without a day rate says "Ask us for the price" and can't be put in the cart.
 - Without [Pricing](/plugins/pricing) the shop has no prices: people book, and you tell them the cost.
 - Set up [email](/settings/email) first. Someone whose email is on file already has to confirm it is them.
 - There are no discount codes.

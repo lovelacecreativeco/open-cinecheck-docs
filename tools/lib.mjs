@@ -29,11 +29,11 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 		states[site] = (async () => {
 			const c = await b.newContext({ baseURL: s.url });
 			const p = await c.newPage();
-			await p.goto('/signin');
+			await p.goto('/admin/signin');
 			await p.getByLabel('Email').fill(s.email);
 			await p.getByLabel('Password').fill(PASSWORD);
 			await p.getByRole('button', { name: 'Sign in' }).click();
-			await p.waitForURL((u) => !u.pathname.startsWith('/signin'));
+			await p.waitForURL((u) => !u.pathname.startsWith('/admin/signin'));
 			const st = await c.storageState();
 			await c.close();
 			return st;
@@ -47,11 +47,11 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 	const page = await ctx.newPage();
 	page.setDefaultTimeout(4500);
 	if (own) { // its own sign-in, for pictures that lock the screen or sign out
-		await page.goto('/signin');
+		await page.goto('/admin/signin');
 		await page.getByLabel('Email').fill(s.email);
 		await page.getByLabel('Password').fill(PASSWORD);
 		await page.getByRole('button', { name: 'Sign in' }).click();
-		await page.waitForURL((u) => !u.pathname.startsWith('/signin'));
+		await page.waitForURL((u) => !u.pathname.startsWith('/admin/signin'));
 	}
 	return page;
 }

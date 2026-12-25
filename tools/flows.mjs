@@ -33,12 +33,12 @@ const press = async (p, name, scope = p) => {
 };
 const pick = async (sel, start) => sel.selectOption({ label: (await sel.locator('option').allTextContents()).map((x) => x.trim()).find((o) => o.startsWith(start)) });
 const unfold = (p) => p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
-const today = async (p) => { await p.goto('/bookings/new'); return (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); };
+const today = async (p) => { await p.goto('/admin/bookings/new'); return (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); };
 const plus = (d, n, time = '') => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10) + (time && 'T' + time);
-const codesOf = async (p, q) => [...(await (await p.request.get('/items?q=' + encodeURIComponent(q))).text()).matchAll(/class="code[^"]*"[^>]*>([0-9A-Z]{6})</g)].map((m) => m[1]);
+const codesOf = async (p, q) => [...(await (await p.request.get('/admin/items?q=' + encodeURIComponent(q))).text()).matchAll(/class="code[^"]*"[^>]*>([0-9A-Z]{6})</g)].map((m) => m[1]);
 const scan = async (p, code) => { const box = p.locator('input[name=code]').first(); await box.fill(code); const post = p.waitForResponse((r) => r.request().method() === 'POST', { timeout: 4000 }).catch(() => null); await box.press('Enter'); await post; await p.waitForTimeout(500); };
 const book = async (p, who, from, to, gear, stop = false) => {
-	await p.goto('/bookings/new');
+	await p.goto('/admin/bookings/new');
 	await pick(p.locator('select[name=borrower]'), who);
 	const t = p.locator('input[type=datetime-local]'); await t.nth(0).fill(from); await t.nth(1).fill(to); await p.waitForTimeout(700);
 	for (const [g, n] of gear) await p.getByLabel(g, { exact: true }).first().fill(String(n));
@@ -70,17 +70,17 @@ const pdf = async (p, href, name, { width = 900, crop } = {}) => {
 
 // ---- First run ----
 flow('setup', ['setup-school'], 'fresh', async (p) => {
-	await p.goto('/setup'); await p.locator('input[name=template]').first().check(); await p.locator('input[name=set]').nth(1).check(); await p.waitForTimeout(400);
+	await p.goto('/admin/setup'); await p.locator('input[name=template]').first().check(); await p.locator('input[name=set]').nth(1).check(); await p.waitForTimeout(400);
 	await shoot(p, 'setup-school', { h: 1700 });
 }, { guest: true });
 
 // ---- A sheet brought in ----
 flow('sheets', ['import-words'], 'rental', async (p) => {
-	await p.goto('/sheets?sheet=items'); await p.locator('#csv').fill('Asset Tag,Item Name,Manufacturer,Serial Number,Status,Daily Rate\nC-01,Cinema camera B,Sony,88121,Available,250.00\nC-02,Cinema camera B,Sony,88122,Checked Out,250.00\nC-03,Cinema camera B,Sony,88123,In Repair,250.00');
+	await p.goto('/admin/sheets?sheet=items'); await p.locator('#csv').fill('Asset Tag,Item Name,Manufacturer,Serial Number,Status,Daily Rate\nC-01,Cinema camera B,Sony,88121,Available,250.00\nC-02,Cinema camera B,Sony,88122,Checked Out,250.00\nC-03,Cinema camera B,Sony,88123,In Repair,250.00');
 	await press(p, 'Check it'); await shoot(p, 'import-words', { h: 1000 });
 });
 flow('sheets', ['import-paste', 'import-check', 'import-done'], 'rental', async (p) => {
-	await p.goto('/sheets');
+	await p.goto('/admin/sheets');
 	await p.locator('textarea[name=csv]').fill('2 camera bodies\n6 batteries 98 Wh\nGRIP\n12 C-stands\n40 sandbags\nLENSES\nZoom lens 24-70, serial 88121\nZoom lens 24-70, serial 88122');
 	await shoot(p, 'import-paste', { h: 800 });
 	await press(p, 'Check it'); await shoot(p, 'import-check', { h: 2000 });
@@ -99,11 +99,11 @@ flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', '
 	await top(p); await shoot(p, 'scan-out', { h: 1300, phone: true });
 	await p.locator('main summary').filter({ hasText: /Hand (one|some|them) over/ }).first().click(); await settle(p);
 	await shoot(p, 'hand-over', { h: 1500 });
-	await p.goto('/scan'); await scan(p, out); await shoot(p, 'checkin-result', { h: 800, phone: true });
+	await p.goto('/admin/scan'); await scan(p, out); await shoot(p, 'checkin-result', { h: 800, phone: true });
 	const link = p.getByRole('link', { name: /Damaged|missing/i }).first();
 	const href = await link.getAttribute('href'); await p.goto(href); await p.locator('main input[type=text], main textarea').first().fill('Lens cap is cracked').catch(() => {});
 	await shoot(p, 'problem', { h: 900 });
-	await p.goto('/settings/rules'); await p.locator('form[action*=setDefault]').first().locator('[name=value]').fill('3'); await p.locator('form[action*=setDefault]').first().locator('[name=on]').check(); await press(p, 'Save', p.locator('form[action*=setDefault]').first());
+	await p.goto('/admin/settings/rules'); await p.locator('form[action*=setDefault]').first().locator('[name=value]').fill('3'); await p.locator('form[action*=setDefault]').first().locator('[name=on]').check(); await press(p, 'Save', p.locator('form[action*=setDefault]').first());
 	const f = p.locator('form:has([name=t_borrower])'); await pick(f.locator('[name=t_borrower]'), 'Leo Grant'); await pick(f.locator('[name=t_gear]'), 'Camcorder'); await f.locator('[name=t_pickup]').fill(plus(d, 1, '10:00')); await f.locator('[name=t_return]').fill(plus(d, 7, '10:00')); await press(p, 'Try it', f);
 	await shoot(p, 'rules-try', { clip: 'section:has([name=t_borrower])' });
 	await book(p, 'Leo Grant', plus(d, 1, '10:00'), plus(d, 7, '10:00'), [['Slider', 1]]);
@@ -112,31 +112,31 @@ flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', '
 
 // ---- Changing several at once; counted gear ----
 flow('counter', ['bulk-items', 'bulk-models', 'counted-model'], 'rental', async (p) => {
-	for (const [path, name, set] of [['/items', 'bulk-items', async () => { await p.locator('#bulk [name=status]').selectOption({ label: 'Maintenance' }); await p.locator('#bulk [name=location]').fill('Repair bench'); }], ['/models', 'bulk-models', async () => { await p.locator('#bulk [name=f_pricing__day_rate]').fill('35'); }]]) {
+	for (const [path, name, set] of [['/admin/items', 'bulk-items', async () => { await p.locator('#bulk [name=status]').selectOption({ label: 'Maintenance' }); await p.locator('#bulk [name=location]').fill('Repair bench'); }], ['/admin/models', 'bulk-models', async () => { await p.locator('#bulk [name=f_pricing__day_rate]').fill('35'); }]]) {
 		await p.goto(path); const t = p.locator('main input[name=ids]'); for (const i of [1, 2, 4]) await t.nth(i).check();
 		const more = p.getByRole('button', { name: 'Change them' }); if (await more.count()) await press(p, more.first()); /* Models opens its form by itself */ await set(); await top(p); await shoot(p, name, { h: 900 });
 	}
-	await p.goto('/models'); const f = p.locator('form[action="?/create"]'); await f.locator('[name=name]').fill('Sandbag 25 lb'); await f.locator('[name=category]').fill('Grip'); await f.locator('[name=tracking]').selectOption({ index: 1 }); await f.locator('[name=count]').fill('40'); await press(p, 'Add model', f);
-	if (!/models\/\d+/.test(p.url())) { await p.goto('/models?q=Sandbag'); await p.getByRole('link', { name: /Sandbag/ }).first().click(); await p.waitForURL(/models\/\d+/); }
+	await p.goto('/admin/models'); const f = p.locator('form[action="?/create"]'); await f.locator('[name=name]').fill('Sandbag 25 lb'); await f.locator('[name=category]').fill('Grip'); await f.locator('[name=tracking]').selectOption({ index: 1 }); await f.locator('[name=count]').fill('40'); await press(p, 'Add model', f);
+	if (!/models\/\d+/.test(p.url())) { await p.goto('/admin/models?q=Sandbag'); await p.getByRole('link', { name: /Sandbag/ }).first().click(); await p.waitForURL(/models\/\d+/); }
 	await shoot(p, 'counted-model', { h: 1300 });
 });
 
 // ---- Settings ----
 flow('settings', ['colors-teal', 'words', 'role-counter', 'guide-changes'], 'school', async (p) => {
-	await p.goto('/settings/colors'); await p.locator('[name=accent]').evaluate((e) => { e.value = '#0f766e'; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); }); await p.waitForTimeout(300); await shoot(p, 'colors-teal', { h: 1500 });
-	await p.goto('/settings/general'); for (const [k, v] of Object.entries({ borrower: 'Member', borrowers: 'Members', staff: 'Librarians', room: 'Library of Things', booking: 'Loan', bookings: 'Loans', gear: 'Things' })) await p.locator(`form[action="?/terms"] [name=${k}]`).fill(v);
+	await p.goto('/admin/settings/colors'); await p.locator('[name=accent]').evaluate((e) => { e.value = '#0f766e'; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); }); await p.waitForTimeout(300); await shoot(p, 'colors-teal', { h: 1500 });
+	await p.goto('/admin/settings/general'); for (const [k, v] of Object.entries({ borrower: 'Member', borrowers: 'Members', staff: 'Librarians', room: 'Library of Things', booking: 'Loan', bookings: 'Loans', gear: 'Things' })) await p.locator(`form[action="?/terms"] [name=${k}]`).fill(v);
 	await shoot(p, 'words', { clip: 'form[action="?/terms"]' });
-	await p.goto('/settings/roles'); await p.locator('main [name=name]').first().fill('Counter only'); for (const x of await p.locator('main [name=perm]:checked').all()) await x.uncheck(); for (const l of [/^\s*Make and change/, /^\s*Check gear out/, /^\s*Check gear in/, /^\s*See and edit/]) await p.locator('main label').filter({ hasText: l }).first().locator('input').check(); await shoot(p, 'role-counter', { h: 1000 });
-	await p.goto('/settings/guide');
+	await p.goto('/admin/settings/roles'); await p.locator('main [name=name]').first().fill('Counter only'); for (const x of await p.locator('main [name=perm]:checked').all()) await x.uncheck(); for (const l of [/^\s*Make and change/, /^\s*Check gear out/, /^\s*Check gear in/, /^\s*See and edit/]) await p.locator('main label').filter({ hasText: l }).first().locator('input').check(); await shoot(p, 'role-counter', { h: 1000 });
+	await p.goto('/admin/settings/guide');
 	for (const l of ['High school media program', 'No, it’s lent for free', 'The rules, once a year', 'Email them, and after a few late returns stop them booking', 'Some things only go to people trained on them', 'Class lists and terms', 'They book ahead', 'Write up what happened and follow the repair', 'A person can only hold so many bookings at once', 'A Slack channel']) await p.getByLabel(l).first().check();
 	await press(p, 'See what would change'); await shoot(p, 'guide-changes', { h: 1500 });
 });
 flow('settings2', ['plugin-card', 'roster-check', 'roster-which'], 'school', async (p) => {
-	await p.goto('/settings/plugins/rosters'); await shoot(p, 'plugin-card', { h: 900 });
-	await p.goto('/borrowers/new'); await p.getByLabel('Name').fill('Hana Ito'); await press(p, /^Add/);
-	await p.goto('/p/rosters'); await p.locator('textarea[name=text]').fill('Class,Instructor,Term,Student name,Student email,Student ID\nAudio Basics,Rosa Diaz,Spring,Hana Ito,hana.ito@example.edu,100240\nAudio Basics,Rosa Diaz,Spring,Ivan Cruz,ivan.cruz@example.edu,100241\nAudio Basics,Rosa Diaz,Spring,Cy Lee,cy.lee@example.edu,100233\nAudio Basics,Rosa Diaz,Spring,Jo Park,,');
+	await p.goto('/admin/settings/plugins/rosters'); await shoot(p, 'plugin-card', { h: 900 });
+	await p.goto('/admin/borrowers/new'); await p.getByLabel('Name').fill('Hana Ito'); await press(p, /^Add/);
+	await p.goto('/admin/p/rosters'); await p.locator('textarea[name=text]').fill('Class,Instructor,Term,Student name,Student email,Student ID\nAudio Basics,Rosa Diaz,Spring,Hana Ito,hana.ito@example.edu,100240\nAudio Basics,Rosa Diaz,Spring,Ivan Cruz,ivan.cruz@example.edu,100241\nAudio Basics,Rosa Diaz,Spring,Cy Lee,cy.lee@example.edu,100233\nAudio Basics,Rosa Diaz,Spring,Jo Park,,');
 	await press(p, 'Check the roster'); await shoot(p, 'roster-check', { h: 1500 });
-	await p.goto('/p/rosters'); await p.locator('textarea[name=text]').first().fill('Name,Email,Sec\nHana Ito,hana.ito@example.edu,Audio Basics\nIvan Cruz,ivan.cruz@example.edu,Audio Basics'); await press(p, 'Check the roster'); await shoot(p, 'roster-which', { h: 900 });
+	await p.goto('/admin/p/rosters'); await p.locator('textarea[name=text]').first().fill('Name,Email,Sec\nHana Ito,hana.ito@example.edu,Audio Basics\nIvan Cruz,ivan.cruz@example.edu,Audio Basics'); await press(p, 'Check the roster'); await shoot(p, 'roster-which', { h: 900 });
 });
 flow('settings2', ['picture-search'], 'school', async (p) => {
 	const id = (n) => `00000000-0000-4000-8000-00000000000${n}`, pics = readdirPics();
@@ -149,8 +149,8 @@ flow('settings2', ['picture-search'], 'school', async (p) => {
 	for (const x of pics) x.jpg = await sharp(x.f).flatten({ background: '#fff' }).resize(480).jpeg().toBuffer();
 	await new Promise((ok) => srv.listen(4499, '127.0.0.1', ok));
 	try {
-		await p.goto('/settings/general'); if (await p.getByRole('button', { name: 'Turn the picture search on' }).count()) await press(p, 'Turn the picture search on');
-		await p.goto('/models'); await p.getByRole('link', { name: 'Mirrorless camera', exact: true }).first().click(); await p.waitForURL(/models\/\d+/); await unfold(p); await p.getByLabel('Words to search for').fill('camera'); await press(p, 'Search the web'); await p.getByRole('list', { name: 'Pictures found for camera' }).waitFor();
+		await p.goto('/admin/settings/general'); if (await p.getByRole('button', { name: 'Turn the picture search on' }).count()) await press(p, 'Turn the picture search on');
+		await p.goto('/admin/models'); await p.getByRole('link', { name: 'Mirrorless camera', exact: true }).first().click(); await p.waitForURL(/models\/\d+/); await unfold(p); await p.getByLabel('Words to search for').fill('camera'); await press(p, 'Search the web'); await p.getByRole('list', { name: 'Pictures found for camera' }).waitFor();
 		await shoot(p, 'picture-search', { clip: 'section:has(#web-h)' });
 	} finally { srv.close(); }
 });
@@ -167,7 +167,7 @@ flow('agree', ['agreement-sign', 'agreement-pdf'], 'school', async (p) => {
 	await book(p, 'Ada Park', plus(d, 0, '16:00'), plus(d, 4, '15:00'), [['Tripod', 1], ['Headphones', 1]]);
 	const id = /bookings\/(\d+)/.exec(p.url())?.[1]; if (!id) throw new Error('not booked');
 	await scan(p, (await codesOf(p, 'Tripod'))[4]);
-	await p.goto('/p/checkout-agreement/sign?booking=' + id); await press(p, /^Lock this screen/);
+	await p.goto('/admin/p/checkout-agreement/sign?booking=' + id); await press(p, /^Lock this screen/);
 	for (const b of await p.locator('input[name^=agree_]').all()) await b.check();
 	await p.getByLabel('Type your full name').fill('Ada Park');
 	const pad = p.locator('canvas').first(); await pad.scrollIntoViewIfNeeded(); const r = await pad.boundingBox();
@@ -175,11 +175,11 @@ flow('agree', ['agreement-sign', 'agreement-pdf'], 'school', async (p) => {
 	for (let i = 1; i <= 60; i++) await p.mouse.move(r.x + 40 + i * 4, r.y + r.height * (0.55 + 0.26 * Math.sin(i / 3.1) * Math.cos(i / 9)));
 	await p.mouse.up(); await top(p); await shoot(p, 'agreement-sign', { h: 1800, phone: true });
 	await press(p, 'Sign for this gear');
-	const q = await session('school'); await q.goto('/p/checkout-agreement/record?booking=' + id); await settle(q);
+	const q = await session('school'); await q.goto('/admin/p/checkout-agreement/record?booking=' + id); await settle(q);
 	const href = await q.locator('a[href*=".pdf"]').first().getAttribute('href'); await pdf(q, href, 'agreement-pdf'); await q.context().close();
 }, { own: true });
 flow('lab', ['lab-in'], 'school', async (p) => {
-	await p.goto('/p/lab-checkin/kiosk?lab=1'); await press(p, 'Lock this screen as a kiosk'); await p.goto('/p/lab-checkin/kiosk?lab=1');
+	await p.goto('/admin/p/lab-checkin/kiosk?lab=1'); await press(p, 'Lock this screen as a kiosk'); await p.goto('/admin/p/lab-checkin/kiosk?lab=1');
 	await p.getByLabel('Type your name').fill('Dana'); await press(p, 'Find my name');
 	const s = p.getByLabel('Your name', { exact: true }); if (await s.count()) await pick(s, 'Dana');
 	await shoot(p, 'lab-in', { h: 1200, phone: true });
@@ -187,26 +187,26 @@ flow('lab', ['lab-in'], 'school', async (p) => {
 
 // ---- Papers and keys ----
 flow('money', ['invoice-draft', 'invoice-pdf', 'api-key'], 'rental', async (p) => {
-	await p.goto('/settings/documents'); const t = p.locator('main textarea').first(); await t.fill('12 Pier Road, Bayview, CA 90000\n555 010 0142 • desk@harbor.example.org\nTax ID 12-3456789'); await press(p, /^Save/);
-	await p.goto('/p/pricing/invoice?id=1'); await pdf(p, await p.locator('a[href*=".pdf"]').first().getAttribute('href'), 'invoice-pdf');
-	await p.goto('/p/pricing/invoice?booking=3'); if (await p.getByRole('button', { name: 'Make an invoice' }).count()) await press(p, 'Make an invoice'); await top(p); await shoot(p, 'invoice-draft', { h: 1900 });
-	await p.goto('/p/api'); const f = p.locator('#make'); await f.locator('[name=name]').fill('Front desk assistant'); for (const s of ['catalog_read', 'bookings_read', 'borrowers_read']) await f.locator(`[name=scope_${s}]`).check(); await press(p, 'Make the key');
+	await p.goto('/admin/settings/documents'); const t = p.locator('main textarea').first(); await t.fill('12 Pier Road, Bayview, CA 90000\n555 010 0142 • desk@harbor.example.org\nTax ID 12-3456789'); await press(p, /^Save/);
+	await p.goto('/admin/p/pricing/invoice?id=1'); await pdf(p, await p.locator('a[href*=".pdf"]').first().getAttribute('href'), 'invoice-pdf');
+	await p.goto('/admin/p/pricing/invoice?booking=3'); if (await p.getByRole('button', { name: 'Make an invoice' }).count()) await press(p, 'Make an invoice'); await top(p); await shoot(p, 'invoice-draft', { h: 1900 });
+	await p.goto('/admin/p/api'); const f = p.locator('#make'); await f.locator('[name=name]').fill('Front desk assistant'); for (const s of ['catalog_read', 'bookings_read', 'borrowers_read']) await f.locator(`[name=scope_${s}]`).check(); await press(p, 'Make the key');
 	// Never a real key, not even a sample program's.
 	await p.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const c = (t) => t.replace(/\b(cck?_)[A-Za-z0-9_-]{16,}/g, '$1EXAMPLE0000EXAMPLE0000EXAMPLE'); let n; while ((n = w.nextNode())) n.data = c(n.data); document.querySelectorAll('input').forEach((e) => (e.value = c(e.value))); });
 	await top(p); await shoot(p, 'api-key', { h: 1100 });
 });
 flow('labels', ['labels-pdf'], 'school', async (p) => {
-	await p.goto('/labels'); const href = await p.locator('a[href*="labels.pdf"]').first().getAttribute('href').catch(() => null);
-	await pdf(p, href ?? '/labels.pdf?what=all&stock=letter30', 'labels-pdf', { crop: 0.5 });
+	await p.goto('/admin/labels'); const href = await p.locator('a[href*="labels.pdf"]').first().getAttribute('href').catch(() => null);
+	await pdf(p, href ?? '/admin/labels.pdf?what=all&stock=letter30', 'labels-pdf', { crop: 0.5 });
 });
 
 // ---- The shop, the portal, the kiosk ----
 flow('shop', ['shop-dates', 'shop-cart', 'shop-checkout', 'shop-done'], 'rental', async (p) => {
 	const d = plus(new Date().toISOString().slice(0, 10), 7);
-	await p.goto('/pub/storefront/shop'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(plus(d, 3)); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
-	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/pub/storefront/shop?from=${d}&to=${plus(d, 3)}`); await press(p, adds.nth(1));
-	await p.goto('/pub/storefront/cart'); await shoot(p, 'shop-cart', { h: 1100 });
-	await p.goto('/pub/storefront/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
+	await p.goto('/gear'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(plus(d, 3)); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
+	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/gear?from=${d}&to=${plus(d, 3)}`); await press(p, adds.nth(1));
+	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1100 });
+	await p.goto('/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
 	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1500 });
 	await press(p, /^Book now/); await top(p); await shoot(p, 'shop-done', { h: 1300 });
 }, { guest: true });
@@ -217,7 +217,7 @@ flow('assistant', ['assistant-ask', 'assistant-draft'], 'rental', async (p) => {
 	await new Promise((ok) => srv.listen(5499, '127.0.0.1', ok));
 	try {
 		const name = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('en-US', { weekday: 'long' });
-		await p.goto('/p/assistant'); await p.getByLabel('What do they need?').fill(`Maya needs two camcorders, two tripods and a drone ${name(4)} to ${name(6)}`); await shoot(p, 'assistant-ask', { h: 900 });
+		await p.goto('/admin/p/assistant'); await p.getByLabel('What do they need?').fill(`Maya needs two camcorders, two tripods and a drone ${name(4)} to ${name(6)}`); await shoot(p, 'assistant-ask', { h: 900 });
 		await press(p, /^Draft a/); await p.waitForURL(/draft\?id=/); await top(p); await shoot(p, 'assistant-draft', { h: 1400 });
 	} finally { srv.close(); }
 });
@@ -227,19 +227,19 @@ flow('portal', ['portal-signin', 'portal'], 'rental', async (p) => {
 	await new Promise((ok) => smtp.listen(0, '127.0.0.1', ok));
 	const s = await session('rental');
 	try {
-		await s.goto('/settings/email'); const port = smtp.address().port; await s.getByRole('radio', { name: /SMTP|mail server/i }).first().check().catch(() => {});
+		await s.goto('/admin/settings/email'); const port = smtp.address().port; await s.getByRole('radio', { name: /SMTP|mail server/i }).first().check().catch(() => {});
 		await s.getByRole('textbox', { name: /^Server/ }).fill('127.0.0.1'); await s.getByRole('textbox', { name: /^Port/ }).fill(String(port)); await s.locator('#smtp_security').selectOption('none'); await s.getByLabel('From').first().fill('Harbor Rentals <desk@example.org>'); await press(s, s.getByRole('button', { name: 'Save', exact: true }).first());
 		// Ada Park's address is on her record already (tools/seed.mjs).
-		await p.goto('/pub/portal/signin'); await shoot(p, 'portal-signin', { h: 800 });
+		await p.goto('/account/signin'); await shoot(p, 'portal-signin', { h: 800 });
 		await p.getByLabel(/^Email/).first().fill('ada@harborlight.example'); await press(p, /sign-in link/);
 		for (let i = 0; i < 20 && !got.length; i++) await p.waitForTimeout(250);
 		const mail = got.join('\n').replace(/=\r?\n/g, '').replace(/=3D/g, '='); const link = /https?:\/\/[^\s"<>]*\/pub\/portal\/[^\s"<>]*/.exec(mail)?.[0]; if (!link) throw new Error('no sign-in link was emailed');
 		await p.goto(link); const go = p.getByRole('button', { name: /sign in|Sign me in/i }).first(); if (await go.count()) await press(p, go);
-		if (!/portal\/me/.test(p.url())) await p.goto('/pub/portal/me'); await shoot(p, 'portal', { h: 1700, phone: true });
+		if (!/\/account/.test(p.url())) await p.goto('/account'); await shoot(p, 'portal', { h: 1700, phone: true });
 	} finally { smtp.close(); await s.context().close(); }
 }, { guest: true });
 flow('kiosk', ['kiosk-gear', 'kiosk-invoice'], 'rental', async (p) => {
-	await p.goto('/p/kiosks'); await p.locator('main a[href*="/p/kiosks/open?k="]').first().click(); await settle(p); await press(p, 'Lock this screen as a kiosk');
+	await p.goto('/admin/p/kiosks'); await p.locator('main a[href*="/admin/p/kiosks/open?k="]').first().click(); await settle(p); await press(p, 'Lock this screen as a kiosk');
 	await press(p, /^Rent gear/); const d = plus(new Date().toISOString().slice(0, 10), 8);
 	await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(plus(d, 2)); await press(p, /^Next: choose/);
 	const add = p.getByRole('button', { name: /^Add .* to my list/ }); await press(p, add.first()); if ((await add.count()) > 1) await press(p, add.nth(1)); await top(p); await shoot(p, 'kiosk-gear', { h: 1300 });

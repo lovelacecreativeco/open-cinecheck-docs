@@ -17,7 +17,7 @@ the app keeps about people, and who on staff sees it, so the program can write i
 - **Staff:** name, email, role and a password hash (or a Google or Microsoft account, with those plugins).
 - **The audit log** says which staff member did what and when, about which record (by id). Settings → Activity shows it in
   words to people with the `settings` permission. A return typed in late keeps both times and the reason picked.
-- **The day on paper** (`/paper`) lists who is late, due and picking up. Phone numbers are on it only for people who may
+- **The day on paper** (`/admin/paper`) lists who is late, due and picking up. Phone numbers are on it only for people who may
   see borrowers. Paper has no sign-in: shred it when the day is done.
 - **An ID card scanned as gear** is refused in words, and its number is never shown back or kept.
 - **Two records of one person** can be merged by an administrator. The second record is then deleted.
@@ -169,7 +169,8 @@ Customers sign in to see their own records. To do that it keeps:
   is told.
 - **Sessions**: the borrower's id, when they signed in, when they last used it (to the nearest five minutes), when it
   ends (30 days) and whether it was ended early, and a hash of the cookie's secret. Rows go 30 days after the session
-  ends. The cookie (`pc_portal_session`) is httpOnly, sent only to `/pub/portal/`, and is never a staff session.
+  ends. The cookie (`ps_portal_session`) is httpOnly and is never a staff session. It is sent with
+  every page of this site, so the menu can say **My account** on the home page and in the shop.
 - **Who has used the portal**: the borrower's id and the first and last time. Staff see this on the borrower's page.
 - **Counts for its limits**: a hash of each address that asked for a link, and a key for each network (a keyed hash,
   never the address), with the time; deleted after a day.

@@ -5,7 +5,7 @@ const plugins = JSON.parse(readFileSync('data/plugins.json', 'utf8'));
 const found = {};
 await Promise.all(['rental', 'school'].map(async (site) => {
 	const shape = (u) => u.pathname.replace(/\/\d+(?=\/|$)/g, '/N') + (u.search ? '?' + [...new Set([...u.searchParams.keys()])].sort().join('&') : '');
-	const queue = ['/', '/bookings/new', '/kiosk', '/who', ...plugins.flatMap((p) => p.pages.map((x) => `/p/${p.id}${x.key ? '/' + x.key : ''}`)), ...plugins.map((p) => `/settings/plugins/${p.id}`)];
+	const queue = ['/', '/admin', '/admin/bookings/new', '/admin/kiosk', '/admin/who', ...plugins.flatMap((p) => p.pages.map((x) => `/admin/p/${p.id}${x.key ? '/' + x.key : ''}`)), ...plugins.map((p) => `/admin/settings/plugins/${p.id}`)];
 	const seen = new Set();
 	const work = async () => {
 		const page = await session(site);

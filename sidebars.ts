@@ -8,7 +8,7 @@ const sidebars: SidebarsConfig = {
     {type: 'category', label: 'Start', collapsed: false, items: ['start/try-it', 'start/first-run', 'start/bring-in-your-gear', 'start/print-labels', 'start/first-checkout']},
     {type: 'category', label: 'At the counter', collapsed: false, items: ['counter/today', 'counter/booking', 'counter/scan-out', 'counter/check-in', 'counter/who-has-what', 'counter/problems', 'counter/on-a-phone', 'counter/when-it-is-down', 'people/people']},
     {type: 'category', label: 'Your gear', collapsed: false, items: ['catalog/overview', 'catalog/models', 'catalog/items', 'catalog/kits', 'catalog/counted-stock', 'catalog/labels', 'catalog/spreadsheets']},
-    {type: 'category', label: 'Settings', collapsed: false, items: ['settings/overview', 'settings/general', 'settings/colors', 'settings/rules', 'settings/people', 'settings/roles', 'settings/email', 'settings/documents', 'settings/custom-fields', 'settings/locations', 'settings/setup-guide', 'settings/system-status', 'settings/activity']},
+    {type: 'category', label: 'Settings', collapsed: false, items: ['settings/overview', 'settings/general', 'settings/home-page', 'settings/colors', 'settings/rules', 'settings/people', 'settings/roles', 'settings/email', 'settings/documents', 'settings/custom-fields', 'settings/locations', 'settings/setup-guide', 'settings/system-status', 'settings/activity']},
     {type: 'category', label: 'Look up', collapsed: false, items: ['reference/settings', 'reference/permissions', 'reference/spreadsheet-columns', 'reference/words', 'reference/limits']},
   ],
   plugins: [

@@ -9,7 +9,7 @@ add borrowers, through JSON at `/api/v1/`. AI assistants use the same addresses 
 
 ## Keys
 
-An administrator installs the API plugin under Settings → Plugins, then presses **Open** on its card there (or on its card on Settings) to reach **API keys** (`/p/api`; not in the menu, to keep it short). A key has a
+An administrator installs the API plugin under Settings → Plugins, then presses **Open** on its card there (or on its card on Settings) to reach **API keys** (`/admin/p/api`; not in the menu, to keep it short). A key has a
 name and one or more scopes:
 
 | Scope | Lets the key |

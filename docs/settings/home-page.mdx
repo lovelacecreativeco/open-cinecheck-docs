@@ -1,0 +1,44 @@
+---
+title: "Home page"
+description: "What visitors see at your main address, and how to change it."
+---
+
+Your main address opens a page for visitors: students at a school, customers of a rental house. Everything staff use is under `/admin`.
+
+<Shot name="core/home" alt="A rental house's home page: a headline, dates to choose, packages and kinds of gear" both />
+
+A school's shows when you are open, how borrowing works and where to go.
+
+<Shot name="core/home-school" alt="A school's home page: a headline, opening hours and how borrowing works" both />
+
+## Change it
+
+Open **Settings → Home page**. The first time, a card on **Today** takes you there.
+
+<Shot name="settings/home-page" alt="The Home page settings: headline, words, photo, address and steps" />
+
+1. Write a headline and a line or two under it. A box left empty shows the usual words, given beside it.
+2. Add a photo. Wide works better than tall. JPEG, PNG or WebP, up to 3 MB. Say what it shows, for people who can't see it.
+3. Give an address, phone and email. What you leave empty isn't shown.
+4. Press **Save the home page** and look.
+
+- **Notice** is one line for now, like "Closed for winter break until January 6".
+- **How it works** is three steps. Write your own, or hide them.
+- **Show the kinds of gear you have** lists your categories, for a program with no shop. It never says how many you have or where they are.
+- **Show the home page**: turned off, your main address opens the staff sign-in.
+
+## What plugins add
+
+| Plugin | What it adds |
+|---|---|
+| [Storefront](/plugins/storefront) | Dates to choose, packages, kinds of gear and your locations. Its pages are at `/gear`, `/packages`, `/cart`, `/about` and `/locations`. |
+| [Customer portal](/plugins/portal) | **Sign in** in the menu, or **My account** for a signed-in customer, at `/account`. It shows once [email](/settings/email) is set up. |
+| [Opening hours](/plugins/hours) | Whether you are open now, the week and closed days soon. |
+
+A part with nothing to show isn't there.
+
+## Old addresses
+
+Since version 0.26 staff pages are under `/admin`. Bookmarks from before still work: `/bookings/12` goes on to `/admin/bookings/12`. Only the main address is different: bookmark `/admin` for Today.
+
+Printed labels, links you already emailed, the API, webhooks, and the addresses you gave Google, Microsoft, Stripe and PayPal stay the same.

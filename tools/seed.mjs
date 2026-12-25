@@ -9,20 +9,20 @@ const press = async (scope, name) => { const pg = scope.page ? scope.page() : sc
 const words = async (p) => (await p.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 400);
 const open = (p) => p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
 const need = async (p, t) => { if (!(await has(p, t))) throw new Error('no "' + t + '" on ' + p.url() + ': ' + await words(p)); };
-const install = async (p, ids) => { for (const id of ids) { await p.goto('/settings/plugins/' + id); const b = p.getByRole('button', { name: /^Install/ }).first(); if (await b.count()) await press(p, /^Install/); } };
-const dayer = async (p) => { await p.goto('/bookings/new'); const t = (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); return (n, time) => new Date(Date.parse(t + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10) + (time ? 'T' + time : ''); };
+const install = async (p, ids) => { for (const id of ids) { await p.goto('/admin/settings/plugins/' + id); const b = p.getByRole('button', { name: /^Install/ }).first(); if (await b.count()) await press(p, /^Install/); } };
+const dayer = async (p) => { await p.goto('/admin/bookings/new'); const t = (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); return (n, time) => new Date(Date.parse(t + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10) + (time ? 'T' + time : ''); };
 
 /** Someone's email, on their own page. */
 const mail = async (p, name, email) => {
-	await p.goto('/borrowers?q=' + encodeURIComponent(name)); const a = p.locator('main a[href^="/borrowers/"]').filter({ hasText: name }).first(); if (!(await a.count())) return;
+	await p.goto('/admin/borrowers?q=' + encodeURIComponent(name)); const a = p.locator('main a[href^="/admin/borrowers/"]').filter({ hasText: name }).first(); if (!(await a.count())) return;
 	await a.click(); await p.waitForURL(/borrowers\/\d+/); if (await has(p, email)) return;
 	const e = p.locator('main a.part-edit').first(); if (await e.count()) { await e.click(); await p.waitForTimeout(400); }
 	await p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
 	const f = p.locator('main form:has([name=email])').first(); await f.locator('[name=email]').fill(email); await press(f, /^Save/);
 };
 const fieldsAndPlaces = async (p, site, fields, places) => {
-	await step(`${site}: fields of its own`, async () => { for (const [label, type, choices] of fields) { await p.goto('/settings/fields'); if (await p.locator('main').getByText(label, { exact: true }).count()) continue; await p.locator('main [name=label]').fill(label); await p.locator('main [name=type]').selectOption(type); if (choices) await p.locator('main [name=choices]').fill(choices); await press(p, 'Add this field'); } });
-	await step(`${site}: places`, async () => { for (const n of places) { await p.goto('/settings/locations'); if (await p.getByText(n, { exact: true }).count()) continue; await p.locator('main [name=name]').fill(n); await press(p, 'Add this location'); } });
+	await step(`${site}: fields of its own`, async () => { for (const [label, type, choices] of fields) { await p.goto('/admin/settings/fields'); if (await p.locator('main').getByText(label, { exact: true }).count()) continue; await p.locator('main [name=label]').fill(label); await p.locator('main [name=type]').selectOption(type); if (choices) await p.locator('main [name=choices]').fill(choices); await press(p, 'Add this field'); } });
+	await step(`${site}: places`, async () => { for (const n of places) { await p.goto('/admin/settings/locations'); if (await p.getByText(n, { exact: true }).count()) continue; await p.locator('main [name=name]').fill(n); await press(p, 'Add this location'); } });
 };
 
 const school = async () => {
@@ -34,7 +34,7 @@ const school = async () => {
 		for (const [name, email] of [['Ada Park', 'ada.park@example.edu'], ['Ben Ortiz', 'ben.ortiz@example.edu']]) await mail(p, name, email);
 	});
 	await step('school: a class roster', async () => {
-		await p.goto('/p/rosters');
+		await p.goto('/admin/p/rosters');
 		if (await has(p, 'Video Production 1')) return;
 		await p.locator('textarea[name=text]').fill(`Class,Instructor,Term,Student name,Student email,Student ID
 Video Production 1,Rosa Diaz,Spring,Ada Park,ada.park@example.edu,100231
@@ -45,10 +45,10 @@ Documentary,Omar Haddad,Spring,Eli Stone,eli.stone@example.edu,100235
 Documentary,Omar Haddad,Spring,Farah Aziz,farah.aziz@example.edu,100236
 Documentary,Omar Haddad,Spring,Ada Park,ada.park@example.edu,100231
 Documentary,Omar Haddad,Spring,Gus Reyes,,`);
-		await press(p, 'Check the roster'); await press(p, /^Import/); await p.goto('/p/rosters'); await need(p, 'Documentary');
+		await press(p, 'Check the roster'); await press(p, /^Import/); await p.goto('/admin/p/rosters'); await need(p, 'Documentary');
 	});
 	await step('school: a term', async () => {
-		await p.goto('/p/semesters');
+		await p.goto('/admin/p/semesters');
 		if (await has(p, 'Spring term')) return;
 		const f = p.locator('#add');
 		await f.locator('[name=name]').fill('Spring term'); await f.locator('[name=first_day]').fill(day(-20)); await f.locator('[name=last_day]').fill(day(95));
@@ -56,12 +56,12 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		await press(f, 'Add the term'); await need(p, 'Spring term');
 	});
 	await step('school: the production form', async () => {
-		await p.goto('/p/productions/form');
+		await p.goto('/admin/p/productions/form');
 		const f = p.locator('#preset'); if (!(await f.count())) return;
 		await pick(f.locator('select'), 'Student film'); await press(f, 'Add these questions');
 	});
 	await step('school: a production', async () => {
-		await p.goto('/p/productions');
+		await p.goto('/admin/p/productions');
 		if (await has(p, 'The Last Bus')) return;
 		const f = p.locator('#new');
 		await f.locator('[name=title]').fill('The Last Bus'); await pick(f.locator('[name=borrower]'), 'Ben Ortiz');
@@ -73,38 +73,38 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		console.log('      at', p.url(), await words(p));
 	});
 	for (const [who, gear, n, a, b] of [['Cy Lee', 'Tripod', '1', 0, 4], ['Dana Kim', 'Shotgun microphone', '1', 4, 5], ['Farah Aziz', 'Mirrorless camera', '1', 5, 6], ['Eli Stone', 'LED light panel', '2', 0, 1]]) await step(`school: ${who} books`, async () => {
-		await p.goto('/bookings?show=all'); if (await has(p, who)) return;
-		await p.goto('/bookings/new'); const s = p.locator('select[name=borrower]'); await pick(s, who);
+		await p.goto('/admin/bookings?show=all'); if (await has(p, who)) return;
+		await p.goto('/admin/bookings/new'); const s = p.locator('select[name=borrower]'); await pick(s, who);
 		const t = p.locator('input[type=datetime-local]'); await t.nth(0).fill(day(a, '15:00')); await t.nth(1).fill(day(b, '15:00')); await p.waitForTimeout(700);
 		await p.getByLabel(gear, { exact: true }).first().fill(n); await press(p, 'Book it');
 		if (!/\/bookings\/\d+/.test(p.url())) throw new Error('not booked: ' + (await p.locator('[aria-invalid=true]').evaluateAll((e) => e.map((x) => document.getElementById((x.getAttribute('aria-describedby') ?? '').split(' ').at(-1))?.textContent).join(' '))));
 	});
 	await step('school: a hold', async () => {
-		await p.goto('/p/holds'); if (!(await has(p, 'Nobody is on hold'))) return;
+		await p.goto('/admin/p/holds'); if (!(await has(p, 'Nobody is on hold'))) return;
 		const f = p.locator('form[id^=f-hold]'); await open(p); await pick(f.locator('[name=borrower]'), 'Eli Stone'); await f.locator('[name=until]').fill(day(7)); await f.locator('[name=note]').fill('Owes a battery from the spring project.'); await press(f, 'Put on hold');
 	});
 	await step('school: a handoff', async () => {
-		await p.goto('/p/handoff'); if (await has(p, 'Cy Lee')) return;
-		await p.goto('/p/handoff/new?booking=1'); const f = p.locator('#ask'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await f.locator('[name=planned]').fill(day(1, '13:00')); await f.locator('[name=note]').fill('Meeting in the media room'); await press(f, 'Approve the handoff');
+		await p.goto('/admin/p/handoff'); if (await has(p, 'Cy Lee')) return;
+		await p.goto('/admin/p/handoff/new?booking=1'); const f = p.locator('#ask'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await f.locator('[name=planned]').fill(day(1, '13:00')); await f.locator('[name=note]').fill('Meeting in the media room'); await press(f, 'Approve the handoff');
 	});
 	await step('school: rooms booked', async () => {
-		await p.goto('/p/rooms');
-		for (const [who, what, d, a, b] of [['Dana Kim', 'Voice-over recording', 4, '13:00', '14:30'], ['Cy Lee', 'Green screen test', 5, '10:00', '11:00']]) { if (await has(p, what)) continue; const f = p.locator('#request'); await pick(f.locator('[name=borrower]'), who); await f.locator('[name=purpose]').fill(what); await f.locator('[name=start]').fill(day(d, a)); await f.locator('[name=end]').fill(day(d, b)); await press(f, 'Book it'); await p.goto('/p/rooms'); }
+		await p.goto('/admin/p/rooms');
+		for (const [who, what, d, a, b] of [['Dana Kim', 'Voice-over recording', 4, '13:00', '14:30'], ['Cy Lee', 'Green screen test', 5, '10:00', '11:00']]) { if (await has(p, what)) continue; const f = p.locator('#request'); await pick(f.locator('[name=borrower]'), who); await f.locator('[name=purpose]').fill(what); await f.locator('[name=start]').fill(day(d, a)); await f.locator('[name=end]').fill(day(d, b)); await press(f, 'Book it'); await p.goto('/admin/p/rooms'); }
 	});
 	await step('school: a break and a closed day', async () => {
-		await p.goto('/p/semesters/term?id=1'); if (await has(p, 'No breaks')) { await open(p); const f = p.locator('form:has(button:text-is("Add the break"))'); await f.locator('[name=name]').fill('Spring break'); await f.locator('[name=first_day]').fill(day(60)); await f.locator('[name=last_day]').fill(day(67)); await press(f, 'Add the break'); }
-		await p.goto('/p/hours'); if (await has(p, 'None coming up')) { const f = p.locator('#close'); await f.locator('[name=date]').fill(day(8)); await f.locator('[name=name]').fill('New Year’s Day'); await press(f, 'Close it'); }
+		await p.goto('/admin/p/semesters/term?id=1'); if (await has(p, 'No breaks')) { await open(p); const f = p.locator('form:has(button:text-is("Add the break"))'); await f.locator('[name=name]').fill('Spring break'); await f.locator('[name=first_day]').fill(day(60)); await f.locator('[name=last_day]').fill(day(67)); await press(f, 'Add the break'); }
+		await p.goto('/admin/p/hours'); if (await has(p, 'None coming up')) { const f = p.locator('#close'); await f.locator('[name=date]').fill(day(8)); await f.locator('[name=name]').fill('New Year’s Day'); await press(f, 'Close it'); }
 	});
 	await step('school: a service interval', async () => {
-		await p.goto('/p/maintenance/service'); if (!(await has(p, 'None set'))) return;
+		await p.goto('/admin/p/maintenance/service'); if (!(await has(p, 'None set'))) return;
 		await open(p); const f = p.locator('form[id^=f-every]'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=checkouts]').fill('25'); await f.locator('[name=days]').fill('180'); await press(f, 'Save the interval');
 	});
 	await step('school: labels to print again', async () => {
-		await p.goto('/p/audits/queue'); if (!(await has(p, 'Nothing is waiting'))) return;
-await p.goto('/p/audits/run?id=1'); await settle(p); await open(p); const f = p.locator('#reprint-form'), t = f.locator('input[type=checkbox]'); console.log('      ', await t.count(), 'to tick'); for (const i of [1, 2, 3]) if (await t.nth(i).count()) await t.nth(i).check(); await press(f, 'Put in the reprint queue');
+		await p.goto('/admin/p/audits/queue'); if (!(await has(p, 'Nothing is waiting'))) return;
+await p.goto('/admin/p/audits/run?id=1'); await settle(p); await open(p); const f = p.locator('#reprint-form'), t = f.locator('input[type=checkbox]'); console.log('      ', await t.count(), 'to tick'); for (const i of [1, 2, 3]) if (await t.nth(i).count()) await t.nth(i).check(); await press(f, 'Put in the reprint queue');
 	});
 	await step('school: someone waiting', async () => {
-		await p.goto('/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
+		await p.goto('/admin/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
 		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=qty]').fill('6');
 		await f.locator('[name=from]').fill(day(1, '09:00')); await f.locator('[name=to]').fill(day(2, '15:00')); await press(f, 'Add to the waitlist');
 	});
@@ -118,12 +118,12 @@ const rental = async () => {
 	});
 	await fieldsAndPlaces(p, 'rental', [['Purchase date', 'date', ''], ['Owner', 'select', 'The house\nOn consignment']], ['Cage A', 'Cage B', 'Repair bench', 'Truck 1']);
 	await step('rental: a project', async () => {
-		await p.goto('/p/projects'); if (await p.locator('main a[href*="/p/projects/project?id="]').count()) return;
+		await p.goto('/admin/p/projects'); if (await p.locator('main a[href*="/admin/p/projects/project?id="]').count()) return;
 		const f = p.locator('#new'); await f.locator('[name=name]').fill('Harbor Lights feature'); await pick(f.locator('[name=type]'), 'Feature film');
-		await pick(f.locator('[name=borrower]'), 'Ada Park'); await pick(f.locator('[name=company]'), 'Harbor Light Films'); await f.locator('[name=location]').fill('Pier 7, Long Beach'); await press(f, 'Make the project'); await p.goto('/p/projects'); if (!(await p.locator('main a[href*="/p/projects/project?id="]').count())) throw new Error(await words(p));
+		await pick(f.locator('[name=borrower]'), 'Ada Park'); await pick(f.locator('[name=company]'), 'Harbor Light Films'); await f.locator('[name=location]').fill('Pier 7, Long Beach'); await press(f, 'Make the project'); await p.goto('/admin/p/projects'); if (!(await p.locator('main a[href*="/admin/p/projects/project?id="]').count())) throw new Error(await words(p));
 	});
 	await step('rental: its jobs', async () => {
-		await p.goto('/p/projects'); await p.locator('main a[href*="/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); const at = p.url();
+		await p.goto('/admin/p/projects'); await p.locator('main a[href*="/admin/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); const at = p.url();
 		for (const [n, name] of [['1', 'Camera prep'], ['2', 'Shoot']]) {
 			await p.goto(at); if (await p.getByRole('link', { name: new RegExp(name) }).count()) continue;
 			await p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
@@ -131,28 +131,40 @@ const rental = async () => {
 		}
 	});
 	await step('rental: services and a delivery', async () => {
-		for (const [n, unit, r, c] of [['Camera technician', 'A day', '350.00', '220.00'], ['Overtime', 'An hour', '65.00', '45.00'], ['Van delivery', 'Each', '85.00', '40.00'], ['Prep and test', 'An hour', '60.00', '35.00']]) { await p.goto('/p/projects/services'); if (await has(p, n)) continue; const f = p.locator('#add'); await f.locator('[name=name]').fill(n); const u = f.locator('[name=unit]'); const opts = (await u.locator('option').allTextContents()).map((x) => x.trim()); await u.selectOption({ label: opts.find((o) => o === unit) ?? opts.at(-1) }); await f.locator('[name=rate]').fill(r); await f.locator('[name=cost]').fill(c); await press(f, 'Add the service'); }
-		await p.goto('/p/projects/runs'); if (!(await has(p, 'Nothing to deliver'))) return;
-		await p.goto('/p/projects'); await p.locator('main a[href*="/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); await open(p); const f = p.locator('form:has(button:text-is("Plan it"))');
+		for (const [n, unit, r, c] of [['Camera technician', 'A day', '350.00', '220.00'], ['Overtime', 'An hour', '65.00', '45.00'], ['Van delivery', 'Each', '85.00', '40.00'], ['Prep and test', 'An hour', '60.00', '35.00']]) { await p.goto('/admin/p/projects/services'); if (await has(p, n)) continue; const f = p.locator('#add'); await f.locator('[name=name]').fill(n); const u = f.locator('[name=unit]'); const opts = (await u.locator('option').allTextContents()).map((x) => x.trim()); await u.selectOption({ label: opts.find((o) => o === unit) ?? opts.at(-1) }); await f.locator('[name=rate]').fill(r); await f.locator('[name=cost]').fill(c); await press(f, 'Add the service'); }
+		await p.goto('/admin/p/projects/runs'); if (!(await has(p, 'Nothing to deliver'))) return;
+		await p.goto('/admin/p/projects'); await p.locator('main a[href*="/admin/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); await open(p); const f = p.locator('form:has(button:text-is("Plan it"))');
 		await f.locator('[name=booking]').selectOption({ index: 1 }); await f.locator('[name=address]').fill('Pier 7, Long Beach\nGate code 0412, ask for Ada'); await f.locator('[name=start]').fill(day(0, '13:00')); await f.locator('[name=end]').fill(day(0, '15:00')); await f.locator('[name=cost]').fill('40.00'); await press(f, 'Plan it');
 	});
 	await step('rental: the AI helper is set up', async () => {
-		await p.goto('/settings/plugins/assistant'); const e = p.locator('[name=endpoint]'); if (await e.inputValue()) return;
+		await p.goto('/admin/settings/plugins/assistant'); const e = p.locator('[name=endpoint]'); if (await e.inputValue()) return;
 		await e.fill('http://127.0.0.1:5499/v1'); await p.locator('[name=model]').fill('llama3.2:3b'); await press(p, /^Save AI booking/);
 	});
-	await step('rental: a calendar feed', async () => { await p.goto('/p/calendar/feeds'); if (!(await has(p, 'No feed links'))) return; await p.locator('#make [name=label]').fill('Front desk phone'); await press(p, 'Make a feed link'); });
+	await step('rental: a calendar feed', async () => { await p.goto('/admin/p/calendar/feeds'); if (!(await has(p, 'No feed links'))) return; await p.locator('#make [name=label]').fill('Front desk phone'); await press(p, 'Make a feed link'); });
 	await step('rental: someone waiting', async () => {
-		await p.goto('/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
+		await p.goto('/admin/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
 		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Leo Grant'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=qty]').fill('8');
 		await f.locator('[name=from]').fill(day(1, '09:00')); await f.locator('[name=to]').fill(day(2, '17:00')); await press(f, 'Add to the waitlist');
 	});
 	await step('rental: a quote', async () => {
-		await p.goto('/p/pricing/quotes'); if (await p.locator('main table tbody tr').count()) return;
-		await p.goto('/p/pricing/quote?booking=5'); await press(p, 'Make a quote'); console.log('      at', p.url());
+		await p.goto('/admin/p/pricing/quotes'); if (await p.locator('main table tbody tr').count()) return;
+		await p.goto('/admin/p/pricing/quote?booking=5'); await press(p, 'Make a quote'); console.log('      at', p.url());
 	});
 	await step('rental: a purchase order', async () => {
-		await p.goto('/p/supply/orders'); if (await p.locator('main table tbody tr').count()) return;
+		await p.goto('/admin/p/supply/orders'); if (await p.locator('main table tbody tr').count()) return;
 		const f = p.locator('form[id^=f-newOrder]'); await f.locator('[name=note]').fill('For the spring season'); await press(f, 'Start the order'); const l = p.locator('form[id^=f-addLine]'); if (await l.count()) { await pick(l.locator('[name=gear]'), 'SD card'); for (const [k, v] of [['qty', '10'], ['cost', '24.00'], ['unit', '24.00'], ['price', '24.00']]) if (await l.locator(`[name=${k}]`).count()) await l.locator(`[name=${k}]`).fill(v); await press(l, 'Add the line'); }
+	});
+	await step('rental: where the shop is and who runs it', async () => {
+		const add = async (button, values, sel = {}) => {
+			await p.goto('/admin/p/storefront'); await open(p); if (await has(p, Object.values(values)[0])) return;
+			const f = p.locator(`form:has(button:text-is("${button}"))`);
+			for (const [k, v] of Object.entries(values)) await f.locator(`[name=${k}]`).fill(v);
+			for (const [k, v] of Object.entries(sel)) await f.locator(`[name=${k}]`).selectOption(v);
+			await press(f, button);
+		};
+		await add('Add the location', { street: '120 Pine Ave', name: 'Main counter', city: 'Long Beach', region: 'CA', postal: '90802', phone: '(562) 555-0142', hours: 'Monday to Friday, 9 AM to 5 PM' });
+		await add('Add them', { name: 'Jordan Avery', role: 'Founder', bio: 'Jordan ran camera departments for ten years, then opened the counter that was missing.' }, { kind: 'founder' });
+		await add('Add them', { name: 'Robin Hale', role: 'Rental manager', bio: 'Robin checks every kit before it goes out.' }, { kind: 'staff' });
 	});
 	await step('rental: packages', async () => {
 		await install(p, ['packages']);
@@ -162,16 +174,16 @@ const rental = async () => {
 			['Two-camera package', '260', 'Two angles and two lights, for a panel or a live show.', { Camcorder: 2, Tripod: 2, 'LED light panel': 2, 'Light stand': 2, 'Shotgun microphone': 1 }, 'Interview package'],
 			['Small stage package', '390', 'Lights, stands and sound for a day on a small stage.', { 'LED light panel': 3, 'Light stand': 4, 'Reflector 5-in-1': 2, 'Green screen backdrop': 1, 'XLR cable 25 ft': 6, 'Boom pole': 1 }, 'Two-camera package']
 		]) {
-			await p.goto('/p/packages'); if (await p.getByRole('link', { name, exact: true }).count()) continue;
+			await p.goto('/admin/p/packages'); if (await p.getByRole('link', { name, exact: true }).count()) continue;
 			const f = p.locator('form:has(button:text-is("Make the package"))'); await f.locator('[name=name]').fill(name); await f.locator('[name=price]').fill(price); if (copy) await pick(f.locator('[name=copy]'), copy); await press(f, 'Make the package'); await p.waitForURL(/package\?id=/);
 			for (const [thing, n] of Object.entries(gear)) { const g = p.locator('form:has(button:text-is("Add to the package"))'); await pick(g.locator('[name=part]'), thing); await g.locator('[name=qty]').fill(String(n)); await press(g, 'Add to the package'); }
 			const d = p.locator('form:has([name=online])'); await d.locator('[name=words]').fill(about); await d.locator('[name=online]').check(); await press(d, /^Save/); made.push(name);
 		}
 	});
 	await step('rental: a consignment', async () => {
-		await p.goto('/p/supply/consignments'); if (await p.locator('main table tbody tr').count()) return;
+		await p.goto('/admin/p/supply/consignments'); if (await p.locator('main table tbody tr').count()) return;
 		const f = p.locator('form[id^=f-consign]'); await pick(f.locator('[name=owner]'), 'Harbor Light Films'); await pick(f.locator('[name=gear]'), 'Gimbal');
-		const h = await (await p.request.get('/items?q=Gimbal')).text(); await f.locator('[name=codes]').fill(/class="code"[^>]*>([0-9A-Z]{6})</.exec(h)[1]);
+		const h = await (await p.request.get('/admin/items?q=Gimbal')).text(); await f.locator('[name=codes]').fill(/class="code"[^>]*>([0-9A-Z]{6})</.exec(h)[1]);
 		await f.locator('[name=percent]').fill('60'); await f.locator('[name=start]').fill(day(0)); await press(f, 'Consign it');
 		if (!(await p.locator('main table tbody tr').count())) throw new Error((await p.locator('main').innerText()).slice(0, 250));
 	});
