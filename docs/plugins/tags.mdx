@@ -1,0 +1,96 @@
+---
+title: "Tags (NFC and RFID)"
+description: "Tap one piece with a phone, or read a whole case at once."
+---
+
+import Facts from '../_gen/facts-tags.mdx';
+import Settings from '../_gen/settings-tags.mdx';
+import Works from '../_gen/works-tags.mdx';
+
+<Shot name="plugins/tags" alt="The Tags page: how many kits and items have a tag, and the ones that don't" both />
+
+<Facts />
+
+A tag does what a printed label does: it says which piece this is. Labels keep working beside tags, on the same gear.
+
+## NFC or RFID?
+
+| | NFC | RFID (UHF) |
+|---|---|---|
+| Reads from | About an inch, one at a time | Several feet, many at once |
+| Read with | An Android phone or a USB reader | A reader made for it |
+| Good for | Scanning without a camera | A whole case, a stocktake |
+
+Metal gear and metal cases need a tag made for metal. An ordinary one won't read there.
+
+:::note
+No real tag or reader was used in building this. It was tested with made-up ones. Try one tag and one case with your own reader before you buy many.
+:::
+
+## Put a tag on
+
+1. Open an item or a kit and press **Add a tag**. For a whole shelf, open **Tags → Tag gear** and scan a label first.
+2. Hold an Android phone to the tag, or read it with a USB reader.
+3. Scan the next label.
+
+<Shot name="plugins/tags-add" alt="Tagging one kit: its tags so far and the box for the next one" both />
+
+The phone also writes a link on the tag. Hold any phone to it, an iPhone too, and it opens the gear's page for signed-in staff. Anyone else sees whose it is and how to reach you.
+
+## Tap instead of scanning
+
+On an Android phone, **Tap tags** is beside **Use camera** at check-out, check-in and Scan. Press it once, then hold the phone to one tag after another. It needs Chrome and an `https` address. Where a phone can't do it, the button isn't there.
+
+## Choose your RFID reader
+
+In this plugin's settings, pick the kind you have:
+
+- **It types like a keyboard**: a USB or Bluetooth reader that types each number.
+- **It sends text over USB (a serial port)**: Chrome or Edge on a computer.
+- **Its app makes a list**: save it as CSV, text or JSON, or copy and paste it.
+- **Its app sends the list here by itself**, through the [API](/plugins/api).
+
+Any one computer or phone can use another kind. Choose it on the page that reads, and that device remembers.
+
+## Read a case
+
+1. On a booking, beside the scan box, press **Read tags to check out** or **Read tags to check in**.
+2. Read. The count goes up as tags come in.
+3. Press **See what was read**. Nothing has changed yet.
+
+<Shot name="plugins/tags-read" alt="A read sorted against a booking: what can go out, what wasn't read and what is still to find" both />
+
+The top line is the answer: “Light kit B: all 12 pieces are here.” It is green only when nothing is left to look for.
+
+Below it:
+
+- **Can go out**, ticked. A case says how many of its pieces were read.
+- **Not read**: it has a tag and should be there, but didn't answer.
+- **No tag, check by eye**: a reader can't see these, so they are never called missing.
+- **Can't go out**, and why.
+- **Yours, but not needed**: the reader heard the shelf behind you too. Folded away.
+- **Not yours, or not known**: clothes and other people's gear often have a tag.
+
+Then press **Check out**. If something has to happen first, like a signature, the page says so with the button to do it. Every piece goes through the ordinary scan, so signatures and holds still count.
+
+## Walk the room
+
+With [Inventory audits](/plugins/audits) on, start an audit there. Then open **Tags → Read many at once**, choose **Stocktake**, and walk. The whole read goes into the audit at once.
+
+**Just look** changes nothing. It says what each tag is on and where that should be.
+
+## What it doesn't do
+
+- Watch a door by itself.
+- Find one tag by its signal.
+- Program RFID tags. Buy them with numbers already on them; most are.
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/tags" alt="The settings page of Tags, with the kind of RFID reader" />
+
+## Works with
+
+<Works />

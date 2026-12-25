@@ -1872,6 +1872,142 @@
   "hooks": []
  },
  {
+  "id": "tags",
+  "name": "Tags (NFC and RFID)",
+  "description": "Put NFC or RFID tags on gear and cases. Tap one with an Android phone, or read a whole case at once with an RFID reader.",
+  "category": "Gear care",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A whole case read at once with an RFID reader, checked against the booking before anything changes",
+   "“Tap tags” beside “Use camera” at check-out and check-in, on an Android phone",
+   "“Add a tag” on every item’s and kit’s page",
+   "A page for tagging a whole shelf, one label and one tag after another",
+   "A link on each tag, so an iPhone held to it opens the gear’s page"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Tags",
+    "href": "/p/tags",
+    "group": "catalog",
+    "icon": "tap"
+   }
+  ],
+  "settings": [
+   {
+    "key": "reader",
+    "label": "RFID reader that reads many tags at once",
+    "type": "text",
+    "default": "none",
+    "options": [
+     {
+      "value": "none",
+      "label": "None: phones and one-at-a-time readers only"
+     },
+     {
+      "value": "keyboard",
+      "label": "It types like a keyboard"
+     },
+     {
+      "value": "serial",
+      "label": "It sends text over USB (a serial port)"
+     },
+     {
+      "value": "file",
+      "label": "Its app makes a list"
+     },
+     {
+      "value": "app",
+      "label": "Its app sends the list here by itself"
+     }
+    ],
+    "hint": "It types like a keyboard: A USB or Bluetooth reader that types each number wherever the cursor is, as a barcode scanner does. It sends text over USB (a serial port): A reader that sends each number as a line of plain text over a USB or paired Bluetooth serial port. Its app makes a list: A handheld whose app saves or copies a list of what it read. Its app sends the list here by itself: An app or a small program that posts the whole list to this program’s API. The list then waits here to be checked. Any one device can use another: choose it on the page that reads."
+   },
+   {
+    "key": "speed",
+    "label": "Speed of a reader on a serial port",
+    "type": "text",
+    "default": "115200",
+    "options": [
+     {
+      "value": "9600",
+      "label": "9600 baud"
+     },
+     {
+      "value": "19200",
+      "label": "19200 baud"
+     },
+     {
+      "value": "38400",
+      "label": "38400 baud"
+     },
+     {
+      "value": "57600",
+      "label": "57600 baud"
+     },
+     {
+      "value": "115200",
+      "label": "115200 baud"
+     },
+     {
+      "value": "230400",
+      "label": "230400 baud"
+     },
+     {
+      "value": "921600",
+      "label": "921600 baud"
+     }
+    ],
+    "hint": "Only for a reader that sends text over USB. Its manual says which."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "read",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "sort",
+     "more",
+     "confirm",
+     "putAway"
+    ]
+   },
+   {
+    "key": "add",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "read",
+     "off"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingLinks",
+   "waiting",
+   "tick",
+   "recordLinks"
+  ]
+ },
+ {
   "id": "checkout-agreement",
   "name": "Checkout agreement",
   "description": "The borrower signs at the counter for what’s on a booking before anything goes out. Adding or removing anything means signing again.",

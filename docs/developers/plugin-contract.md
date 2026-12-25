@@ -86,6 +86,7 @@ interface Plugin {
     problemLink?(ctx: HookContext, e: { itemId: number; itemCode: string; bookingId: number | null }): BlockLink | null; // read-only: where "Came back damaged?" goes
     lateGrace?(ctx: HookContext): number;                                      // read-only: minutes past the return time before a scan back says "Late"
     bookingLinks?(ctx: HookContext, e: BookingEvent): BlockLink[];             // read-only
+    recordLinks?(ctx: HookContext, e: { kind: 'item' | 'kit'; id: number; code: string }): BlockLink[]; // read-only: buttons on an item's or a kit's page
     groupField?(ctx: HookContext): { label: string; hint: string; names: string[] } | null; // read-only: the group box on a person's form
     afterGroup?(ctx: HookContext, e: { borrowerIds: number[]; group: string }): void; // staff set a person's group by hand
     borrowerNotices?(ctx: HookContext, e: BorrowerEvent): PluginNotice[];      // read-only
@@ -165,7 +166,10 @@ interface PluginPage {
   with its `reason`. `null` means no limit.
 - `lateGrace` answers how many minutes past the return time gear may come back before it is late (Pricing's grace
   period), so the answer to a scan and the late fee agree. The longest answer counts.
-- `bookingLinks` adds same-app links to a booking's page ("Pass it to someone else").
+- `bookingLinks` adds same-app links to a booking's page ("Pass it to someone else"). With `beside: 'checkout'` or
+  `'checkin'` the link stands beside that scan box while it shows: for another way to do the same thing ("Read tags to
+  check in").
+- `recordLinks` adds same-app links to an item's or a kit's page (Tags: “Add a tag”), beside “Print its label”.
 - `beforeBookingChange` is asked inside the core's transaction before a booking's gear lines change (`what:
   'lines'`: adding, lowering or scanning out more than booked, with `line` the gear and its number `from` and `to`: Packages refuses to take a package apart) or its return time moves (`what: 'return'`, with `returnAt` the new time: Opening hours refuses one when the room is closed) or a reservation for a later day is handed over now (`what:
   'pickup'`: its pickup moves to now). The first
@@ -356,6 +360,13 @@ interface PluginPage {
 - `import { readSignature, sectionsOf } from 'plugin-api'` gives the shared sign-form reading (a tick per
   section, a typed name, a PNG drawing or "I can't draw") that the two agreement plugins use.
 
+## Another way to scan (`scanWay`)
+
+`scanWay: 'Tap tags'` puts a button with those words beside “Use camera” on every scan box, for signed-in staff, while the plugin is
+installed. The button itself is a Svelte component named in `src/plugins/scan-ways.ts` (so a bundled plugin only): it gets `label`, and
+`onscan(text)` for each thing it reads, which goes through the box as if it had been typed. It is fetched only where the
+plugin is installed. Draw nothing where the device can't do it. `src/plugins/tags/TapTags.svelte` is the worked example.
+
 ## Taking gear out of service (optional core writes)
 
 Two small optional members of `ctx.core`, added for Incidents and repairs (`src/lib/server/service-status.ts`). A copy
@@ -371,6 +382,10 @@ of the core without them leaves them `undefined`; a plugin checks before calling
   When a person has to finish something first, `scanOut` and `countOut` answer `held: true` with an `action` (`{ label, href }`).
 - `findByCode(code)` says what a label is: `{ kind: 'item' | 'kit' | 'model', id, optionId }`, or null. `dayAtCounter(day)` is
   one day's pick-ups, returns and what is late. `fieldsOf(kind, id)` reads the value, purchase, custom and plugin fields of a record.
+- `codesOf(of)`, `addCode(of, code, kind?)` and `removeCode(of, code)` read and change the other codes of an item or a kit (`{ itemId }` or
+  `{ kitId }`), tags among them, by their own page's checks. `kind` is `'nfc'` or `'rfid'` for a tag's number.
+- `tryScans({ way: 'out', bookingId } | { way: 'in', bookingId? }, codes)` answers what scanning each code in turn would do, at most 500,
+  without doing it: the scans run in a transaction that is undone. Plugins' refusals count; nothing is sent.
 - `apps` is signing in from a phone or app: `code()` for the signed-in person, `list(everyone?)` and `end(ref, everyone?)`.
 - `setupNow(plugin?)`, `setupQuestions()`, `proposeSetup({ source, summary?, answers?, changes? })` and `setupProposal(id)` read
   how the program is set up and suggest changes, which only a person applies ([setup guide](/settings/setup-guide)).

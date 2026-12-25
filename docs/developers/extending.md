@@ -49,6 +49,9 @@ The best answer is a setting. Then a plugin. Then one file. "Several places in t
 | Add pages, tables or a menu link | A plugin: `pages`, `migrations`, `menu` | [plugins.md](/developers/plugin-contract) |
 | Refuse or hold a booking or a check-out | The hooks `beforeBooking` and `beforeCheckout` | [plugins.md](/developers/plugin-contract) |
 | Do something after gear moves | `afterCheckout`, `afterCheckin`, or an event for Webhooks | [plugins.md](/developers/plugin-contract) |
+| Scan another way (a phone's tag reader, a scale) | `scanWay`, a button at every scan box | [plugins.md](/developers/plugin-contract#another-way-to-scan-scanway) |
+| Work with another kind of RFID reader | One entry in `src/plugins/tags/readers.ts` | [tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md) |
+| Put a button on an item's or a kit's page | `recordLinks` | [plugins.md](/developers/plugin-contract) |
 | Add to the home page or its menu | `home`, `siteMenu` and `addresses` | [home-page.md](/settings/home-page) |
 | Take payments or send email another way | A payment or email provider plugin | [plugins.md](/developers/plugin-contract) |
 | Let another program or a phone app in | The API plugin | [api.md](/developers/api) |

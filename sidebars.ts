@@ -18,7 +18,7 @@ const sidebars: SidebarsConfig = {
     plugin('People', ['rosters', 'certifications', 'holds', 'time-tracking', 'staffing', 'student-workers']),
     plugin('Rooms and labs', ['rooms', 'lab-checkin']),
     plugin('Reports', ['dashboards', 'insights', 'counter-screen', 'notify']),
-    plugin('Looking after the gear', ['incidents', 'maintenance', 'audits', 'label-stocks']),
+    plugin('Looking after the gear', ['incidents', 'maintenance', 'audits', 'tags', 'label-stocks']),
     plugin('Business', ['pricing', 'packages', 'crm', 'projects', 'supply', 'insurance', 'storefront', 'portal', 'stripe', 'paypal']),
     plugin('Connections', ['api', 'webhooks', 'slack', 'teams', 'postmark', 'emailit', 'google', 'microsoft']),
   ],
