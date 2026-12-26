@@ -1,3 +1,4 @@
+import { latestRead } from './lib.mjs';
 // Every still picture on the site: [name, sample program, address, options]. The name is the file under
 // static/img/shots. Options: phone (a phone picture too), h (tallest, in px), clip (crop to this), open (folds to open,
 // by their words), prep (something to do first), guest (not signed in).
@@ -20,6 +21,9 @@ const packed = async (page) => {
 	}
 	await page.goto('/cart'); await page.locator('li.line summary').first().click();
 };
+/** A case half read: a typing reader's keys, all but the last piece's. The numbers are the ones tools/seed.mjs gave them. */
+const epc = (n) => 'E28011700000020F' + (0x7a1c40 + n * 7).toString(16).toUpperCase().padStart(8, '0');
+const reading = async (page) => { await page.getByText('Listening. Hold').waitFor(); for (let i = 0; i < 40; i++) { const [have, of] = (await page.locator('.heard .n').innerText()).split(/\s*of\s*/).map(Number); if (of && have >= of - 1) break; await page.keyboard.type(epc(i)); await page.keyboard.press('Enter'); await page.waitForTimeout(700); } };
 const firstLock = (sel) => async (page) => { await first(sel)(page); await lock(page); };
 const L = { own: 1, prep: lock };
 export const LIST = [
@@ -77,7 +81,8 @@ export const LIST = [
 	['plugins/notify', S, '/admin/p/notify', { phone: 1 }], ['plugins/notify-choices', S, '/admin/p/notify/choices', { h: 1300 }],
 	['plugins/counter-screen', R, '/admin/p/counter-screen', { h: 1200 }], ['plugins/counter-screen-screen', R, '/admin/p/counter-screen/screen', { phone: 1 }],
 	['plugins/audits', S, '/admin/p/audits', { phone: 1, h: 1300 }], ['plugins/audits-run', S, '/admin/p/audits/run?id=1', { phone: 1, h: 1500 }], ['plugins/audits-queue', S, '/admin/p/audits/queue'],
-	['plugins/tags', S, '/admin/p/tags', { phone: 1, h: 1300 }], ['plugins/tags-add', S, '/admin/p/tags/add?kit=1', { phone: 1, h: 1100 }], ['plugins/tags-read', S, '/admin/p/tags/read?id=1', { phone: 1, h: 1300 }],
+	['plugins/tags', S, '/admin/p/tags', { phone: 1, h: 1300 }], ['plugins/tags-add', S, '/admin/p/tags/add?kit=1', { phone: 1, h: 1100 }], ['plugins/tags-read', S, '/admin/p/tags/read', { phone: 1, h: 1300, prep: latestRead }],
+	['plugins/tags-live', S, '/admin/p/tags/read?way=look&kit=1', { phone: 1, h: 1000, prep: reading }],
 	['plugins/label-stocks', S, '/admin/p/label-stocks', { h: 1700 }], ['plugins/label-stocks-edit', S, '/admin/p/label-stocks/edit?id=1', { h: 1700 }],
 	['plugins/incidents', S, '/admin/p/incidents', { phone: 1, h: 1400 }], ['plugins/incidents-one', S, '/admin/p/incidents/incident?id=1', { phone: 1, h: 1800 }], ['plugins/incidents-board', S, '/admin/p/incidents/board'],
 	['plugins/maintenance', S, '/admin/p/maintenance', { phone: 1, h: 1300 }], ['plugins/maintenance-service', S, '/admin/p/maintenance/service', { h: 1500 }],

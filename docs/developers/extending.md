@@ -52,6 +52,8 @@ The best answer is a setting. Then a plugin. Then one file. "Several places in t
 | Scan another way (a phone's tag reader, a scale) | `scanWay`, a button at every scan box | [plugins.md](/developers/plugin-contract#another-way-to-scan-scanway) |
 | Work with another kind of RFID reader | One entry in `src/plugins/tags/readers.ts` | [tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md) |
 | Put a button on an item's or a kit's page | `recordLinks` | [plugins.md](/developers/plugin-contract) |
+| Put a button under an answer at Scan | `scanLinks` | [plugins.md](/developers/plugin-contract) |
+| Stop a tag's number from checking gear out or in by itself | `beforeScan` | [plugins.md](/developers/plugin-contract) |
 | Add to the home page or its menu | `home`, `siteMenu` and `addresses` | [home-page.md](/settings/home-page) |
 | Take payments or send email another way | A payment or email provider plugin | [plugins.md](/developers/plugin-contract) |
 | Let another program or a phone app in | The API plugin | [api.md](/developers/api) |

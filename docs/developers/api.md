@@ -167,7 +167,7 @@ POST /api/v1/bookings/12/count-in
 ### A whole case at once
 
 With the Tags plugin, an RFID reader's app sends every tag it read in one go: `POST /tag-reads`. The answer says what can go out or
-come in, what is missing and what is unknown, and nothing changes until it is confirmed ([tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md)). A tag is put on an item or a
+come in, what is missing and what is unknown, and nothing changes until a person confirms it ([tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md)). A tag is put on an item or a
 kit with `POST /items/{id}/codes` or `/kits/{id}/codes`.
 
 ### Doing a thing once

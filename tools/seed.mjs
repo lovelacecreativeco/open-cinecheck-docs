@@ -1,6 +1,6 @@
 // Adds what the app's own seeding scripts leave out, so every page has something to show. Run after them (see README).
 // Each step runs once: it looks for its own result first. A step that fails says so and the rest go on.
-import { session, close, settle } from './lib.mjs';
+import { session, close, settle, latestRead } from './lib.mjs';
 let bad = 0;
 const step = async (label, fn) => { try { await fn(); console.log('ok   ', label); } catch (e) { bad++; console.log('FAILED', label, '|', String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)); } };
 const has = async (p, t) => (await p.getByText(t).count()) > 0;
@@ -115,17 +115,18 @@ await p.goto('/admin/p/audits/run?id=1'); await settle(p); await open(p); const 
 	// Last, so nothing above has one booking more.
 	await step('school: tags on a kit, and a read to check', async () => {
 		await install(p, ['tags']);
-		await p.goto('/admin/p/tags/read'); if (await p.goto('/admin/p/tags/read?id=1').then(() => has(p, 'Camera kit 1'))) return;
+		await p.goto('/admin/p/tags/read'); if (await latestRead(p)) return;
 		await p.goto('/admin/settings/plugins/tags'); await p.locator('[name=reader]').selectOption('keyboard'); await press(p, /^Save/);
 		const epc = (n) => 'E28011700000020F' + (0x7a1c40 + n * 7).toString(16).toUpperCase().padStart(8, '0');
 		await p.goto('/admin/kits/1'); const codes = [...new Set((await p.locator('main a.code').allInnerTexts()).map((x) => x.trim()))]; const kit = (await p.locator('main .code').first().innerText()).trim();
 		await p.goto('/admin/p/tags/add?kit=1'); const enter = async (x) => { await p.locator('#code').fill(x); await p.keyboard.press('Enter'); await p.waitForTimeout(400); };
-		const all = [kit, ...codes.filter((c) => c !== kit)]; for (const [i, c] of all.entries()) { if (i) await enter(c); await enter(epc(i)); }
+		const all = [kit, ...codes.filter((c) => c !== kit)]; if (!(await has(p, epc(0)))) for (const [i, c] of all.entries()) { if (i) await enter(c); await enter(epc(i)); }
 		await p.goto('/admin/bookings/new'); await pick(p.getByLabel('Student', { exact: true }), 'Dana Kim'); await p.getByLabel(/^Camera kit/).first().fill('1'); await p.getByLabel('Light stand', { exact: true }).fill('2');
 		const back = p.locator('input[type=datetime-local]').nth(1); // The first day from tomorrow the school is open.
+		if ((await p.locator('input[type=datetime-local]').first().inputValue()).slice(11) > '16:45') await p.locator('input[type=datetime-local]').first().fill(day(0, '16:00')); // Run in the evening, it is closed now.
 		for (let n = 1; n < 9 && !/bookings\/\d+/.test(p.url()); n++) { await back.fill(day(n, '15:00')); await p.getByRole('button', { name: 'Book it', exact: true }).click(); await p.waitForURL(/bookings\/\d+/, { timeout: 1500 }).catch(() => {}); }
 		const id = p.url().match(/bookings\/(\d+)/)[1];
-		await p.goto('/admin/p/tags/read?way=out&booking=' + id); await p.locator('#tags').fill([...all.map((_, i) => epc(i)), 'E2801170000002FF1A2B3C4D'].join('\n')); await press(p, 'See what was read'); await need(p, 'Camera kit 1');
+		await p.goto('/admin/p/tags/read?way=out&booking=' + id); await press(p, 'Show the numbers'); await p.locator('#tags').fill([...all.map((_, i) => epc(i)), 'E2801170000002FF1A2B3C4D'].join('\n')); await press(p, 'Next: check out'); await need(p, 'Camera kit 1');
 	});
 	await p.context().close();
 };

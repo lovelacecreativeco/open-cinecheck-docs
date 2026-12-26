@@ -19,7 +19,7 @@ A tag does what a printed label does: it says which piece this is. Labels keep w
 |---|---|---|
 | Reads from | About an inch, one at a time | Several feet, many at once |
 | Read with | An Android phone or a USB reader | A reader made for it |
-| Good for | Scanning without a camera | A whole case, a stocktake |
+| Good for | Scanning without a camera | A whole case, an audit |
 
 Metal gear and metal cases need a tag made for metal. An ordinary one won't read there.
 
@@ -31,15 +31,23 @@ No real tag or reader was used in building this. It was tested with made-up ones
 
 1. Open an item or a kit and press **Add a tag**. For a whole shelf, open **Tags → Tag gear** and scan a label first.
 2. Hold an Android phone to the tag, or read it with a USB reader.
-3. Scan the next label.
+3. Scan the next label. On a phone, **Use camera** reads one label and closes.
+
+A second new tag right after the first waits: maybe the next label was forgotten. Scan that label and the tag goes on it, or press **Put it on … too**.
 
 <Shot name="plugins/tags-add" alt="Tagging one kit: its tags so far and the box for the next one" both />
+
+Have the numbers in a list already? Put them in the Items or Kits sheet, in a column headed `rfid`, `epc` or `nfc`. It adds tags to the codes a piece has and replaces none. In **Other codes** on the page, write the word before the number when it is digits only: `rfid:301400000000000000005678`. Without it, a number like that could be a barcode, and **Add a tag** asks which it is. A printed barcode read there by mistake isn't kept.
+
+One tag is on one thing. The same number counts as the same tag however a reader writes it: capitals, colons, spaces, `0x` before it, or backwards.
 
 The phone also writes a link on the tag. Hold any phone to it, an iPhone too, and it opens the gear's page for signed-in staff. Anyone else sees whose it is and how to reach you.
 
 ## Tap instead of scanning
 
 On an Android phone, **Tap tags** is beside **Use camera** at check-out, check-in and Scan. Press it once, then hold the phone to one tag after another. It needs Chrome and an `https` address. Where a phone can't do it, the button isn't there.
+
+At **Scan**, a case with nothing out says how many of its pieces are in. A tag that is on nothing yet offers **Put this tag on something**.
 
 ## Choose your RFID reader
 
@@ -52,32 +60,47 @@ In this plugin's settings, pick the kind you have:
 
 Any one computer or phone can use another kind. Choose it on the page that reads, and that device remembers.
 
+Once a reader is chosen, an RFID tag never checks gear out or in by itself. Pull the trigger at an ordinary scan box and it says **Nothing has changed yet**; press **See what was read** to look at the list. With **None** chosen, an RFID tag counts as a label, which suits a small reader that reads one tag at a time.
+
 ## Read a case
 
 1. On a booking, beside the scan box, press **Read tags to check out** or **Read tags to check in**.
-2. Read. The count goes up as tags come in.
-3. Press **See what was read**. Nothing has changed yet.
+2. Read. The page says **Listening**, and each piece ticks in as it answers: “4 of 6”.
+3. Press **Next: check out**. Nothing has changed yet.
 
-<Shot name="plugins/tags-read" alt="A read sorted against a booking: what can go out, what wasn't read and what is still to find" both />
+<Shot name="plugins/tags-live" alt="A case being read: 2 of 3 in big figures, and the pieces ticked as they answer" both />
 
-The top line is the answer: “Light kit B: all 12 pieces are here.” It is green only when nothing is left to look for.
+<Shot name="plugins/tags-read" alt="A read sorted against a booking: the case is here, one piece to check by eye, a signature to get first, and what is still to find" both />
+
+The top line is the answer: “9 of 13 pieces are here. 3 didn’t answer, 1 to check by eye.” Green means nothing is left to look at. Amber means something with a tag didn’t answer, or somebody has to do something first.
 
 Below it:
 
 - **Can go out**, ticked. A case says how many of its pieces were read.
 - **Not read**: it has a tag and should be there, but didn't answer.
-- **No tag, check by eye**: a reader can't see these, so they are never called missing.
+- **No RFID tag, check by eye**: a reader can't see these, so they are never called missing. A piece with only an NFC tag is one of them.
 - **Can't go out**, and why.
 - **Yours, but not needed**: the reader heard the shelf behind you too. Folded away.
+- **On record as out, and heard here**: gear on your shelf that the record says somebody has, and who.
 - **Not yours, or not known**: clothes and other people's gear often have a tag.
 
-Then press **Check out**. If something has to happen first, like a signature, the page says so with the button to do it. Every piece goes through the ordinary scan, so signatures and holds still count.
+Gear moves, so a list more than two hours old starts with nothing ticked. **Read again** then starts a new list. When gear comes back with no booking chosen and it is out with several people, only one person's pieces are ticked, and the page says so.
+
+Then press **Check out**. If something has to happen first, like a signature, the page says so with the button to do it, and brings you back to the list. Every piece goes through the ordinary scan, so signatures and holds still count.
+
+Called away? The list waits for two hours, on the booking's page and on **Read many at once**.
 
 ## Walk the room
 
-With [Inventory audits](/plugins/audits) on, start an audit there. Then open **Tags → Read many at once**, choose **Stocktake**, and walk. The whole read goes into the audit at once.
+With [Inventory audits](/plugins/audits) on, start an audit there and press **Read tags** on its page. Walk one shelf, then press **Record**: the whole read goes into the audit at once. **Read the next shelf** goes straight on.
 
-**Just look** changes nothing. It says what each tag is on and where that should be.
+**Just look** changes nothing. It says if a case is whole, and what each tag is on. Gear that answers from the next shelf is listed apart, under **Also heard**, so it never makes your case look short.
+
+One read holds up to 2,000 tags.
+
+## A reader's own app
+
+With the [API](/plugins/api) plugin, a reader's app can send its list by itself. The list waits on Today until a person confirms it. It stops waiting once nothing on it can be checked out or in, and never waits longer than a day. A program with only a key can't confirm its own list, unless you turn that on in the settings below. It sees who has a piece only when its key may read borrowers.
 
 ## What it doesn't do
 

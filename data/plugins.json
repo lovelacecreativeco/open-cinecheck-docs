@@ -1813,7 +1813,12 @@
    "Found, missing and unexpected, as you scan",
    "A reprint queue: tick items (or every one not scanned), print their labels as one PDF"
   ],
-  "worksWith": [],
+  "worksWith": [
+   {
+    "id": "tags",
+    "line": "one walk with an RFID reader records a whole shelf in an open audit"
+   }
+  ],
   "menu": [
    {
     "label": "Audits",
@@ -1886,7 +1891,12 @@
    "A page for tagging a whole shelf, one label and one tag after another",
    "A link on each tag, so an iPhone held to it opens the gear’s page"
   ],
-  "worksWith": [],
+  "worksWith": [
+   {
+    "id": "audits",
+    "line": "one walk with an RFID reader records a whole shelf in an open audit"
+   }
+  ],
   "menu": [
    {
     "label": "Tags",
@@ -1904,7 +1914,7 @@
     "options": [
      {
       "value": "none",
-      "label": "None: phones and one-at-a-time readers only"
+      "label": "None"
      },
      {
       "value": "keyboard",
@@ -1923,7 +1933,7 @@
       "label": "Its app sends the list here by itself"
      }
     ],
-    "hint": "It types like a keyboard: A USB or Bluetooth reader that types each number wherever the cursor is, as a barcode scanner does. It sends text over USB (a serial port): A reader that sends each number as a line of plain text over a USB or paired Bluetooth serial port. Its app makes a list: A handheld whose app saves or copies a list of what it read. Its app sends the list here by itself: An app or a small program that posts the whole list to this program’s API. The list then waits here to be checked. Any one device can use another: choose it on the page that reads."
+    "hint": "None: tags are read one at a time, with a phone or a USB reader, and each counts as a scan. It types like a keyboard: A USB or Bluetooth reader that types each number wherever the cursor is, as a barcode scanner does. It sends text over USB (a serial port): A reader that sends each number as a line of plain text over a USB or paired Bluetooth serial port. Its app makes a list: A handheld whose app saves or copies a list of what it read. Its app sends the list here by itself: An app or a small program that posts the whole list to this program’s API. The list then waits here to be checked. Any one device can use another: choose it on the page that reads."
    },
    {
     "key": "speed",
@@ -1960,7 +1970,18 @@
       "label": "921600 baud"
      }
     ],
-    "hint": "Only for a reader that sends text over USB. Its manual says which."
+    "hint": "Only for a reader that sends text over USB. Its manual says which.",
+    "showWhen": {
+     "field": "reader",
+     "value": "serial"
+    }
+   },
+   {
+    "key": "keys_confirm",
+    "label": "A program with a key may confirm its own lists",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: a list a reader app sends waits until a person confirms it here, or in an app they signed in to. On: the app can check gear out and in by itself."
    }
   ],
   "fields": [],
@@ -1978,6 +1999,7 @@
     "admin": false,
     "kiosk": false,
     "actions": [
+     "live",
      "sort",
      "more",
      "confirm",
@@ -1990,6 +2012,7 @@
     "kiosk": false,
     "actions": [
      "read",
+     "kind",
      "off"
     ]
    }
@@ -2004,7 +2027,9 @@
    "bookingLinks",
    "waiting",
    "tick",
-   "recordLinks"
+   "recordLinks",
+   "beforeScan",
+   "scanLinks"
   ]
  },
  {

@@ -141,4 +141,12 @@ export async function picture(page, file, { clip, full, pad = 16, maxHeight = 16
 	await sharp(png).webp({ quality: 84, effort: 4 }).toFile(file);
 }
 
+/** Opens the newest read that is still open: an old one's checkout may be over. */
+export async function latestRead(p) {
+	for (let id = 20; id; id--) {
+		const r = await p.goto('/admin/p/tags/read?id=' + id);
+		if (r.ok() && !(await p.getByText('Nothing here can go out').count()) && (await p.getByRole('button', { name: 'Put this list away' }).count())) return id;
+	}
+	return 0;
+}
 export { join };

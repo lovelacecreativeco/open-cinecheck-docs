@@ -114,7 +114,7 @@ Labeled cases that go out as one. The items inside are listed on the Items sheet
 | `name` | Yes, to add | Text, up to 80 characters | Its name (“Audio kit 2”). | kit, kit name |
 | `kit_model` | Yes, to add | A kit model’s name | What it is. A new name adds the kit model. | kit model, type, model |
 | `status` | No | in service, maintenance, retired or lost | In service is bookable. Empty means in service for a new kit and no change for one that is here. | – |
-| `other_codes` | No | Codes separated by commas; `-` empties it | Codes the case also scans as besides its label (an old label, the number of a tag on it). They replace the ones it has. | other code, also scans as, old code, old label, nfc, nfc tag, rfid, rfid tag, epc |
+| `other_codes` | No | Codes separated by commas; `-` empties it | Codes the case also scans as besides its label (an old label, the number of a tag on it). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing. | other code, also scans as, old code, old label, nfc, nfc tag, rfid, rfid tag, epc |
 
 Example:
 
@@ -145,7 +145,7 @@ Every labeled unit of gear. An export has one row each; a list that says how man
 | `kit` | No | A kit’s code or name; `-` empties it | The kit it lives in. A name that isn’t a kit yet adds one (its kit model is the name without a number at the end). | kit code, kit name, case |
 | `kit_main` | No | yes or no | Yes makes it the main item of its kit (the lamp head of a light kit): the kit shows its picture and category. No stops it being the main one. Empty leaves it. | main item, main, kit main item |
 | `location` | No | A location’s name, up to 80 characters; `-` empties it | Where it lives (a cage, a shelf, a room). A new name adds the location. | place, room, storage, storage location, shelf, bin, home |
-| `other_codes` | No | Codes separated by commas; `-` empties it | Codes it also scans as besides its label (a maker’s barcode, an old label). They replace the ones it has. | other code, also scans as, old code, old label, old barcode, upc, ean, maker barcode, manufacturer barcode, second barcode, nfc, nfc tag, rfid, rfid tag, epc |
+| `other_codes` | No | Codes separated by commas; `-` empties it | Codes it also scans as besides its label (a maker’s barcode, an old label). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing. | other code, also scans as, old code, old label, old barcode, upc, ean, maker barcode, manufacturer barcode, second barcode, nfc, nfc tag, rfid, rfid tag, epc |
 | `notes` | No | Text, up to 2,000 characters; `-` empties it | Notes for staff. | note, comments |
 
 Example:

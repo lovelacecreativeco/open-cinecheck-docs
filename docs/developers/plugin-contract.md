@@ -58,7 +58,7 @@ The source of truth is `src/lib/plugin-api.ts`. In short:
 interface Plugin {
   id: string; name: string; description: string; version: number;
   migrations: Array<{ name: string; sql: string; postgres?: string }>; // run once each, in order, when first switched on
-  settings?: SettingField[];                          // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, secret; text with `options` is a select; `required: true` on a setting it can't work without, so Install says what to add and its card shows it until filled; a number with `decimals: N` refuses more places than N in words, never rounds them away)
+  settings?: SettingField[];                          // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, secret; text with `options` is a select; `required: true` on a setting it can't work without, so Install says what to add and its card shows it until filled; a number with `decimals: N` refuses more places than N in words, never rounds them away; `showWhen: { field, value }` on one that is only of use while another setting has that value)
   menu?: MenuEntry[];                                 // { label, href: '/p/<id>…' }, shown while on
   events?: Array<{ type: string; label: string; actions: string[] }>; // offered by Webhooks as "<id>.<type>" (see Events)
   fields?: RecordField[];                             // values on models, kit models, items or borrowers (see Record fields)
@@ -87,6 +87,8 @@ interface Plugin {
     lateGrace?(ctx: HookContext): number;                                      // read-only: minutes past the return time before a scan back says "Late"
     bookingLinks?(ctx: HookContext, e: BookingEvent): BlockLink[];             // read-only
     recordLinks?(ctx: HookContext, e: { kind: 'item' | 'kit'; id: number; code: string }): BlockLink[]; // read-only: buttons on an item's or a kit's page
+    scanLinks?(ctx: HookContext, e: { found: 'item' | 'kit' | null; id: number | null; code: string; tag: 'nfc' | 'rfid' | null; may: (permission: string) => boolean }): BlockLink[]; // read-only: buttons under an answer at Scan that wasn't a check-in
+    beforeScan?(ctx: HookContext, e: { way: 'out' | 'in'; bookingId: number | null; found: 'item' | 'kit'; id: number; code: string; tag: 'nfc' | 'rfid' }): { verdict: string; message: string; list?: BlockLink } | null; // read-only: stop a tag that only says the gear is near
     groupField?(ctx: HookContext): { label: string; hint: string; names: string[] } | null; // read-only: the group box on a person's form
     afterGroup?(ctx: HookContext, e: { borrowerIds: number[]; group: string }): void; // staff set a person's group by hand
     borrowerNotices?(ctx: HookContext, e: BorrowerEvent): PluginNotice[];      // read-only
@@ -170,6 +172,13 @@ interface PluginPage {
   `'checkin'` the link stands beside that scan box while it shows: for another way to do the same thing ("Read tags to
   check in").
 - `recordLinks` adds same-app links to an item's or a kit's page (Tags: “Add a tag”), beside “Print its label”.
+- `scanLinks` adds same-app links under an answer at Scan that wasn't a check-in: a case with nothing out (Tags: “Read this
+  case”) or a number on nothing (`found` is null, and `tag` says what kind of tag it reads as). Ask `may` before offering what
+  the person can't do.
+- `beforeScan` is asked when a tag's number (never a label, never a tap that only opens a page) is about to check gear out or in
+  from a scan box, or by a program's one scan. Answer `{ verdict, message, list? }` to stop it: nothing is done, and `list`
+  is the link to where these numbers are looked at together; the scan box adds them after `heard=`. Tags stops an RFID
+  reader's tags this way, since a reader hears the next shelf too. `null` lets the scan through.
 - `beforeBookingChange` is asked inside the core's transaction before a booking's gear lines change (`what:
   'lines'`: adding, lowering or scanning out more than booked, with `line` the gear and its number `from` and `to`: Packages refuses to take a package apart) or its return time moves (`what: 'return'`, with `returnAt` the new time: Opening hours refuses one when the room is closed) or a reservation for a later day is handed over now (`what:
   'pickup'`: its pickup moves to now). The first
