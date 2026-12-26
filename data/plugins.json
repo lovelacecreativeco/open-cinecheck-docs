@@ -2033,6 +2033,130 @@
   ]
  },
  {
+  "id": "picture-search",
+  "name": "Picture search",
+  "description": "Find a picture of a piece of gear on the web without leaving its page, with Brave (a key of your own) or your own SearXNG.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A picture search on every model’s and kit model’s page: pick one and it is added, with a link to where it came from",
+   "A choice of where to look: Brave, or a SearXNG you run",
+   "A page that tests the search and counts this month’s"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Picture search",
+    "href": "/p/picture-search",
+    "group": "program",
+    "place": "last",
+    "admin": true,
+    "icon": "camera"
+   }
+  ],
+  "settings": [
+   {
+    "key": "source",
+    "label": "Look in",
+    "type": "text",
+    "default": "brave",
+    "options": [
+     {
+      "value": "brave",
+      "label": "Brave"
+     },
+     {
+      "value": "searxng",
+      "label": "SearXNG"
+     }
+    ],
+    "hint": "Brave needs a key and can cost money. SearXNG is free, and you run it yourself."
+   },
+   {
+    "key": "brave_key",
+    "label": "API key for Brave",
+    "type": "secret",
+    "default": "",
+    "required": true,
+    "hint": "From api-dashboard.search.brave.com. Kept encrypted, and never sent to a browser.",
+    "showWhen": {
+     "field": "source",
+     "value": "brave"
+    }
+   },
+   {
+    "key": "monthly_limit",
+    "label": "Most searches in a month",
+    "type": "number",
+    "default": 1000,
+    "min": 0,
+    "max": 1000000,
+    "hint": "The search stops there until next month. 1,000 is what Brave’s free $5 pays for (December 2026). 0 means no limit.",
+    "showWhen": {
+     "field": "source",
+     "value": "brave"
+    }
+   },
+   {
+    "key": "address",
+    "label": "Address of your SearXNG",
+    "type": "text",
+    "default": "",
+    "required": true,
+    "hint": "Like https://search.example.com, or http://searxng:8080 on your own network.",
+    "showWhen": {
+     "field": "source",
+     "value": "searxng"
+    }
+   },
+   {
+    "key": "user",
+    "label": "User name, if it asks for one",
+    "type": "text",
+    "default": "",
+    "hint": "Only when your SearXNG sits behind a sign-in.",
+    "showWhen": {
+     "field": "source",
+     "value": "searxng"
+    }
+   },
+   {
+    "key": "password",
+    "label": "Password, if it asks for one",
+    "type": "secret",
+    "default": "",
+    "showWhen": {
+     "field": "source",
+     "value": "searxng"
+    }
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "test"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "pictureSearch"
+  ]
+ },
+ {
   "id": "checkout-agreement",
   "name": "Checkout agreement",
   "description": "The borrower signs at the counter for what’s on a booking before anything goes out. Adding or removing anything means signing again.",

@@ -81,6 +81,7 @@ export const LIST = [
 	['plugins/notify', S, '/admin/p/notify', { phone: 1 }], ['plugins/notify-choices', S, '/admin/p/notify/choices', { h: 1300 }],
 	['plugins/counter-screen', R, '/admin/p/counter-screen', { h: 1200 }], ['plugins/counter-screen-screen', R, '/admin/p/counter-screen/screen', { phone: 1 }],
 	['plugins/audits', S, '/admin/p/audits', { phone: 1, h: 1300 }], ['plugins/audits-run', S, '/admin/p/audits/run?id=1', { phone: 1, h: 1500 }], ['plugins/audits-queue', S, '/admin/p/audits/queue'],
+	['plugins/picture-search', S, '/admin/p/picture-search', { phone: 1, h: 1000 }],
 	['plugins/tags', S, '/admin/p/tags', { phone: 1, h: 1300 }], ['plugins/tags-add', S, '/admin/p/tags/add?kit=1', { phone: 1, h: 1100 }], ['plugins/tags-read', S, '/admin/p/tags/read', { phone: 1, h: 1300, prep: latestRead }],
 	['plugins/tags-live', S, '/admin/p/tags/read?way=look&kit=1', { phone: 1, h: 1000, prep: reading }],
 	['plugins/label-stocks', S, '/admin/p/label-stocks', { h: 1700 }], ['plugins/label-stocks-edit', S, '/admin/p/label-stocks/edit?id=1', { h: 1700 }],

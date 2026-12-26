@@ -63,7 +63,8 @@ These point a plugin at a stand-in server instead of the real service, so the te
 Google, Microsoft, Postmark, EmailIt or Slack. Leave them unset in production.
 
 `STRIPE_API_URL`, `PAYPAL_API_URL`, `POSTMARK_API_URL`, `EMAILIT_API_URL`, `GOOGLE_AUTH_URL`, `GOOGLE_TOKEN_URL`,
-`GOOGLE_GMAIL_URL`, `MICROSOFT_LOGIN_URL`, `MICROSOFT_GRAPH_URL`, `SLACK_API_URL` (stands in for `https://hooks.slack.com`), `TEAMS_API_URL` (stands in for a Teams webhook host).
+`GOOGLE_GMAIL_URL`, `MICROSOFT_LOGIN_URL`, `MICROSOFT_GRAPH_URL`, `SLACK_API_URL` (stands in for `https://hooks.slack.com`), `TEAMS_API_URL` (stands in for a Teams webhook host), `BRAVE_API_URL` (stands in for `https://api.search.brave.com`),
+`PICTURES_TEST_ORIGIN` (only `http://127.0.0.1:<port>`: the one address that isn't public a found picture may be fetched from).
 
 ## Docker
 

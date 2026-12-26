@@ -51,6 +51,7 @@ The best answer is a setting. Then a plugin. Then one file. "Several places in t
 | Do something after gear moves | `afterCheckout`, `afterCheckin`, or an event for Webhooks | [plugins.md](/developers/plugin-contract) |
 | Scan another way (a phone's tag reader, a scale) | `scanWay`, a button at every scan box | [plugins.md](/developers/plugin-contract#another-way-to-scan-scanway) |
 | Work with another kind of RFID reader | One entry in `src/plugins/tags/readers.ts` | [tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md) |
+| Look for pictures of gear somewhere else | `pictureSearch`, or one entry in `src/plugins/picture-search/sources.ts` | [pictures.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/pictures.md) |
 | Put a button on an item's or a kit's page | `recordLinks` | [plugins.md](/developers/plugin-contract) |
 | Put a button under an answer at Scan | `scanLinks` | [plugins.md](/developers/plugin-contract) |
 | Stop a tag's number from checking gear out or in by itself | `beforeScan` | [plugins.md](/developers/plugin-contract) |

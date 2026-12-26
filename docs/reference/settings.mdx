@@ -4,7 +4,7 @@ description: Each setting of each plugin, what it starts as and what it does.
 toc_max_heading_level: 2
 ---
 
-Every setting a plugin has: 124 of them, on 32 plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).
+Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).
 
 ## Quick checkout
 
@@ -131,6 +131,19 @@ Every setting a plugin has: 124 of them, on 32 plugins. A plugin's settings are 
 | RFID reader that reads many tags at once | None | Choices: None; It types like a keyboard; It sends text over USB (a serial port); Its app makes a list; Its app sends the list here by itself. None: tags are read one at a time, with a phone or a USB reader, and each counts as a scan. It types like a keyboard: A USB or Bluetooth reader that types each number wherever the cursor is, as a barcode scanner does. It sends text over USB (a serial port): A reader that sends each number as a line of plain text over a USB or paired Bluetooth serial port. Its app makes a list: A handheld whose app saves or copies a list of what it read. Its app sends the list here by itself: An app or a small program that posts the whole list to this program’s API. The list then waits here to be checked. Any one device can use another: choose it on the page that reads. |
 | Speed of a reader on a serial port | 115200 baud | Choices: 9600 baud; 19200 baud; 38400 baud; 57600 baud; 115200 baud; 230400 baud; 921600 baud. Only for a reader that sends text over USB. Its manual says which. |
 | A program with a key may confirm its own lists | Off | Off: a list a reader app sends waits until a person confirms it here, or in an app they signed in to. On: the app can check gear out and in by itself. |
+
+## Picture search
+
+[About Picture search](/plugins/picture-search)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Look in | Brave | Choices: Brave; SearXNG. Brave needs a key and can cost money. SearXNG is free, and you run it yourself. |
+| API key for Brave | Empty (kept encrypted) | needed. From api-dashboard.search.brave.com. Kept encrypted, and never sent to a browser. |
+| Most searches in a month | 1000 | 0 to 1,000,000. The search stops there until next month. 1,000 is what Brave’s free $5 pays for (December 2026). 0 means no limit. |
+| Address of your SearXNG | Empty | needed. Like https://search.example.com, or http://searxng:8080 on your own network. |
+| User name, if it asks for one | Empty | Only when your SearXNG sits behind a sign-in. |
+| Password, if it asks for one | Empty (kept encrypted) |  |
 
 ## Checkout agreement
 

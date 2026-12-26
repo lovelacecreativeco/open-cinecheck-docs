@@ -58,7 +58,7 @@ The source of truth is `src/lib/plugin-api.ts`. In short:
 interface Plugin {
   id: string; name: string; description: string; version: number;
   migrations: Array<{ name: string; sql: string; postgres?: string }>; // run once each, in order, when first switched on
-  settings?: SettingField[];                          // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, secret; text with `options` is a select; `required: true` on a setting it can't work without, so Install says what to add and its card shows it until filled; a number with `decimals: N` refuses more places than N in words, never rounds them away; `showWhen: { field, value }` on one that is only of use while another setting has that value)
+  settings?: SettingField[];                          // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, secret; text with `options` is a select; `required: true` on a setting it can't work without, so Install says what to add and its card shows it until filled (with `showWhen`, only while it shows); a number with `decimals: N` refuses more places than N in words, never rounds them away; `showWhen: { field, value }` on one that is only of use while another setting has that value)
   menu?: MenuEntry[];                                 // { label, href: '/p/<id>…' }, shown while on
   events?: Array<{ type: string; label: string; actions: string[] }>; // offered by Webhooks as "<id>.<type>" (see Events)
   fields?: RecordField[];                             // values on models, kit models, items or borrowers (see Record fields)
@@ -89,6 +89,7 @@ interface Plugin {
     recordLinks?(ctx: HookContext, e: { kind: 'item' | 'kit'; id: number; code: string }): BlockLink[]; // read-only: buttons on an item's or a kit's page
     scanLinks?(ctx: HookContext, e: { found: 'item' | 'kit' | null; id: number | null; code: string; tag: 'nfc' | 'rfid' | null; may: (permission: string) => boolean }): BlockLink[]; // read-only: buttons under an answer at Scan that wasn't a check-in
     beforeScan?(ctx: HookContext, e: { way: 'out' | 'in'; bookingId: number | null; found: 'item' | 'kit'; id: number; code: string; tag: 'nfc' | 'rfid' }): { verdict: string; message: string; list?: BlockLink } | null; // read-only: stop a tag that only says the gear is near
+    pictureSearch?(ctx: HookContext, e: { words: string }): { from: string; results?: { title: string; page: string; image: string; thumb?: string; w?: number; h?: number }[]; problem?: string } | null; // pictures of gear on the web, for a model's page
     groupField?(ctx: HookContext): { label: string; hint: string; names: string[] } | null; // read-only: the group box on a person's form
     afterGroup?(ctx: HookContext, e: { borrowerIds: number[]; group: string }): void; // staff set a person's group by hand
     borrowerNotices?(ctx: HookContext, e: BorrowerEvent): PluginNotice[];      // read-only
@@ -179,6 +180,10 @@ interface PluginPage {
   from a scan box, or by a program's one scan. Answer `{ verdict, message, list? }` to stop it: nothing is done, and `list`
   is the link to where these numbers are looked at together; the scan box adds them after `heard=`. Tags stops an RFID
   reader's tags this way, since a reader hears the next shelf too. `null` lets the scan through.
+- `pictureSearch` looks for pictures of gear for a model's page. Answer `from` (where you look, "Brave") with `results`, or a
+  `problem` in words; `null` while you aren't set up. With no `words` the page only asks whether to offer the search: answer
+  `from` and look for nothing. Say where the pictures are and no more: the core fetches them, from public addresses only, and
+  keeps the one somebody picks ([pictures.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/pictures.md)). The first answer is used.
 - `beforeBookingChange` is asked inside the core's transaction before a booking's gear lines change (`what:
   'lines'`: adding, lowering or scanning out more than booked, with `line` the gear and its number `from` and `to`: Packages refuses to take a package apart) or its return time moves (`what: 'return'`, with `returnAt` the new time: Opening hours refuses one when the room is closed) or a reservation for a later day is handed over now (`what:
   'pickup'`: its pickup moves to now). The first
@@ -393,6 +398,8 @@ of the core without them leaves them `undefined`; a plugin checks before calling
   one day's pick-ups, returns and what is late. `fieldsOf(kind, id)` reads the value, purchase, custom and plugin fields of a record.
 - `codesOf(of)`, `addCode(of, code, kind?)` and `removeCode(of, code)` read and change the other codes of an item or a kit (`{ itemId }` or
   `{ kitId }`), tags among them, by their own page's checks. `kind` is `'nfc'` or `'rfid'` for a tag's number.
+- `gearPictures(of)`, `addGearPicture(of, bytes, { shows, from? })`, `mainGearPicture(of, id)` and `removeGearPicture(of, id)` read and
+  change the pictures of a model or a kit model (`{ modelId }` or `{ kitModelId }`), by the rules of its page.
 - `tryScans({ way: 'out', bookingId } | { way: 'in', bookingId? }, codes)` answers what scanning each code in turn would do, at most 500,
   without doing it: the scans run in a transaction that is undone. Plugins' refusals count; nothing is sent.
 - `apps` is signing in from a phone or app: `code()` for the signed-in person, `list(everyone?)` and `end(ref, everyone?)`.
@@ -541,6 +548,7 @@ how many of something there are. `tests/unit/home.test.ts` does all of it with a
 | Plugin | What it does |
 |---|---|
 | `quick-checkout` | A short checkout built by scanning, at most N items (a kit is one) and back within N days. A scan past the limit is refused inside the checkout's transaction. |
+| `picture-search` | Finds pictures of gear on the web for a model's page (`pictureSearch`). The search is picked in its settings: Brave (a `secret` key) or a SearXNG (an address, and a user name and password if it has them); each is one entry in `sources.ts`, and `BRAVE_API_URL` stands in for Brave in tests. `p_picture_search_months` counts paid searches per month, taken in one write before asking, so a limit holds when several people search at once. Its page tests the search. See [pictures.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/pictures.md). |
 | `walk-in` | Choose who; picked up now, due back the next day at a set hour; straight to scanning. |
 | `handoff` | Pass a booking (and what's out on it) to another borrower on a planned day: asked, approved by an administrator, handed over in one press. With the checkout agreement on, the new borrower signs again. |
 | `productions` | Productions sent for approval get a number (never in sequence). Optionally nothing goes out on a booking until an approved production is linked: the scan waits with a link. The form is the plugin's own page (`/p/productions/form`, administrators): questions in `p_productions_questions` of seven kinds (`yesno`, `one`, `many`, `text`, `long`, `date`, `number`; `form.ts`), each asked once (`production`) or for each scene (`scene`), required or not, a follow-up of a yes-or-no or pick-one question (`followOf`, `followWhen`), and an answer that flags the production (`flagWhen`, `flagNote`); three ready-made sets (`PRESETS`). A production is a draft (`p_productions_drafts`) until it has its scenes and is sent; it keeps the questions it was sent with (`form`, a snapshot), its scenes, flags, class and crew (migration `003_form`). Who approves (setting `approvers`): anyone with **Approve productions** (`productions.approve`), or the class's instructor through Class rosters' `classes` (matched to a staff name or email; otherwise it falls back and says why); `twoForFlagged` makes a flagged one need two people (`p_productions_approvals`), and a flagged one needs the reviewed tick. Settings also: who is told when one is sent, whether the sender is emailed the decision, whether an approver's own unflagged production is approved as they send it, which details are required. Services: `calendar` (shoot days), `instructorApproves` (whether the class's instructor approves). Uses Class rosters (`classes`, `students`), Training and certifications (`missing`). |

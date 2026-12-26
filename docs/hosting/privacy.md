@@ -23,9 +23,12 @@ the app keeps about people, and who on staff sees it, so the program can write i
 - **Two records of one person** can be merged by an administrator. The second record is then deleted.
 - Staff see borrowers and bookings; administrators change settings, plugins and staff. With custom roles
   ([roles](/settings/roles)) a role may see less; `borrowers` is the permission that shows borrowers.
-- **Pictures from the web** (off until an administrator turns it on under Settings): the words a staff member types
-  to find a picture of gear are sent from the server to Openverse (api.openverse.org), and the pictures chosen are
-  fetched from it. Nothing about a person is sent. A kept picture stores its credit and the address of its page.
+- **Picture search** (off until an administrator installs it): the words a staff member types to find a picture of gear are
+  sent from the server to the search it is set to, Brave (api.search.brave.com) or your own SearXNG. The server fetches the
+  small pictures and the one chosen from the sites they are on, so those sites see this server, never the person. Nothing about
+  a person is sent. A kept picture stores its title and the address of its page. The plugin counts searches per month, not
+  their words.
+- **Find on Google Images** is a plain link: pressing it opens Google in your own browser with the model's name.
 
 ## The API plugin
 

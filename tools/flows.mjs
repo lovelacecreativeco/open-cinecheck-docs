@@ -138,20 +138,21 @@ flow('settings2', ['plugin-card', 'roster-check', 'roster-which'], 'school', asy
 	await press(p, 'Check the roster'); await shoot(p, 'roster-check', { h: 1500 });
 	await p.goto('/admin/p/rosters'); await p.locator('textarea[name=text]').first().fill('Name,Email,Sec\nHana Ito,hana.ito@example.edu,Audio Basics\nIvan Cruz,ivan.cruz@example.edu,Audio Basics'); await press(p, 'Check the roster'); await shoot(p, 'roster-which', { h: 900 });
 });
-flow('settings2', ['picture-search'], 'school', async (p) => {
-	const id = (n) => `00000000-0000-4000-8000-00000000000${n}`, pics = readdirPics();
-	const rec = (x, i) => ({ id: id(i), title: x.t, creator: 'Sample picture', license: 'by', license_version: '2.0', license_url: 'https://creativecommons.org/licenses/by/2.0/', url: `http://127.0.0.1:4499/p/${i}.webp`, foreign_landing_url: 'https://example.org/', width: 800, height: 600, filetype: 'webp', thumbnail: `http://127.0.0.1:4499/openverse/v1/images/${id(i)}/thumb/` });
-	const srv = createServer((q, s) => {
-		const u = new URL(q.url, 'http://x'), m = /images\/([\w-]{36})\/(thumb)?/.exec(u.pathname), i = m ? +m[1].at(-1) : 0;
-		if (m?.[2]) { s.setHeader('content-type', 'image/jpeg'); return s.end(pics[i].jpg); }
-		s.setHeader('content-type', 'application/json'); s.end(JSON.stringify(m ? rec(pics[i], i) : { results: pics.map(rec) }));
-	});
+flow('settings2', ['picture-search', 'picture-paste'], 'school', async (p) => {
+	const pics = readdirPics(), sites = ['photo-store.example', 'maker.example', 'camera-reviews.example', 'rental-house.example'], at = (i) => `http://127.0.0.1:4499/p/${i}.jpg`;
 	for (const x of pics) x.jpg = await sharp(x.f).flatten({ background: '#fff' }).resize(480).jpeg().toBuffer();
+	const srv = createServer((q, s) => {
+		const u = new URL(q.url, 'http://x'), m = /^\/p\/(\d+)\.jpg$/.exec(u.pathname);
+		if (m) { s.setHeader('content-type', 'image/jpeg'); return s.end(pics[+m[1]].jpg); }
+		s.setHeader('content-type', 'application/json'); s.end(JSON.stringify({ results: pics.map((x, i) => ({ title: x.t, url: `https://${sites[i % 4]}/${i}`, thumbnail: { src: at(i) }, properties: { url: at(i), width: 800, height: 600 } })) }));
+	});
 	await new Promise((ok) => srv.listen(4499, '127.0.0.1', ok));
 	try {
-		await p.goto('/admin/settings/general'); if (await p.getByRole('button', { name: 'Turn the picture search on' }).count()) await press(p, 'Turn the picture search on');
-		await p.goto('/admin/models'); await p.getByRole('link', { name: 'Mirrorless camera', exact: true }).first().click(); await p.waitForURL(/models\/\d+/); await unfold(p); await p.getByLabel('Words to search for').fill('camera'); await press(p, 'Search the web'); await p.getByRole('list', { name: 'Pictures found for camera' }).waitFor();
+		await p.goto('/admin/settings/plugins'); if (await p.getByRole('button', { name: 'Install Picture search', exact: true }).count()) { await press(p, 'Install Picture search'); await p.waitForURL(/picture-search/); } await p.goto('/admin/settings/plugins/picture-search'); await p.getByLabel('API key for Brave', { exact: true }).fill('made-up-for-the-picture'); await press(p, /^Save/);
+		await p.goto('/admin/models'); await p.getByRole('link', { name: 'Mirrorless camera', exact: true }).first().click(); await p.waitForURL(/models\/\d+/); await unfold(p); await p.getByLabel('Look for').fill('camera'); await press(p, 'Search Brave'); await p.getByRole('list', { name: 'Pictures found for camera' }).waitFor();
 		await shoot(p, 'picture-search', { clip: 'section:has(#web-h)' });
+		await p.evaluate(async () => { const d = new DataTransfer(), b = await (await fetch(document.querySelector('.results img').src)).blob(); d.items.add(new File([b], 'image.jpg', { type: 'image/jpeg' })); d.setData('text/html', '<img src="https://maker.example/mirrorless-camera.jpg">'); document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); });
+		await p.getByAltText('The one you are adding').waitFor(); await shoot(p, 'picture-paste', { clip: 'section:has(#picture-add-h)' });
 	} finally { srv.close(); }
 });
 

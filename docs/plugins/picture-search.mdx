@@ -1,0 +1,65 @@
+---
+title: "Picture search"
+description: "Find a picture of a piece of gear without leaving its page."
+---
+
+import Facts from '../_gen/facts-picture-search.mdx';
+import Settings from '../_gen/settings-picture-search.mdx';
+import Works from '../_gen/works-picture-search.mdx';
+
+<Shot name="flow/picture-search" alt="Pictures found for the word camera on a model's page, each with its site and a Use this button" />
+
+<Facts />
+
+Everyone can already press **Find on Google Images**, copy a picture and paste it back ([how](/catalog/models#pictures)). This plugin puts the search on the model's own page.
+
+## Where should it look?
+
+| | Brave | SearXNG |
+|---|---|---|
+| What it is | Brave's search, with a key of your own | A free search engine you run yourself |
+| Cost | $5 for 1,000 searches, $5 of them free each month (December 2026) | Free |
+| You need | A key. Brave asks for a card | A server to run it on |
+
+No server of your own? Choose Brave.
+
+## Set up Brave
+
+1. Sign up at `api-dashboard.search.brave.com` and choose the **Search** plan.
+2. Make an API key there.
+3. Paste it into the plugin's settings and save.
+4. Open **Picture search** in the menu and press **Test it**.
+
+**Most searches in a month** stops the search at that number until next month. It starts at 1,000, what Brave's free $5 pays for.
+
+## Set up SearXNG
+
+1. In its `settings.yml`, add `json` to the list `formats` under `search`, then restart it. It is off by default.
+2. Type its address into the plugin's settings. One on your own network is fine, like `http://searxng:8080`.
+3. Open **Picture search** and press **Test it**.
+
+If it says this server was taken for a robot, let it through in SearXNG's `limiter.toml` (`pass_ip`).
+
+<Shot name="plugins/picture-search" alt="The Picture search page: where it looks, searches this month and Test it" both />
+
+## Use it
+
+1. Open a model or a kit model. Under **Find a picture on the web**, type what to look for.
+2. Say what the picture shows. That is read out to people who can't see it.
+3. Press **Use this** under the one you want.
+
+A link to the page it came from stays beside the picture. If a site won't hand its picture over, open its page, copy the picture and paste it.
+
+:::note Whose picture is it?
+A store's or a maker's photo still belongs to them. Your own photo, or one the maker gives out for the purpose, is the safe choice for a page the public sees.
+:::
+
+## Settings
+
+<Settings />
+
+<Shot name="plugin-settings/picture-search" alt="The settings page of Picture search, with where to look" />
+
+## Works with
+
+<Works />

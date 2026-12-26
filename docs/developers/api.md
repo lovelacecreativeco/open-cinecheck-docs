@@ -107,6 +107,8 @@ plugins add, and a unit test fails when a route is missing from it.
 | `GET /lookup?code=` | catalog:read | What a scanned code is: an item, a kit or counted stock |
 | `GET /models`, `GET /models/{id}` | catalog:read | Models, with their picture, options and how many are in service; `q` filters by name, `category_id` by category |
 | `GET /models/{id}/details`, `GET /items/{id}/details` | details:read | Value, purchase, your own fields and plugins' fields |
+| `GET /models/{id}/pictures`, `GET /kit-models/{id}/pictures` | catalog:read | Its pictures, the main one first, with what each shows and where it came from |
+| `POST …/pictures`, `PATCH …/pictures`, `DELETE …/pictures?picture=` | catalog:write | Add one (below), choose the `main` one, take one off. Each answers with the pictures there now |
 | `GET /categories`, `GET /locations` | catalog:read | The lists gear is filed under |
 | `GET /items`, `GET /items/{id}` | catalog:read | Items: status, location, kit, and while one is out its `booking_id` and `due_at`. `q` finds by code, serial or model; `where` is out, overdue or in; `status` and `model_id` filter |
 | `PATCH /items/{id}` | catalog:write | Change `status`, `serial` or `location`; only what is sent changes |
@@ -170,6 +172,17 @@ With the Tags plugin, an RFID reader's app sends every tag it read in one go: `P
 come in, what is missing and what is unknown, and nothing changes until a person confirms it ([tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md)). A tag is put on an item or a
 kit with `POST /items/{id}/codes` or `/kits/{id}/codes`.
 
+### Adding a picture
+
+```
+POST /api/v1/models/2/pictures
+{ "picture": "<the file in base64>", "shows": "Side view, lens on", "from": "https://www.maker.example/camera" }
+```
+
+A JPEG, PNG or WebP up to 3 MB, at most 8 on each. `shows` is read out to people who can't see it; `from` may be left out. The
+model's `updated_at` changes, so a program keeping a copy hears of it. Searching the web for one is only on the page
+([pictures.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/pictures.md)).
+
 ### Doing a thing once
 
 Send an `Idempotency-Key` header (any name of yours, up to 200 characters with no spaces) with a write. If the answer is
@@ -226,7 +239,7 @@ Every refusal is JSON in one shape:
 | 404 | No such record or address (and every address while the plugin is uninstalled) |
 | 405 | The address exists for another method |
 | 409 | Refused by the program's rules |
-| 413 | A body over 1 MB |
+| 413 | A body over 1 MB (4.5 MB when adding a picture) |
 | 429 | Over the limit: wait `Retry-After` seconds |
 
 ## Limits and safety
@@ -246,4 +259,4 @@ Every refusal is JSON in one shape:
 - **Notices sent to a phone.** An app asks `/today`, or a program listens with the Webhooks plugin.
 - Signing in to connect an assistant (OAuth), and pages on other sites calling the API from a browser (CORS).
 - Ordering from the shop: an app can show it (`GET /shop/products`) and send the customer to a product's `url` to order.
-- Adding and deleting models and items, adding pictures, and writes to invoices.
+- Adding and deleting models and items, and writes to invoices.
