@@ -1,0 +1,45 @@
+---
+title: "Morning list"
+description: "The day at the counter, by email, before you open."
+---
+
+import Facts from '../_gen/facts-morning-list.mdx';
+import Settings from '../_gen/settings-morning-list.mdx';
+import Works from '../_gen/works-morning-list.mdx';
+
+<Shot name="plugins/morning-list" alt="The Morning list page: when it is sent and what today’s says" both />
+
+<Facts />
+
+Each morning one email says who picks up, what comes back and what is late, with the gear on each. On a day the app can't be reached, the list is already in somebody's inbox.
+
+## Set it up
+
+1. Set up [email](/settings/email) first.
+2. In this plugin's settings, write who gets it: up to 20 addresses, with commas between.
+3. Choose the hour. It starts at 7 AM, in your program's time zone.
+
+**Morning list** in the menu shows what today's says. **Send it now** sends it again by hand.
+
+## What is on it
+
+- **Late**, with when it was due.
+- **Dropped off, to scan in**.
+- **Going out** and **Coming back**, with the times.
+- **Keep at the counter, out again today**: gear that comes back and goes out again before the day ends.
+
+## Good to know
+
+- Nothing is sent on a day with nothing on it, unless you ask for that in the settings.
+- It has names on it, but never a phone number or a staff note.
+- If the server was off at the hour you chose, it still goes within 6 hours. Later than that it doesn't.
+- The words can be changed under **Settings → Email → Automatic emails**.
+- Everybody gets the same list. There is no list for one person or one location.
+
+## Settings
+
+<Settings />
+
+## Works with
+
+<Works />

@@ -1,0 +1,54 @@
+---
+title: "Mailboxes"
+description: "Your own email, beside the bookings it is about."
+---
+
+import Facts from '../_gen/facts-mailbox.mdx';
+import Settings from '../_gen/settings-mailbox.mdx';
+import Works from '../_gen/works-mailbox.mdx';
+
+<Shot name="plugins/mailbox" alt="An inbox inside the app, with made-up letters" both />
+
+<Facts />
+
+Read, answer and sort your own email without leaving the app. Nobody else sees it, administrators included, until you share a conversation.
+
+## Connect yours
+
+1. Open **Communication → Mailboxes**.
+2. Press **Connect Gmail** or **Connect Outlook**, if an administrator has set that up. You sign in there, and no password comes here.
+3. For iCloud, Yahoo or your own mail service, use **With an address and a password**. Most want an *app password*: one you make in your account there, only for this.
+
+It is tried first, reading and sending, and kept only when both work.
+
+## What you can do
+
+- **Read and answer.** Archive, star, move, delete and mark as spam do the same at your mail service.
+- **Labels** can go on by themselves: everything from one address, or with a word in the subject.
+- **Templates** are texts you send often. Keep one for yourself, or let everybody use it.
+- **Share a conversation** on the booking, the company or the deal it is about. Your team reads it there, with what comes in later. **Stop sharing** takes it back.
+- **Make a contact or a deal** from an email in one press, with [CRM](/plugins/crm).
+- **Send invoices and quotes from your own address:** tick **Send invoices, quotes and other papers from this address too** in your mailbox's settings. The answer then comes to you.
+
+<Shot name="plugins/mailbox-read" alt="One email open, with the buttons to answer, label and share it" />
+
+## For administrators
+
+- The sign-in buttons need [Google](/plugins/google) or [Microsoft](/plugins/microsoft) sign-in, with **Let people connect their own Gmail** or **Outlook** ticked in its settings.
+- A mail server on your own network has to be named in this plugin's settings first.
+- The activity record says that a mailbox was connected or an email sent. Never to whom or what about.
+
+## Good to know
+
+- An email is shown as words. Its pictures aren't loaded, because senders use them to see who opened what.
+- Mail from before the last 30 days isn't listed.
+- The list (who wrote, the subject, the first words) is kept here. The email itself stays at your mail service. **Disconnect** deletes the list and the password.
+- No real Gmail or Outlook account was used in the tests. Try it with one mailbox first.
+
+## Settings
+
+<Settings />
+
+## Works with
+
+<Works />

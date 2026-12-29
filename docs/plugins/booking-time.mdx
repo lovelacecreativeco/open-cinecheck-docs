@@ -1,0 +1,52 @@
+---
+title: "Time on bookings"
+description: "How long the work on a booking took, and what that cost."
+---
+
+import Facts from '../_gen/facts-booking-time.mdx';
+import Settings from '../_gen/settings-booking-time.mdx';
+import Works from '../_gen/works-booking-time.mdx';
+
+<Shot name="plugins/booking-time-booking" alt="Staff time on one rental: who did what, for how long, and what it cost" both />
+
+<Facts />
+
+Prep, pulling, checking in and putting away take hours that no invoice shows. This puts them on the booking.
+
+## Write down time
+
+Everybody who works on bookings needs **Use Time on bookings** on their [role](/settings/roles). *Staff* has it, and so do the ready-made roles that handle gear. A role you made before you had this plugin may not.
+
+1. Open a booking and press **Start my timer** when you begin.
+2. Press **Stop my timer** when you are done. Starting on another booking stops the first.
+3. Forgot? Press the staff time on the booking, then **Write down time**. You can write it for somebody who helped you too.
+
+**Resources → Time on bookings** shows today's and tomorrow's bookings, each with its own button.
+
+<Shot name="plugins/booking-time" alt="My time: a timer for each of today’s and tomorrow’s rentals" both />
+
+Nobody wrote anything? Their scans are read instead: the time between them, with long breaks left out. The page says that it is an estimate, and it mostly reads too low.
+
+## Say what an hour costs
+
+Under **What staff cost**, write what each person is paid, by the hour or by the year, and what comes on top. With [Job profit](/plugins/profit), the hours are then a cost of the booking. Before the work is done, the margin uses what the last bookings took.
+
+<Shot name="plugins/booking-time-costs" alt="What an hour of each person costs" />
+
+## Good to know
+
+- A timer left on ends after six hours and counts nothing until somebody says how long it really took.
+- A raise changes nothing old. Each hour keeps what it cost when it was worked.
+- **Who sees hours:** everybody whose role has **Use Time on bookings**.
+- **Who sees pay:** administrators, and every role with **See and set what staff cost**. Of the ready-made roles, *Manager*, *Accounting* and *Human Resources* have it. Untick it under **Settings → Roles** if you don't want that.
+- **Pay can be guessed** from the margin of a booking one person did alone. **Count everybody at the average** in the settings prevents that.
+- The reports go by booking, customer, kind of work and gear, never by person.
+- Overtime and weekend pay aren't told apart.
+
+## Settings
+
+<Settings />
+
+## Works with
+
+<Works />

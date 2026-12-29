@@ -1,0 +1,53 @@
+---
+title: "Job profit"
+description: "What each booking earned, after everything it cost."
+---
+
+import Facts from '../_gen/facts-profit.mdx';
+import Settings from '../_gen/settings-profit.mdx';
+import Works from '../_gen/works-profit.mdx';
+
+<Shot name="plugins/profit" alt="What each rental brings in, what it costs and what is left, with one that loses money" both />
+
+<Facts />
+
+The margin is on every booking's page: what comes in, less what was rented in, ordered, driven and repaired for it, and what a day of your own gear costs you.
+
+## Set it up
+
+1. Open **Finances → Job profit → What our gear costs**.
+2. Write what a day of each thing costs you: wear, repairs, insurance, and saving for the next one.
+3. No idea yet? **Fill in the blanks** starts everything at a share of its day rate. Change any of them after.
+
+<Shot name="plugins/profit-costs" alt="What a day of each thing costs, with a button to fill in the blanks" />
+
+## Read a margin
+
+Press the margin on a booking. Every sum is listed with where it comes from. Anything else, like a permit, goes under **Another cost**.
+
+<Shot name="plugins/profit-booking" alt="What one rental earns: the invoice, and each cost under it" both />
+
+| It says | It means |
+| --- | --- |
+| Planned | The price is still an estimate |
+| Agreed | It is quoted or invoiced. Costs may still come |
+| Final | The gear is back and everything is billed |
+
+**Not in it yet** names what isn't known, such as gear with no cost. A booking like that is left out of the reports' margin, so nobody takes a guess for a number.
+
+**Losing money** lists the bookings that cost more than they bring in, planned ones too, while you can still change the price.
+
+## Good to know
+
+- **Who sees margins:** administrators, and every role with **See what bookings earn**. Of the ready-made [roles](/settings/roles), *Manager* and *Accounting* have it. Untick it there if you don't want that.
+- A changed cost counts for bookings made from now on. For one that was written down wrong, choose **Every booking, old ones too**.
+- Rent, wages for hours on no booking, and gear you bought aren't in it. It works in one currency.
+- Without [Pricing](/plugins/pricing) there are only costs, since nothing says what comes in.
+
+## Settings
+
+<Settings />
+
+## Works with
+
+<Works />

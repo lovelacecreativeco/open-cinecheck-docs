@@ -1,0 +1,57 @@
+---
+title: "Vehicles"
+description: "Vans and trucks, with the gear that lives in them."
+---
+
+import Facts from '../_gen/facts-vehicles.mdx';
+import Settings from '../_gen/settings-vehicles.mdx';
+import Works from '../_gen/works-vehicles.mdx';
+
+<Shot name="plugins/vehicles" alt="Two vehicles, the next two weeks of each, and a paper that runs out soon" both />
+
+<Facts />
+
+A van is booked and scanned like a kit. One label takes out the van and everything that lives in it.
+
+## Add a vehicle
+
+1. **Vehicles → Add a vehicle.** Its name is enough. It gets one label.
+2. Open its kit and put in what always rides along: the tool box, the cones, the straps.
+3. Under **Papers**, write the last day of its insurance, inspection and registration. You are told before each runs out.
+4. Under **Loadouts**, offer [packages](/plugins/packages) with it, like “Two-camera live”.
+
+<Shot name="plugins/vehicles-one" alt="One vehicle: what lives in it, its loadouts, papers, trips and costs" />
+
+Several alike? Give them the same **kind**, like “Cargo van”. A booking asks for one, and you choose which goes.
+
+## Send it out
+
+- **Book it** opens a new booking with the van on it. **Book it with …** adds the loadout.
+- **Going out:** scan the van's label. Everything in it is out, and the trip has begun.
+- **Coming back:** scan each piece, or check the whole kit in. The trip ends with the last piece.
+- **Driver and dial** holds who drives, the miles and the tank. A driver can be a name you type.
+
+## Off the road
+
+Block a day at the shop, or every Monday morning. It can't be booked then. A block that a booking needs is refused, and the page says which booking.
+
+## Papers and service
+
+**What runs out** lists every paper, the soonest first. A setting can stop a vehicle from going out with a paper that has run out. Service can go by miles too.
+
+<Shot name="plugins/vehicles-papers" alt="What runs out: each paper and how many days are left" />
+
+## Good to know
+
+- Miles aren't charged to the customer by themselves. Put a line on the invoice.
+- Write what 100 miles cost you, and [Job profit](/plugins/profit) and the [reports](/plugins/dashboards) count each trip.
+- The weight of the load isn't added up against what the vehicle may carry.
+- A delivery in [Projects](/plugins/projects) names a driver, not a vehicle.
+
+## Settings
+
+<Settings />
+
+## Works with
+
+<Works />
