@@ -40,18 +40,31 @@ Every picture is taken by a script from sample programs with made-up people and 
 where that helps. Use one on a page with:
 
 ```mdx
-<Shot name="core/today" alt="The Today page: two pick-ups and one return" />
+<Shot name="core/staff-home" alt="Home at a rental house: who is picking up and what is late" both />
 ```
 
+`both` shows the phone picture beside the desk one, `phone` only the phone one. Names starting with `paper/` are real PDFs, as
+they print.
+
 To take them again you need three running copies of the app on fresh databases: a rental house on port 5411, a school on
-5412, and one never set up on 5413.
+5412, and one never set up on 5413. Give each its own `DATABASE_PATH`, never a database somebody uses.
+
+Set `ZONE` (and `TZ`) to the same time zone for the three copies and for every command below. Pick one where it is morning
+on a weekday now, like `ZONE=Asia/Dhaka`, so the counter is open in the pictures. The pictures don't show the zone.
 
 1. Fill them. In the app's repository run `scripts/seed-rental.mjs` for 5411, and `scripts/seed-demo.mjs` and
    `scripts/seed-plugins.mjs` for 5412. Then, here, `node tools/seed.mjs`.
-2. `npm run shots` takes the still pictures (`tools/list.mjs`). `npm run shots -- core/items` takes only those.
+2. `node tools/past.mjs <database file>`, once for the rental house and once for the school: eight weeks of finished bookings,
+   so reports have something to show.
+3. `node tools/mail.mjs`, and leave it running: a pretend mail server (ports 6205 and 6206). No email leaves the computer.
+4. `MAIL_PORT=6205 node tools/seed2.mjs`: colleagues with roles, bills, shifts, time off, tasks, deals, goals.
+5. `npm run shots` takes the still pictures (`tools/list.mjs`). `npm run shots -- core/items` takes only those.
    Each run also looks for faults in the app: text cut off, controls that overlap, text too faint.
-3. `node tools/flows.mjs` takes the ones that need something done first, like a refused scan. It changes the sample
-   records, so run it last.
+6. `node tools/flows.mjs` takes the ones that need something done first, like a refused scan. It changes the sample
+   records, so run it last, and keep a copy of the databases from before. With words after it, it takes only those.
+7. `npm run reference` writes the list of pictures the pages may use.
+
+Then look at them. A picture can be sharp and still show an empty list.
 
 The address and folders of the computer that took them are replaced in every picture (`tidy` in `tools/lib.mjs`).
 

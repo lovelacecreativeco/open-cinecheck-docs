@@ -28,7 +28,7 @@ const server = createServer((q, s) => {
 	s.writeHead(f ? 200 : 404, { 'content-type': TYPES[extname(f ?? '')] ?? 'text/html' });
 	s.end(readFileSync(f ?? 'build/404.html'));
 });
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+await new Promise((ok) => server.listen(+(process.env.PORT ?? 6210), '127.0.0.1', ok));
 const base = `http://127.0.0.1:${server.address().port}`;
 const pages = [...readFileSync('build/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => !words.length || words.some((w) => p.includes(w)));
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');

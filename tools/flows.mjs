@@ -1,10 +1,12 @@
 // Takes the pictures that need something done first: a booking filled in, a scan refused, a form signed.
 //   node tools/flows.mjs [words in the names…]
 // It changes the sample programs' records, so take the still pictures (tools/shots.mjs) first, on fresh samples.
-import { session, settle, picture, close, open, OUT, SIZES } from './lib.mjs';
+// Stand-ins on this computer: 6203 (picture search), 6204 (the language model), 6206 (the letters tools/mail.mjs took).
+// A name with a folder (core/…, paper/…) is saved there; the rest go to flow/.
+import { session, settle, picture, close, open, OUT, SIZES, PASSWORD } from './lib.mjs';
 import { createServer } from 'node:http';
-import { createServer as tcp } from 'node:net';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import sharp from 'sharp';
 
 const words = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -13,6 +15,7 @@ const FLOWS = [];
 /** group: flows in one group run one after another, because they build on or disturb each other. */
 const flow = (group, names, site, fn, opts = {}) => FLOWS.push({ group, names, site, fn, opts });
 
+const at = (name) => `${OUT}/${name.includes('/') ? '' : 'flow/'}${name}`;
 const shoot = async (p, name, { h = 900, phone = false, clip } = {}) => {
 	await settle(p);
 	for (const size of phone ? ['desk', 'phone'] : ['desk']) for (const mode of ['light', 'dark']) {
@@ -20,7 +23,7 @@ const shoot = async (p, name, { h = 900, phone = false, clip } = {}) => {
 		await p.setViewportSize(SIZES[size]);
 		if (size === 'desk') { const full = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: 1280, height: Math.max(560, Math.min(full, h)) }); }
 		await p.waitForTimeout(80);
-		await picture(p, `${OUT}/flow/${name}${size === 'phone' ? '.phone' : ''}${mode === 'dark' ? '.dark' : ''}.webp`, { clip });
+		await picture(p, `${at(name)}${size === 'phone' ? '.phone' : ''}${mode === 'dark' ? '.dark' : ''}.webp`, { clip });
 	}
 	await p.setViewportSize(SIZES.desk); await p.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 	took.push(name);
@@ -45,6 +48,16 @@ const book = async (p, who, from, to, gear, stop = false) => {
 	if (stop) return;
 	await press(p, 'Book it');
 };
+/** Signed in as somebody else on the staff. */
+const as = async (p, email) => {
+	await p.goto('/admin/signin'); await p.getByLabel('Email').fill(email); await p.getByLabel('Password').fill(PASSWORD);
+	await p.getByRole('button', { name: 'Sign in', exact: true }).click(); await p.waitForURL((u) => !u.pathname.startsWith('/admin/signin'));
+};
+/** The letters the pretend mail server took (tools/mail.mjs). */
+const letters = async () => (await fetch(process.env.MAIL_READ ?? 'http://127.0.0.1:6206/')).json();
+const unwrap = (l) => l.join('\n').replace(/=\r?\n/g, '').replace(/=3D/g, '=');
+const codeOnPage = async (p, model) => { const html = await p.locator('main').innerHTML(); return (await codesOf(p, model)).find((c) => html.includes(c)); };
+let paperPort = 6207; // up to 6210: papers are drawn one after another
 /** A PDF's first page as a picture (light only: paper is white). */
 const pdf = async (p, href, name, { width = 900, crop } = {}) => {
 	const r = await p.request.get(href);
@@ -52,8 +65,9 @@ const pdf = async (p, href, name, { width = 900, crop } = {}) => {
 	const data = (await r.body()).toString('base64');
 	const v = await (await open()).newPage({ viewport: { width, height: 1200 }, deviceScaleFactor: 2 });
 	const srv = createServer((q, s) => { const f = { '/pdf.mjs': 'pdf.min.mjs', '/worker.mjs': 'pdf.worker.min.mjs' }[q.url]; s.setHeader('content-type', f ? 'text/javascript' : 'text/html'); s.end(f ? readFileSync('node_modules/pdfjs-dist/build/' + f) : '<body style="margin:0"></body>'); });
-	await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
-	await v.goto(`http://127.0.0.1:${srv.address().port}/`);
+	const port = paperPort++;
+	await new Promise((ok) => srv.listen(port, '127.0.0.1', ok));
+	await v.goto(`http://127.0.0.1:${port}/`);
 	await v.evaluate(async ([data, width]) => {
 		const lib = await import('/pdf.mjs'); lib.GlobalWorkerOptions.workerSrc = '/worker.mjs';
 		const doc = await lib.getDocument({ data: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)) }).promise, pg = await doc.getPage(1);
@@ -61,10 +75,10 @@ const pdf = async (p, href, name, { width = 900, crop } = {}) => {
 		c.width = vp.width; c.height = vp.height; c.style.width = width + 'px'; c.style.display = 'block'; document.body.append(c);
 		await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
 	}, [data, width]);
-	mkdirSync(`${OUT}/flow`, { recursive: true });
+	mkdirSync(dirname(at(name)), { recursive: true });
 	const png = await v.locator('canvas').screenshot();
 	const m = await sharp(png).metadata();
-	await sharp(png).extract({ left: 0, top: 0, width: m.width, height: Math.round(m.height * (crop ?? 1)) }).webp({ quality: 86 }).toFile(`${OUT}/flow/${name}.webp`);
+	await sharp(png).extract({ left: 0, top: 0, width: m.width, height: Math.round(m.height * (crop ?? 1)) }).webp({ quality: 86 }).toFile(`${at(name)}.webp`);
 	await v.close(); srv.close(); took.push(name);
 };
 
@@ -72,6 +86,31 @@ const pdf = async (p, href, name, { width = 900, crop } = {}) => {
 flow('setup', ['setup-school'], 'fresh', async (p) => {
 	await p.goto('/admin/setup'); await p.locator('input[name=template]').first().check(); await p.locator('input[name=set]').nth(1).check(); await p.waitForTimeout(400);
 	await shoot(p, 'setup-school', { h: 1700 });
+}, { guest: true });
+
+flow('setup', ['setup-roles'], 'fresh', async (p) => {
+	await p.goto('/admin/setup'); await p.locator('input[name=template]').first().check(); await p.waitForTimeout(400);
+	await shoot(p, 'setup-roles', { clip: 'fieldset:has([name=roles])' });
+}, { guest: true });
+
+// ---- Signing in: a passkey made with a pretend fingerprint reader, and the backup codes that come with it ----
+flow('signin', ['core/backup-codes'], 'rental', async (p) => {
+	const c = await p.context().newCDPSession(p); await c.send('WebAuthn.enable');
+	await c.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+	await as(p, 'jo@example.org'); await p.goto('/admin/me'); const s = p.locator('section:has(form[action*="addPasskey"])').first();
+	await p.waitForTimeout(500); await s.locator('summary').first().click(); await s.locator('[name=name]').first().fill('My phone');
+	await s.getByRole('button', { name: 'Make a passkey' }).click(); await p.waitForTimeout(1500);
+	await shoot(p, 'core/backup-codes', { clip: 'section:has(form[action*="ackups"]), section:has(form[action*="addPasskey"])' });
+}, { guest: true });
+
+// ---- The shared clock ----
+flow('clock', ['shared-clock'], 'school', async (p) => {
+	await as(p, 'lee@example.org'); await p.goto('/admin/p/time-tracking'); await p.waitForTimeout(300); await unfold(p);
+	const f = p.locator('main form:has([name=pin]):has([name=again])').first(); await f.locator('[name=pin]').fill('4826'); await f.locator('[name=again]').fill('4826'); await press(p, 'Get my number', f);
+	const said = await p.locator('main').innerText(), number = /number(?: is|:)?\s*(\d{1,4})\b/i.exec(said)?.[1]; if (!number) throw new Error('no number: ' + said.replace(/\s+/g, ' ').slice(100, 700));
+	await p.goto('/admin/p/time-tracking/clock'); await press(p, /^Lock this screen/); await p.goto('/admin/p/time-tracking/clock');
+	await p.locator('[name=number]').fill(number); await p.locator('[name=pin]').fill('4826'); const b = p.getByRole('button', { name: 'Clock in or out' }); await b.click(); await p.waitForTimeout(700);
+	await shoot(p, 'shared-clock', { h: 700, phone: true });
 }, { guest: true });
 
 // ---- A sheet brought in ----
@@ -97,7 +136,7 @@ flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', '
 	const page = await p.locator('main').innerHTML(), out = (await codesOf(p, 'Mirrorless camera')).find((c) => page.includes(c));
 	if (!out) throw new Error('no mirrorless camera is on the shelf'); await scan(p, out);
 	await top(p); await shoot(p, 'scan-out', { h: 1300, phone: true });
-	await p.locator('main summary').filter({ hasText: /Hand (one|some|them) over/ }).first().click(); await settle(p);
+	await p.locator('main summary').filter({ hasText: /Hand (one|some|them) over|No label to scan/ }).first().click(); await settle(p);
 	await shoot(p, 'hand-over', { h: 1500 });
 	await p.goto('/admin/scan'); await scan(p, out); await shoot(p, 'checkin-result', { h: 800, phone: true });
 	const link = p.getByRole('link', { name: /Damaged|missing/i }).first();
@@ -108,6 +147,14 @@ flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', '
 	await shoot(p, 'rules-try', { clip: 'section:has([name=t_borrower])' });
 	await book(p, 'Leo Grant', plus(d, 1, '10:00'), plus(d, 7, '10:00'), [['Slider', 1]]);
 	await shoot(p, 'booking-refused', { h: 1500 });
+});
+
+flow('counter', ['get-ready', 'what-would-work'], 'rental', async (p) => {
+	await p.goto('/admin/bookings/5'); const c = await codeOnPage(p, 'Gimbal stabilizer'); if (!c) throw new Error('no gimbal to set aside');
+	await scan(p, c); await top(p); await shoot(p, 'get-ready', { h: 1100, phone: true });
+	const d = await today(p);
+	await book(p, 'Maya Chen', plus(d, 1, '10:00'), plus(d, 2, '16:00'), [['Camcorder', 4]], true); await p.getByRole('button', { name: /^When is it free.*Camcorder/ }).first().click();
+	await p.locator('#instead-h').waitFor(); await shoot(p, 'what-would-work', { clip: 'section:has(> #instead-h), div:has(> #instead-h)', phone: true });
 });
 
 // ---- Changing several at once; counted gear ----
@@ -125,8 +172,8 @@ flow('counter', ['bulk-items', 'bulk-models', 'counted-model'], 'rental', async 
 flow('settings', ['colors-teal', 'words', 'role-counter', 'guide-changes'], 'school', async (p) => {
 	await p.goto('/admin/settings/colors'); await p.locator('[name=accent]').evaluate((e) => { e.value = '#0f766e'; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); }); await p.waitForTimeout(300); await shoot(p, 'colors-teal', { h: 1500 });
 	await p.goto('/admin/settings/general'); for (const [k, v] of Object.entries({ borrower: 'Member', borrowers: 'Members', staff: 'Librarians', room: 'Library of Things', booking: 'Loan', bookings: 'Loans', gear: 'Things' })) await p.locator(`form[action="?/terms"] [name=${k}]`).fill(v);
-	await shoot(p, 'words', { clip: 'form[action="?/terms"]' });
-	await p.goto('/admin/settings/roles'); await p.locator('main [name=name]').first().fill('Counter only'); for (const x of await p.locator('main [name=perm]:checked').all()) await x.uncheck(); for (const l of [/^\s*Make and change/, /^\s*Check gear out/, /^\s*Check gear in/, /^\s*See and edit/]) await p.locator('main label').filter({ hasText: l }).first().locator('input').check(); await shoot(p, 'role-counter', { h: 1000 });
+	await shoot(p, 'words', { clip: 'section:has(form[action="?/terms"])' });
+	await p.goto('/admin/settings/roles'); await p.locator('main [name=name]').first().fill('Counter only'); for (const x of await p.locator('main [name=perm]:checked').all()) await x.uncheck(); for (const l of [/^\s*Make and change/, /^\s*Check gear out/, /^\s*Check gear in/, /^\s*See and edit/]) await p.locator('main label').filter({ hasText: l }).first().locator('input').check(); await shoot(p, 'role-counter', { clip: 'section:has(form[action="?/save"] [name=perm])' });
 	await p.goto('/admin/settings/guide');
 	for (const l of ['High school media program', 'No, it’s lent for free', 'The rules, once a year', 'Email them, and after a few late returns stop them booking', 'Some things only go to people trained on them', 'Class lists and terms', 'They book ahead', 'Write up what happened and follow the repair', 'A person can only hold so many bookings at once', 'A Slack channel']) await p.getByLabel(l).first().check();
 	await press(p, 'See what would change'); await shoot(p, 'guide-changes', { h: 1500 });
@@ -139,14 +186,14 @@ flow('settings2', ['plugin-card', 'roster-check', 'roster-which'], 'school', asy
 	await p.goto('/admin/p/rosters'); await p.locator('textarea[name=text]').first().fill('Name,Email,Sec\nHana Ito,hana.ito@example.edu,Audio Basics\nIvan Cruz,ivan.cruz@example.edu,Audio Basics'); await press(p, 'Check the roster'); await shoot(p, 'roster-which', { h: 900 });
 });
 flow('settings2', ['picture-search', 'picture-paste'], 'school', async (p) => {
-	const pics = readdirPics(), sites = ['photo-store.example', 'maker.example', 'camera-reviews.example', 'rental-house.example'], at = (i) => `http://127.0.0.1:4499/p/${i}.jpg`;
+	const pics = readdirPics(), sites = ['photo-store.example', 'maker.example', 'camera-reviews.example', 'rental-house.example'], at = (i) => `http://127.0.0.1:6203/p/${i}.jpg`;
 	for (const x of pics) x.jpg = await sharp(x.f).flatten({ background: '#fff' }).resize(480).jpeg().toBuffer();
 	const srv = createServer((q, s) => {
 		const u = new URL(q.url, 'http://x'), m = /^\/p\/(\d+)\.jpg$/.exec(u.pathname);
 		if (m) { s.setHeader('content-type', 'image/jpeg'); return s.end(pics[+m[1]].jpg); }
 		s.setHeader('content-type', 'application/json'); s.end(JSON.stringify({ results: pics.map((x, i) => ({ title: x.t, url: `https://${sites[i % 4]}/${i}`, thumbnail: { src: at(i) }, properties: { url: at(i), width: 800, height: 600 } })) }));
 	});
-	await new Promise((ok) => srv.listen(4499, '127.0.0.1', ok));
+	await new Promise((ok) => srv.listen(6203, '127.0.0.1', ok));
 	try {
 		await p.goto('/admin/settings/plugins'); if (await p.getByRole('button', { name: 'Install Picture search', exact: true }).count()) { await press(p, 'Install Picture search'); await p.waitForURL(/picture-search/); } await p.goto('/admin/settings/plugins/picture-search'); await p.getByLabel('API key for Brave', { exact: true }).fill('made-up-for-the-picture'); await press(p, /^Save/);
 		await p.goto('/admin/models'); await p.getByRole('link', { name: 'Mirrorless camera', exact: true }).first().click(); await p.waitForURL(/models\/\d+/); await unfold(p); await p.getByLabel('Look for').fill('camera'); await press(p, 'Search Brave'); await p.getByRole('list', { name: 'Pictures found for camera' }).waitFor();
@@ -161,11 +208,15 @@ flow('agree', ['scan-refused'], 'school', async (p) => {
 	const d = await today(p), next = [5, 6].includes(new Date(d + 'T12:00:00Z').getUTCDay()) ? 3 : 1; // the room is closed at the weekend
 	await book(p, 'Cy Lee', plus(d, 0, '16:00'), plus(d, next, '15:00'), [['Mirrorless camera', 1]]);
 	for (const c of await codesOf(p, 'Mirrorless camera')) { await scan(p, c); if (await p.getByText(/Camera basics/).count()) break; }
-	await top(p); await shoot(p, 'scan-refused', { h: 1100 });
+	await top(p); await shoot(p, 'scan-refused', { h: 1400 });
+});
+flow('agree', ['agreement-phone', 'paper/agreement-to-sign'], 'school', async (p) => {
+	await p.goto('/admin/p/checkout-agreement/sign?booking=6'); await press(p, 'Sign on their own phone'); await p.locator('main').getByText('This address only opens on this computer').evaluateAll((l) => l.forEach((e) => e.remove())); /* true of these samples only */ await shoot(p, 'agreement-phone', { clip: 'section:has(h2:text("Sign on their own phone"))' });
+	await p.goto('/admin/p/checkout-agreement/paper?booking=6'); await pdf(p, await p.locator('main a[href*=".pdf"]').first().getAttribute('href'), 'paper/agreement-to-sign');
 });
 flow('agree', ['agreement-sign', 'agreement-pdf'], 'school', async (p) => {
 	const d = await today(p);
-	await book(p, 'Ada Park', plus(d, 0, '16:00'), plus(d, 4, '15:00'), [['Tripod', 1], ['Headphones', 1]]);
+	await book(p, 'Ada Park', plus(d, 0, '16:00'), plus(d, [2, 3].includes(new Date(d + 'T12:00:00Z').getUTCDay()) ? 6 : [1, 7].includes(new Date(d + 'T12:00:00Z').getUTCDay()) ? 4 : 5, '15:00'), [['Tripod', 1], ['Headphones', 1]]);
 	const id = /bookings\/(\d+)/.exec(p.url())?.[1]; if (!id) throw new Error('not booked');
 	await scan(p, (await codesOf(p, 'Tripod'))[4]);
 	await p.goto('/admin/p/checkout-agreement/sign?booking=' + id); await press(p, /^Lock this screen/);
@@ -191,7 +242,7 @@ flow('money', ['invoice-draft', 'invoice-pdf', 'api-key'], 'rental', async (p) =
 	await p.goto('/admin/settings/documents'); const t = p.locator('main textarea').first(); await t.fill('12 Pier Road, Bayview, CA 90000\n555 010 0142 • desk@harbor.example.org\nTax ID 12-3456789'); await press(p, /^Save/);
 	await p.goto('/admin/p/pricing/invoice?id=1'); await pdf(p, await p.locator('a[href*=".pdf"]').first().getAttribute('href'), 'invoice-pdf');
 	await p.goto('/admin/p/pricing/invoice?booking=3'); if (await p.getByRole('button', { name: 'Make an invoice' }).count()) await press(p, 'Make an invoice'); await top(p); await shoot(p, 'invoice-draft', { h: 1900 });
-	await p.goto('/admin/p/api'); const f = p.locator('#make'); await f.locator('[name=name]').fill('Front desk assistant'); for (const s of ['catalog_read', 'bookings_read', 'borrowers_read']) await f.locator(`[name=scope_${s}]`).check(); await press(p, 'Make the key');
+	await p.goto('/admin/p/api'); await unfold(p); const f = p.locator('#make'); await f.locator('[name=name]').fill('Front desk assistant'); for (const s of ['catalog_read', 'bookings_read', 'borrowers_read']) await f.locator(`[name=scope_${s}]`).check(); await press(p, 'Make the key');
 	// Never a real key, not even a sample program's.
 	await p.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const c = (t) => t.replace(/\b(cck?_)[A-Za-z0-9_-]{16,}/g, '$1EXAMPLE0000EXAMPLE0000EXAMPLE'); let n; while ((n = w.nextNode())) n.data = c(n.data); document.querySelectorAll('input').forEach((e) => (e.value = c(e.value))); });
 	await top(p); await shoot(p, 'api-key', { h: 1100 });
@@ -199,6 +250,19 @@ flow('money', ['invoice-draft', 'invoice-pdf', 'api-key'], 'rental', async (p) =
 flow('labels', ['labels-pdf'], 'school', async (p) => {
 	await p.goto('/admin/labels'); const href = await p.locator('a[href*="labels.pdf"]').first().getAttribute('href').catch(() => null);
 	await pdf(p, href ?? '/admin/labels.pdf?what=all&stock=letter30', 'labels-pdf', { crop: 0.5 });
+});
+
+flow('money', ['paper/pull-list', 'paper/checkout-list', 'paper/still-out', 'paper/purchase-order', 'paper/quote'], 'rental', async (p) => {
+	await pdf(p, '/admin/bookings/3/list.pdf?kind=pull', 'paper/pull-list', { crop: 0.62 });
+	await pdf(p, '/admin/bookings/1/list.pdf?kind=out', 'paper/checkout-list');
+	await pdf(p, '/admin/bookings/1/list.pdf?kind=due', 'paper/still-out', { crop: 0.62 });
+	await pdf(p, '/admin/p/supply/files/po.pdf?id=1', 'paper/purchase-order', { crop: 0.62 });
+	await pdf(p, '/admin/p/pricing/files/quote.pdf?id=1', 'paper/quote', { crop: 0.8 });
+});
+flow('labels', ['paper/repair-ticket'], 'school', async (p) => {
+	const a = p.locator('main a[href*=".pdf"]').first(); await p.goto('/admin/p/incidents/incident?id=1');
+	if (!(await a.count())) { await unfold(p); const f = p.locator('main form:has([name=repairer])').first(); await f.locator('[name=repairer_name]').fill('Bayside Repairs'); await f.locator('[name=estimate]').fill('60.00'); await f.locator('[name=parts]').fill('Leg lock').catch(() => {}); await press(p, /^Open the repair ticket/, f); await p.goto('/admin/p/incidents/incident?id=1'); }
+	await pdf(p, await a.getAttribute('href'), 'paper/repair-ticket', { crop: 0.7 });
 });
 
 // ---- The shop, the portal, the kiosk ----
@@ -209,35 +273,39 @@ flow('shop', ['shop-dates', 'shop-cart', 'shop-checkout', 'shop-done'], 'rental'
 	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1100 });
 	await p.goto('/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
 	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1500 });
-	await press(p, /^Book now/); await top(p); await shoot(p, 'shop-done', { h: 1300 });
+	const before = (await letters()).length; await press(p, /^(Book now|Email me the link)/);
+	let link; for (let i = 0; i < 20 && !link && (await p.getByRole('heading', { name: /email/i }).count()); i++) { await p.waitForTimeout(250); link = /https?:\/\/[^\s"<>]*\/(?:pub\/storefront|cart|order)[^\s"<>]*/.exec(unwrap((await letters()).slice(before)))?.[0]; }
+	if (link) { await p.goto(link); await press(p, /^Confirm/); } await top(p); await shoot(p, 'shop-done', { h: 1300 });
 }, { guest: true });
 flow('assistant', ['assistant-ask', 'assistant-draft'], 'rental', async (p) => {
 	// A stand-in for the language model (tools/seed.mjs set its address): it answers as a small one would.
 	const srv = createServer((q, s) => { let b = ''; q.on('data', (x) => (b += x)); q.on('end', () => { const sys = JSON.parse(b || '{}').messages?.[0]?.content ?? ''; const id = (n) => new RegExp('(m\\d+): ' + n).exec(sys)?.[1];
 		s.setHeader('content-type', 'application/json'); s.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ borrower_name: 'Maya', borrower_email: null, pickup_day: null, pickup_time: null, return_day: null, return_time: null, items: [{ id: id('Camcorder'), qty: 2 }, { id: id('Tripod'), qty: 2 }], not_in_catalog: ['a drone'], note: null, questions: [] }) } }] })); }); });
-	await new Promise((ok) => srv.listen(5499, '127.0.0.1', ok));
+	await new Promise((ok) => srv.listen(6204, '127.0.0.1', ok));
 	try {
 		const name = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('en-US', { weekday: 'long' });
 		await p.goto('/admin/p/assistant'); await p.getByLabel('What do they need?').fill(`Maya needs two camcorders, two tripods and a drone ${name(4)} to ${name(6)}`); await shoot(p, 'assistant-ask', { h: 900 });
 		await press(p, /^Draft a/); await p.waitForURL(/draft\?id=/); await top(p); await shoot(p, 'assistant-draft', { h: 1400 });
 	} finally { srv.close(); }
 });
-flow('portal', ['portal-signin', 'portal'], 'rental', async (p) => {
-	const got = [];
-	const smtp = tcp((c) => { let body = '', data = false; c.write('220 ok\r\n'); c.on('error', () => {}); c.on('data', (b) => { const s = b.toString('utf8'); if (data) { body += s; if (/\r\n\.\r\n$/.test(body)) { got.push(body); body = ''; data = false; c.write('250 ok\r\n'); } return; } for (const l of s.split('\r\n').filter(Boolean)) { if (/^DATA/i.test(l)) { data = true; c.write('354 go\r\n'); } else if (/^QUIT/i.test(l)) { c.write('221 bye\r\n'); c.end(); } else c.write('250 ok\r\n'); } }); });
-	await new Promise((ok) => smtp.listen(0, '127.0.0.1', ok));
-	const s = await session('rental');
-	try {
-		await s.goto('/admin/settings/email'); const port = smtp.address().port; await s.getByRole('radio', { name: /SMTP|mail server/i }).first().check().catch(() => {});
-		await s.getByRole('textbox', { name: /^Server/ }).fill('127.0.0.1'); await s.getByRole('textbox', { name: /^Port/ }).fill(String(port)); await s.locator('#smtp_security').selectOption('none'); await s.getByLabel('From').first().fill('Harbor Rentals <desk@example.org>'); await press(s, s.getByRole('button', { name: 'Save', exact: true }).first());
-		// Ada Park's address is on her record already (tools/seed.mjs).
-		await p.goto('/account/signin'); await shoot(p, 'portal-signin', { h: 800 });
-		await p.getByLabel(/^Email/).first().fill('ada@harborlight.example'); await press(p, /sign-in link/);
-		for (let i = 0; i < 20 && !got.length; i++) await p.waitForTimeout(250);
-		const mail = got.join('\n').replace(/=\r?\n/g, '').replace(/=3D/g, '='); const link = /https?:\/\/[^\s"<>]*\/pub\/portal\/[^\s"<>]*/.exec(mail)?.[0]; if (!link) throw new Error('no sign-in link was emailed');
-		await p.goto(link); const go = p.getByRole('button', { name: /sign in|Sign me in/i }).first(); if (await go.count()) await press(p, go);
-		if (!/\/account/.test(p.url())) await p.goto('/account'); await shoot(p, 'portal', { h: 1700, phone: true });
-	} finally { smtp.close(); await s.context().close(); }
+flow('portal', ['portal-signin', 'portal', 'portal-moretime', 'portal-waiting', 'portal-moretime-staff'], 'rental', async (p) => {
+	// Ada Park's address is on her record already (tools/seed.mjs); her letter goes to the pretend server (tools/mail.mjs).
+	const before = (await letters()).length;
+	await p.goto('/account/signin'); await shoot(p, 'portal-signin', { h: 800 });
+	await p.getByLabel(/^Email/).first().fill('ada@harborlight.example'); await press(p, /sign-in link/);
+	let got = []; for (let i = 0; i < 20 && !got.length; i++) { await p.waitForTimeout(250); got = (await letters()).slice(before); }
+	const mail = unwrap(got); const link = /https?:\/\/[^\s"<>]*\/pub\/portal\/[^\s"<>]*/.exec(mail)?.[0]; if (!link) throw new Error('no sign-in link was emailed');
+	await p.goto(link); const go = p.getByRole('button', { name: /sign in|Sign me in/i }).first(); if (await go.count()) await press(p, go);
+	if (!/\/account/.test(p.url())) await p.goto('/account'); await shoot(p, 'portal', { h: 1700, phone: true });
+	const more = p.locator('summary').filter({ hasText: /more time|longer/i }).first(); await more.click(); await p.waitForTimeout(200);
+	const f = p.locator('form').filter({ has: p.getByRole('button', { name: /^Ask/ }) }).first(), box = f.locator('input[type=datetime-local], input[type=date]').first();
+	const was = await box.inputValue(), d = plus((was || new Date().toISOString()).slice(0, 10), was ? 1 : 3); await box.fill((await box.getAttribute('type')) === 'date' ? d : d + 'T12:00'); await f.locator('textarea, input[type=text]').first().fill('The shoot runs a day over');
+	await shoot(p, 'portal-moretime', { h: 1100 }); await press(p, f.getByRole('button', { name: /^Ask/ }).first());
+	await p.goto('/account'); const wait = p.getByRole('link', { name: /Waiting for gear/ }).first(); await wait.click(); await settle(p);
+	const g = p.locator('main form:has(select)').first(); await pick(g.locator('select').first(), 'Camcorder'); const t = g.locator('input[type=datetime-local], input[type=date]'), day = (n) => plus(new Date().toISOString().slice(0, 10), n);
+	for (const [k, n] of [[0, 2], [1, 3]]) await t.nth(k).fill((await t.nth(k).getAttribute('type')) === 'date' ? day(n) : day(n) + 'T10:00'); const many = g.locator('input[type=number], input[inputmode=numeric]').first(); if (await many.count()) await many.fill('6');
+	await press(p, g.locator('button').last()); await top(p); await shoot(p, 'portal-waiting', { h: 1300 });
+	const s = await session('rental'); await s.goto('/admin/p/portal/more-time'); await shoot(s, 'portal-moretime-staff', { h: 1000 }); await s.context().close();
 }, { guest: true });
 flow('kiosk', ['kiosk-gear', 'kiosk-invoice'], 'rental', async (p) => {
 	await p.goto('/admin/p/kiosks'); await p.locator('main a[href*="/admin/p/kiosks/open?k="]').first().click(); await settle(p); await press(p, 'Lock this screen as a kiosk');
@@ -261,7 +329,7 @@ await Promise.all(Object.values(groups).map(async (list) => {
 		try { p = await session(f.site, f.opts); await f.fn(p); }
 		catch (e) {
 			const missing = f.names.filter((n) => !took.includes(n));
-			bad.push(`${missing.join(', ')} at ${p?.url()}: ${String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)}`);
+			bad.push(`${missing.join(', ')} at ${p?.url()}: ${String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 700)}`);
 			mkdirSync('.audit/fail', { recursive: true }); await p?.screenshot({ path: `.audit/fail/${missing[0]}.png`, fullPage: true }).catch(() => {});
 		}
 		await p?.context().close();

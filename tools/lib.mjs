@@ -11,6 +11,8 @@ export const SITES = {
 	school: { url: process.env.SCHOOL_URL ?? 'http://localhost:5412', email: 'teacher@example.org' },
 	fresh: { url: process.env.FRESH_URL ?? 'http://localhost:5413', email: null }
 };
+/** The zone the sample programs run in (TZ of their servers): set it when it is night here, so that their day has pick-ups in it. */
+const ZONE = process.env.ZONE || undefined;
 export const PASSWORD = 'correct horse battery';
 export const OUT = 'static/img/shots';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -27,12 +29,12 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 	const b = await open();
 	if (!guest && !own && s.email && !states[site]) {
 		states[site] = (async () => {
-			const c = await b.newContext({ baseURL: s.url });
+			const c = await b.newContext({ baseURL: s.url, timezoneId: ZONE });
 			const p = await c.newPage();
 			await p.goto('/admin/signin');
 			await p.getByLabel('Email').fill(s.email);
 			await p.getByLabel('Password').fill(PASSWORD);
-			await p.getByRole('button', { name: 'Sign in' }).click();
+			await p.getByRole('button', { name: 'Sign in', exact: true }).click();
 			await p.waitForURL((u) => !u.pathname.startsWith('/admin/signin'));
 			const st = await c.storageState();
 			await c.close();
@@ -40,7 +42,7 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 		})();
 	}
 	const ctx = await b.newContext({
-		baseURL: s.url, viewport: SIZES[size], deviceScaleFactor: 2, bypassCSP: true, javaScriptEnabled: script,
+		baseURL: s.url, timezoneId: ZONE, viewport: SIZES[size], deviceScaleFactor: 2, bypassCSP: true, javaScriptEnabled: script,
 		hasTouch: size === 'phone', isMobile: size === 'phone', reducedMotion: 'reduce',
 		storageState: guest || own || !s.email ? undefined : await states[site]
 	});
@@ -50,7 +52,7 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 		await page.goto('/admin/signin');
 		await page.getByLabel('Email').fill(s.email);
 		await page.getByLabel('Password').fill(PASSWORD);
-		await page.getByRole('button', { name: 'Sign in' }).click();
+		await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 		await page.waitForURL((u) => !u.pathname.startsWith('/admin/signin'));
 	}
 	return page;
@@ -59,6 +61,8 @@ export async function session(site, { size = 'desk', guest = false, script = tru
 export async function settle(page) {
 	// Charts come when they near the screen, one after another: bring each into view and wait for it.
 	for (const box of await page.locator('.later').all()) { await box.scrollIntoViewIfNeeded().catch(() => {}); await box.locator('.wait').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {}); }
+	for (const box of await page.locator('main .wait').all()) await box.scrollIntoViewIfNeeded({ timeout: 800 }).catch(() => {});
+	await page.locator('main .wait').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
 	await page.evaluate(() => scrollTo(0, 0));
 	await page.waitForLoadState('load').catch(() => {});
 	await page.evaluate(() => Promise.race([Promise.all([document.fonts?.ready, ...[...document.images].filter((i) => !i.complete && i.loading !== 'lazy').map((i) => new Promise((r) => { i.onload = i.onerror = r; }))]), new Promise((r) => setTimeout(r, 2500))]).then(() => 1)).catch(() => {});
@@ -110,13 +114,13 @@ export async function audit(page) {
 
 /** Take out what belongs to this computer: its folders and its test addresses. Every picture goes through this. */
 export async function tidy(page) {
-	await page.evaluate(() => {
-		const clean = (t) => t.replace(/https?:\/\/(localhost|127\.0\.0\.1):54\d\d/g, 'https://gear.example.org').replace(/(localhost|127\.0\.0\.1):54\d\d/g, 'gear.example.org').replace(/\/?[A-Z]:[\\/][^\s"'<>]*[\\/]([\w.-]+)/g, '/data/$1');
+	await page.evaluate((city) => {
+		const clean = (t) => (city ? t.replaceAll(city + ' time', 'Los Angeles time') : t).replace(/127\.0\.0\.1:62\d\d( plain)?/g, '192.168.1.5').replace(/\b(cc[ks]_)[0-9a-f]{12,}(_[0-9a-f]+)?/g, '$1EXAMPLE0000EXAMPLE0000EXAMPLE').replace(/https?:\/\/(localhost|127\.0\.0\.1):54\d\d/g, 'https://gear.example.org').replace(/(localhost|127\.0\.0\.1):54\d\d/g, 'gear.example.org').replace(/\/?[A-Z]:[\\/][^\s"'<>]*[\\/]([\w.-]+)/g, '/data/$1');
 		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 		let n;
 		while ((n = walk.nextNode())) { const c = clean(n.data); if (c !== n.data) n.data = c; }
 		for (const e of document.querySelectorAll('input,textarea')) if (e.type !== 'file' && e.type !== 'password') { const c = clean(e.value); if (c !== e.value) e.value = c; }
-	});
+	}, ZONE?.split('/').pop().replaceAll('_', ' '));
 	const left = await page.evaluate(() => /[A-Z]:[\\/](Users|home)|AppData|scratchpad/i.exec(document.body.innerText)?.[0]);
 	if (left) throw new Error('This picture shows a folder of this computer: ' + left);
 }

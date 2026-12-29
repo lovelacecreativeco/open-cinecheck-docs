@@ -11,6 +11,8 @@ const open = (p) => p.evaluate(() => document.querySelectorAll('main details').f
 const need = async (p, t) => { if (!(await has(p, t))) throw new Error('no "' + t + '" on ' + p.url() + ': ' + await words(p)); };
 const install = async (p, ids) => { for (const id of ids) { await p.goto('/admin/settings/plugins/' + id); const b = p.getByRole('button', { name: /^Install/ }).first(); if (await b.count()) await press(p, /^Install/); } };
 const dayer = async (p) => { await p.goto('/admin/bookings/new'); const t = (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); return (n, time) => new Date(Date.parse(t + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10) + (time ? 'T' + time : ''); };
+/** Like dayer, but counting only Monday to Friday (and never January 1): the days a school is open. */
+const opener = async (p) => { const day = await dayer(p); return (n, time) => { let i = 0, left = n; for (;; i++) { const d = day(i), w = new Date(d + 'T12:00:00Z').getUTCDay(); if (w && w < 6 && !d.endsWith('-01-01') && left-- === 0) return day(i, time); } }; };
 
 /** Someone's email, on their own page. */
 const mail = async (p, name, email) => {
@@ -28,7 +30,7 @@ const fieldsAndPlaces = async (p, site, fields, places) => {
 const school = async () => {
 	const p = await session('school');
 	await install(p, ['rosters', 'semesters', 'productions', 'insights', 'teams', 'waitlist', 'calendar']);
-	const day = await dayer(p);
+	const day = await dayer(p), open_ = await opener(p);
 	await fieldsAndPlaces(p, 'school', [['Purchase date', 'date', ''], ['Brand', 'text', '']], ['Cage A', 'Cage B', 'Repair bench', 'Studio 1']);
 	await step('school: emails of the people already here', async () => {
 		for (const [name, email] of [['Ada Park', 'ada.park@example.edu'], ['Ben Ortiz', 'ben.ortiz@example.edu']]) await mail(p, name, email);
@@ -75,7 +77,7 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 	for (const [who, gear, n, a, b] of [['Cy Lee', 'Tripod', '1', 0, 4], ['Dana Kim', 'Shotgun microphone', '1', 4, 5], ['Farah Aziz', 'Mirrorless camera', '1', 5, 6], ['Eli Stone', 'LED light panel', '2', 0, 1]]) await step(`school: ${who} books`, async () => {
 		await p.goto('/admin/bookings?show=all'); if (await has(p, who)) return;
 		await p.goto('/admin/bookings/new'); const s = p.locator('select[name=borrower]'); await pick(s, who);
-		const t = p.locator('input[type=datetime-local]'); await t.nth(0).fill(day(a, '15:00')); await t.nth(1).fill(day(b, '15:00')); await p.waitForTimeout(700);
+		const t = p.locator('input[type=datetime-local]'); await t.nth(0).fill(open_(a, '15:00')); await t.nth(1).fill(open_(b, '15:00')); await p.waitForTimeout(700);
 		await p.getByLabel(gear, { exact: true }).first().fill(n); await press(p, 'Book it');
 		if (!/\/bookings\/\d+/.test(p.url())) throw new Error('not booked: ' + (await p.locator('[aria-invalid=true]').evaluateAll((e) => e.map((x) => document.getElementById((x.getAttribute('aria-describedby') ?? '').split(' ').at(-1))?.textContent).join(' '))));
 	});
@@ -84,7 +86,7 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		const f = p.locator('form[id^=f-hold]'); await open(p); await pick(f.locator('[name=borrower]'), 'Eli Stone'); await f.locator('[name=until]').fill(day(7)); await f.locator('[name=note]').fill('Owes a battery from the spring project.'); await press(f, 'Put on hold');
 	});
 	await step('school: a handoff', async () => {
-		await p.goto('/admin/p/handoff'); if (await has(p, 'Cy Lee')) return;
+		await p.goto('/admin/p/handoff'); if ((await has(p, 'Cy Lee')) || (await has(p, 'Ada Park'))) return;
 		await p.goto('/admin/p/handoff/new?booking=1'); const f = p.locator('#ask'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await f.locator('[name=planned]').fill(day(1, '13:00')); await f.locator('[name=note]').fill('Meeting in the media room'); await press(f, 'Approve the handoff');
 	});
 	await step('school: rooms booked', async () => {
@@ -93,7 +95,7 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 	});
 	await step('school: a break and a closed day', async () => {
 		await p.goto('/admin/p/semesters/term?id=1'); if (await has(p, 'No breaks')) { await open(p); const f = p.locator('form:has(button:text-is("Add the break"))'); await f.locator('[name=name]').fill('Spring break'); await f.locator('[name=first_day]').fill(day(60)); await f.locator('[name=last_day]').fill(day(67)); await press(f, 'Add the break'); }
-		await p.goto('/admin/p/hours'); if (await has(p, 'None coming up')) { const f = p.locator('#close'); await f.locator('[name=date]').fill(day(8)); await f.locator('[name=name]').fill('New Year’s Day'); await press(f, 'Close it'); }
+		await p.goto('/admin/p/hours'); if (await has(p, 'None coming up')) { const f = p.locator('#close'); await f.locator('[name=date]').fill(`${new Date().getFullYear() + 1}-01-01`); await f.locator('[name=name]').fill('New Year’s Day'); await press(f, 'Close it'); }
 	});
 	await step('school: gear to look through', async () => {
 		await p.goto('/admin/settings/home'); if (await p.locator('#showList').isChecked()) return;
@@ -103,13 +105,9 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		await p.goto('/admin/p/maintenance/service'); if (!(await has(p, 'None set'))) return;
 		await open(p); const f = p.locator('form[id^=f-every]'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=checkouts]').fill('25'); await f.locator('[name=days]').fill('180'); await press(f, 'Save the interval');
 	});
-	await step('school: labels to print again', async () => {
-		await p.goto('/admin/p/audits/queue'); if (!(await has(p, 'Nothing is waiting'))) return;
-await p.goto('/admin/p/audits/run?id=1'); await settle(p); await open(p); const f = p.locator('#reprint-form'), t = f.locator('input[type=checkbox]'); console.log('      ', await t.count(), 'to tick'); for (const i of [1, 2, 3]) if (await t.nth(i).count()) await t.nth(i).check(); await press(f, 'Put in the reprint queue');
-	});
 	await step('school: someone waiting', async () => {
 		await p.goto('/admin/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
-		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=qty]').fill('6');
+		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Cy Lee'); await pick(f.locator('[name=gear]'), 'Camcorder'); await f.locator('[name=qty]').fill('6');
 		await f.locator('[name=from]').fill(day(1, '09:00')); await f.locator('[name=to]').fill(day(2, '15:00')); await press(f, 'Add to the waitlist');
 	});
 	// Last, so nothing above has one booking more.
@@ -158,12 +156,12 @@ const rental = async () => {
 	});
 	await step('rental: the AI helper is set up', async () => {
 		await p.goto('/admin/settings/plugins/assistant'); const e = p.locator('[name=endpoint]'); if (await e.inputValue()) return;
-		await e.fill('http://127.0.0.1:5499/v1'); await p.locator('[name=model]').fill('llama3.2:3b'); await press(p, /^Save AI booking/);
+		await e.fill('http://127.0.0.1:6204/v1'); await p.locator('[name=model]').fill('llama3.2:3b'); await press(p, /^Save AI booking/);
 	});
 	await step('rental: a calendar feed', async () => { await p.goto('/admin/p/calendar/feeds'); if (!(await has(p, 'No feed links'))) return; await p.locator('#make [name=label]').fill('Front desk phone'); await press(p, 'Make a feed link'); });
 	await step('rental: someone waiting', async () => {
 		await p.goto('/admin/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
-		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Leo Grant'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=qty]').fill('8');
+		const f = p.locator('form[id^=f-add]'); await pick(f.locator('[name=borrower]'), 'Leo Grant'); await pick(f.locator('[name=gear]'), 'Camcorder'); await f.locator('[name=qty]').fill('8');
 		await f.locator('[name=from]').fill(day(1, '09:00')); await f.locator('[name=to]').fill(day(2, '17:00')); await press(f, 'Add to the waitlist');
 	});
 	await step('rental: a quote', async () => {
@@ -216,7 +214,7 @@ const rental = async () => {
 	});
 	await p.context().close();
 };
-setTimeout(() => { console.log('Stopped after 80 seconds.'); process.exit(1); }, 80_000).unref();
+setTimeout(() => { console.log('Stopped after 110 seconds: run it again, it goes on from there.'); process.exit(1); }, 110_000).unref();
 await Promise.all([school(), rental()]);
 await close();
 console.log(bad ? `${bad} steps failed` : 'All in.');

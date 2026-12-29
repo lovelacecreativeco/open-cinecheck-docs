@@ -32,13 +32,13 @@ const worker = async () => {
 				}
 				await page.waitForTimeout(60);
 				for (const f of await audit(page)) found.push({ name, size, mode, ...f });
-				if (!look && save) await picture(page, `${OUT}/${name}${size === 'phone' ? '.phone' : ''}${mode === 'dark' ? '.dark' : ''}.webp`, { clip: o.clip });
+				if (!look && save) await picture(page, `${OUT}/${name}${size === 'phone' ? '.phone' : ''}${mode === 'dark' ? '.dark' : ''}.webp`, { clip: o.clip, maxHeight: o.max });
 			}
 		} catch (e) { failed.push(`${name} (${size}): ${String(e.message).split('\n')[0].slice(0, 160)}`); }
 		await page?.context().close();
 	}
 };
-await Promise.all(Array.from({ length: 10 }, worker));
+await Promise.all(Array.from({ length: 8 }, worker));
 await close();
 mkdirSync('.audit', { recursive: true });
 writeFileSync('.audit/found.json', JSON.stringify(found, null, 1));
