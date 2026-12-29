@@ -183,7 +183,8 @@
     "label": "Someone reaches their booking limit (Borrowing limits plugin)",
     "actions": [
      "borrowing_limit_reached"
-    ]
+    ],
+    "about": "booking"
    }
   ],
   "pages": [],
@@ -194,6 +195,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "bookingSteps",
    "beforeBooking",
    "availabilityRules",
    "afterBooking"
@@ -202,15 +204,18 @@
  {
   "id": "hours",
   "name": "Opening hours and closures",
-  "description": "Your weekly opening hours, holidays and closed days. Pick-ups and returns outside them are refused, with the reason and the next open time. A return already due on a day you close later moves to the next open day.",
+  "description": "Your weekly opening hours, holidays and closed days. Pick-ups and returns outside them are refused, with the reason and the next open time. Closing a day shows the bookings it falls on first, moves the returns, and tells the people.",
   "category": "Checkout",
   "bestFor": [
    "everyone"
   ],
   "adds": [
    "Weekly hours, holidays and part-day closures",
+   "“Back at 2:40 PM” on the home page, for a moment away",
    "Bookings and return changes outside hours refused with the reason",
-   "Returns already due on a day closed later move to the next open day, and the booking says so"
+   "Before a day is closed: every pick-up and return it falls on",
+   "Returns due then move to when you’re open, and the people are emailed",
+   "Pick-ups left on a closed day stay listed until someone has dealt with them"
   ],
   "worksWith": [
    {
@@ -233,7 +238,51 @@
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "hours_changed",
+    "label": "Opening hours change (Opening hours and closures plugin)",
+    "actions": [
+     "hours_saved"
+    ]
+   },
+   {
+    "type": "room_open_again",
+    "label": "A room’s closed days are removed (Opening hours and closures plugin)",
+    "actions": [
+     "room_closure_removed"
+    ]
+   },
+   {
+    "type": "closed_day_added",
+    "label": "A closed day is added (Opening hours and closures plugin)",
+    "actions": [
+     "room_closure_added"
+    ]
+   },
+   {
+    "type": "return_moved",
+    "label": "A return is moved off a closed day (Opening hours and closures plugin)",
+    "actions": [
+     "hours_return_moved"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "away",
+    "label": "The counter says it is away for a moment (Opening hours and closures plugin)",
+    "actions": [
+     "counter_away"
+    ]
+   },
+   {
+    "type": "back",
+    "label": "The counter is open again (Opening hours and closures plugin)",
+    "actions": [
+     "counter_back"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -242,6 +291,8 @@
     "actions": [
      "week",
      "close",
+     "away",
+     "keep",
      "reopen"
     ]
    }
@@ -255,7 +306,8 @@
   "hooks": [
    "beforeBooking",
    "beforeBookingChange",
-   "bookingNotices"
+   "bookingNotices",
+   "waiting"
   ]
  },
  {
@@ -276,7 +328,7 @@
    {
     "label": "Reminders",
     "href": "/p/reminders",
-    "group": "program",
+    "group": "signals",
     "place": "last",
     "icon": "clock",
     "admin": true
@@ -308,6 +360,15 @@
     "max": 72
    },
    {
+    "key": "overdue_every",
+    "label": "Overdue email again, every so many days",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 30,
+    "hint": "While something is still out, at most 10 more times. 0 sends it once."
+   },
+   {
     "key": "send_pickup_soon",
     "label": "Send pick-up reminders",
     "type": "boolean",
@@ -322,6 +383,12 @@
    {
     "key": "send_overdue",
     "label": "Send overdue emails",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "attach_list",
+    "label": "Attach the list of what’s still out to overdue emails (PDF)",
     "type": "boolean",
     "default": true
    },
@@ -341,8 +408,6 @@
     "admin": true,
     "kiosk": false,
     "actions": [
-     "save",
-     "reset",
      "now"
     ]
    }
@@ -359,6 +424,495 @@
   ]
  },
  {
+  "id": "morning-list",
+  "name": "Morning list",
+  "description": "Emails the day to the counter each morning: who picks up, what comes back and what is late.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "The day’s pick-ups, returns and late gear by email, at the hour you choose",
+   "The gear on each, so the day can run while the program is down",
+   "Wording you edit, with a reset"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Morning list",
+    "href": "/p/morning-list",
+    "group": "counter",
+    "icon": "list"
+   }
+  ],
+  "settings": [
+   {
+    "key": "to",
+    "label": "Send it to",
+    "type": "textarea",
+    "maxLength": 1000,
+    "default": "",
+    "required": true,
+    "hint": "One or more email addresses, with commas between, at most 20. Everyone on it reads the borrowers’ names."
+   },
+   {
+    "key": "hour",
+    "label": "At this hour",
+    "type": "number",
+    "default": 7,
+    "min": 0,
+    "max": 23,
+    "hint": "On a 24-hour clock: 7 is 7 AM, in the program’s time zone."
+   },
+   {
+    "key": "quiet_days",
+    "label": "Send it on days with nothing on them too",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "now"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
+  ]
+ },
+ {
+  "id": "shift-notes",
+  "name": "Shift notes",
+  "description": "Short notes for the next person at the counter, on Home until they are read or done.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Notes that go away by themselves, or stay until somebody ticks them done",
+   "Unread ones counted on Home, with who has read each",
+   "A note about a booking shows on that booking’s page"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Shift notes",
+    "href": "/p/shift-notes",
+    "group": "communication",
+    "icon": "chat"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "shift-notes.added",
+    "label": "A shift note was left",
+    "actions": [
+     "shift_note_added"
+    ]
+   },
+   {
+    "type": "shift-notes.done",
+    "label": "A shift note was ticked done",
+    "actions": [
+     "shift_note_done"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "read",
+     "done"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "waiting",
+   "bookingNotices",
+   "bookingLinks",
+   "tick"
+  ]
+ },
+ {
+  "id": "tasks",
+  "name": "Tasks",
+  "description": "What the staff have to do: whose it is, by when, and the booking, item or person it is about.",
+  "category": "People",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "A list of what is yours to do, and what is nobody’s yet",
+   "“Add a task” on every record’s page, and what is still to do about it",
+   "Tasks that come back every day, week or month",
+   "A line under the bell on the day"
+  ],
+  "worksWith": [
+   {
+    "id": "calendar",
+    "line": "tasks stand on the day they are due."
+   }
+  ],
+  "menu": [
+   {
+    "label": "Tasks",
+    "href": "/p/tasks",
+    "group": "counter",
+    "icon": "hands",
+    "words": "to do todo list chores checklist",
+    "sub": [
+     {
+      "label": "Everybody’s",
+      "href": "/p/tasks?show=all"
+     },
+     {
+      "label": "Nobody’s yet",
+      "href": "/p/tasks?show=nobody"
+     },
+     {
+      "label": "Done",
+      "href": "/p/tasks?show=done"
+     }
+    ]
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "added",
+    "label": "A task is added (Tasks plugin)",
+    "actions": [
+     "task_added"
+    ],
+    "about": "task"
+   },
+   {
+    "type": "changed",
+    "label": "A task is changed (Tasks plugin)",
+    "actions": [
+     "task_changed"
+    ],
+    "about": "task"
+   },
+   {
+    "type": "due",
+    "label": "A task is due today (Tasks plugin)",
+    "actions": [
+     "due_tasks_due"
+    ],
+    "about": "task"
+   },
+   {
+    "type": "done",
+    "label": "A task is done (Tasks plugin)",
+    "actions": [
+     "task_done"
+    ],
+    "about": "task"
+   },
+   {
+    "type": "reopened",
+    "label": "A task that was done is opened again (Tasks plugin)",
+    "actions": [
+     "task_reopened"
+    ],
+    "about": "task"
+   },
+   {
+    "type": "removed",
+    "label": "A task is removed (Tasks plugin)",
+    "actions": [
+     "task_removed"
+    ],
+    "about": "task"
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "done",
+     "take"
+    ]
+   },
+   {
+    "key": "add",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "task",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "done",
+     "reopen",
+     "save",
+     "remove"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "waiting",
+   "bookingLinks",
+   "recordLinks",
+   "aboutLinks",
+   "bookingNotices",
+   "find",
+   "staffHolds",
+   "staffLeaves",
+   "tick"
+  ]
+ },
+ {
+  "id": "keywords",
+  "name": "Keywords",
+  "description": "Words of your own on gear, people, bookings and every other record, and one list of everything that has a word.",
+  "category": "Other",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "“Add keywords” on every record’s page",
+   "Sets for words that belong together, like Season or Department",
+   "Everything that has a word, in one list",
+   "Find looks for them, and a workflow can start when one is put on"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Keywords",
+    "href": "/p/keywords",
+    "group": "catalog",
+    "icon": "star",
+    "words": "tags labels words collections groups"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "put",
+    "label": "A keyword is put on a record (Keywords plugin)",
+    "actions": [
+     "keyword_put"
+    ],
+    "about": "keyword"
+   },
+   {
+    "type": "taken",
+    "label": "A keyword is taken off a record (Keywords plugin)",
+    "actions": [
+     "keyword_taken"
+    ],
+    "about": "keyword"
+   },
+   {
+    "type": "added",
+    "label": "A new keyword is made (Keywords plugin)",
+    "actions": [
+     "keyword_added"
+    ],
+    "about": "keyword"
+   },
+   {
+    "type": "changed",
+    "label": "A keyword is changed (Keywords plugin)",
+    "actions": [
+     "keyword_changed"
+    ],
+    "about": "keyword"
+   },
+   {
+    "type": "deleted",
+    "label": "A keyword is deleted (Keywords plugin)",
+    "actions": [
+     "keyword_deleted"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "word",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "take",
+     "save",
+     "delete"
+    ]
+   },
+   {
+    "key": "put",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "put",
+     "take"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingLinks",
+   "recordLinks",
+   "aboutLinks",
+   "find",
+   "forgetPerson",
+   "tick"
+  ]
+ },
+ {
+  "id": "long-loans",
+  "name": "Long loans",
+  "description": "Asks people who keep gear for months whether they still have it, and shows who hasn’t answered.",
+  "category": "Checkout",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "“Still have it?” by email every few months, answered with one press",
+   "A list of loans with no end date and long ones, with when each was last heard of",
+   "Who hasn’t answered, or doesn’t have it any more, on Home"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Long loans",
+    "href": "/p/long-loans",
+    "group": "counter",
+    "icon": "clock",
+    "under": "/bookings"
+   }
+  ],
+  "settings": [
+   {
+    "key": "every_days",
+    "label": "Ask again after this many days",
+    "type": "number",
+    "default": 90,
+    "min": 7,
+    "max": 730,
+    "hint": "Counted from when somebody last said where the gear is."
+   },
+   {
+    "key": "longer_days",
+    "label": "Also ask about loans longer than this many days",
+    "type": "number",
+    "default": 60,
+    "min": 0,
+    "max": 366,
+    "hint": "0: only loans with no end date."
+   },
+   {
+    "key": "wait_days",
+    "label": "Days to answer before it goes on Home",
+    "type": "number",
+    "default": 7,
+    "min": 1,
+    "max": 60
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "long-loans.answered",
+    "label": "Somebody answered “Still have it?”",
+    "actions": [
+     "long_loan_answered"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "long-loans.seen",
+    "label": "Staff saw the gear of a long loan",
+    "actions": [
+     "long_loan_seen"
+    ],
+    "about": "booking"
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "seen",
+     "ask"
+    ]
+   }
+  ],
+  "public": [
+   "still"
+  ],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "waiting",
+   "bookingNotices"
+  ]
+ },
+ {
   "id": "holds",
   "name": "Holds, strikes and no-shows",
   "description": "Put someone on hold so they can’t book or take gear out. Late returns and bookings nobody collected add strikes; enough strikes place a hold. Uncollected bookings are let go so the gear is free.",
@@ -370,7 +924,7 @@
   "adds": [
    "Holds that refuse booking and checkout, with an end date or until lifted",
    "Strikes for late returns and no-shows, with weights; a hold after N points",
-   "Uncollected bookings let go after a grace period"
+   "Uncollected bookings let go after a grace period, counted in opening hours, and put back in one press"
   ],
   "worksWith": [
    {
@@ -398,6 +952,13 @@
     "default": 2,
     "min": 1,
     "max": 72
+   },
+   {
+    "key": "until_closing",
+    "label": "Keep it until closing time that day",
+    "type": "boolean",
+    "default": true,
+    "hint": "With the Opening hours plugin. Time the room was closed never counts."
    },
    {
     "key": "no_show_weight",
@@ -438,24 +999,82 @@
     "default": 30,
     "min": 0,
     "max": 365
+   },
+   {
+    "key": "strikes_last",
+    "label": "Days a strike counts (0: for good)",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 3650,
+    "hint": "After that it stays on the list and adds no points. A hold already placed runs its own time."
+   },
+   {
+    "key": "show_strikes",
+    "label": "Show people their strikes",
+    "type": "boolean",
+    "default": false,
+    "hint": "In their account, with the Customer portal. They can ask about each one once, and you take it back or keep it."
    }
   ],
   "fields": [],
   "permissions": [],
   "events": [
    {
+    "type": "strike_kept",
+    "label": "Somebody asked about a strike, and it stays (Holds, strikes and no-shows plugin)",
+    "actions": [
+     "strike_kept"
+    ],
+    "about": "borrower"
+   },
+   {
     "type": "hold_placed",
     "label": "Someone is put on hold (Holds plugin)",
     "actions": [
      "hold_placed"
-    ]
+    ],
+    "about": "borrower"
    },
    {
     "type": "strike_added",
     "label": "A strike is added (Holds plugin)",
     "actions": [
      "strike_added"
-    ]
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "hold_lifted",
+    "label": "A hold is lifted (Holds, strikes and no-shows plugin)",
+    "actions": [
+     "hold_lifted"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "strike_removed",
+    "label": "A strike is taken off (Holds, strikes and no-shows plugin)",
+    "actions": [
+     "strike_removed"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "strike_asked_about",
+    "label": "Somebody asks about a strike (Holds, strikes and no-shows plugin)",
+    "actions": [
+     "strike_asked_about"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "no_show",
+    "label": "A booking nobody picked up is released (Holds, strikes and no-shows plugin)",
+    "actions": [
+     "booking_released_no_show"
+    ],
+    "about": "booking"
    }
   ],
   "pages": [
@@ -467,7 +1086,8 @@
      "hold",
      "lift",
      "strike",
-     "unstrike"
+     "unstrike",
+     "keep"
     ]
    }
   ],
@@ -478,9 +1098,15 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
+   "waiting",
    "beforeBooking",
    "beforeCheckout",
    "borrowerNotices",
+   "bookingSteps",
+   "bookingNotices",
+   "afterReopen",
    "tick"
   ]
  },
@@ -529,7 +1155,39 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "kind_changed",
+    "label": "A kind of certification is added or changed (Training and certifications plugin)",
+    "actions": [
+     "certification_added",
+     "certification_saved"
+    ]
+   },
+   {
+    "type": "granted",
+    "label": "Somebody is given a certification (Training and certifications plugin)",
+    "actions": [
+     "certification_granted"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "revoked",
+    "label": "Somebody’s certification is taken back (Training and certifications plugin)",
+    "actions": [
+     "certification_revoked"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "needed",
+    "label": "Gear starts to need a certification (Training and certifications plugin)",
+    "actions": [
+     "certification_needed"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -566,10 +1224,12 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "forgetPerson",
    "beforeBooking",
    "beforeCheckout",
    "beforeTransfer",
    "bookingNotices",
+   "bookingSteps",
    "borrowerNotices"
   ]
  },
@@ -603,8 +1263,15 @@
    {
     "label": "Calendar",
     "href": "/p/calendar",
-    "group": "counter",
-    "icon": "calendar"
+    "group": "planning",
+    "icon": "calendar",
+    "everyday": true,
+    "sub": [
+     {
+      "label": "Calendar feeds",
+      "href": "/p/calendar/feeds"
+     }
+    ]
    }
   ],
   "settings": [],
@@ -634,7 +1301,10 @@
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "staffHolds",
+   "staffLeaves"
+  ]
  },
  {
   "id": "waitlist",
@@ -645,11 +1315,16 @@
    "everyone"
   ],
   "adds": [
-   "A waitlist per model, quantity and dates, oldest first",
+   "A waitlist per model, option or kit, quantity and dates, oldest first",
    "An email once when the gear is free (nothing booked by itself)",
    "Book it in one press, through the usual checks"
   ],
-  "worksWith": [],
+  "worksWith": [
+   {
+    "id": "portal",
+    "line": "borrowers join the waitlist by themselves, from their account"
+   }
+  ],
   "menu": [
    {
     "label": "Waitlist",
@@ -658,10 +1333,77 @@
     "icon": "clock"
    }
   ],
-  "settings": [],
+  "settings": [
+   {
+    "key": "self_join",
+    "label": "Let people join by themselves",
+    "type": "boolean",
+    "default": false,
+    "hint": "From their account, with the Customer portal: what they want, how many and when. They are never told who has it."
+   },
+   {
+    "key": "turn_hours",
+    "label": "Hours each person is first in line",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 720,
+    "hint": "Counted from when it is free. After that the next person is told too. 0: until you book it for them or take them off."
+   }
+  ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "expired",
+    "label": "Waits whose dates have passed are cleared away (Waitlist plugin)",
+    "actions": [
+     "waitlist_expired"
+    ]
+   },
+   {
+    "type": "waitlist.joined",
+    "label": "Somebody was put on the waitlist",
+    "actions": [
+     "waitlist_added"
+    ]
+   },
+   {
+    "type": "waitlist.booked",
+    "label": "What somebody waited for was booked for them",
+    "actions": [
+     "waitlist_booked"
+    ]
+   },
+   {
+    "type": "waitlist.left",
+    "label": "Somebody was taken off the waitlist",
+    "actions": [
+     "waitlist_removed"
+    ]
+   },
+   {
+    "type": "waitlist.turn_over",
+    "label": "Somebody’s turn on the waitlist ended",
+    "actions": [
+     "waitlist_passed"
+    ]
+   },
+   {
+    "type": "added",
+    "label": "Somebody is put on the waitlist (Waitlist plugin)",
+    "actions": [
+     "waitlist_added"
+    ]
+   },
+   {
+    "type": "free",
+    "label": "Gear somebody waits for is free (Waitlist plugin)",
+    "actions": [
+     "waitlist_free"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -681,7 +1423,9 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
    "tick",
+   "notFree",
    "borrowerNotices",
    "bookingNotices",
    "waiting"
@@ -700,6 +1444,7 @@
   "adds": [
    "“Pass it to someone else” on each reserved or out booking",
    "Approve or turn down handoffs (administrators)",
+   "Pass on all of it, or only what you tick",
    "Hand over in one press. With the checkout agreement on, the new borrower signs"
   ],
   "worksWith": [],
@@ -708,7 +1453,8 @@
     "label": "Handoffs",
     "href": "/p/handoff",
     "group": "counter",
-    "icon": "swap"
+    "icon": "swap",
+    "under": "/bookings"
    }
   ],
   "settings": [],
@@ -743,6 +1489,8 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
    "waiting",
    "bookingLinks",
    "bookingNotices"
@@ -782,7 +1530,18 @@
    {
     "label": "Productions",
     "href": "/p/productions",
-    "icon": "film"
+    "group": "planning",
+    "icon": "film",
+    "sub": [
+     {
+      "label": "The form",
+      "href": "/p/productions/form"
+     },
+     {
+      "label": "As people see it",
+      "href": "/p/productions/preview"
+     }
+    ]
    }
   ],
   "settings": [
@@ -829,7 +1588,7 @@
     "label": "Who is told when one is sent",
     "type": "text",
     "default": "",
-    "hint": "Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their Today list."
+    "hint": "Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their list on Home."
    },
    {
     "key": "tellSender",
@@ -866,7 +1625,55 @@
     "admin": true
    }
   ],
-  "events": [],
+  "events": [
+   {
+    "type": "approval_given",
+    "label": "One approval of a production is given (Productions plugin)",
+    "actions": [
+     "production_approval_given"
+    ],
+    "about": "production"
+   },
+   {
+    "type": "form_changed",
+    "label": "The production form changes (Productions plugin)",
+    "actions": [
+     "production_form_changed"
+    ]
+   },
+   {
+    "type": "sent",
+    "label": "A production form comes in (Productions plugin)",
+    "actions": [
+     "production_submitted"
+    ],
+    "about": "production"
+   },
+   {
+    "type": "approved",
+    "label": "A production is approved (Productions plugin)",
+    "actions": [
+     "production_approved"
+    ],
+    "about": "production"
+   },
+   {
+    "type": "sent_back",
+    "label": "A production is sent back (Productions plugin)",
+    "actions": [
+     "production_sent_back"
+    ],
+    "about": "production"
+   },
+   {
+    "type": "linked",
+    "label": "A booking is put on a production (Productions plugin)",
+    "actions": [
+     "production_linked"
+    ],
+    "about": "booking"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -962,6 +1769,10 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
+   "staffHolds",
+   "staffLeaves",
    "waiting",
    "beforeCheckout",
    "bookingNotices",
@@ -981,7 +1792,9 @@
   "adds": [
    "A Rooms page: every approved time and request from now on",
    "Approve or turn down requests (administrators)",
-   "A list of rooms to manage"
+   "A list of rooms to manage",
+   "Emails about each request and its answer, each off until you turn it on",
+   "Booked rooms on the Calendar and its feed, while Calendar is installed"
   ],
   "worksWith": [],
   "menu": [
@@ -989,7 +1802,13 @@
     "label": "Rooms",
     "href": "/p/rooms",
     "group": "spaces",
-    "icon": "calendar"
+    "icon": "calendar",
+    "sub": [
+     {
+      "label": "Manage rooms",
+      "href": "/p/rooms/manage"
+     }
+    ]
    }
   ],
   "settings": [
@@ -1003,7 +1822,79 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "asked",
+    "label": "A room is asked for (Room bookings plugin)",
+    "actions": [
+     "room_asked"
+    ],
+    "about": "room_booking"
+   },
+   {
+    "type": "approved",
+    "label": "A room booking is approved (Room bookings plugin)",
+    "actions": [
+     "room_approved"
+    ],
+    "about": "room_booking"
+   },
+   {
+    "type": "denied",
+    "label": "A room booking is turned down (Room bookings plugin)",
+    "actions": [
+     "room_denied"
+    ],
+    "about": "room_booking"
+   },
+   {
+    "type": "cancelled",
+    "label": "A room booking is cancelled (Room bookings plugin)",
+    "actions": [
+     "room_cancelled"
+    ],
+    "about": "room_booking"
+   },
+   {
+    "type": "room_added",
+    "label": "A room is added (Room bookings plugin)",
+    "actions": [
+     "room_added"
+    ],
+    "about": "room"
+   },
+   {
+    "type": "room_changed",
+    "label": "A room’s name or notes change (Room bookings plugin)",
+    "actions": [
+     "room_changed"
+    ],
+    "about": "room"
+   },
+   {
+    "type": "room_out_of_use",
+    "label": "A room is taken out of use (Room bookings plugin)",
+    "actions": [
+     "room_out_of_use"
+    ],
+    "about": "room"
+   },
+   {
+    "type": "room_in_use",
+    "label": "A room is put back in use (Room bookings plugin)",
+    "actions": [
+     "room_in_use"
+    ],
+    "about": "room"
+   },
+   {
+    "type": "room_deleted",
+    "label": "A room is deleted (Room bookings plugin)",
+    "actions": [
+     "room_deleted"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1023,7 +1914,8 @@
     "actions": [
      "add",
      "rename",
-     "toggle"
+     "toggle",
+     "remove"
     ]
    }
   ],
@@ -1034,7 +1926,273 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
    "waiting"
+  ]
+ },
+ {
+  "id": "vehicles",
+  "name": "Vehicles",
+  "description": "Vans, trucks and cars, each with the gear that lives in it: booked in one press, scanned out with one label, and never in two places at once.",
+  "category": "Spaces",
+  "bestFor": [
+   "rental",
+   "education",
+   "higher-ed"
+  ],
+  "adds": [
+   "A Vehicles page: where each one is, and its next two weeks",
+   "Loadouts: packages of gear offered with a vehicle",
+   "A trip for each booking: who drives, the dial and the tank, going out and coming back",
+   "A warning before an inspection, insurance or registration runs out, and when service is due",
+   "Days a vehicle is kept off the road, once or each week"
+  ],
+  "worksWith": [
+   {
+    "id": "packages",
+    "line": "packages become loadouts, offered with a vehicle and booked with it in one press."
+   }
+  ],
+  "menu": [
+   {
+    "label": "Vehicles",
+    "href": "/p/vehicles",
+    "group": "spaces",
+    "icon": "van",
+    "sub": [
+     {
+      "label": "Trips",
+      "href": "/p/vehicles/trips"
+     },
+     {
+      "label": "What runs out",
+      "href": "/p/vehicles/papers"
+     },
+     {
+      "label": "Add a vehicle",
+      "href": "/p/vehicles/add",
+      "admin": true
+     }
+    ]
+   }
+  ],
+  "settings": [
+   {
+    "key": "units",
+    "label": "Distance and weight",
+    "type": "text",
+    "default": "us",
+    "options": [
+     {
+      "value": "us",
+      "label": "Miles and pounds"
+     },
+     {
+      "value": "metric",
+      "label": "Kilometers and kilograms"
+     }
+    ]
+   },
+   {
+    "key": "stop",
+    "label": "Don’t let a vehicle go out with a paper that has run out",
+    "type": "boolean",
+    "default": false,
+    "hint": "Otherwise the check-out only says so."
+   },
+   {
+    "key": "tell",
+    "label": "Who gets the email about papers and service",
+    "type": "text",
+    "maxLength": 300,
+    "default": "",
+    "hint": "One or more addresses, with commas between them. The email itself is switched on under Settings, Email, Automatic emails. Administrators see it under the bell either way."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "loadout_changed",
+    "label": "What a vehicle is loaded with changes (Vehicles plugin)",
+    "actions": [
+     "vehicle_loadout"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "paper_removed",
+    "label": "A paper is taken off a vehicle (Vehicles plugin)",
+    "actions": [
+     "vehicle_paper_removed"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "log_removed",
+    "label": "A trip, cost or day off the road is taken off a vehicle (Vehicles plugin)",
+    "actions": [
+     "vehicle_log_removed"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "removed",
+    "label": "A vehicle is deleted (Vehicles plugin)",
+    "actions": [
+     "vehicle_removed"
+    ]
+   },
+   {
+    "type": "out",
+    "label": "A vehicle goes out (Vehicles plugin)",
+    "actions": [
+     "vehicle_out"
+    ],
+    "about": "vehicle_trip"
+   },
+   {
+    "type": "back",
+    "label": "A vehicle comes back (Vehicles plugin)",
+    "actions": [
+     "vehicle_back"
+    ],
+    "about": "vehicle_trip"
+   },
+   {
+    "type": "trip",
+    "label": "A trip is planned or changed (Vehicles plugin)",
+    "actions": [
+     "vehicle_trip"
+    ],
+    "about": "vehicle_trip"
+   },
+   {
+    "type": "due",
+    "label": "A vehicle’s paper runs out soon, or its service is due (Vehicles plugin)",
+    "actions": [
+     "due_vehicles_due"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "added",
+    "label": "A vehicle is added (Vehicles plugin)",
+    "actions": [
+     "vehicle_added"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "logged",
+    "label": "A service, fuel or cost is written down (Vehicles plugin)",
+    "actions": [
+     "vehicle_logged"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "blocked",
+    "label": "A vehicle is kept off the road (Vehicles plugin)",
+    "actions": [
+     "vehicle_blocked"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "unblocked",
+    "label": "A vehicle may go on the road again (Vehicles plugin)",
+    "actions": [
+     "vehicle_unblocked"
+    ],
+    "about": "vehicle"
+   },
+   {
+    "type": "changed",
+    "label": "A vehicle’s details or papers change (Vehicles plugin)",
+    "actions": [
+     "vehicle_changed",
+     "vehicle_paper"
+    ],
+    "about": "vehicle"
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "add",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "vehicle",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "drop",
+     "paper",
+     "unpaper",
+     "log",
+     "unlog",
+     "away",
+     "free",
+     "offer",
+     "unoffer"
+    ]
+   },
+   {
+    "key": "trip",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save"
+    ]
+   },
+   {
+    "key": "trips",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "papers",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "availabilityRules",
+   "beforeCheckout",
+   "afterCheckout",
+   "afterCheckin",
+   "afterCancel",
+   "scanNotes",
+   "bookingNotices",
+   "bookingLinks",
+   "recordLinks",
+   "bookingCosts",
+   "waiting",
+   "staffHolds",
+   "staffLeaves",
+   "forgetPerson",
+   "tick"
   ]
  },
  {
@@ -1063,7 +2221,13 @@
     "label": "Labs",
     "href": "/p/lab-checkin",
     "group": "spaces",
-    "icon": "door"
+    "icon": "door",
+    "sub": [
+     {
+      "label": "Labs and their rules",
+      "href": "/p/lab-checkin/manage"
+     }
+    ]
    }
   ],
   "settings": [
@@ -1079,7 +2243,24 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "in",
+    "label": "Somebody checks in to a lab (Lab check in and out plugin)",
+    "actions": [
+     "lab_in"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "out",
+    "label": "Somebody checks out of a lab (Lab check in and out plugin)",
+    "actions": [
+     "lab_out"
+    ],
+    "about": "borrower"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1128,7 +2309,9 @@
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "keepsPerson"
+  ]
  },
  {
   "id": "time-tracking",
@@ -1141,22 +2324,89 @@
   ],
   "adds": [
    "A Time clock page: clock in and out, your own hours",
+   "A shared clock for the counter: a number and a PIN each, nobody signs in",
    "Hours per person for any dates, and a CSV (administrators)",
-   "Fix a shift with a reason (administrators)"
+   "Fix a shift with a reason (administrators)",
+   "Approve hours for the pay run (administrators)"
   ],
   "worksWith": [],
   "menu": [
    {
     "label": "Time clock",
     "href": "/p/time-tracking",
-    "group": "people",
-    "icon": "clock"
+    "group": "crew",
+    "icon": "clock",
+    "sub": [
+     {
+      "label": "Everyone’s hours",
+      "href": "/p/time-tracking/hours"
+     }
+    ]
    }
   ],
-  "settings": [],
+  "settings": [
+   {
+    "key": "forgot_hours",
+    "label": "End a shift nobody clocked out of after (hours)",
+    "type": "number",
+    "default": 16,
+    "hint": "It isn’t counted until an administrator says when they left. 0 leaves it open."
+   }
+  ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "time-tracking.in",
+    "label": "Somebody clocked in",
+    "actions": [
+     "clocked_in"
+    ]
+   },
+   {
+    "type": "time-tracking.out",
+    "label": "Somebody clocked out",
+    "actions": [
+     "clocked_out"
+    ]
+   },
+   {
+    "type": "time-tracking.approved",
+    "label": "Somebody’s hours are approved",
+    "actions": [
+     "hours_approved"
+    ]
+   },
+   {
+    "type": "time-tracking.reopened",
+    "label": "Somebody’s approved hours are opened again",
+    "actions": [
+     "hours_reopened"
+    ]
+   },
+   {
+    "type": "time-tracking.forgotten",
+    "label": "A shift nobody clocked out of was ended",
+    "actions": [
+     "shift_forgotten"
+    ]
+   },
+   {
+    "type": "time-tracking.shut",
+    "label": "A number at the shared clock was shut after wrong PINs",
+    "actions": [
+     "clock_number_shut"
+    ]
+   },
+   {
+    "type": "time-tracking.pin",
+    "label": "Somebody’s PIN for the shared clock was set or cleared",
+    "actions": [
+     "clock_pin_set",
+     "clock_pin_cleared"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1164,7 +2414,16 @@
     "kiosk": false,
     "actions": [
      "in",
-     "out"
+     "out",
+     "pin"
+    ]
+   },
+   {
+    "key": "clock",
+    "admin": false,
+    "kiosk": true,
+    "actions": [
+     "press"
     ]
    },
    {
@@ -1172,7 +2431,11 @@
     "admin": true,
     "kiosk": false,
     "actions": [
+     "approve",
+     "reopen",
      "range",
+     "number",
+     "clear",
      "go",
      "add"
     ]
@@ -1195,7 +2458,12 @@
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "tick",
+   "staffHolds",
+   "staffLeaves",
+   "waiting"
+  ]
  },
  {
   "id": "staffing",
@@ -1209,6 +2477,7 @@
   "adds": [
    "Your availability: tick the half hours you can work",
    "Your shifts, once a week is published",
+   "Time off: ask, answer, and see the shifts nobody covers",
    "A schedule: needs, suggested shifts, publish (administrators)",
    "How busy it gets, learned from bookings and lab visits (counts only)"
   ],
@@ -1217,21 +2486,34 @@
    {
     "label": "Your shifts",
     "href": "/p/staffing",
-    "group": "people",
+    "group": "crew",
     "icon": "calendar"
    },
    {
     "label": "Your availability",
     "href": "/p/staffing/availability",
-    "group": "people",
+    "group": "crew",
     "icon": "clock"
+   },
+   {
+    "label": "Time off",
+    "href": "/p/staffing/leave",
+    "group": "crew",
+    "icon": "light",
+    "words": "vacation holiday sick leave absence days off"
    },
    {
     "label": "Staffing schedule",
     "href": "/p/staffing/schedule",
-    "group": "people",
+    "group": "crew",
     "admin": true,
-    "icon": "who"
+    "icon": "who",
+    "sub": [
+     {
+      "label": "How busy it gets",
+      "href": "/p/staffing/busy"
+     }
+    ]
    }
   ],
   "settings": [
@@ -1551,11 +2833,102 @@
     "default": 20,
     "min": 1,
     "max": 80
+   },
+   {
+    "key": "leaveDays",
+    "label": "Vacation days a year",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 366,
+    "hint": "0 doesn’t count them. You can set it for one person on the Time off page."
    }
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "availability_changed",
+    "label": "Somebody says when they can work (Staffing schedule plugin)",
+    "actions": [
+     "staffing_availability_saved"
+    ]
+   },
+   {
+    "type": "need_added",
+    "label": "The schedule needs more people somewhere (Staffing schedule plugin)",
+    "actions": [
+     "staffing_need_added"
+    ]
+   },
+   {
+    "type": "published",
+    "label": "The staff schedule is published (Staffing schedule plugin)",
+    "actions": [
+     "staffing_published"
+    ]
+   },
+   {
+    "type": "shift_added",
+    "label": "A shift is added (Staffing schedule plugin)",
+    "actions": [
+     "staffing_shift_added"
+    ]
+   },
+   {
+    "type": "shift_removed",
+    "label": "A shift is removed (Staffing schedule plugin)",
+    "actions": [
+     "staffing_shift_removed"
+    ]
+   },
+   {
+    "type": "availability",
+    "label": "Somebody says when they can work (Staffing schedule plugin)",
+    "actions": [
+     "staffing_availability_saved"
+    ]
+   },
+   {
+    "type": "leave_asked",
+    "label": "Somebody asks for time off (Staffing schedule plugin)",
+    "actions": [
+     "staffing_leave_asked"
+    ],
+    "about": "time_off"
+   },
+   {
+    "type": "leave_approved",
+    "label": "Time off is approved (Staffing schedule plugin)",
+    "actions": [
+     "staffing_leave_approved"
+    ],
+    "about": "time_off"
+   },
+   {
+    "type": "leave_declined",
+    "label": "Time off is declined (Staffing schedule plugin)",
+    "actions": [
+     "staffing_leave_declined"
+    ],
+    "about": "time_off"
+   },
+   {
+    "type": "leave_cancelled",
+    "label": "Time off is taken back (Staffing schedule plugin)",
+    "actions": [
+     "staffing_leave_cancelled"
+    ],
+    "about": "time_off"
+   },
+   {
+    "type": "shift_moved",
+    "label": "A shift is given to somebody else (Staffing schedule plugin)",
+    "actions": [
+     "staffing_shift_moved"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1572,6 +2945,18 @@
     ]
    },
    {
+    "key": "leave",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "ask",
+     "approve",
+     "decline",
+     "cancel",
+     "allow"
+    ]
+   },
+   {
     "key": "schedule",
     "admin": true,
     "kiosk": false,
@@ -1579,6 +2964,7 @@
      "accept",
      "acceptAll",
      "addShift",
+     "moveShift",
      "removeShift",
      "addNeed",
      "removeNeed",
@@ -1605,7 +2991,11 @@
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "waiting",
+   "staffHolds",
+   "staffLeaves"
+  ]
  },
  {
   "id": "student-workers",
@@ -1627,8 +3017,14 @@
    {
     "label": "Student workers",
     "href": "/p/student-workers",
-    "group": "people",
-    "icon": "hands"
+    "group": "crew",
+    "icon": "hands",
+    "sub": [
+     {
+      "label": "Hours and time cards",
+      "href": "/p/student-workers/hours"
+     }
+    ]
    }
   ],
   "settings": [
@@ -1642,7 +3038,22 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "added",
+    "label": "A student worker is added (Student workers plugin)",
+    "actions": [
+     "student_worker_added"
+    ]
+   },
+   {
+    "type": "removed",
+    "label": "A student worker is removed (Student workers plugin)",
+    "actions": [
+     "student_worker_removed"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1665,7 +3076,8 @@
   "files": [
    "workers",
    "timecard",
-   "timecard-pdf"
+   "timecard-pdf",
+   "timecards-pdf"
   ],
   "kiosk": [],
   "email": false,
@@ -1678,13 +3090,13 @@
  {
   "id": "insights",
   "name": "Insights",
-  "description": "The count cards for Dashboards and scheduled reports: bookings made and gone out, what’s out, what’s overdue, what’s borrowed most. Install it with Dashboards; it has no page of its own. Counts only, never names.",
+  "description": "Count cards for Home: bookings made and gone out, what’s out, what’s overdue, what’s borrowed most. With Reports and dashboards they can be sent as a file too. It has no page of its own. Counts only, never names.",
   "category": "Reports",
   "bestFor": [
    "everyone"
   ],
   "adds": [
-   "Count cards for the Dashboard, for the last 7, 30, 90 or 365 days",
+   "Count cards for the Dashboard, for the last days, a term or dates you choose, beside the time before",
    "A report of every card, or one, for scheduled reports",
    "Lab, hours, room and production cards when those plugins are installed"
   ],
@@ -1719,7 +3131,8 @@
   "adds": [
    "A Maintenance page: flag an item and say what’s wrong",
    "A flagged item can’t go out until its flag is cleared",
-   "Service intervals per model (every N checkouts or days), a list of what’s due and a service log"
+   "Service intervals per model or kit model (every N checkouts or days), a list of what’s due and a service log",
+   "What’s due on Home, and a note when it is scanned out or in"
   ],
   "worksWith": [
    {
@@ -1731,14 +3144,14 @@
    {
     "label": "Maintenance",
     "href": "/p/maintenance",
-    "group": "catalog",
-    "icon": "safety"
-   },
-   {
-    "label": "Service due",
-    "href": "/p/maintenance/service",
-    "group": "catalog",
-    "icon": "clock"
+    "group": "care",
+    "icon": "safety",
+    "sub": [
+     {
+      "label": "Service due",
+      "href": "/p/maintenance/service"
+     }
+    ]
    }
   ],
   "settings": [],
@@ -1746,18 +3159,20 @@
    {
     "key": "service_checkouts",
     "on": [
-     "model"
+     "model",
+     "kit_model"
     ],
     "label": "Service every (checkouts)",
     "type": "number",
     "min": 1,
     "max": 1000,
-    "hint": "Each item of this model comes due after this many checkouts since its last service. Leave empty for none."
+    "hint": "Each one comes due after this many checkouts since its last service. Leave empty for none."
    },
    {
     "key": "service_days",
     "on": [
-     "model"
+     "model",
+     "kit_model"
     ],
     "label": "Service every (days)",
     "type": "number",
@@ -1767,7 +3182,39 @@
    }
   ],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "interval_set",
+    "label": "How often gear is serviced is set (Maintenance flags plugin)",
+    "actions": [
+     "service_interval_set"
+    ]
+   },
+   {
+    "type": "flagged",
+    "label": "An item is flagged for a look (Maintenance flags plugin)",
+    "actions": [
+     "item_flagged"
+    ],
+    "about": "item"
+   },
+   {
+    "type": "flag_cleared",
+    "label": "An item’s flag is cleared (Maintenance flags plugin)",
+    "actions": [
+     "item_flag_cleared"
+    ],
+    "about": "item"
+   },
+   {
+    "type": "serviced",
+    "label": "An item or kit is serviced (Maintenance flags plugin)",
+    "actions": [
+     "item_serviced",
+     "kit_serviced"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -1796,22 +3243,28 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "labelPieces",
    "beforeCheckout",
+   "waiting",
+   "scanNotes",
    "bookingNotices"
   ]
  },
  {
   "id": "audits",
   "name": "Inventory audits",
-  "description": "Scan every label in a model, kit, category or the whole room, and see what’s there, what’s missing and what turned up. Queue new labels for the missing or worn and print them together.",
+  "description": "Scan every label in a model, kit, category, one place or the whole room, and see what’s there, what’s missing, what’s out and what turned up. Queue new labels for the missing or worn and print them together.",
   "category": "Gear care",
   "bestFor": [
    "everyone"
   ],
   "adds": [
-   "Audits by model, kit, category or everything",
-   "Found, missing and unexpected, as you scan",
-   "A reprint queue: tick items (or every one not scanned), print their labels as one PDF"
+   "Audits by model, kit, category or everything, in one place or all",
+   "Found, missing, out and unexpected, as you scan",
+   "A second look at what was missing, then mark it lost",
+   "Count something every week, month or year: on its day it is on Home",
+   "A finished audit as a spreadsheet, unchanged from then on",
+   "Labels to print again go on the program’s print list"
   ],
   "worksWith": [
    {
@@ -1823,27 +3276,60 @@
    {
     "label": "Audits",
     "href": "/p/audits",
-    "group": "catalog",
-    "icon": "scan"
-   },
-   {
-    "label": "Reprint queue",
-    "href": "/p/audits/queue",
-    "group": "catalog",
-    "icon": "box"
+    "group": "care",
+    "icon": "scan",
+    "sub": [
+     {
+      "label": "Counted regularly",
+      "href": "/p/audits/regular"
+     }
+    ]
    }
   ],
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "started",
+    "label": "A stocktake is started (Inventory audits plugin)",
+    "actions": [
+     "audit_started"
+    ]
+   },
+   {
+    "type": "closed",
+    "label": "A stocktake is closed (Inventory audits plugin)",
+    "actions": [
+     "audit_closed"
+    ]
+   },
+   {
+    "type": "due",
+    "label": "A regular stocktake’s day has come (Inventory audits plugin)",
+    "actions": [
+     "due_audits_due"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
     "admin": false,
     "kiosk": false,
     "actions": [
-     "start"
+     "start",
+     "startPlan"
+    ]
+   },
+   {
+    "key": "regular",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "plan",
+     "startPlan",
+     "stopPlan"
     ]
    },
    {
@@ -1853,28 +3339,31 @@
     "actions": [
      "scan",
      "queue",
-     "close"
+     "close",
+     "again",
+     "lost"
     ]
    },
    {
     "key": "queue",
     "admin": false,
     "kiosk": false,
-    "actions": [
-     "drop",
-     "printed"
-    ]
+    "actions": []
    }
   ],
   "public": [],
   "files": [
+   "audit.csv",
    "queue.pdf"
   ],
   "kiosk": [],
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "tick",
+   "waiting"
+  ]
  },
  {
   "id": "tags",
@@ -1902,7 +3391,13 @@
     "label": "Tags",
     "href": "/p/tags",
     "group": "catalog",
-    "icon": "tap"
+    "icon": "tap",
+    "sub": [
+     {
+      "label": "Read many tags",
+      "href": "/p/tags/read"
+     }
+    ]
    }
   ],
   "settings": [
@@ -1986,7 +3481,16 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "read",
+    "label": "A list of tags is read (Tags (NFC and RFID) plugin)",
+    "actions": [
+     "tags_read"
+    ],
+    "about": "tag_read"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -2187,6 +3691,7 @@
    {
     "label": "Checkout agreement",
     "href": "/p/checkout-agreement",
+    "group": "program",
     "icon": "check"
    }
   ],
@@ -2208,7 +3713,32 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "link_made",
+    "label": "A link to sign on one’s own phone is made (Checkout agreement plugin)",
+    "actions": [
+     "checkout_agreement_link"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "signed",
+    "label": "An agreement is signed (Checkout agreement plugin)",
+    "actions": [
+     "agreement_signed_off"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "on_paper",
+    "label": "A paper agreement is recorded (Checkout agreement plugin)",
+    "actions": [
+     "checkout_agreement_paper"
+    ],
+    "about": "booking"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -2223,7 +3753,16 @@
     "admin": false,
     "kiosk": true,
     "actions": [
-     "sign"
+     "sign",
+     "phone"
+    ]
+   },
+   {
+    "key": "paper",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "paper"
     ]
    },
    {
@@ -2235,8 +3774,11 @@
     ]
    }
   ],
-  "public": [],
+  "public": [
+   "sign"
+  ],
   "files": [
+   "blank.pdf",
    "record.pdf"
   ],
   "kiosk": [],
@@ -2278,7 +3820,13 @@
     "label": "User agreement",
     "href": "/p/user-agreement",
     "group": "people",
-    "icon": "key"
+    "icon": "key",
+    "sub": [
+     {
+      "label": "Signed",
+      "href": "/p/user-agreement?show=signed"
+     }
+    ]
    }
   ],
   "settings": [
@@ -2299,7 +3847,22 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "signed",
+    "label": "Somebody signs the user agreement (User agreement plugin)",
+    "actions": [
+     "user_agreement_signed"
+    ]
+   },
+   {
+    "type": "on_paper",
+    "label": "A paper user agreement is recorded (User agreement plugin)",
+    "actions": [
+     "user_agreement_paper"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -2349,6 +3912,7 @@
    "beforeCheckout",
    "beforeTransfer",
    "bookingNotices",
+   "bookingSteps",
    "borrowerNotices"
   ]
  },
@@ -2390,7 +3954,15 @@
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "saved",
+    "label": "A document people agree to is changed (Terms plugin)",
+    "actions": [
+     "terms_saved"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -2424,7 +3996,8 @@
   ],
   "adds": [
    "Postmark as a choice under Settings → Email",
-   "Uses your own server token, stored encrypted"
+   "Uses your own server token, stored encrypted",
+   "Says which emails came back, when you connect it"
   ],
   "worksWith": [],
   "menu": [],
@@ -2443,6 +4016,13 @@
     "type": "text",
     "default": "outbound",
     "hint": "Leave as outbound unless you made another transactional stream."
+   },
+   {
+    "key": "bounce_secret",
+    "label": "Password for emails that come back (optional)",
+    "type": "secret",
+    "default": "",
+    "hint": "Make one up: 16 letters and digits or more. In Postmark, add a webhook to your stream for https://postmark:<that password>@<this app’s address>/in/postmark/bounces and tick Bounce and Spam complaint. Then the email log says which emails came back, and why."
    }
   ],
   "fields": [],
@@ -2467,7 +4047,8 @@
   ],
   "adds": [
    "EmailIt as a choice under Settings → Email",
-   "Uses your own API key, stored encrypted"
+   "Uses your own API key, stored encrypted",
+   "Says which emails came back, when you connect it"
   ],
   "worksWith": [],
   "menu": [],
@@ -2479,6 +4060,13 @@
     "required": true,
     "default": "",
     "hint": "From EmailIt: Credentials → API."
+   },
+   {
+    "key": "bounce_secret",
+    "label": "Webhook signing secret (optional)",
+    "type": "secret",
+    "default": "",
+    "hint": "In EmailIt, add a webhook for https://<this app’s address>/in/emailit/events with the events email.bounced and email.complained, and paste its whsec_… here. Then the email log says which emails came back."
    }
   ],
   "fields": [],
@@ -2511,7 +4099,7 @@
    {
     "label": "Webhooks",
     "href": "/p/webhooks",
-    "group": "program",
+    "group": "signals",
     "place": "last",
     "icon": "plug",
     "admin": true
@@ -2584,14 +4172,82 @@
    {
     "label": "Invoices",
     "href": "/p/pricing",
-    "group": "counter",
-    "icon": "receipt"
+    "group": "finances",
+    "icon": "receipt",
+    "everyday": true,
+    "sub": [
+     {
+      "label": "Drafts",
+      "href": "/p/pricing?status=draft"
+     },
+     {
+      "label": "Open",
+      "href": "/p/pricing?status=open"
+     },
+     {
+      "label": "Paid",
+      "href": "/p/pricing?status=paid"
+     },
+     {
+      "label": "Void",
+      "href": "/p/pricing?status=void"
+     },
+     {
+      "label": "Document numbers",
+      "href": "/p/pricing/numbering"
+     }
+    ]
    },
    {
     "label": "Quotes",
     "href": "/p/pricing/quotes",
-    "group": "counter",
-    "icon": "chat"
+    "group": "finances",
+    "icon": "chat",
+    "everyday": true,
+    "sub": [
+     {
+      "label": "Drafts",
+      "href": "/p/pricing/quotes?status=draft"
+     },
+     {
+      "label": "Sent",
+      "href": "/p/pricing/quotes?status=sent"
+     },
+     {
+      "label": "Accepted",
+      "href": "/p/pricing/quotes?status=accepted"
+     },
+     {
+      "label": "Declined",
+      "href": "/p/pricing/quotes?status=declined"
+     },
+     {
+      "label": "Expired",
+      "href": "/p/pricing/quotes?status=expired"
+     }
+    ]
+   },
+   {
+    "label": "Payments",
+    "href": "/p/pricing/cash",
+    "group": "finances",
+    "icon": "tap",
+    "sub": [
+     {
+      "label": "Cash drawer",
+      "href": "/p/pricing/cash"
+     },
+     {
+      "label": "Payment methods",
+      "href": "/p/pricing/methods"
+     }
+    ]
+   },
+   {
+    "label": "Price lists",
+    "href": "/p/pricing/price-lists",
+    "group": "finances",
+    "icon": "star"
    }
   ],
   "settings": [
@@ -2743,6 +4399,23 @@
     "hint": "Up to three decimals, like 8.875."
    },
    {
+    "key": "tax_next_on",
+    "label": "A new tax rate starts on",
+    "type": "date",
+    "default": "",
+    "hint": "Quotes and invoices made from then on use the rate below, by the calendar here. What was issued or quoted before keeps its rate. Leave empty when no change is coming."
+   },
+   {
+    "key": "tax_next_pct",
+    "label": "The tax from that day (percent)",
+    "type": "number",
+    "decimals": 3,
+    "default": 0,
+    "min": 0,
+    "max": 50,
+    "hint": "Used only with a day above. Afterwards, write it as the tax and empty the day."
+   },
+   {
     "key": "due_days",
     "label": "Due this many days after it is issued",
     "type": "number",
@@ -2843,24 +4516,367 @@
   "permissions": [],
   "events": [
    {
+    "type": "payment_methods_changed",
+    "label": "A way of paying is added, renamed or switched off (Pricing and invoices plugin)",
+    "actions": [
+     "payment_method_added",
+     "payment_method_renamed",
+     "payment_method_switched"
+    ]
+   },
+   {
+    "type": "payments_exported",
+    "label": "Payments are exported for the bookkeeping (Pricing and invoices plugin)",
+    "actions": [
+     "payments_exported"
+    ]
+   },
+   {
+    "type": "numbering_changed",
+    "label": "How invoices, quotes and contracts are numbered changes (Pricing and invoices plugin)",
+    "actions": [
+     "numbering_changed"
+    ]
+   },
+   {
     "type": "quote.sent",
     "label": "A quote is sent (Pricing plugin)",
     "actions": [
      "quote_sent"
-    ]
+    ],
+    "about": "quote"
    },
    {
     "type": "quote.accepted",
     "label": "A quote is accepted (Pricing plugin)",
     "actions": [
      "quote_accepted"
-    ]
+    ],
+    "about": "quote"
    },
    {
     "type": "credit_note.issued",
     "label": "A credit note (refund) is issued (Pricing plugin)",
     "actions": [
      "credit_note_issued"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.created",
+    "label": "An invoice is made (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_created"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.part_made",
+    "label": "Part of a job is invoiced (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_part_made"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.issued",
+    "label": "An invoice is issued (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_issued"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.emailed",
+    "label": "An invoice is emailed (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_emailed"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.paid",
+    "label": "An invoice is paid in full (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_paid"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.payment",
+    "label": "A payment comes in (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_payment"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.payment_removed",
+    "label": "A payment is taken off an invoice (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_payment_removed"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.payment_refused",
+    "label": "A payment couldn’t be matched to its invoice (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_payment_refused",
+     "invoice_paid_after_void"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.voided",
+    "label": "An invoice is voided (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_voided"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.charge_added",
+    "label": "A charge is put on an invoice (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_charge_added"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "proforma.made",
+    "label": "A proforma is made (Pricing and invoices plugin)",
+    "actions": [
+     "proforma_made"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "proforma.withdrawn",
+    "label": "A proforma is withdrawn (Pricing and invoices plugin)",
+    "actions": [
+     "proforma_withdrawn"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "quote.created",
+    "label": "A quote is made (Pricing and invoices plugin)",
+    "actions": [
+     "quote_created"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.emailed",
+    "label": "A quote is emailed (Pricing and invoices plugin)",
+    "actions": [
+     "quote_emailed"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.declined",
+    "label": "A quote is declined (Pricing and invoices plugin)",
+    "actions": [
+     "quote_declined"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.version_added",
+    "label": "A second version of a quote is made (Pricing and invoices plugin)",
+    "actions": [
+     "quote_version_added"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "contract.made",
+    "label": "A contract is made (Pricing and invoices plugin)",
+    "actions": [
+     "contract_made"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.signed",
+    "label": "A customer signs a contract (Pricing and invoices plugin)",
+    "actions": [
+     "contract_signed"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.countersigned",
+    "label": "You sign a contract too (Pricing and invoices plugin)",
+    "actions": [
+     "contract_countersigned"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.voided",
+    "label": "A contract is voided (Pricing and invoices plugin)",
+    "actions": [
+     "contract_voided"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "delivery-note.made",
+    "label": "A delivery note gets its number (Pricing and invoices plugin)",
+    "actions": [
+     "delivery_note_made"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "receipt.made",
+    "label": "A receipt is made (Pricing and invoices plugin)",
+    "actions": [
+     "receipt_made"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "drawer.opened",
+    "label": "A cash drawer is opened (Pricing and invoices plugin)",
+    "actions": [
+     "cash_drawer_opened"
+    ]
+   },
+   {
+    "type": "drawer.closed",
+    "label": "A cash drawer is counted and closed (Pricing and invoices plugin)",
+    "actions": [
+     "cash_drawer_closed"
+    ]
+   },
+   {
+    "type": "quote.changed",
+    "label": "A draft quote changes (Pricing and invoices plugin)",
+    "actions": [
+     "quote_changed"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.version_removed",
+    "label": "A version of a quote is taken away (Pricing and invoices plugin)",
+    "actions": [
+     "quote_version_removed"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.linked",
+    "label": "An accepted quote is linked to a booking (Pricing and invoices plugin)",
+    "actions": [
+     "quote_linked"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.seen",
+    "label": "A customer opens a quote for the first time (Pricing and invoices plugin)",
+    "actions": [
+     "quote_seen"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.change_asked",
+    "label": "A customer asks for a change to a quote (Pricing and invoices plugin)",
+    "actions": [
+     "quote_change_asked"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "quote.change_answered",
+    "label": "A change asked for on a quote is dealt with (Pricing and invoices plugin)",
+    "actions": [
+     "quote_change_answered"
+    ],
+    "about": "quote"
+   },
+   {
+    "type": "invoice.changed",
+    "label": "A draft invoice changes (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_changed",
+     "invoice_waiver"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.deleted",
+    "label": "A draft for a part of a job is deleted (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_part_deleted"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "invoice.seen",
+    "label": "A customer opens an invoice for the first time (Pricing and invoices plugin)",
+    "actions": [
+     "invoice_seen"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "contract.seen",
+    "label": "A customer opens a contract for the first time (Pricing and invoices plugin)",
+    "actions": [
+     "contract_seen"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.change_asked",
+    "label": "A customer asks for a change to a contract (Pricing and invoices plugin)",
+    "actions": [
+     "contract_change_asked"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.change_answered",
+    "label": "A change asked for on a contract is dealt with (Pricing and invoices plugin)",
+    "actions": [
+     "contract_change_answered"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "contract.declined",
+    "label": "A customer turns a contract down (Pricing and invoices plugin)",
+    "actions": [
+     "contract_declined"
+    ],
+    "about": "contract"
+   },
+   {
+    "type": "price_list.given",
+    "label": "Somebody is given a price list, or it is taken off (Pricing and invoices plugin)",
+    "actions": [
+     "price_list_given"
+    ]
+   },
+   {
+    "type": "price_list.deleted",
+    "label": "A price list is deleted (Pricing and invoices plugin)",
+    "actions": [
+     "price_list_deleted"
+    ]
+   },
+   {
+    "type": "price_list.saved",
+    "label": "A price list changes (Pricing and invoices plugin)",
+    "actions": [
+     "price_list_saved"
     ]
    }
   ],
@@ -2888,6 +4904,9 @@
     "admin": false,
     "kiosk": false,
     "actions": [
+     "saidYes",
+     "saidNo",
+     "answered",
      "addVersion",
      "removeVersion",
      "create",
@@ -2917,6 +4936,8 @@
     "actions": [
      "make",
      "countersign",
+     "onPaper",
+     "answered",
      "void"
     ]
    },
@@ -3008,12 +5029,469 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
    "bookingPrice",
+   "bookingIncome",
+   "bookingsBehind",
    "lateGrace",
    "bookingLinks",
    "bookingNotices",
+   "mayPay",
    "paymentReceived",
    "borrowerNotices"
+  ]
+ },
+ {
+  "id": "profit",
+  "name": "Job profit",
+  "description": "What each booking earned after its costs: its invoices, less what was rented in, ordered, driven, repaired, and what a day of your own gear costs you.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "The margin on every booking’s page, and where each sum comes from",
+   "What isn’t known yet, said beside the margin and never left out in silence",
+   "What a day of your own gear costs, kept with each booking so old margins stay true",
+   "Reports: what bookings earned, and how much of what is booked is paid"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "what comes in, and the days a booking pays for"
+   },
+   {
+    "id": "supply",
+    "line": "gear you rented in isn’t charged as your own"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Job profit",
+    "href": "/p/profit",
+    "group": "finances",
+    "icon": "chart",
+    "words": "margin profitability cost earnings loss money",
+    "sub": [
+     {
+      "label": "Margins",
+      "href": "/p/profit"
+     },
+     {
+      "label": "What our gear costs",
+      "href": "/p/profit/costs"
+     }
+    ]
+   }
+  ],
+  "settings": [
+   {
+    "key": "on_booking",
+    "label": "Show the margin on a booking’s page",
+    "type": "boolean",
+    "default": true,
+    "hint": "Only to staff who may see what bookings earn."
+   },
+   {
+    "key": "own_gear",
+    "label": "Count what your own gear costs",
+    "type": "boolean",
+    "default": true,
+    "hint": "Off: only money that goes out for a booking is a cost."
+   },
+   {
+    "key": "low_pct",
+    "label": "Say so when a margin is under this percent",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 90,
+    "hint": "0: only when a booking costs more than it brings in."
+   }
+  ],
+  "fields": [],
+  "permissions": [
+   {
+    "key": "profit.use",
+    "label": "See what bookings earn",
+    "hint": "Costs and margins, on bookings, projects and in reports.",
+    "admin": true
+   }
+  ],
+  "events": [
+   {
+    "type": "final",
+    "label": "What a booking earned is final (Job profit plugin)",
+    "actions": [
+     "profit_final"
+    ],
+    "about": "booking",
+    "permission": "profit.use"
+   },
+   {
+    "type": "low",
+    "label": "A booking keeps too little (Job profit plugin)",
+    "actions": [
+     "profit_low"
+    ],
+    "about": "booking",
+    "permission": "profit.use"
+   },
+   {
+    "type": "cost_added",
+    "label": "A cost is written on a booking (Job profit plugin)",
+    "actions": [
+     "profit_cost_added"
+    ],
+    "about": "booking",
+    "permission": "profit.use"
+   },
+   {
+    "type": "cost_removed",
+    "label": "A cost is taken off a booking (Job profit plugin)",
+    "actions": [
+     "profit_cost_removed"
+    ],
+    "about": "booking",
+    "permission": "profit.use"
+   },
+   {
+    "type": "gear_cost",
+    "label": "What a day of gear costs is changed (Job profit plugin)",
+    "actions": [
+     "profit_gear_cost"
+    ],
+    "permission": "profit.use"
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "booking",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "today",
+     "addCost",
+     "removeCost"
+    ]
+   },
+   {
+    "key": "costs",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "set",
+     "fill"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingCosts",
+   "bookingNotices",
+   "afterBooking",
+   "tick"
+  ]
+ },
+ {
+  "id": "booking-time",
+  "name": "Time on bookings",
+  "description": "How long staff worked on each booking, from prep to putting it back, and what that cost. With Job profit it is part of what a booking earned.",
+  "category": "Business",
+  "bestFor": [
+   "rental"
+  ],
+  "adds": [
+   "A timer on every booking’s page: one press to start, one to stop",
+   "Minutes typed after the work, for yourself or for somebody who helped",
+   "An estimate from scans where nobody wrote anything down",
+   "What an hour of each person costs, by the hour or by the year, seen only by whoever you choose",
+   "Reports: which bookings and gear take the most work, and where paid hours go"
+  ],
+  "worksWith": [
+   {
+    "id": "time-tracking",
+    "line": "clocking out stops a timer, and reports show how many paid hours were on bookings"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Time on bookings",
+    "href": "/p/booking-time",
+    "group": "crew",
+    "icon": "clock",
+    "words": "timer labor labour prep hours wages staff cost",
+    "sub": [
+     {
+      "label": "My time",
+      "href": "/p/booking-time"
+     },
+     {
+      "label": "What staff cost",
+      "href": "/p/booking-time/costs"
+     }
+    ]
+   }
+  ],
+  "settings": [
+   {
+    "key": "on_booking",
+    "label": "Show staff time and the timer on a booking’s page",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "key": "average",
+    "label": "Count everybody at the average",
+    "type": "boolean",
+    "default": false,
+    "hint": "New time costs the average of what your staff cost, whoever worked. Margins then say nothing about one person’s pay."
+   },
+   {
+    "key": "break_min",
+    "label": "Minutes between two scans that are a break",
+    "type": "number",
+    "default": 20,
+    "min": 1,
+    "max": 240,
+    "hint": "For estimates from scans: a longer wait isn’t counted as work."
+   },
+   {
+    "key": "lead_min",
+    "label": "Minutes that count before the first scan",
+    "type": "number",
+    "default": 5,
+    "min": 0,
+    "max": 60,
+    "hint": "For estimates from scans: reading the list, walking over."
+   },
+   {
+    "key": "guess_min",
+    "label": "Minutes a booking takes, until there are five to go by",
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 1440,
+    "hint": "For margins before the work is done. 0: they say that the staff time isn’t known yet."
+   },
+   {
+    "key": "forgot_hours",
+    "label": "End a timer nobody stopped after (hours)",
+    "type": "number",
+    "default": 6,
+    "min": 0,
+    "max": 24,
+    "hint": "It counts nothing until somebody says how long it took. 0 leaves it running."
+   }
+  ],
+  "fields": [],
+  "permissions": [
+   {
+    "key": "booking-time.costs",
+    "label": "See and set what staff cost",
+    "hint": "What an hour of each person costs. Whoever sees margins in Job profit sees sums made of it, and could work one out from a booking one person did alone.",
+    "admin": true
+   }
+  ],
+  "events": [
+   {
+    "type": "started",
+    "label": "Somebody starts work on a booking (Time on bookings plugin)",
+    "actions": [
+     "staff_time_started"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     }
+    ]
+   },
+   {
+    "type": "stopped",
+    "label": "Somebody stops work on a booking (Time on bookings plugin)",
+    "actions": [
+     "staff_time_stopped"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     },
+     {
+      "key": "minutes",
+      "label": "How many minutes"
+     }
+    ]
+   },
+   {
+    "type": "added",
+    "label": "Staff time is written on a booking (Time on bookings plugin)",
+    "actions": [
+     "staff_time_added"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     },
+     {
+      "key": "minutes",
+      "label": "How many minutes"
+     }
+    ]
+   },
+   {
+    "type": "changed",
+    "label": "Staff time on a booking is changed (Time on bookings plugin)",
+    "actions": [
+     "staff_time_changed"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     },
+     {
+      "key": "minutes",
+      "label": "How many minutes"
+     }
+    ]
+   },
+   {
+    "type": "removed",
+    "label": "Staff time is taken off a booking (Time on bookings plugin)",
+    "actions": [
+     "staff_time_removed"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     },
+     {
+      "key": "minutes",
+      "label": "How many minutes"
+     }
+    ]
+   },
+   {
+    "type": "forgotten",
+    "label": "A timer nobody stopped is ended (Time on bookings plugin)",
+    "actions": [
+     "staff_timer_left_on"
+    ],
+    "about": "booking",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Who worked"
+     },
+     {
+      "key": "work",
+      "label": "What kind of work"
+     }
+    ]
+   },
+   {
+    "type": "cost_set",
+    "label": "What somebody costs is changed (Time on bookings plugin)",
+    "actions": [
+     "staff_cost_set",
+     "staff_cost_removed"
+    ],
+    "permission": "booking-time.costs",
+    "gives": [
+     {
+      "key": "person",
+      "label": "Whose cost"
+     }
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start",
+     "stop"
+    ]
+   },
+   {
+    "key": "booking",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start",
+     "stop",
+     "add",
+     "open",
+     "change",
+     "remove"
+    ]
+   },
+   {
+    "key": "costs",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "pay"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "bookingCosts",
+   "bookingsBehind",
+   "bookingNotices",
+   "tick",
+   "waiting",
+   "staffHolds",
+   "staffLeaves"
   ]
  },
  {
@@ -3050,7 +5528,48 @@
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "removed",
+    "label": "A package is deleted (Packages plugin)",
+    "actions": [
+     "package_removed"
+    ]
+   },
+   {
+    "type": "made",
+    "label": "A package is made (Packages plugin)",
+    "actions": [
+     "package_made"
+    ],
+    "about": "package"
+   },
+   {
+    "type": "changed",
+    "label": "What a package holds or is called changes (Packages plugin)",
+    "actions": [
+     "package_changed",
+     "package_gear"
+    ],
+    "about": "package"
+   },
+   {
+    "type": "added_to_booking",
+    "label": "A package is put on a booking (Packages plugin)",
+    "actions": [
+     "package_added"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "taken_off_booking",
+    "label": "A package is taken off a booking (Packages plugin)",
+    "actions": [
+     "package_taken_off"
+    ],
+    "about": "booking"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -3099,7 +5618,7 @@
  {
   "id": "crm",
   "name": "CRM",
-  "description": "Companies and the people at them, linked to the people who borrow: a timeline of their bookings, invoices and notes, and invoices billed to a company.",
+  "description": "Companies and the people at them, linked to the people who borrow: a timeline of their bookings, invoices and notes, deals from the first word to won or lost, and invoices billed to a company.",
   "category": "Business",
   "bestFor": [
    "rental"
@@ -3107,6 +5626,7 @@
   "adds": [
    "Companies (billing address, tax ID, phone, email, website) and contacts, each optionally one of your borrowers",
    "A timeline per company and contact: bookings, invoices, payments and dated notes",
+   "Deals on a board, through your own stages to won or lost, with what they may bring",
    "Invoices billed to a company, with its name, address and tax ID (with Pricing and invoices)",
    "Search, CSV import and export, and deleting a contact for good (administrators)"
   ],
@@ -3132,8 +5652,27 @@
    {
     "label": "CRM",
     "href": "/p/crm",
-    "group": "people",
-    "icon": "chat"
+    "group": "communication",
+    "icon": "chat",
+    "sub": [
+     {
+      "label": "Companies and people",
+      "href": "/p/crm"
+     },
+     {
+      "label": "Deals",
+      "href": "/p/crm/deals"
+     },
+     {
+      "label": "My deals",
+      "href": "/p/crm/deals?who=mine"
+     },
+     {
+      "label": "Import and export",
+      "href": "/p/crm/import",
+      "admin": true
+     }
+    ]
    }
   ],
   "settings": [],
@@ -3145,13 +5684,122 @@
     "label": "A CRM company is added or changed (CRM plugin)",
     "actions": [
      "crm_company_saved"
-    ]
+    ],
+    "about": "crm_company"
    },
    {
     "type": "contact_saved",
     "label": "A CRM contact is added or changed (CRM plugin)",
     "actions": [
      "crm_contact_saved"
+    ],
+    "about": "crm_contact"
+   },
+   {
+    "type": "company_deleted",
+    "label": "A company is deleted (CRM plugin)",
+    "actions": [
+     "crm_company_deleted"
+    ]
+   },
+   {
+    "type": "contact_deleted",
+    "label": "A contact is deleted (CRM plugin)",
+    "actions": [
+     "crm_contact_deleted"
+    ]
+   },
+   {
+    "type": "note_added",
+    "label": "A note is added to a company or contact (CRM plugin)",
+    "actions": [
+     "crm_note_added"
+    ]
+   },
+   {
+    "type": "deal_added",
+    "label": "A deal is added (CRM plugin)",
+    "actions": [
+     "crm_deal_added"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_changed",
+    "label": "A deal is changed (CRM plugin)",
+    "actions": [
+     "crm_deal_saved"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_moved",
+    "label": "A deal moves to another stage (CRM plugin)",
+    "actions": [
+     "crm_deal_moved"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_won",
+    "label": "A deal is won (CRM plugin)",
+    "actions": [
+     "crm_deal_won"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_lost",
+    "label": "A deal is lost (CRM plugin)",
+    "actions": [
+     "crm_deal_lost"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_noted",
+    "label": "A note is added to a deal (CRM plugin)",
+    "actions": [
+     "crm_deal_noted"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_linked",
+    "label": "A quote, project or another record is put on a deal (CRM plugin)",
+    "actions": [
+     "crm_deal_linked"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "deal_unlinked",
+    "label": "A record is taken off a deal (CRM plugin)",
+    "actions": [
+     "crm_deal_unlinked"
+    ],
+    "about": "crm_deal"
+   },
+   {
+    "type": "imported",
+    "label": "Companies or contacts are brought in from a spreadsheet (CRM plugin)",
+    "actions": [
+     "crm_imported"
+    ]
+   },
+   {
+    "type": "stage_changed",
+    "label": "A stage of the deals is added, renamed or deleted (CRM plugin)",
+    "actions": [
+     "crm_stage_saved",
+     "crm_stage_deleted"
+    ]
+   },
+   {
+    "type": "deal_deleted",
+    "label": "A deal is deleted (CRM plugin)",
+    "actions": [
+     "crm_deal_deleted"
     ]
    }
   ],
@@ -3193,6 +5841,44 @@
     ]
    },
    {
+    "key": "deals",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "move"
+    ]
+   },
+   {
+    "key": "deal",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "move",
+     "note",
+     "link",
+     "unlink",
+     "drop"
+    ]
+   },
+   {
+    "key": "stages",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "drop"
+    ]
+   },
+   {
+    "key": "put",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "put"
+    ]
+   },
+   {
     "key": "bill",
     "admin": false,
     "kiosk": false,
@@ -3222,11 +5908,264 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
    "groupField",
+   "staffHolds",
+   "staffLeaves",
    "afterGroup",
    "borrowerNotices",
+   "aboutLinks",
    "bookingLinks",
    "billTo"
+  ]
+ },
+ {
+  "id": "mailbox",
+  "name": "Mailboxes",
+  "description": "Your own email inside the program: read, answer and sort it here, and share a conversation on the booking, company or deal it is about.",
+  "category": "Connections",
+  "bestFor": [
+   "rental",
+   "everyone"
+  ],
+  "adds": [
+   "Gmail, Outlook, iCloud and any mail service with IMAP, one or several for each person",
+   "Private: only its owner sees a mailbox, administrators included",
+   "Labels with rules, templates, search, drafts and files",
+   "Sharing one conversation with the team, about a booking, a company or a deal"
+  ],
+  "worksWith": [
+   {
+    "id": "crm",
+    "line": "a shared conversation stands on the company, the person or the deal, and an email becomes one of them"
+   },
+   {
+    "id": "google",
+    "line": "people connect Gmail with a sign-in"
+   },
+   {
+    "id": "microsoft",
+    "line": "people connect Outlook with a sign-in"
+   },
+   {
+    "id": "pricing",
+    "line": "invoices and quotes go from your own address when you choose"
+   }
+  ],
+  "menu": [
+   {
+    "label": "Mailboxes",
+    "href": "/p/mailbox",
+    "group": "communication",
+    "icon": "mail"
+   }
+  ],
+  "settings": [
+   {
+    "key": "every",
+    "label": "Minutes between looks for new email",
+    "type": "number",
+    "default": 2,
+    "min": 1,
+    "max": 60,
+    "hint": "For everybody’s mailboxes. Some mail services slow down who asks more often than every two minutes."
+   },
+   {
+    "key": "own_servers",
+    "label": "Mail servers on your own network",
+    "type": "textarea",
+    "default": "",
+    "hint": "One a line, with its port: mail.example.org:993. People can only connect to mail servers on the internet, on the usual ports with encryption, except these. Put “plain” after one that has no encryption."
+   }
+  ],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "shared",
+    "label": "A conversation is shared with the team",
+    "actions": [
+     "mail_shared"
+    ]
+   },
+   {
+    "type": "shared_mail_came",
+    "label": "An email comes in to a shared conversation",
+    "actions": [
+     "mail_shared_in"
+    ]
+   },
+   {
+    "type": "labeled",
+    "label": "An email gets a label that tells workflows",
+    "actions": [
+     "mail_labeled"
+    ]
+   },
+   {
+    "type": "sent",
+    "label": "Somebody sends an email from their mailbox",
+    "actions": [
+     "mail_sent"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "check",
+     "do",
+     "deeper",
+     "connect"
+    ]
+   },
+   {
+    "key": "read",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "do",
+     "share",
+     "unshare",
+     "make"
+    ]
+   },
+   {
+    "key": "write",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "send",
+     "draft",
+     "discard"
+    ]
+   },
+   {
+    "key": "settings",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "connect",
+     "save",
+     "disconnect"
+    ]
+   },
+   {
+    "key": "labels",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "drop"
+    ]
+   },
+   {
+    "key": "templates",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "drop"
+    ]
+   },
+   {
+    "key": "shared",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "stop"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [
+   "file"
+  ],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick",
+   "sendAs",
+   "ownMailConnected",
+   "waiting",
+   "bookingLinks",
+   "staffHolds",
+   "staffLeaves"
+  ]
+ },
+ {
+  "id": "group-email",
+  "name": "Group email",
+  "description": "One message to everyone who is late, picks up on a day, is in a class or has the same gear, looked over before it goes.",
+  "category": "People",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "Lists the program keeps by itself: late now, out now, a day’s pick-ups, a group, one kind of gear",
+   "A preview with everyone it goes to, before anything is sent",
+   "A few a minute, each to one person, and a way to stop"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Group email",
+    "href": "/p/group-email",
+    "group": "communication",
+    "icon": "people"
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "group-email.sent",
+    "label": "A message to a group was sent",
+    "actions": [
+     "group_email_sent"
+    ]
+   },
+   {
+    "type": "group-email.stopped",
+    "label": "A message to a group was stopped",
+    "actions": [
+     "group_email_stopped"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "look"
+    ]
+   },
+   {
+    "key": "message",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "send",
+     "stop"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "tick"
   ]
  },
  {
@@ -3261,8 +6200,19 @@
    {
     "label": "Projects",
     "href": "/p/projects",
-    "group": "counter",
-    "icon": "film"
+    "group": "planning",
+    "icon": "film",
+    "everyday": true,
+    "sub": [
+     {
+      "label": "Run sheet",
+      "href": "/p/projects/runs"
+     },
+     {
+      "label": "Services",
+      "href": "/p/projects/services"
+     }
+    ]
    }
   ],
   "settings": [
@@ -3287,17 +6237,137 @@
   "permissions": [],
   "events": [
    {
+    "type": "delivery_done",
+    "label": "A delivery or collection is done (Projects and jobs plugin)",
+    "actions": [
+     "project_delivery_done"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "delivery_removed",
+    "label": "A delivery or collection is removed (Projects and jobs plugin)",
+    "actions": [
+     "project_delivery_removed"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "cost_removed",
+    "label": "A cost is taken off a project (Projects and jobs plugin)",
+    "actions": [
+     "project_cost_removed"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "service_removed",
+    "label": "A service is taken off a project (Projects and jobs plugin)",
+    "actions": [
+     "project_service_removed"
+    ],
+    "about": "project"
+   },
+   {
     "type": "closed",
     "label": "A project is closed and locked",
     "actions": [
      "project_closed"
-    ]
+    ],
+    "about": "project"
    },
    {
     "type": "reopened",
     "label": "A closed project is reopened",
     "actions": [
      "project_reopened"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "created",
+    "label": "A project is made (Projects and jobs plugin)",
+    "actions": [
+     "project_created"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "changed",
+    "label": "A project’s details change (Projects and jobs plugin)",
+    "actions": [
+     "project_changed"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "status",
+    "label": "A project’s status changes (Projects and jobs plugin)",
+    "actions": [
+     "project_status"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "job_added",
+    "label": "A booking is put on a project (Projects and jobs plugin)",
+    "actions": [
+     "project_job_added"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "job_removed",
+    "label": "A booking is taken off a project (Projects and jobs plugin)",
+    "actions": [
+     "project_job_removed"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "service_added",
+    "label": "A service is added to a project (Projects and jobs plugin)",
+    "actions": [
+     "project_service_added"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "cost_added",
+    "label": "A cost is added to a project (Projects and jobs plugin)",
+    "actions": [
+     "project_cost_added"
+    ],
+    "about": "project"
+   },
+   {
+    "type": "delivery_added",
+    "label": "A delivery or pickup is planned (Projects and jobs plugin)",
+    "actions": [
+     "project_delivery_added"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "driver_changed",
+    "label": "A delivery’s driver changes (Projects and jobs plugin)",
+    "actions": [
+     "project_driver_changed"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "service_defined",
+    "label": "A service is added to the list (Projects and jobs plugin)",
+    "actions": [
+     "project_service_defined"
+    ]
+   },
+   {
+    "type": "service_priced",
+    "label": "A service’s price changes (Projects and jobs plugin)",
+    "actions": [
+     "project_service_priced"
     ]
    }
   ],
@@ -3368,11 +6438,17 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "staffHolds",
+   "staffLeaves",
    "beforeBookingChange",
+   "bookingIncome",
+   "bookingCosts",
    "extraCharges",
    "bookingNotices",
    "bookingLinks",
-   "afterCancel"
+   "afterCancel",
+   "afterReopen"
   ]
  },
  {
@@ -3442,7 +6518,23 @@
    }
   ],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "cert_added",
+    "label": "An insurance certificate is added (Insurance certificates plugin)",
+    "actions": [
+     "insurance_cert_added"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "cert_removed",
+    "label": "An insurance certificate is removed (Insurance certificates plugin)",
+    "actions": [
+     "insurance_cert_removed"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -3463,7 +6555,10 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
    "beforeCheckout",
+   "bookingSteps",
    "borrowerNotices",
    "tick"
   ]
@@ -3585,6 +6680,32 @@
     "type": "boolean",
     "default": false,
     "hint": "On: the booking holds the gear, and the customer gets the link to pay once you confirm it here."
+   },
+   {
+    "key": "hold_minutes",
+    "label": "Keep the gear while the deposit is paid (minutes)",
+    "type": "number",
+    "default": 30,
+    "min": 0,
+    "max": 1440,
+    "hint": "For orders from the website with a deposit to pay online. Not paid by then: the booking and its invoice are canceled and the gear is free again. Pressing Pay keeps it at least 35 minutes more, for the payment page. 0 keeps every order until you cancel it."
+   },
+   {
+    "key": "new_customers",
+    "label": "Somebody new",
+    "type": "text",
+    "default": "pay",
+    "options": [
+     {
+      "value": "pay",
+      "label": "Pays the deposit first"
+     },
+     {
+      "value": "email",
+      "label": "Opens a link we email them first"
+     }
+    ],
+    "hint": "What stands behind an order from somebody who isn’t on your list yet. With no deposit to pay online they always open a link, and with no email set up the order waits for you. Somebody already on your list always opens a link, unless they are signed in to their account."
    }
   ],
   "fields": [
@@ -3601,7 +6722,92 @@
    }
   ],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "ordered",
+    "label": "An order comes in from the shop (Storefront plugin)",
+    "actions": [
+     "storefront_order"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "confirmed",
+    "label": "A shop order is confirmed (Storefront plugin)",
+    "actions": [
+     "storefront_order_confirmed"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "declined",
+    "label": "A shop order is declined (Storefront plugin)",
+    "actions": [
+     "storefront_order_declined"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "asked",
+    "label": "A shop order waits for a yes, with nothing booked (Storefront plugin)",
+    "actions": [
+     "storefront_asked"
+    ]
+   },
+   {
+    "type": "paid",
+    "label": "The deposit of a shop order is paid (Storefront plugin)",
+    "actions": [
+     "storefront_paid"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "let_go",
+    "label": "A shop order is let go: its deposit wasn’t paid in time (Storefront plugin)",
+    "actions": [
+     "storefront_let_go"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "paid_late",
+    "label": "A shop order is paid after it was let go (Storefront plugin)",
+    "actions": [
+     "storefront_paid_late"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "turned_away",
+    "label": "Somebody is turned away by the shop (Storefront plugin)",
+    "actions": [
+     "storefront_turned_away"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "listed",
+    "label": "Gear is put in the shop (Storefront plugin)",
+    "actions": [
+     "storefront_listed"
+    ]
+   },
+   {
+    "type": "listing_changed",
+    "label": "What the shop says about gear changes (Storefront plugin)",
+    "actions": [
+     "storefront_listing_changed"
+    ]
+   },
+   {
+    "type": "unlisted",
+    "label": "Gear is taken out of the shop (Storefront plugin)",
+    "actions": [
+     "storefront_unlisted"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "kiosk",
@@ -3626,6 +6832,10 @@
      "unperson",
      "place",
      "unplace",
+     "accept",
+     "refuse",
+     "keep",
+     "sorted",
      "approve",
      "decline"
     ]
@@ -3652,7 +6862,9 @@
   "signIn": false,
   "hooks": [
    "tick",
-   "waiting"
+   "mayPay",
+   "waiting",
+   "bookingNotices"
   ]
  },
  {
@@ -3686,7 +6898,15 @@
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "used",
+    "label": "Somebody uses a kiosk (Kiosks plugin)",
+    "actions": [
+     "kiosks_used"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -3749,9 +6969,14 @@
    "A sign-in page for borrowers: a one-time link by email, no password",
    "Their bookings, invoices and quotes (with Pricing), and certificates (with Insurance)",
    "Book again (with the Storefront), their details and a download of their records",
-   "On each borrower’s page: whether they have used it, and Sign them out"
+   "On each borrower’s page: whether they have used it, and Sign them out",
+   "If you allow it: asking to keep gear longer, answered by you on Home"
   ],
   "worksWith": [
+   {
+    "id": "waitlist",
+    "line": "borrowers see what they wait for, and join by themselves when you let them"
+   },
    {
     "id": "pricing",
     "line": "borrowers see and pay their quotes and invoices"
@@ -3778,20 +7003,128 @@
     "label": "{borrower} portal",
     "href": "/p/portal",
     "group": "people",
-    "icon": "key"
+    "icon": "key",
+    "sub": [
+     {
+      "label": "Asked for more time",
+      "href": "/p/portal/more-time",
+      "whileSetting": "more_time"
+     }
+    ]
    }
   ],
-  "settings": [],
+  "settings": [
+   {
+    "key": "more_time",
+    "label": "Let them ask for more time",
+    "type": "boolean",
+    "default": false,
+    "hint": "They ask from their account. Someone else booked the gear: they are told at once. Otherwise you say yes or no, and nothing changes until you do."
+   }
+  ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "portal.more_time_asked",
+    "label": "Somebody asked to keep gear longer",
+    "actions": [
+     "portal_more_time_asked"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "portal.more_time_given",
+    "label": "Somebody was given more time",
+    "actions": [
+     "portal_more_time_given"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "portal.more_time_refused",
+    "label": "Somebody was refused more time",
+    "actions": [
+     "portal_more_time_refused"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "invited",
+    "label": "A customer is invited to the portal (Customer portal plugin)",
+    "actions": [
+     "portal_invited"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "shut_out",
+    "label": "A customer is shut out of the portal (Customer portal plugin)",
+    "actions": [
+     "portal_shut_out"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "let_in",
+    "label": "A customer is let into the portal again (Customer portal plugin)",
+    "actions": [
+     "portal_let_in"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "signed_out",
+    "label": "The staff sign a customer out of the portal (Customer portal plugin)",
+    "actions": [
+     "portal_signed_out_by_staff"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "signed_in",
+    "label": "A customer signs in to their account (Customer portal plugin)",
+    "actions": [
+     "portal_signed_in"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "email_changed",
+    "label": "A customer changes their own email (Customer portal plugin)",
+    "actions": [
+     "portal_email_changed"
+    ],
+    "about": "borrower"
+   },
+   {
+    "type": "records_downloaded",
+    "label": "A customer downloads their records (Customer portal plugin)",
+    "actions": [
+     "portal_records_downloaded"
+    ],
+    "about": "borrower"
+   }
+  ],
   "pages": [
    {
     "key": "",
     "admin": false,
     "kiosk": false,
     "actions": [
+     "invite",
+     "shut",
+     "letIn",
      "signout"
+    ]
+   },
+   {
+    "key": "more-time",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "give",
+     "no"
     ]
    }
   ],
@@ -3806,6 +7139,9 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "waiting",
+   "bookingNotices",
    "borrowerNotices",
    "tick"
   ]
@@ -3949,6 +7285,13 @@
     "type": "boolean",
     "default": false,
     "hint": "Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email."
+   },
+   {
+    "key": "own_mail",
+    "label": "Let people connect their own Gmail",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes). Google counts reading mail as a restricted permission: use an Internal app in your Workspace."
    }
   ],
   "fields": [],
@@ -4027,6 +7370,13 @@
     "type": "boolean",
     "default": false,
     "hint": "Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox."
+   },
+   {
+    "key": "own_mail",
+    "label": "Let people connect their own Outlook",
+    "type": "boolean",
+    "default": false,
+    "hint": "Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes), and in Entra the permissions IMAP.AccessAsUser.All and SMTP.Send, with “Authenticated SMTP” allowed for the mailboxes."
    }
   ],
   "fields": [],
@@ -4068,7 +7418,7 @@
    {
     "label": "AI helper",
     "href": "/p/assistant",
-    "group": "counter",
+    "group": "communication",
     "icon": "chat"
    }
   ],
@@ -4134,7 +7484,22 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "drafted",
+    "label": "The AI helper drafts a booking (AI booking helper plugin)",
+    "actions": [
+     "assistant_draft"
+    ]
+   },
+   {
+    "type": "booked",
+    "label": "A booking the AI helper drafted is made (AI booking helper plugin)",
+    "actions": [
+     "assistant_booked"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -4183,8 +7548,9 @@
   "adds": [
    "Suppliers: contact, payment terms, documents, optionally a CRM company",
    "Subrentals: gear borrowed for set dates, labeled on arrival, returned to the supplier",
-   "“Short by N” on a booking, with Subrent N from a supplier",
-   "Purchase orders with a PDF; receiving one adds the gear to the catalog",
+   "“Subrent it from a supplier” on a booking that is short of gear",
+   "Purchase orders with a PDF; receiving one, or part of it, adds the gear to the catalog",
+   "Bills from suppliers: approve them, pay them in one go or in parts, and hear before one is due",
    "Consignments: gear someone else owns, rented out, with their share owed once an invoice is paid; statements and payouts"
   ],
   "worksWith": [
@@ -4201,8 +7567,45 @@
    {
     "label": "Subrentals and suppliers",
     "href": "/p/supply",
-    "group": "catalog",
+    "group": "planning",
+    "icon": "swap",
+    "sub": [
+     {
+      "label": "Subrentals",
+      "href": "/p/supply"
+     },
+     {
+      "label": "Suppliers",
+      "href": "/p/supply/suppliers"
+     },
+     {
+      "label": "Consignments",
+      "href": "/p/supply/consignments"
+     }
+    ]
+   },
+   {
+    "label": "Purchase orders",
+    "href": "/p/supply/orders",
+    "group": "purchases",
     "icon": "box"
+   },
+   {
+    "label": "Bills",
+    "href": "/p/supply/bills",
+    "group": "purchases",
+    "icon": "receipt",
+    "words": "supplier invoices expenses accounts payable",
+    "sub": [
+     {
+      "label": "Drafts",
+      "href": "/p/supply/bills?show=draft"
+     },
+     {
+      "label": "Paid",
+      "href": "/p/supply/bills?show=paid"
+     }
+    ]
    }
   ],
   "settings": [
@@ -4212,30 +7615,284 @@
     "type": "text",
     "default": "USD",
     "hint": "Three letters, like USD or EUR. Use the same as Pricing to see margins."
+   },
+   {
+    "key": "approve_orders",
+    "label": "An administrator approves a purchase order before it is sent",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "key": "bill_days",
+    "label": "Say a bill is due this many days before",
+    "type": "number",
+    "default": 3,
+    "min": 0,
+    "max": 60
    }
   ],
   "fields": [],
   "permissions": [],
   "events": [
    {
+    "type": "document_added",
+    "label": "A paper is added to a supplier (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_document_added"
+    ],
+    "about": "supplier"
+   },
+   {
+    "type": "document_removed",
+    "label": "A paper is taken off a supplier (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_document_removed"
+    ],
+    "about": "supplier"
+   },
+   {
     "type": "subrental_made",
     "label": "Gear is subrented from a supplier (Suppliers and subrentals)",
     "actions": [
      "supply_subrental_made"
-    ]
+    ],
+    "about": "subrental"
    },
    {
     "type": "subrental_returned",
     "label": "Subrented gear goes back to its supplier (Suppliers and subrentals)",
     "actions": [
      "supply_subrental_returned"
-    ]
+    ],
+    "about": "subrental"
    },
    {
     "type": "order_received",
     "label": "A purchase order is received into the catalog (Suppliers and subrentals)",
     "actions": [
      "supply_order_receive"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "subrental_changed",
+    "label": "A subrental changes (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_subrental_changed"
+    ],
+    "about": "subrental"
+   },
+   {
+    "type": "subrental_received",
+    "label": "Rented-in gear arrives (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_subrental_received"
+    ],
+    "about": "subrental"
+   },
+   {
+    "type": "subrental_cancelled",
+    "label": "A subrental is cancelled (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_subrental_cancelled"
+    ],
+    "about": "subrental"
+   },
+   {
+    "type": "order_made",
+    "label": "A purchase order is made (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_made"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_sent",
+    "label": "A purchase order is sent (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_send"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_cancelled",
+    "label": "A purchase order is cancelled (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_cancel"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_line_added",
+    "label": "Something is added to a purchase order (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_line_added"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_approved",
+    "label": "A purchase order is approved (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_approve"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_reopened",
+    "label": "A purchase order is opened again (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_reopen"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_part_received",
+    "label": "A purchase order comes in part (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_part_received"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_closed",
+    "label": "A purchase order is closed: the rest isn’t coming (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_close"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_paid",
+    "label": "A purchase order is marked paid (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_pay"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_line_removed",
+    "label": "A purchase order loses a line (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_line_removed"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "order_line_for",
+    "label": "A purchase order has a line named for a booking (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_order_line_for"
+    ],
+    "about": "purchase_order"
+   },
+   {
+    "type": "bill_added",
+    "label": "A supplier’s bill is written down (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_added"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_changed",
+    "label": "A supplier’s bill is changed (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_changed"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_approved",
+    "label": "A supplier’s bill is approved (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_approved"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_part_paid",
+    "label": "A supplier’s bill is paid in part (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_part_paid"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_paid",
+    "label": "A supplier’s bill is paid (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_paid"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_voided",
+    "label": "A supplier’s bill is voided (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_voided"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_deleted",
+    "label": "A supplier’s bill is deleted as a draft (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_deleted"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_paper_added",
+    "label": "A supplier’s bill gets its paper (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_bill_paper_added"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "bill_due",
+    "label": "A supplier’s bill is due soon (Suppliers and subrentals plugin)",
+    "actions": [
+     "due_supply_bill_due"
+    ],
+    "about": "bill"
+   },
+   {
+    "type": "supplier_saved",
+    "label": "A supplier is added or changed (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_supplier_saved"
+    ],
+    "about": "supplier"
+   },
+   {
+    "type": "consignment_made",
+    "label": "An owner’s gear is taken on consignment (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_consignment_made"
+    ]
+   },
+   {
+    "type": "consignment_ended",
+    "label": "Consigned gear goes back to its owner (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_consignment_ended"
+    ]
+   },
+   {
+    "type": "consignment_owed",
+    "label": "An owner of consigned gear earns something (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_consignment_owed"
+    ],
+    "about": "invoice"
+   },
+   {
+    "type": "consignment_paid",
+    "label": "An owner of consigned gear is paid (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_consignment_payout"
     ]
    }
   ],
@@ -4317,11 +7974,42 @@
     "kiosk": false,
     "actions": [
      "addLine",
+     "lineFor",
      "removeLine",
      "send",
      "receive",
+     "approve",
+     "reopen",
+     "close",
      "pay",
      "cancelOrder"
+    ]
+   },
+   {
+    "key": "bills",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "add-bill",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add"
+    ]
+   },
+   {
+    "key": "bill",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "approve",
+     "pay",
+     "void",
+     "remove",
+     "paper"
     ]
    }
   ],
@@ -4329,6 +8017,7 @@
   "files": [
    "statement.pdf",
    "labels.pdf",
+   "bill",
    "po.pdf",
    "doc"
   ],
@@ -4337,8 +8026,11 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "tick",
    "stockSupply",
    "bookingCosts",
+   "bookingsBehind",
+   "notFree",
    "beforeCheckout",
    "bookingNotices",
    "bookingLinks",
@@ -4359,7 +8051,8 @@
    "Gear with an open incident is out of service: it can’t be booked, and bookings it leaves short are named and flagged",
    "Repair tickets (in house or a supplier) with costs and parts; closing one puts the gear back in service",
    "Damage at a return opens an incident with one press; a repair can go on the borrower’s invoice (Pricing)",
-   "Photos of the damage on each incident, up to 24, seen by staff only"
+   "Photos of the damage on each incident, up to 24, seen by staff only",
+   "What is owed for lost and damaged gear: who pays, by when, part payments, receipts, and how it was settled"
   ],
   "worksWith": [
    {
@@ -4375,14 +8068,229 @@
    {
     "label": "Incidents",
     "href": "/p/incidents",
-    "group": "catalog",
-    "icon": "alert"
+    "group": "care",
+    "icon": "alert",
+    "sub": [
+     {
+      "label": "Board by status",
+      "href": "/p/incidents/board"
+     },
+     {
+      "label": "Waiting on repair",
+      "href": "/p/incidents?show=waiting_repair"
+     },
+     {
+      "label": "Resolved",
+      "href": "/p/incidents?show=resolved"
+     },
+     {
+      "label": "All",
+      "href": "/p/incidents?show=all"
+     }
+    ]
+   },
+   {
+    "label": "Owed for {gear}",
+    "href": "/p/incidents/owed",
+    "group": "finances",
+    "place": "last",
+    "icon": "receipt",
+    "sub": [
+     {
+      "label": "Late",
+      "href": "/p/incidents/owed?show=late"
+     },
+     {
+      "label": "Settled",
+      "href": "/p/incidents/owed?show=settled"
+     },
+     {
+      "label": "All",
+      "href": "/p/incidents/owed?show=all"
+     }
+    ]
    }
   ],
-  "settings": [],
+  "settings": [
+   {
+    "key": "owed_blocks",
+    "label": "Someone with a late payment for lost or damaged gear can’t book",
+    "type": "boolean",
+    "default": false,
+    "hint": "From the day after it is due until it is settled."
+   },
+   {
+    "key": "borrower_reports",
+    "label": "Let people report a problem while the gear is with them",
+    "type": "boolean",
+    "default": false,
+    "hint": "From their account, with the Customer portal. It opens an incident here; the gear goes out of service when it is checked in."
+   }
+  ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "owed_changed",
+    "label": "What is owed for gear changes, or is open again (Incidents and repairs plugin)",
+    "actions": [
+     "owed_changed",
+     "owed_reopened"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "incidents.owed",
+    "label": "Somebody has to pay for lost or damaged gear",
+    "actions": [
+     "owed_added"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "incidents.owed_paid",
+    "label": "A payment for lost or damaged gear was taken",
+    "actions": [
+     "owed_paid"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "incidents.owed_settled",
+    "label": "What was owed for gear is settled",
+    "actions": [
+     "owed_settled"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "incidents.owed_given_back",
+    "label": "A payment for gear was given back",
+    "actions": [
+     "owed_given_back"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "opened",
+    "label": "An incident is reported (Incidents and repairs plugin)",
+    "actions": [
+     "incident_opened"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "status",
+    "label": "An incident’s status changes (Incidents and repairs plugin)",
+    "actions": [
+     "incident_status"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "noted",
+    "label": "A note is added to an incident (Incidents and repairs plugin)",
+    "actions": [
+     "incident_note_added"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "pictured",
+    "label": "Pictures are added to an incident (Incidents and repairs plugin)",
+    "actions": [
+     "incident_photos_added"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "repair_opened",
+    "label": "A repair ticket is opened (Incidents and repairs plugin)",
+    "actions": [
+     "repair_ticket_opened"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "repair_status",
+    "label": "A repair ticket’s status changes (Incidents and repairs plugin)",
+    "actions": [
+     "repair_ticket_status"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "repair_changed",
+    "label": "A repair ticket’s details change (Incidents and repairs plugin)",
+    "actions": [
+     "repair_ticket_saved"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "assigned",
+    "label": "An incident is given to somebody to follow up (Incidents and repairs plugin)",
+    "actions": [
+     "incident_assigned"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "part_named",
+    "label": "The part an incident is about is named (Incidents and repairs plugin)",
+    "actions": [
+     "incident_part"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "linked",
+    "label": "An incident is put on a booking (Incidents and repairs plugin)",
+    "actions": [
+     "incident_linked"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "unlinked",
+    "label": "An incident is taken off its booking (Incidents and repairs plugin)",
+    "actions": [
+     "incident_unlinked"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "deleted",
+    "label": "An incident opened by mistake is deleted (Incidents and repairs plugin)",
+    "actions": [
+     "incident_deleted"
+    ]
+   },
+   {
+    "type": "repair_quoted",
+    "label": "A quote is made from a repair ticket (Incidents and repairs plugin)",
+    "actions": [
+     "repair_quoted"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "repair_ordered",
+    "label": "A purchase order is made from a repair ticket (Incidents and repairs plugin)",
+    "actions": [
+     "repair_order_asked"
+    ],
+    "about": "incident"
+   },
+   {
+    "type": "repair_charged",
+    "label": "A repair is put on an invoice (Incidents and repairs plugin)",
+    "actions": [
+     "repair_charged"
+    ],
+    "about": "incident"
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -4399,11 +8307,29 @@
     "actions": []
    },
    {
+    "key": "owed",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "lost"
+    ]
+   },
+   {
     "key": "incident",
     "admin": false,
     "kiosk": false,
     "actions": [
+     "owe",
+     "pay",
+     "settle",
+     "giveBack",
+     "reopen",
+     "assign",
+     "link",
+     "quote",
+     "remove",
      "status",
+     "part",
      "note",
      "ticket",
      "saveTicket",
@@ -4426,16 +8352,31 @@
   ],
   "public": [],
   "files": [
-   "photo"
+   "photo",
+   "repair.pdf",
+   "receipt"
   ],
   "kiosk": [],
   "email": false,
   "payments": false,
   "signIn": false,
   "hooks": [
+   "staffHolds",
+   "staffLeaves",
+   "bookingCosts",
+   "bookingIncome",
+   "bookingsBehind",
+   "keepsPerson",
+   "beforeBooking",
+   "borrowerNotices",
+   "bookingSteps",
+   "tick",
    "beforeCheckout",
    "afterCheckin",
+   "scanNotes",
+   "scanLinks",
    "bookingNotices",
+   "notFree",
    "problemLink",
    "bookingLinks",
    "waiting"
@@ -4453,6 +8394,7 @@
    "JSON endpoints at /api/v1/ with an OpenAPI document",
    "An MCP address, so an AI assistant can use the same things as tools",
    "API keys with scopes, shown once, turned off at once",
+   "Website keys: safe in a public page, for the sites you list and only what a visitor may do",
    "“Phones and apps”: people sign in from an app with a code, with what their role allows",
    "A limit per key and every write in the audit log"
   ],
@@ -4461,9 +8403,23 @@
    {
     "label": "Phones and apps",
     "href": "/p/api/connect",
-    "group": "program",
+    "group": "account",
     "icon": "phone",
     "whileSetting": "apps"
+   },
+   {
+    "label": "API keys",
+    "href": "/p/api",
+    "group": "program",
+    "icon": "key",
+    "words": "token secret connect program mcp assistant scopes",
+    "sub": [
+     {
+      "label": "Website keys",
+      "href": "/p/api/websites",
+      "words": "shop api public site token storefront"
+     }
+    ]
    }
   ],
   "settings": [
@@ -4495,6 +8451,16 @@
     ]
    },
    {
+    "key": "websites",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "sitemake",
+     "sitechange",
+     "siteoff"
+    ]
+   },
+   {
     "key": "",
     "admin": true,
     "kiosk": false,
@@ -4510,7 +8476,10 @@
   "email": false,
   "payments": false,
   "signIn": false,
-  "hooks": []
+  "hooks": [
+   "staffHolds",
+   "staffLeaves"
+  ]
  },
  {
   "id": "notify",
@@ -4527,7 +8496,14 @@
    "Other plugins’ own news in the same list"
   ],
   "worksWith": [],
-  "menu": [],
+  "menu": [
+   {
+    "label": "What you are told about",
+    "href": "/p/notify/choices",
+    "group": "account",
+    "icon": "bell"
+   }
+  ],
   "settings": [],
   "fields": [],
   "permissions": [],
@@ -4564,76 +8540,188 @@
  },
  {
   "id": "dashboards",
-  "name": "Dashboards and scheduled reports",
-  "description": "A dashboard of cards from Insights that each person arranges, starting from a default an administrator sets. Reports are emailed as a CSV to chosen staff every day or week.",
+  "name": "Reports and dashboards",
+  "description": "Every figure the program and its plugins count, in reports with any days beside the days before. Dashboards each person puts together, goals, alerts, and files sent by themselves.",
   "category": "Reports",
   "bestFor": [
    "everyone"
   ],
   "adds": [
-   "A Dashboard page of cards each person adds, removes and orders",
-   "A default dashboard set by an administrator",
-   "Scheduled reports emailed as CSV to staff accounts, with Send now"
+   "A report for each part of the work, with any days beside the days before or last year",
+   "Dashboards of figures, charts and lists: ready-made ones, your own, and shared ones",
+   "Goals for a month, a quarter or a year, and alerts when a figure crosses a line",
+   "Any report as a CSV or a PDF, now or sent every day, week or month",
+   "Any figure on your Home"
   ],
   "worksWith": [
    {
+    "id": "pricing",
+    "line": "sales, money and what is owed"
+   },
+   {
+    "id": "workflows",
+    "line": "an alert can start one"
+   },
+   {
+    "id": "semesters",
+    "line": "a term can be counted, and held against the one before"
+   },
+   {
     "id": "insights",
-    "line": "its counts go on a dashboard and in scheduled reports"
+    "line": "its counts can be sent as a file too"
    }
   ],
   "menu": [
    {
-    "label": "Dashboard",
+    "label": "Reports",
+    "href": "/p/dashboards/all",
+    "group": "reports",
+    "icon": "list"
+   },
+   {
+    "label": "Dashboards",
     "href": "/p/dashboards",
     "group": "reports",
     "icon": "chart"
+   },
+   {
+    "label": "Tracking",
+    "href": "/p/dashboards/tracking",
+    "group": "reports",
+    "icon": "star"
    }
   ],
   "settings": [],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "figure_alert_over",
+    "label": "A figure is back within the line of its alert (Reports and dashboards plugin)",
+    "actions": [
+     "figure_settled"
+    ]
+   },
+   {
+    "type": "alert_changed",
+    "label": "An alert on a figure is added, paused, resumed or removed (Reports and dashboards plugin)",
+    "actions": [
+     "figure_alert_added",
+     "figure_alert_resumed",
+     "figure_alert_paused",
+     "figure_alert_removed"
+    ]
+   },
+   {
+    "type": "goal_changed",
+    "label": "A goal for a figure is set or removed (Reports and dashboards plugin)",
+    "actions": [
+     "goal_set",
+     "goal_removed"
+    ]
+   },
+   {
+    "type": "schedule_changed",
+    "label": "A report sent by itself is added, paused, resumed or removed (Reports and dashboards plugin)",
+    "actions": [
+     "report_schedule_added",
+     "report_schedule_paused",
+     "report_schedule_resumed",
+     "report_schedule_removed"
+    ]
+   },
+   {
+    "type": "report_sent",
+    "label": "A scheduled report goes out (Reports and dashboards plugin)",
+    "actions": [
+     "report_sent"
+    ]
+   },
+   {
+    "type": "figure_alert",
+    "label": "A figure crosses the line of an alert (Reports and dashboards plugin)",
+    "actions": [
+     "figure_crossed"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
     "admin": false,
     "kiosk": false,
     "actions": [
-     "move",
-     "add",
+     "new",
+     "arrange",
+     "save",
      "remove",
-     "reset"
+     "open",
+     "put",
+     "home"
+    ]
+   },
+   {
+    "key": "all",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "star"
+    ]
+   },
+   {
+    "key": "report",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "star",
+     "put",
+     "home"
+    ]
+   },
+   {
+    "key": "tracking",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "goal",
+     "dropGoal",
+     "alert",
+     "toggleAlert",
+     "dropAlert",
+     "add",
+     "sendNow",
+     "toggle",
+     "remove"
     ]
    },
    {
     "key": "default",
     "admin": true,
     "kiosk": false,
-    "actions": [
-     "move",
-     "add",
-     "remove"
-    ]
+    "actions": []
    },
    {
     "key": "reports",
     "admin": true,
     "kiosk": false,
-    "actions": [
-     "add",
-     "sendNow",
-     "toggle",
-     "remove"
-    ]
+    "actions": []
    }
   ],
   "public": [],
-  "files": [],
+  "files": [
+   "report.csv",
+   "report.pdf",
+   "widget.json",
+   "figures.csv"
+  ],
   "kiosk": [],
   "email": false,
   "payments": false,
   "signIn": false,
   "hooks": [
+   "find",
+   "staffHolds",
+   "staffLeaves",
    "tick"
   ]
  },
@@ -4646,12 +8734,20 @@
    "everyone"
   ],
   "adds": [
-   "Your own label sheets and rolls: page size, rows, columns, label size, margins and gaps",
+   "Your own label sheets: page size, rows, columns, label size, margins and gaps",
+   "Rolls for a label printer: its dots per inch, the roll’s width, labels side by side, margins and gaps",
    "The QR size and which words print (code, name, serial)",
    "A test page for each, and each stock offered wherever labels print"
   ],
   "worksWith": [],
-  "menu": [],
+  "menu": [
+   {
+    "label": "Label stocks",
+    "href": "/p/label-stocks",
+    "group": "catalog",
+    "under": "/labels"
+   }
+  ],
   "settings": [],
   "fields": [],
   "permissions": [],
@@ -4770,7 +8866,7 @@
    {
     "label": "Slack alerts",
     "href": "/p/slack",
-    "group": "program",
+    "group": "signals",
     "place": "last",
     "icon": "chat",
     "admin": true
@@ -4828,7 +8924,7 @@
     "label": "Put the borrower’s name in messages",
     "type": "boolean",
     "default": false,
-    "hint": "Off: messages give the booking number only. Anyone in the channel reads them."
+    "hint": "Off: messages give the booking number only. Everyone in the channel reads them."
    }
   ],
   "fields": [],
@@ -4874,7 +8970,7 @@
    {
     "label": "Teams alerts",
     "href": "/p/teams",
-    "group": "program",
+    "group": "signals",
     "place": "last",
     "icon": "chat",
     "admin": true
@@ -5031,7 +9127,22 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "class_removed",
+    "label": "A class is removed (Class rosters plugin)",
+    "actions": [
+     "roster_class_removed"
+    ]
+   },
+   {
+    "type": "imported",
+    "label": "A class roster is brought in (Class rosters plugin)",
+    "actions": [
+     "roster_imported"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -5059,6 +9170,10 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "keepsPerson",
+   "forgetPerson",
+   "staffHolds",
+   "staffLeaves",
    "tick",
    "borrowerNotices"
   ]
@@ -5077,7 +9192,8 @@
    "A Semesters page: each term with its dates and breaks",
    "Checkouts refused past the term’s return-by day, after its last day out, longer than its longest checkout, or in a break",
    "One “everything back by” email to each person with gear out, a few days before",
-   "Who still has gear out after the term"
+   "Who still has gear out after the term",
+   "Near the end, a list of what is left to close: gear out, bookings nobody collected, and what other plugins still have open"
   ],
   "worksWith": [
    {
@@ -5101,6 +9217,7 @@
    {
     "label": "Semesters",
     "href": "/p/semesters",
+    "group": "planning",
     "icon": "calendar"
    }
   ],
@@ -5124,7 +9241,22 @@
   ],
   "fields": [],
   "permissions": [],
-  "events": [],
+  "events": [
+   {
+    "type": "added",
+    "label": "A term is added (Semesters plugin)",
+    "actions": [
+     "term_added"
+    ]
+   },
+   {
+    "type": "changed",
+    "label": "A term’s dates or name change (Semesters plugin)",
+    "actions": [
+     "term_changed"
+    ]
+   }
+  ],
   "pages": [
    {
     "key": "",
@@ -5154,10 +9286,235 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "waiting",
    "beforeBooking",
    "latestReturn",
    "bookingNotices",
    "tick"
+  ]
+ },
+ {
+  "id": "workflows",
+  "name": "Workflows",
+  "description": "When something happens, do something: put together from steps, with conditions, waits, loops and questions to people.",
+  "category": "Connections",
+  "bestFor": [
+   "everyone"
+  ],
+  "adds": [
+   "An editor where a workflow is drawn as you build it",
+   "Every action the API has, as a step",
+   "A page for each run that says what every step did"
+  ],
+  "worksWith": [],
+  "menu": [
+   {
+    "label": "Workflows",
+    "href": "/p/workflows",
+    "group": "workflows",
+    "icon": "bolt",
+    "sub": [
+     {
+      "label": "On",
+      "href": "/p/workflows?show=active"
+     },
+     {
+      "label": "Off",
+      "href": "/p/workflows?show=paused"
+     },
+     {
+      "label": "Drafts",
+      "href": "/p/workflows?show=draft"
+     },
+     {
+      "label": "Archived",
+      "href": "/p/workflows?show=archived"
+     }
+    ]
+   },
+   {
+    "label": "Runs",
+    "href": "/p/workflows/runs",
+    "group": "workflows",
+    "icon": "list",
+    "sub": [
+     {
+      "label": "Started by you",
+      "href": "/p/workflows/runs?mine=1"
+     },
+     {
+      "label": "Under way",
+      "href": "/p/workflows/runs?show=going"
+     },
+     {
+      "label": "Failed",
+      "href": "/p/workflows/runs?show=failed"
+     },
+     {
+      "label": "Completed",
+      "href": "/p/workflows/runs?show=done"
+     }
+    ]
+   },
+   {
+    "label": "Ready to use",
+    "href": "/p/workflows/templates",
+    "group": "workflows",
+    "icon": "star",
+    "sub": [
+     {
+      "label": "At the counter",
+      "href": "/p/workflows/templates?group=At%20the%20counter"
+     },
+     {
+      "label": "People",
+      "href": "/p/workflows/templates?group=People"
+     },
+     {
+      "label": "Gear",
+      "href": "/p/workflows/templates?group=Gear"
+     },
+     {
+      "label": "Money",
+      "href": "/p/workflows/templates?group=Money"
+     },
+     {
+      "label": "The team",
+      "href": "/p/workflows/templates?group=The%20team"
+     },
+     {
+      "label": "Other systems",
+      "href": "/p/workflows/templates?group=Other%20systems"
+     }
+    ]
+   }
+  ],
+  "settings": [],
+  "fields": [],
+  "permissions": [],
+  "events": [
+   {
+    "type": "workflows.published",
+    "label": "A workflow was published",
+    "actions": [
+     "workflow_published"
+    ],
+    "about": "workflow"
+   },
+   {
+    "type": "workflows.failed",
+    "label": "A workflow’s run failed",
+    "actions": [
+     "workflow_failed"
+    ],
+    "about": "workflow"
+   },
+   {
+    "type": "workflows.paused",
+    "label": "A workflow was turned off",
+    "actions": [
+     "workflow_paused"
+    ],
+    "about": "workflow"
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "star",
+     "pause",
+     "resume",
+     "answer"
+    ]
+   },
+   {
+    "key": "edit",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "trigger",
+     "add",
+     "kind",
+     "remove",
+     "twin",
+     "move",
+     "arm",
+     "undo",
+     "redo",
+     "publish",
+     "now",
+     "pause",
+     "resume",
+     "describe",
+     "secret",
+     "version",
+     "archive",
+     "delete",
+     "star"
+    ]
+   },
+   {
+    "key": "runs",
+    "admin": false,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "run",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "answer",
+     "cancel",
+     "retry",
+     "settle"
+    ]
+   },
+   {
+    "key": "templates",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "use"
+    ]
+   },
+   {
+    "key": "start",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "start"
+    ]
+   },
+   {
+    "key": "new",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "make"
+    ]
+   }
+  ],
+  "public": [],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "autoEmail",
+   "tick",
+   "waiting",
+   "bookingLinks",
+   "recordLinks",
+   "aboutLinks",
+   "pageLinks",
+   "listLinks",
+   "find"
   ]
  }
 ]
