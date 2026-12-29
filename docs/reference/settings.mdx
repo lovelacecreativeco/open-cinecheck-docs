@@ -1,10 +1,10 @@
 ---
 title: Every plugin setting
-description: Each setting of each plugin, what it starts as and what it does.
+description: "Each setting of each plugin, what it starts as and what it does."
 toc_max_heading_level: 2
 ---
 
-Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).
+Every setting a plugin has: 172 of them, on 43 plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).
 
 ## Quick checkout
 
@@ -43,10 +43,32 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Pick-up reminder, hours before | 24 | 1 to 168.  |
 | Due-back reminder, hours before | 24 | 1 to 168.  |
 | Overdue email, hours after it was due | 1 | 0 to 72.  |
+| Overdue email again, every so many days | 0 | 0 to 30. While something is still out, at most 10 more times. 0 sends it once. |
 | Send pick-up reminders | On |  |
 | Send due-back reminders | On |  |
 | Send overdue emails | On |  |
+| Attach the list of what’s still out to overdue emails (PDF) | On |  |
 | Send a thank-you when everything is back | On |  |
+
+## Morning list
+
+[About Morning list](/plugins/morning-list)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Send it to | Empty | needed. One or more email addresses, with commas between, at most 20. Everyone on it reads the borrowers’ names. |
+| At this hour | 7 | 0 to 23. On a 24-hour clock: 7 is 7 AM, in the program’s time zone. |
+| Send it on days with nothing on them too | Off |  |
+
+## Long loans
+
+[About Long loans](/plugins/long-loans)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Ask again after this many days | 90 | 7 to 730. Counted from when somebody last said where the gear is. |
+| Also ask about loans longer than this many days | 60 | 0 to 366. 0: only loans with no end date. |
+| Days to answer before it goes on Home | 7 | 1 to 60.  |
 
 ## Holds, strikes and no-shows
 
@@ -55,11 +77,14 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | Let go of an uncollected booking this many hours after pick-up | 2 | 1 to 72.  |
+| Keep it until closing time that day | On | With the Opening hours plugin. Time the room was closed never counts. |
 | Strike weight for a booking nobody collected (0: no strike) | 1 | 0 to 10.  |
 | Grace period before a return counts as late (minutes) | 60 | 0 to 1,440.  |
 | Strike weight for a late return (0: no strike) | 1 | 0 to 10.  |
 | Points that place a hold (0: never) | 3 | 0 to 50.  |
 | Days that hold lasts (0: until lifted) | 30 | 0 to 365.  |
+| Days a strike counts (0: for good) | 0 | 0 to 3,650. After that it stays on the list and adds no points. A hold already placed runs its own time. |
+| Show people their strikes | Off | In their account, with the Customer portal. They can ask about each one once, and you take it back or keep it. |
 
 ## Training and certifications
 
@@ -68,6 +93,15 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | Refuse the booking too, not only checkout | Off | Off: the booking is made and its page says which certification is missing, so there is time to train before pickup. Checkout is refused either way. |
+
+## Waitlist
+
+[About Waitlist](/plugins/waitlist)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Let people join by themselves | Off | From their account, with the Customer portal: what they want, how many and when. They are never told who has it. |
+| Hours each person is first in line | 0 | 0 to 720. Counted from when it is free. After that the next person is told too. 0: until you book it for them or take them off. |
 
 ## Productions
 
@@ -79,7 +113,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Who approves | Anyone whose role has Approve productions | Choices: Anyone whose role has Approve productions; The class’s instructor (with Class rosters). Administrators always can. Give a role Approve productions under Settings → Roles. |
 | A flagged production needs two approvers | Off | Two different people approve one with a flagged answer. Where only one person besides the sender can approve, one approval is enough, and the production says so. |
 | Number prefix | P | Letters before the number, like P-26-4817. |
-| Who is told when one is sent | Empty | Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their Today list. |
+| Who is told when one is sent | Empty | Email addresses, separated by commas: the people who approve, or a shared inbox. Leave empty to rely on their list on Home. |
 | Email the sender when it is approved or sent back | On |  |
 | An approver’s own production is approved as they send it | On | Never one with a flagged answer. Off: someone else always approves, so every production gets a second look. |
 | The first and last day are required | Off |  |
@@ -93,6 +127,16 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | --- | --- | --- |
 | What you call them | room | One word, like room, studio or stage. |
 
+## Vehicles
+
+[About Vehicles](/plugins/vehicles)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Distance and weight | Miles and pounds | Choices: Miles and pounds; Kilometers and kilograms.  |
+| Don’t let a vehicle go out with a paper that has run out | Off | Otherwise the check-out only says so. |
+| Who gets the email about papers and service | Empty | One or more addresses, with commas between them. The email itself is switched on under Settings, Email, Automatic emails. Administrators see it under the bell either way. |
+
 ## Lab check in and out
 
 [About Lab check in and out](/plugins/lab-checkin)
@@ -100,6 +144,14 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | Check people out after this many hours | 12 | 0 to 72. For someone who forgot. 0 keeps them in until checked out. |
+
+## Time tracking
+
+[About Time tracking](/plugins/time-tracking)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| End a shift nobody clocked out of after (hours) | 16 | A number. It isn’t counted until an administrator says when they left. 0 leaves it open. |
 
 ## Staffing schedule
 
@@ -113,6 +165,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Pick-ups and returns an hour one person handles | 6 | 1 to 100.  |
 | People in a lab one person looks after | 20 | 1 to 500.  |
 | Most hours a week, when none is set for someone | 20 | 1 to 80.  |
+| Vacation days a year | 0 | 0 to 366. 0 doesn’t count them. You can set it for one person on the Time off page. |
 
 ## Student workers
 
@@ -171,6 +224,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | --- | --- | --- |
 | Server API token | Empty (kept encrypted) | needed. From Postmark: your server → API Tokens. |
 | Message stream | outbound | Leave as outbound unless you made another transactional stream. |
+| Password for emails that come back (optional) | Empty (kept encrypted) | Make one up: 16 letters and digits or more. In Postmark, add a webhook to your stream for <code>https&#58;//postmark:&lt;that password&gt;@&lt;this app’s address&gt;/in/postmark/bounces</code> and tick Bounce and Spam complaint. Then the email log says which emails came back, and why. |
 
 ## EmailIt email
 
@@ -179,6 +233,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | API key | Empty (kept encrypted) | needed. From EmailIt: Credentials → API. |
+| Webhook signing secret (optional) | Empty (kept encrypted) | In EmailIt, add a webhook for <code>https&#58;//&lt;this app’s address&gt;/in/emailit/events</code> with the events email.bounced and email.complained, and paste its whsec_… here. Then the email log says which emails came back. |
 
 ## Pricing and invoices
 
@@ -194,6 +249,8 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Late fee: percent of the day rate per late day | 100 | 0 to 1,000, up to 2 decimals.  |
 | Suggest a damage charge of this percent of the replacement value | 0 | 0 to 100, up to 2 decimals. For gear flagged for repair after a booking (Maintenance plugin). 0 suggests nothing. Staff keep or drop each suggestion. |
 | Tax (percent) | 0 | 0 to 50, up to 3 decimals. Up to three decimals, like 8.875. |
+| A new tax rate starts on | Empty | Quotes and invoices made from then on use the rate below, by the calendar here. What was issued or quoted before keeps its rate. Leave empty when no change is coming. |
+| The tax from that day (percent) | 0 | 0 to 50, up to 3 decimals. Used only with a day above. Afterwards, write it as the tax and empty the day. |
 | Due this many days after it is issued | 14 | 0 to 120.  |
 | Your address and tax number on invoices | Empty | Shown after your name under From, like “12 Harbor St, Long Beach CA 90802 • Tax ID 12-3456789”, and printed under your name on invoice, quote, credit note and contract PDFs. Lines set in Settings → Documents take its place on PDFs. Leave empty for the name alone. |
 | A note on every invoice | Empty | How else to pay, say. Each invoice takes the note as it is when the invoice is issued, and keeps it. |
@@ -203,6 +260,38 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Damage waiver: percent of the rental | 0 | 0 to 100, up to 2 decimals. A charge on an invoice for accidental damage, worked out from its rental charges and taxed with them. 0 turns it off. Staff add it to or take it off a draft invoice. The Storefront and its kiosks offer this same waiver. |
 | Name of the damage waiver | Damage waiver | Printed on the invoice line, like “Damage waiver (10% of the rental, $270.00)”. |
 | Add the damage waiver to new invoices by itself | Off | Not for a customer with a valid certificate of insurance on file (with the Insurance plugin). Staff can still take it off a draft. |
+
+## Job profit
+
+[About Job profit](/plugins/profit)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Show the margin on a booking’s page | On | Only to staff who may see what bookings earn. |
+| Count what your own gear costs | On | Off: only money that goes out for a booking is a cost. |
+| Say so when a margin is under this percent | 0 | 0 to 90. 0: only when a booking costs more than it brings in. |
+
+## Time on bookings
+
+[About Time on bookings](/plugins/booking-time)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Show staff time and the timer on a booking’s page | On |  |
+| Count everybody at the average | Off | New time costs the average of what your staff cost, whoever worked. Margins then say nothing about one person’s pay. |
+| Minutes between two scans that are a break | 20 | 1 to 240. For estimates from scans: a longer wait isn’t counted as work. |
+| Minutes that count before the first scan | 5 | 0 to 60. For estimates from scans: reading the list, walking over. |
+| Minutes a booking takes, until there are five to go by | 0 | 0 to 1,440. For margins before the work is done. 0: they say that the staff time isn’t known yet. |
+| End a timer nobody stopped after (hours) | 6 | 0 to 24. It counts nothing until somebody says how long it took. 0 leaves it running. |
+
+## Mailboxes
+
+[About Mailboxes](/plugins/mailbox)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Minutes between looks for new email | 2 | 1 to 60. For everybody’s mailboxes. Some mail services slow down who asks more often than every two minutes. |
+| Mail servers on your own network | Empty | One a line, with its port: mail.example.org:993. People can only connect to mail servers on the internet, on the usual ports with encryption, except these. Put “plain” after one that has no encryption. |
 
 ## Projects and jobs
 
@@ -237,6 +326,16 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Longest rental online (days) | 30 | 1 to 90.  |
 | Deposit: percent of the total, paid online | 25 | 0 to 100, up to 2 decimals. 0 asks for no deposit: the invoice is paid in full. The damage waiver the shop offers is the one in Pricing’s settings. |
 | Staff confirm each order before it is paid | Off | On: the booking holds the gear, and the customer gets the link to pay once you confirm it here. |
+| Keep the gear while the deposit is paid (minutes) | 30 | 0 to 1,440. For orders from the website with a deposit to pay online. Not paid by then: the booking and its invoice are canceled and the gear is free again. Pressing Pay keeps it at least 35 minutes more, for the payment page. 0 keeps every order until you cancel it. |
+| Somebody new | Pays the deposit first | Choices: Pays the deposit first; Opens a link we email them first. What stands behind an order from somebody who isn’t on your list yet. With no deposit to pay online they always open a link, and with no email set up the order waits for you. Somebody already on your list always opens a link, unless they are signed in to their account. |
+
+## Customer portal
+
+[About Customer portal](/plugins/portal)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Let them ask for more time | Off | They ask from their account. Someone else booked the gear: they are told at once. Otherwise you say yes or no, and nothing changes until you do. |
 
 ## Stripe payments
 
@@ -267,6 +366,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | OAuth client secret | Empty (kept encrypted) | needed.  |
 | Workspace domain (only these accounts) | Empty | Like example.edu. Leave empty to allow any Google account whose email is a staff account’s. |
 | Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email. |
+| Let people connect their own Gmail | Off | Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes). Google counts reading mail as a restricted permission: use an Internal app in your Workspace. |
 
 ## Microsoft Entra sign-in
 
@@ -278,6 +378,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Application (client) ID | Empty | needed. App registrations → your app. Redirect URI (Web): &lt;this app’s address&gt;/signin/with/microsoft/back |
 | Client secret | Empty (kept encrypted) | needed. Certificates & secrets → New client secret (its Value). |
 | Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox. |
+| Let people connect their own Outlook | Off | Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes), and in Entra the permissions IMAP.AccessAsUser.All and SMTP.Send, with “Authenticated SMTP” allowed for the mailboxes. |
 
 ## AI booking helper
 
@@ -301,6 +402,17 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | Currency of costs and orders | USD | Three letters, like USD or EUR. Use the same as Pricing to see margins. |
+| An administrator approves a purchase order before it is sent | Off |  |
+| Say a bill is due this many days before | 3 | 0 to 60.  |
+
+## Incidents and repairs
+
+[About Incidents and repairs](/plugins/incidents)
+
+| Setting | Starts as | What it does |
+| --- | --- | --- |
+| Someone with a late payment for lost or damaged gear can’t book | Off | From the day after it is due until it is settled. |
+| Let people report a problem while the gear is with them | Off | From their account, with the Customer portal. It opens an incident here; the gear goes out of service when it is checked in. |
 
 ## API
 
@@ -332,7 +444,7 @@ Every setting a plugin has: 130 of them, on 33 plugins. A plugin's settings are 
 | Post when gear is overdue (once per booking) | On |  |
 | Post when a payment is received | On | Needs Pricing and invoices. |
 | Post when an incident is reported | On | Needs Incidents and repairs. |
-| Put the borrower’s name in messages | Off | Off: messages give the booking number only. Anyone in the channel reads them. |
+| Put the borrower’s name in messages | Off | Off: messages give the booking number only. Everyone in the channel reads them. |
 
 ## Microsoft Teams alerts
 

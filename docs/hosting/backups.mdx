@@ -9,6 +9,17 @@ description: "One file, somewhere else, regularly."
 
 **Settings → Backup → Download a backup** gives you one file with everything. Keep copies on another computer.
 
+### Every night, by itself
+
+Tick **Make a copy every night** on the same page, and choose the hour and how many to keep. Each copy is opened and checked, and the oldest go. [Home](/counter/home) says so when one fails.
+
+The copies go in `backups`, beside the database. That saves you from a mistake but not from a broken disk. To put them on another disk, name a folder in [`BACKUP_DIR`](/hosting/configuration#nightly-copy) and restart. With Docker, uncomment the two `backups` lines in `compose.yaml` first, and let the app write there:
+
+```bash
+sudo mkdir -p /mnt/another-disk/cinecheck && sudo chown 1000:1000 /mnt/another-disk/cinecheck
+docker compose up -d
+```
+
 :::danger Don't just copy the database file
 While the app runs, recent changes are in a second file beside it. A copy of `cinecheck.db` alone can miss them. Use the button, or stop the app first.
 :::
@@ -25,13 +36,29 @@ Two things aren't in that file:
 3. Put the backup in place as `data/cinecheck.db`.
 4. Start the app.
 
+With Docker, name the file `cinecheck.db`, put it in the folder you are in, then:
+
+```bash
+docker compose stop
+docker compose run --rm --user root -v "$PWD:/from" cinecheck sh -c '
+  rm -f data/cinecheck.db-wal data/cinecheck.db-shm &&
+  cp /from/cinecheck.db data/cinecheck.db &&
+  chown node:node data/cinecheck.db'
+docker compose up -d
+```
+
 If `secret.key` is gone, everything else still works. **Settings → Backup** offers to start with a new key, and you type the saved passwords again and import your class rosters again.
 
 ## With Postgres
 
 ```bash
 pg_dump -Fc "$DATABASE_URL" > cinecheck.dump
-pg_restore -d "$DATABASE_URL" cinecheck.dump
+```
+
+Run it from `cron` for one every night. To put one back, stop the app first:
+
+```bash
+pg_restore --clean --if-exists -d "$DATABASE_URL" cinecheck.dump
 ```
 
 ## Try it once
@@ -40,7 +67,7 @@ A backup you never opened is a guess. Start a second copy of the app with it on 
 
 ## Locked out
 
-Reset an administrator's password from the server:
+Reset an administrator's password from the server, in the app's folder:
 
 ```bash
 node scripts/reset-admin.mjs teacher@example.org 'a new password'
@@ -51,3 +78,8 @@ With Docker:
 ```bash
 docker compose exec cinecheck node scripts/reset-admin.mjs teacher@example.org 'a new password'
 ```
+
+- The password needs 10 characters or more.
+- It takes their [second step](/team/signing-in) away too, for a lost phone, and signs them out everywhere.
+- If administrators needed a second step, they don't any more. Tick it again under **Settings → Roles** once you are in.
+- Is your database somewhere else? Set `DATABASE_PATH` or `DATABASE_URL` first, to what the server itself has.

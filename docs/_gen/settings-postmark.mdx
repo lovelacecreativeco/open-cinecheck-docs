@@ -6,3 +6,4 @@ Change these under **Settings → Plugins → Postmark email** (or its card on S
 | --- | --- | --- |
 | Server API token | Empty (kept encrypted) | needed. From Postmark: your server → API Tokens. |
 | Message stream | outbound | Leave as outbound unless you made another transactional stream. |
+| Password for emails that come back (optional) | Empty (kept encrypted) | Make one up: 16 letters and digits or more. In Postmark, add a webhook to your stream for <code>https&#58;//postmark:&lt;that password&gt;@&lt;this app’s address&gt;/in/postmark/bounces</code> and tick Bounce and Spam complaint. Then the email log says which emails came back, and why. |

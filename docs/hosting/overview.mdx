@@ -5,6 +5,18 @@ description: "What you need, and which way to choose."
 
 Open CineCheck runs on one computer or server that you look after. Everybody else opens it in a browser.
 
+## Who can do this
+
+Somebody who has set up a website on a server before. If that isn't you, ask them for three things:
+
+- the program running on a server that stays on
+- an address of its own that starts with `https://`
+- a copy of the backup every night, kept somewhere else
+
+You do the rest yourself, in the browser: [the first run](/start/first-run).
+
+**What it costs.** The program is free. You pay whoever rents you the server and the address, and Stripe or PayPal if you take cards. Start with 1 GB of memory.
+
 ## What you need
 
 - A computer that stays on: a small server, a mini PC, a NAS or a rented machine. A few hundred bookings a week need very little.
@@ -16,8 +28,8 @@ Open CineCheck runs on one computer or server that you look after. Everybody els
 | | SQLite | Postgres |
 | --- | --- | --- |
 | Good for | Almost everyone | A district, or somewhere that runs Postgres already |
-| To set up | Nothing | A Postgres 14+ server and an empty database |
-| Backup | A button in Settings | `pg_dump` |
+| To set up | Nothing | A Postgres server and an empty database. It is tested on version 16; 14 and later should work |
+| Backup | A button in Settings, or by itself every night | `pg_dump` |
 
 SQLite is the default and the one tested most. Both behave the same.
 
@@ -27,3 +39,5 @@ SQLite is the default and the one tested most. Both behave the same.
 2. [Put it behind an address with https](/hosting/reverse-proxy)
 3. [Set up backups](/hosting/backups)
 4. Do [the first run](/start/first-run)
+
+To let strangers try it, run [a demo server](/hosting/demo) on a machine of its own.

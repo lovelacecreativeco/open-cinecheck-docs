@@ -12,11 +12,14 @@ counts saved with the event. With **Include names and emails** ticked on the end
 | Type | When | `data` besides the id |
 |---|---|---|
 | `booking.created` | A booking is made (on its page, by the helper or at the counter; bookings brought in on the Bookings spreadsheet are one `catalog.changed` with `sheet: "bookings"` instead, so an import of 500 old bookings is one post, not 500) | `lines`, `units` |
-| `booking.changed` | Its gear, return time or borrower changes | `qty` when a line changed |
-| `booking.cancelled` | A booking is cancelled | nothing |
+| `booking.changed` | Its gear, times or borrower changes, or a cancelled one is put back | `qty` when a line changed |
+| `booking.cancelled` | A booking is cancelled | `told` when whoever cancelled it tells the borrower |
+| `booking.ready` | Everything still to go out on a booking is set aside for its pickup | nothing |
 | `gear.out` | An item or kit is scanned out, counted stock is handed over, or a scan-in is undone (the item is out again) | `item`, or `kit` and `items`; counted stock: `model` and `qty` |
 | `gear.in` | An item comes back (scanned or marked by hand), or counted stock is counted back | `item`; counted stock: `model`, `back`, `missing` and `damaged` |
 | `borrower.saved` | A borrower is added or changed | nothing |
+| `borrower.email_came_back` | An email to them came back, or they marked it as spam (Postmark and EmailIt, once connected) | `email`, its number in the email log; `booking` when it was about one; `spam` |
+| `borrower.details_removed` | Somebody’s details are taken off for good: take them out of your records too | nothing |
 | `catalog.changed` | Gear is added or changed, or a spreadsheet is imported | `items` for added items; `sheet`, `added`, `changed`, `problems` for an import |
 | `invoice.created` | An invoice is made (Pricing) | `booking`, and `followup: true` for a second invoice |
 | `invoice.paid` | An invoice is paid in full (Pricing) | `total_cents` |

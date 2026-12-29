@@ -1,15 +1,300 @@
 | Event | Sent when | Plugin |
 | --- | --- | --- |
 | `borrowing-limits.reached` | Someone reaches their booking limit | [Borrowing limits](/plugins/borrowing-limits) |
+| `hours.hours_changed` | Opening hours change | [Opening hours and closures](/plugins/hours) |
+| `hours.room_open_again` | A room’s closed days are removed | [Opening hours and closures](/plugins/hours) |
+| `hours.closed_day_added` | A closed day is added | [Opening hours and closures](/plugins/hours) |
+| `hours.return_moved` | A return is moved off a closed day | [Opening hours and closures](/plugins/hours) |
+| `hours.away` | The counter says it is away for a moment | [Opening hours and closures](/plugins/hours) |
+| `hours.back` | The counter is open again | [Opening hours and closures](/plugins/hours) |
+| `shift-notes.shift-notes.added` | A shift note was left | [Shift notes](/plugins/shift-notes) |
+| `shift-notes.shift-notes.done` | A shift note was ticked done | [Shift notes](/plugins/shift-notes) |
+| `tasks.added` | A task is added | [Tasks](/plugins/tasks) |
+| `tasks.changed` | A task is changed | [Tasks](/plugins/tasks) |
+| `tasks.due` | A task is due today | [Tasks](/plugins/tasks) |
+| `tasks.done` | A task is done | [Tasks](/plugins/tasks) |
+| `tasks.reopened` | A task that was done is opened again | [Tasks](/plugins/tasks) |
+| `tasks.removed` | A task is removed | [Tasks](/plugins/tasks) |
+| `keywords.put` | A keyword is put on a record | [Keywords](/plugins/keywords) |
+| `keywords.taken` | A keyword is taken off a record | [Keywords](/plugins/keywords) |
+| `keywords.added` | A new keyword is made | [Keywords](/plugins/keywords) |
+| `keywords.changed` | A keyword is changed | [Keywords](/plugins/keywords) |
+| `keywords.deleted` | A keyword is deleted | [Keywords](/plugins/keywords) |
+| `long-loans.long-loans.answered` | Somebody answered “Still have it?” | [Long loans](/plugins/long-loans) |
+| `long-loans.long-loans.seen` | Staff saw the gear of a long loan | [Long loans](/plugins/long-loans) |
+| `holds.strike_kept` | Somebody asked about a strike, and it stays | [Holds, strikes and no-shows](/plugins/holds) |
 | `holds.hold_placed` | Someone is put on hold | [Holds, strikes and no-shows](/plugins/holds) |
 | `holds.strike_added` | A strike is added | [Holds, strikes and no-shows](/plugins/holds) |
+| `holds.hold_lifted` | A hold is lifted | [Holds, strikes and no-shows](/plugins/holds) |
+| `holds.strike_removed` | A strike is taken off | [Holds, strikes and no-shows](/plugins/holds) |
+| `holds.strike_asked_about` | Somebody asks about a strike | [Holds, strikes and no-shows](/plugins/holds) |
+| `holds.no_show` | A booking nobody picked up is released | [Holds, strikes and no-shows](/plugins/holds) |
+| `certifications.kind_changed` | A kind of certification is added or changed | [Training and certifications](/plugins/certifications) |
+| `certifications.granted` | Somebody is given a certification | [Training and certifications](/plugins/certifications) |
+| `certifications.revoked` | Somebody’s certification is taken back | [Training and certifications](/plugins/certifications) |
+| `certifications.needed` | Gear starts to need a certification | [Training and certifications](/plugins/certifications) |
+| `waitlist.expired` | Waits whose dates have passed are cleared away | [Waitlist](/plugins/waitlist) |
+| `waitlist.waitlist.joined` | Somebody was put on the waitlist | [Waitlist](/plugins/waitlist) |
+| `waitlist.waitlist.booked` | What somebody waited for was booked for them | [Waitlist](/plugins/waitlist) |
+| `waitlist.waitlist.left` | Somebody was taken off the waitlist | [Waitlist](/plugins/waitlist) |
+| `waitlist.waitlist.turn_over` | Somebody’s turn on the waitlist ended | [Waitlist](/plugins/waitlist) |
+| `waitlist.added` | Somebody is put on the waitlist | [Waitlist](/plugins/waitlist) |
+| `waitlist.free` | Gear somebody waits for is free | [Waitlist](/plugins/waitlist) |
+| `productions.approval_given` | One approval of a production is given | [Productions](/plugins/productions) |
+| `productions.form_changed` | The production form changes | [Productions](/plugins/productions) |
+| `productions.sent` | A production form comes in | [Productions](/plugins/productions) |
+| `productions.approved` | A production is approved | [Productions](/plugins/productions) |
+| `productions.sent_back` | A production is sent back | [Productions](/plugins/productions) |
+| `productions.linked` | A booking is put on a production | [Productions](/plugins/productions) |
+| `rooms.asked` | A room is asked for | [Room bookings](/plugins/rooms) |
+| `rooms.approved` | A room booking is approved | [Room bookings](/plugins/rooms) |
+| `rooms.denied` | A room booking is turned down | [Room bookings](/plugins/rooms) |
+| `rooms.cancelled` | A room booking is cancelled | [Room bookings](/plugins/rooms) |
+| `rooms.room_added` | A room is added | [Room bookings](/plugins/rooms) |
+| `rooms.room_changed` | A room’s name or notes change | [Room bookings](/plugins/rooms) |
+| `rooms.room_out_of_use` | A room is taken out of use | [Room bookings](/plugins/rooms) |
+| `rooms.room_in_use` | A room is put back in use | [Room bookings](/plugins/rooms) |
+| `rooms.room_deleted` | A room is deleted | [Room bookings](/plugins/rooms) |
+| `vehicles.loadout_changed` | What a vehicle is loaded with changes | [Vehicles](/plugins/vehicles) |
+| `vehicles.paper_removed` | A paper is taken off a vehicle | [Vehicles](/plugins/vehicles) |
+| `vehicles.log_removed` | A trip, cost or day off the road is taken off a vehicle | [Vehicles](/plugins/vehicles) |
+| `vehicles.removed` | A vehicle is deleted | [Vehicles](/plugins/vehicles) |
+| `vehicles.out` | A vehicle goes out | [Vehicles](/plugins/vehicles) |
+| `vehicles.back` | A vehicle comes back | [Vehicles](/plugins/vehicles) |
+| `vehicles.trip` | A trip is planned or changed | [Vehicles](/plugins/vehicles) |
+| `vehicles.due` | A vehicle’s paper runs out soon, or its service is due | [Vehicles](/plugins/vehicles) |
+| `vehicles.added` | A vehicle is added | [Vehicles](/plugins/vehicles) |
+| `vehicles.logged` | A service, fuel or cost is written down | [Vehicles](/plugins/vehicles) |
+| `vehicles.blocked` | A vehicle is kept off the road | [Vehicles](/plugins/vehicles) |
+| `vehicles.unblocked` | A vehicle may go on the road again | [Vehicles](/plugins/vehicles) |
+| `vehicles.changed` | A vehicle’s details or papers change | [Vehicles](/plugins/vehicles) |
+| `lab-checkin.in` | Somebody checks in to a lab | [Lab check in and out](/plugins/lab-checkin) |
+| `lab-checkin.out` | Somebody checks out of a lab | [Lab check in and out](/plugins/lab-checkin) |
+| `time-tracking.time-tracking.in` | Somebody clocked in | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.out` | Somebody clocked out | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.approved` | Somebody’s hours are approved | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.reopened` | Somebody’s approved hours are opened again | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.forgotten` | A shift nobody clocked out of was ended | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.shut` | A number at the shared clock was shut after wrong PINs | [Time tracking](/plugins/time-tracking) |
+| `time-tracking.time-tracking.pin` | Somebody’s PIN for the shared clock was set or cleared | [Time tracking](/plugins/time-tracking) |
+| `staffing.availability_changed` | Somebody says when they can work | [Staffing schedule](/plugins/staffing) |
+| `staffing.need_added` | The schedule needs more people somewhere | [Staffing schedule](/plugins/staffing) |
+| `staffing.published` | The staff schedule is published | [Staffing schedule](/plugins/staffing) |
+| `staffing.shift_added` | A shift is added | [Staffing schedule](/plugins/staffing) |
+| `staffing.shift_removed` | A shift is removed | [Staffing schedule](/plugins/staffing) |
+| `staffing.availability` | Somebody says when they can work | [Staffing schedule](/plugins/staffing) |
+| `staffing.leave_asked` | Somebody asks for time off | [Staffing schedule](/plugins/staffing) |
+| `staffing.leave_approved` | Time off is approved | [Staffing schedule](/plugins/staffing) |
+| `staffing.leave_declined` | Time off is declined | [Staffing schedule](/plugins/staffing) |
+| `staffing.leave_cancelled` | Time off is taken back | [Staffing schedule](/plugins/staffing) |
+| `staffing.shift_moved` | A shift is given to somebody else | [Staffing schedule](/plugins/staffing) |
+| `student-workers.added` | A student worker is added | [Student workers](/plugins/student-workers) |
+| `student-workers.removed` | A student worker is removed | [Student workers](/plugins/student-workers) |
+| `maintenance.interval_set` | How often gear is serviced is set | [Maintenance flags](/plugins/maintenance) |
+| `maintenance.flagged` | An item is flagged for a look | [Maintenance flags](/plugins/maintenance) |
+| `maintenance.flag_cleared` | An item’s flag is cleared | [Maintenance flags](/plugins/maintenance) |
+| `maintenance.serviced` | An item or kit is serviced | [Maintenance flags](/plugins/maintenance) |
+| `audits.started` | A stocktake is started | [Inventory audits](/plugins/audits) |
+| `audits.closed` | A stocktake is closed | [Inventory audits](/plugins/audits) |
+| `audits.due` | A regular stocktake’s day has come | [Inventory audits](/plugins/audits) |
+| `tags.read` | A list of tags is read (Tags (NFC and RFID) plugin) | [Tags (NFC and RFID)](/plugins/tags) |
+| `checkout-agreement.link_made` | A link to sign on one’s own phone is made | [Checkout agreement](/plugins/checkout-agreement) |
+| `checkout-agreement.signed` | An agreement is signed | [Checkout agreement](/plugins/checkout-agreement) |
+| `checkout-agreement.on_paper` | A paper agreement is recorded | [Checkout agreement](/plugins/checkout-agreement) |
+| `user-agreement.signed` | Somebody signs the user agreement | [User agreement](/plugins/user-agreement) |
+| `user-agreement.on_paper` | A paper user agreement is recorded | [User agreement](/plugins/user-agreement) |
+| `terms.saved` | A document people agree to is changed | [Terms](/plugins/terms) |
+| `pricing.payment_methods_changed` | A way of paying is added, renamed or switched off | [Pricing and invoices](/plugins/pricing) |
+| `pricing.payments_exported` | Payments are exported for the bookkeeping | [Pricing and invoices](/plugins/pricing) |
+| `pricing.numbering_changed` | How invoices, quotes and contracts are numbered changes | [Pricing and invoices](/plugins/pricing) |
 | `pricing.quote.sent` | A quote is sent | [Pricing and invoices](/plugins/pricing) |
 | `pricing.quote.accepted` | A quote is accepted | [Pricing and invoices](/plugins/pricing) |
 | `pricing.credit_note.issued` | A credit note (refund) is issued | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.created` | An invoice is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.part_made` | Part of a job is invoiced | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.issued` | An invoice is issued | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.emailed` | An invoice is emailed | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.paid` | An invoice is paid in full | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.payment` | A payment comes in | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.payment_removed` | A payment is taken off an invoice | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.payment_refused` | A payment couldn’t be matched to its invoice | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.voided` | An invoice is voided | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.charge_added` | A charge is put on an invoice | [Pricing and invoices](/plugins/pricing) |
+| `pricing.proforma.made` | A proforma is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.proforma.withdrawn` | A proforma is withdrawn | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.created` | A quote is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.emailed` | A quote is emailed | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.declined` | A quote is declined | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.version_added` | A second version of a quote is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.made` | A contract is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.signed` | A customer signs a contract | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.countersigned` | You sign a contract too | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.voided` | A contract is voided | [Pricing and invoices](/plugins/pricing) |
+| `pricing.delivery-note.made` | A delivery note gets its number | [Pricing and invoices](/plugins/pricing) |
+| `pricing.receipt.made` | A receipt is made | [Pricing and invoices](/plugins/pricing) |
+| `pricing.drawer.opened` | A cash drawer is opened | [Pricing and invoices](/plugins/pricing) |
+| `pricing.drawer.closed` | A cash drawer is counted and closed | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.changed` | A draft quote changes | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.version_removed` | A version of a quote is taken away | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.linked` | An accepted quote is linked to a booking | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.seen` | A customer opens a quote for the first time | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.change_asked` | A customer asks for a change to a quote | [Pricing and invoices](/plugins/pricing) |
+| `pricing.quote.change_answered` | A change asked for on a quote is dealt with | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.changed` | A draft invoice changes | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.deleted` | A draft for a part of a job is deleted | [Pricing and invoices](/plugins/pricing) |
+| `pricing.invoice.seen` | A customer opens an invoice for the first time | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.seen` | A customer opens a contract for the first time | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.change_asked` | A customer asks for a change to a contract | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.change_answered` | A change asked for on a contract is dealt with | [Pricing and invoices](/plugins/pricing) |
+| `pricing.contract.declined` | A customer turns a contract down | [Pricing and invoices](/plugins/pricing) |
+| `pricing.price_list.given` | Somebody is given a price list, or it is taken off | [Pricing and invoices](/plugins/pricing) |
+| `pricing.price_list.deleted` | A price list is deleted | [Pricing and invoices](/plugins/pricing) |
+| `pricing.price_list.saved` | A price list changes | [Pricing and invoices](/plugins/pricing) |
+| `profit.final` | What a booking earned is final | [Job profit](/plugins/profit) |
+| `profit.low` | A booking keeps too little | [Job profit](/plugins/profit) |
+| `profit.cost_added` | A cost is written on a booking | [Job profit](/plugins/profit) |
+| `profit.cost_removed` | A cost is taken off a booking | [Job profit](/plugins/profit) |
+| `profit.gear_cost` | What a day of gear costs is changed | [Job profit](/plugins/profit) |
+| `booking-time.started` | Somebody starts work on a booking | [Time on bookings](/plugins/booking-time) |
+| `booking-time.stopped` | Somebody stops work on a booking | [Time on bookings](/plugins/booking-time) |
+| `booking-time.added` | Staff time is written on a booking | [Time on bookings](/plugins/booking-time) |
+| `booking-time.changed` | Staff time on a booking is changed | [Time on bookings](/plugins/booking-time) |
+| `booking-time.removed` | Staff time is taken off a booking | [Time on bookings](/plugins/booking-time) |
+| `booking-time.forgotten` | A timer nobody stopped is ended | [Time on bookings](/plugins/booking-time) |
+| `booking-time.cost_set` | What somebody costs is changed | [Time on bookings](/plugins/booking-time) |
+| `packages.removed` | A package is deleted | [Packages](/plugins/packages) |
+| `packages.made` | A package is made | [Packages](/plugins/packages) |
+| `packages.changed` | What a package holds or is called changes | [Packages](/plugins/packages) |
+| `packages.added_to_booking` | A package is put on a booking | [Packages](/plugins/packages) |
+| `packages.taken_off_booking` | A package is taken off a booking | [Packages](/plugins/packages) |
 | `crm.company_saved` | A CRM company is added or changed | [CRM](/plugins/crm) |
 | `crm.contact_saved` | A CRM contact is added or changed | [CRM](/plugins/crm) |
+| `crm.company_deleted` | A company is deleted | [CRM](/plugins/crm) |
+| `crm.contact_deleted` | A contact is deleted | [CRM](/plugins/crm) |
+| `crm.note_added` | A note is added to a company or contact | [CRM](/plugins/crm) |
+| `crm.deal_added` | A deal is added | [CRM](/plugins/crm) |
+| `crm.deal_changed` | A deal is changed | [CRM](/plugins/crm) |
+| `crm.deal_moved` | A deal moves to another stage | [CRM](/plugins/crm) |
+| `crm.deal_won` | A deal is won | [CRM](/plugins/crm) |
+| `crm.deal_lost` | A deal is lost | [CRM](/plugins/crm) |
+| `crm.deal_noted` | A note is added to a deal | [CRM](/plugins/crm) |
+| `crm.deal_linked` | A quote, project or another record is put on a deal | [CRM](/plugins/crm) |
+| `crm.deal_unlinked` | A record is taken off a deal | [CRM](/plugins/crm) |
+| `crm.imported` | Companies or contacts are brought in from a spreadsheet | [CRM](/plugins/crm) |
+| `crm.stage_changed` | A stage of the deals is added, renamed or deleted | [CRM](/plugins/crm) |
+| `crm.deal_deleted` | A deal is deleted | [CRM](/plugins/crm) |
+| `mailbox.shared` | A conversation is shared with the team | [Mailboxes](/plugins/mailbox) |
+| `mailbox.shared_mail_came` | An email comes in to a shared conversation | [Mailboxes](/plugins/mailbox) |
+| `mailbox.labeled` | An email gets a label that tells workflows | [Mailboxes](/plugins/mailbox) |
+| `mailbox.sent` | Somebody sends an email from their mailbox | [Mailboxes](/plugins/mailbox) |
+| `group-email.group-email.sent` | A message to a group was sent | [Group email](/plugins/group-email) |
+| `group-email.group-email.stopped` | A message to a group was stopped | [Group email](/plugins/group-email) |
+| `projects.delivery_done` | A delivery or collection is done | [Projects and jobs](/plugins/projects) |
+| `projects.delivery_removed` | A delivery or collection is removed | [Projects and jobs](/plugins/projects) |
+| `projects.cost_removed` | A cost is taken off a project | [Projects and jobs](/plugins/projects) |
+| `projects.service_removed` | A service is taken off a project | [Projects and jobs](/plugins/projects) |
 | `projects.closed` | A project is closed and locked | [Projects and jobs](/plugins/projects) |
 | `projects.reopened` | A closed project is reopened | [Projects and jobs](/plugins/projects) |
+| `projects.created` | A project is made | [Projects and jobs](/plugins/projects) |
+| `projects.changed` | A project’s details change | [Projects and jobs](/plugins/projects) |
+| `projects.status` | A project’s status changes | [Projects and jobs](/plugins/projects) |
+| `projects.job_added` | A booking is put on a project | [Projects and jobs](/plugins/projects) |
+| `projects.job_removed` | A booking is taken off a project | [Projects and jobs](/plugins/projects) |
+| `projects.service_added` | A service is added to a project | [Projects and jobs](/plugins/projects) |
+| `projects.cost_added` | A cost is added to a project | [Projects and jobs](/plugins/projects) |
+| `projects.delivery_added` | A delivery or pickup is planned | [Projects and jobs](/plugins/projects) |
+| `projects.driver_changed` | A delivery’s driver changes | [Projects and jobs](/plugins/projects) |
+| `projects.service_defined` | A service is added to the list | [Projects and jobs](/plugins/projects) |
+| `projects.service_priced` | A service’s price changes | [Projects and jobs](/plugins/projects) |
+| `insurance.cert_added` | An insurance certificate is added | [Insurance certificates](/plugins/insurance) |
+| `insurance.cert_removed` | An insurance certificate is removed | [Insurance certificates](/plugins/insurance) |
+| `storefront.ordered` | An order comes in from the shop | [Storefront](/plugins/storefront) |
+| `storefront.confirmed` | A shop order is confirmed | [Storefront](/plugins/storefront) |
+| `storefront.declined` | A shop order is declined | [Storefront](/plugins/storefront) |
+| `storefront.asked` | A shop order waits for a yes, with nothing booked | [Storefront](/plugins/storefront) |
+| `storefront.paid` | The deposit of a shop order is paid | [Storefront](/plugins/storefront) |
+| `storefront.let_go` | A shop order is let go: its deposit wasn’t paid in time | [Storefront](/plugins/storefront) |
+| `storefront.paid_late` | A shop order is paid after it was let go | [Storefront](/plugins/storefront) |
+| `storefront.turned_away` | Somebody is turned away by the shop | [Storefront](/plugins/storefront) |
+| `storefront.listed` | Gear is put in the shop | [Storefront](/plugins/storefront) |
+| `storefront.listing_changed` | What the shop says about gear changes | [Storefront](/plugins/storefront) |
+| `storefront.unlisted` | Gear is taken out of the shop | [Storefront](/plugins/storefront) |
+| `kiosks.used` | Somebody uses a kiosk | [Kiosks](/plugins/kiosks) |
+| `portal.portal.more_time_asked` | Somebody asked to keep gear longer | [Customer portal](/plugins/portal) |
+| `portal.portal.more_time_given` | Somebody was given more time | [Customer portal](/plugins/portal) |
+| `portal.portal.more_time_refused` | Somebody was refused more time | [Customer portal](/plugins/portal) |
+| `portal.invited` | A customer is invited to the portal | [Customer portal](/plugins/portal) |
+| `portal.shut_out` | A customer is shut out of the portal | [Customer portal](/plugins/portal) |
+| `portal.let_in` | A customer is let into the portal again | [Customer portal](/plugins/portal) |
+| `portal.signed_out` | The staff sign a customer out of the portal | [Customer portal](/plugins/portal) |
+| `portal.signed_in` | A customer signs in to their account | [Customer portal](/plugins/portal) |
+| `portal.email_changed` | A customer changes their own email | [Customer portal](/plugins/portal) |
+| `portal.records_downloaded` | A customer downloads their records | [Customer portal](/plugins/portal) |
+| `assistant.drafted` | The AI helper drafts a booking | [AI booking helper](/plugins/assistant) |
+| `assistant.booked` | A booking the AI helper drafted is made | [AI booking helper](/plugins/assistant) |
+| `supply.document_added` | A paper is added to a supplier | [Suppliers and subrentals](/plugins/supply) |
+| `supply.document_removed` | A paper is taken off a supplier | [Suppliers and subrentals](/plugins/supply) |
 | `supply.subrental_made` | Gear is subrented from a supplier (Suppliers and subrentals) | [Suppliers and subrentals](/plugins/supply) |
 | `supply.subrental_returned` | Subrented gear goes back to its supplier (Suppliers and subrentals) | [Suppliers and subrentals](/plugins/supply) |
 | `supply.order_received` | A purchase order is received into the catalog (Suppliers and subrentals) | [Suppliers and subrentals](/plugins/supply) |
+| `supply.subrental_changed` | A subrental changes | [Suppliers and subrentals](/plugins/supply) |
+| `supply.subrental_received` | Rented-in gear arrives | [Suppliers and subrentals](/plugins/supply) |
+| `supply.subrental_cancelled` | A subrental is cancelled | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_made` | A purchase order is made | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_sent` | A purchase order is sent | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_cancelled` | A purchase order is cancelled | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_line_added` | Something is added to a purchase order | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_approved` | A purchase order is approved | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_reopened` | A purchase order is opened again | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_part_received` | A purchase order comes in part | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_closed` | A purchase order is closed: the rest isn’t coming | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_paid` | A purchase order is marked paid | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_line_removed` | A purchase order loses a line | [Suppliers and subrentals](/plugins/supply) |
+| `supply.order_line_for` | A purchase order has a line named for a booking | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_added` | A supplier’s bill is written down | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_changed` | A supplier’s bill is changed | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_approved` | A supplier’s bill is approved | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_part_paid` | A supplier’s bill is paid in part | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_paid` | A supplier’s bill is paid | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_voided` | A supplier’s bill is voided | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_deleted` | A supplier’s bill is deleted as a draft | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_paper_added` | A supplier’s bill gets its paper | [Suppliers and subrentals](/plugins/supply) |
+| `supply.bill_due` | A supplier’s bill is due soon | [Suppliers and subrentals](/plugins/supply) |
+| `supply.supplier_saved` | A supplier is added or changed | [Suppliers and subrentals](/plugins/supply) |
+| `supply.consignment_made` | An owner’s gear is taken on consignment | [Suppliers and subrentals](/plugins/supply) |
+| `supply.consignment_ended` | Consigned gear goes back to its owner | [Suppliers and subrentals](/plugins/supply) |
+| `supply.consignment_owed` | An owner of consigned gear earns something | [Suppliers and subrentals](/plugins/supply) |
+| `supply.consignment_paid` | An owner of consigned gear is paid | [Suppliers and subrentals](/plugins/supply) |
+| `incidents.owed_changed` | What is owed for gear changes, or is open again | [Incidents and repairs](/plugins/incidents) |
+| `incidents.incidents.owed` | Somebody has to pay for lost or damaged gear | [Incidents and repairs](/plugins/incidents) |
+| `incidents.incidents.owed_paid` | A payment for lost or damaged gear was taken | [Incidents and repairs](/plugins/incidents) |
+| `incidents.incidents.owed_settled` | What was owed for gear is settled | [Incidents and repairs](/plugins/incidents) |
+| `incidents.incidents.owed_given_back` | A payment for gear was given back | [Incidents and repairs](/plugins/incidents) |
+| `incidents.opened` | An incident is reported | [Incidents and repairs](/plugins/incidents) |
+| `incidents.status` | An incident’s status changes | [Incidents and repairs](/plugins/incidents) |
+| `incidents.noted` | A note is added to an incident | [Incidents and repairs](/plugins/incidents) |
+| `incidents.pictured` | Pictures are added to an incident | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_opened` | A repair ticket is opened | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_status` | A repair ticket’s status changes | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_changed` | A repair ticket’s details change | [Incidents and repairs](/plugins/incidents) |
+| `incidents.assigned` | An incident is given to somebody to follow up | [Incidents and repairs](/plugins/incidents) |
+| `incidents.part_named` | The part an incident is about is named | [Incidents and repairs](/plugins/incidents) |
+| `incidents.linked` | An incident is put on a booking | [Incidents and repairs](/plugins/incidents) |
+| `incidents.unlinked` | An incident is taken off its booking | [Incidents and repairs](/plugins/incidents) |
+| `incidents.deleted` | An incident opened by mistake is deleted | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_quoted` | A quote is made from a repair ticket | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_ordered` | A purchase order is made from a repair ticket | [Incidents and repairs](/plugins/incidents) |
+| `incidents.repair_charged` | A repair is put on an invoice | [Incidents and repairs](/plugins/incidents) |
+| `dashboards.figure_alert_over` | A figure is back within the line of its alert | [Reports and dashboards](/plugins/dashboards) |
+| `dashboards.alert_changed` | An alert on a figure is added, paused, resumed or removed | [Reports and dashboards](/plugins/dashboards) |
+| `dashboards.goal_changed` | A goal for a figure is set or removed | [Reports and dashboards](/plugins/dashboards) |
+| `dashboards.schedule_changed` | A report sent by itself is added, paused, resumed or removed | [Reports and dashboards](/plugins/dashboards) |
+| `dashboards.report_sent` | A scheduled report goes out | [Reports and dashboards](/plugins/dashboards) |
+| `dashboards.figure_alert` | A figure crosses the line of an alert | [Reports and dashboards](/plugins/dashboards) |
+| `rosters.class_removed` | A class is removed | [Class rosters](/plugins/rosters) |
+| `rosters.imported` | A class roster is brought in | [Class rosters](/plugins/rosters) |
+| `semesters.added` | A term is added | [Semesters](/plugins/semesters) |
+| `semesters.changed` | A term’s dates or name change | [Semesters](/plugins/semesters) |
+| `workflows.workflows.published` | A workflow was published | [Workflows](/plugins/workflows) |
+| `workflows.workflows.failed` | A workflow’s run failed | [Workflows](/plugins/workflows) |
+| `workflows.workflows.paused` | A workflow was turned off | [Workflows](/plugins/workflows) |

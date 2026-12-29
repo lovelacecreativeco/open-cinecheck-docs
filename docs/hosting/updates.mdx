@@ -14,12 +14,15 @@ Or with Node:
 
 ```bash
 git pull
-npm ci && npm run build
+npm install --ignore-scripts
+npm run build
 ```
 
 and restart the server.
 
 The database is brought up to date when the app starts. Your records and settings stay.
+
+**From before 0.26:** staff pages moved under `/admin`, and the main address is now public. Old staff addresses go on to the new ones. Printed labels, sent links and the API stay the same.
 
 ## Going back
 

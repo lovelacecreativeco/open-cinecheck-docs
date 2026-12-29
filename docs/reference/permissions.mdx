@@ -1,6 +1,6 @@
 ---
 title: Permissions
-description: Everything a role can allow.
+description: "Everything a role can allow."
 ---
 
 Tick these when you [make a role](/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.
@@ -19,7 +19,7 @@ Tick these when you [make a role](/settings/roles). **Staff** has every one not 
 | `borrowers` | The borrowers list and each borrower's page |
 | `reports` | Who has what, and the spreadsheets' exports |
 | `settings.see` | Open Settings and change their own password |
-| `settings` | Change settings, plugins, email, documents, imports and backups; open System status and Activity; merge two records of one person (administrators' by default) |
+| `settings` | Change settings, plugins, email, documents, imports and backups; open System status and Activity; merge two records of one person, or combine two of the same gear (administrators' by default) |
 | `staff` | Add and remove staff, reset passwords, choose roles (administrators' by default) |
 
 ## Each plugin's
@@ -34,4 +34,6 @@ Some add more:
 | Permission | Plugin | What it allows |
 | --- | --- | --- |
 | Approve productions (`productions.approve`) | [Productions](/plugins/productions) | Approve, send back and take back approvals. Administrators always can. |
+| See what bookings earn (`profit.use`) | [Job profit](/plugins/profit) | Costs and margins, on bookings, projects and in reports. |
+| See and set what staff cost (`booking-time.costs`) | [Time on bookings](/plugins/booking-time) | What an hour of each person costs. Whoever sees margins in Job profit sees sums made of it, and could work one out from a booking one person did alone. |
 | Sign in from a phone or app (`api.connect`) | [API](/plugins/api) | Make a code for an app of their own. It can do only what their role allows. |

@@ -8,3 +8,4 @@ Change these under **Settings → Plugins → Google Workspace sign-in** (or its
 | OAuth client secret | Empty (kept encrypted) | needed.  |
 | Workspace domain (only these accounts) | Empty | Like example.edu. Leave empty to allow any Google account whose email is a staff account’s. |
 | Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Google is asked for sign-in only. On: add the Gmail API to your Google Cloud project; connecting asks for permission to read and send that mailbox’s email. |
+| Let people connect their own Gmail | Off | Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes). Google counts reading mail as a restricted permission: use an Internal app in your Workspace. |

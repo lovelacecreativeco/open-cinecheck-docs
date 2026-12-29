@@ -1,6 +1,6 @@
 ---
 title: Spreadsheet columns
-description: Every column of every sheet, how rows match, and what else a heading may be called.
+description: "Every column of every sheet, how rows match, and what else a heading may be called."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/spreadsheets.md
 ---
 
@@ -18,6 +18,7 @@ written from the same column lists the app uses (`src/lib/sheets.ts`); `npm test
 - **An export imports back as no changes.** Export, edit in a spreadsheet app, import: only what you edited changes.
 - Nothing is deleted by a sheet. **Undo** (for 24 hours) takes off what an import added, if nothing has used it since,
   and puts back what it changed, if nobody has changed it again.
+- **An Excel file** is beside each CSV: **Excel** on the sheet’s line. It holds the same rows. Import takes CSV, so save it as CSV first.
 - Files are CSV (comma, semicolon or tab separated), UTF-8 (a Windows “CSV” file from Excel is read too), up to 20 MB and 20,000 rows. A table longer than that exports whole, but comes back in parts.
 - How long it takes: measured on a laptop with SQLite (an Apple M1, Node 25), a 20,000-row file takes about 3 seconds to check, about 5 to apply and about 15 to undo (more with plugins that watch changes, such as Pricing and Webhooks). While it works the button says how many rows it is checking.
 - Cells that start with `=`, `+`, `-` or `@` are exported with a leading `'` so spreadsheet apps don’t run them; the
@@ -43,9 +44,9 @@ The groups models are sorted into (Cameras, Audio, Lighting).
 
 **Matching:** By name, ignoring capitals. A new name is added. A name that is here is left as it is.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `name` | Yes, to add | Text, up to 60 characters | The category’s name. | category, category name |
+| Column | What goes in it |
+| --- | --- |
+| `name` | **Needed to add.** The category’s name.<br>Text, up to 60 characters.<br>Also read as: category, category name |
 
 Example:
 
@@ -62,25 +63,26 @@ What a piece of gear is (“Field recorder”). Each item is one labeled unit of
 
 **Matching:** By name, ignoring capitals. A new name adds a model. A name that is here changes that model where the row differs.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `name` | Yes, to add | Text, up to 120 characters | The model’s name, as people ask for it. | model, model name, equipment, item name |
-| `category` | No | A category’s name; `-` empties it | Its category. A new name adds the category. | type, group |
-| `description` | No | Text, up to 2,000 characters; `-` empties it | Anything people should know before they book it. | notes, details |
-| `kept` | No | items or counted | Items: each piece has its own label (the Items sheet). Counted: pieces have no labels of their own and are counted (sandbags, cables). Empty means items for a new model and no change for one that is here: change it on the model’s page. | tracking |
-| `on_hand` | No | For counted stock, a whole number from 0 to 100,000 | How many a counted model has on the shelf, with no option. Read for a model this row adds; a model that is here is counted on its page. | stock, on hand qty |
-| `in_repair` | No | For counted stock, a whole number from 0 | How many of those on hand are in repair, so not bookable. | repair |
-| `options` | No | What they are, a colon, then the options: “Mount: PL, EF”. Counted: “Color: Red = 10, Blue = 5” | The one choice a booking makes for this model. Options the row names that the model doesn’t have yet are added; none is ever taken away (do that on its page). | variants, option |
+| Column | What goes in it |
+| --- | --- |
+| `name` | **Needed to add.** The model’s name, as people ask for it.<br>Text, up to 120 characters.<br>Also read as: model, model name, equipment, item name |
+| `category` | Its category. A new name adds the category.<br>A category’s name; `-` empties it.<br>Also read as: type, group |
+| `description` | Anything people should know before they book it.<br>Text, up to 2,000 characters; `-` empties it.<br>Also read as: notes, details |
+| `kept` | Items: each piece has its own label (the Items sheet). Counted: pieces have no labels of their own and are counted (sandbags, cables). Empty means items for a new model and no change for one that is here: change it on the model’s page.<br>items or counted.<br>Also read as: tracking |
+| `on_hand` | How many a counted model has on the shelf, with no option. Read for a model this row adds; a model that is here is counted on its page.<br>For counted stock, a whole number from 0 to 100,000.<br>Also read as: stock, on hand qty |
+| `in_repair` | How many of those on hand are in repair, so not bookable.<br>For counted stock, a whole number from 0.<br>Also read as: repair |
+| `options` | The one choice a booking makes for this model. Options the row names that the model doesn’t have yet are added; none is ever taken away (do that on its page).<br>What they are, a colon, then the options: “Mount: PL, EF”. Counted: “Color: Red = 10, Blue = 5”.<br>Also read as: variants, option |
+| `stock_location` | Where counted stock is kept. A new name adds the location. Left out for a model whose pieces have labels: each has its own, on the Items sheet.<br>A location’s name, up to 80 characters; `-` empties it.<br>Also read as: storage location |
 
 Example:
 
 ```csv
-name,category,description,kept,on_hand,in_repair,options
-Mirrorless camera body,Cameras,Battery and one memory card included.,items,,,
-Field recorder,Audio,,items,,,
-Tripod,Cameras,"Fluid head, 75 mm bowl.",items,,,
-Prime lens,Cameras,,items,,,"Mount: PL, EF"
-Sandbag,Grip,25 lb.,counted,40,0,
+name,category,description,kept,on_hand,in_repair,options,stock_location
+Mirrorless camera body,Cameras,Battery and one memory card included.,items,,,,
+Field recorder,Audio,,items,,,,
+Tripod,Cameras,"Fluid head, 75 mm bowl.",items,,,,
+Prime lens,Cameras,,items,,,"Mount: PL, EF",
+Sandbag,Grip,25 lb.,counted,40,0,,Cage A
 ```
 
 ## Kit models (`kit_models`)
@@ -89,10 +91,10 @@ What a kit is (“Interview audio kit”). Each kit is one labeled case of a kit
 
 **Matching:** By name, ignoring capitals. A new name adds a kit model. A name that is here changes its main model where the row differs.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `name` | Yes, to add | Text, up to 120 characters | The kit model’s name. | kit model, kit type |
-| `main_model` | No | A model’s name; `-` empties it | The model that stands for this kind of kit (the lamp head of a light kit): the kit model and its kits show its category, and its picture when they have none of their own. Import the Models sheet first. | main item model, lead model |
+| Column | What goes in it |
+| --- | --- |
+| `name` | **Needed to add.** The kit model’s name.<br>Text, up to 120 characters.<br>Also read as: kit model, kit type |
+| `main_model` | The model that stands for this kind of kit (the lamp head of a light kit): the kit model and its kits show its category, and its picture when they have none of their own. Import the Models sheet first.<br>A model’s name; `-` empties it.<br>Also read as: main item model, lead model |
 
 Example:
 
@@ -108,13 +110,13 @@ Labeled cases that go out as one. The items inside are listed on the Items sheet
 
 **Matching:** By code. A new code adds a kit that keeps it, so your old labels still scan. With no code, the row matches the kit with exactly that name, or adds a kit with a new code. A file with a code column needs no name or kit model column to change kits it finds.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `code` | No | The label code, up to 40 characters. Empty for a new one | What its label holds. | label, barcode, kit code, tag |
-| `name` | Yes, to add | Text, up to 80 characters | Its name (“Audio kit 2”). | kit, kit name |
-| `kit_model` | Yes, to add | A kit model’s name | What it is. A new name adds the kit model. | kit model, type, model |
-| `status` | No | in service, maintenance, retired or lost | In service is bookable. Empty means in service for a new kit and no change for one that is here. | – |
-| `other_codes` | No | Codes separated by commas; `-` empties it | Codes the case also scans as besides its label (an old label, the number of a tag on it). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing. | other code, also scans as, old code, old label, nfc, nfc tag, rfid, rfid tag, epc |
+| Column | What goes in it |
+| --- | --- |
+| `code` | What its label holds.<br>The label code, up to 40 characters. Empty for a new one.<br>Also read as: label, barcode, kit code, tag |
+| `name` | **Needed to add.** Its name (“Audio kit 2”).<br>Text, up to 80 characters.<br>Also read as: kit, kit name |
+| `kit_model` | **Needed to add.** What it is. A new name adds the kit model.<br>A kit model’s name.<br>Also read as: kit model, type, model |
+| `status` | In service is bookable. Empty means in service for a new kit and no change for one that is here.<br>in service, maintenance, retired or lost. |
+| `other_codes` | Codes the case also scans as besides its label (an old label, the number of a tag on it). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing.<br>Codes separated by commas; `-` empties it.<br>Also read as: other code, also scans as, old code, old label, nfc, nfc tag, rfid, rfid tag, epc |
 
 Example:
 
@@ -132,21 +134,21 @@ Every labeled unit of gear. An export has one row each; a list that says how man
 
 **Never:** Gear that is out can’t change model, kit or go out of service from a sheet: check it in first.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `code` | No | The label code, up to 40 characters. Empty for a new one | What its label holds. | label, barcode, asset tag, tag, asset id |
-| `model` | Yes, to add | A model’s name | What it is. A new name adds the model. | name, item, item name, asset name, asset, product, product name, title, model name, equipment, description |
-| `category` | No | A category’s name | The category of a model this row adds (a new name adds the category). A model that is already here keeps its own: change it on the Models sheet. | type, item type, asset type |
-| `quantity` | No | A whole number from 1 to 9999; empty means 1 | How many new ones this row is: 8 adds eight items, each with its own code, or eight on hand when Kept as is counted (at most 500 labeled items on one row, and 5,000 from such rows in one file). A row with a code or a serial number is one item. | qty, how many, number of items, number of units |
-| `kept` | No | items or counted | For a model this file adds. Items: each piece gets its own label. Counted: pieces have no labels and are only counted (sandbags, cables). Empty means items. | – |
-| `serial` | No | Text, up to 80 characters; `-` empties it | The maker’s serial number. | serial number, serial no, sn, s/n |
-| `status` | No | in service, maintenance, retired or lost | In service is bookable. Empty means in service for a new item and no change for one that is here. Available, In stock, In repair, Sold and Missing are read too; the check asks about other words. | – |
-| `option` | No | One of its model’s options, by name; `-` empties it | Which option this item is (“PL”), when its model has options. | variant |
-| `kit` | No | A kit’s code or name; `-` empties it | The kit it lives in. A name that isn’t a kit yet adds one (its kit model is the name without a number at the end). | kit code, kit name, case |
-| `kit_main` | No | yes or no | Yes makes it the main item of its kit (the lamp head of a light kit): the kit shows its picture and category. No stops it being the main one. Empty leaves it. | main item, main, kit main item |
-| `location` | No | A location’s name, up to 80 characters; `-` empties it | Where it lives (a cage, a shelf, a room). A new name adds the location. | place, room, storage, storage location, shelf, bin, home |
-| `other_codes` | No | Codes separated by commas; `-` empties it | Codes it also scans as besides its label (a maker’s barcode, an old label). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing. | other code, also scans as, old code, old label, old barcode, upc, ean, maker barcode, manufacturer barcode, second barcode, nfc, nfc tag, rfid, rfid tag, epc |
-| `notes` | No | Text, up to 2,000 characters; `-` empties it | Notes for staff. | note, comments |
+| Column | What goes in it |
+| --- | --- |
+| `code` | What its label holds.<br>The label code, up to 40 characters. Empty for a new one.<br>Also read as: label, barcode, asset tag, tag, asset id |
+| `model` | **Needed to add.** What it is. A new name adds the model.<br>A model’s name.<br>Also read as: name, item, item name, asset name, asset, product, product name, title, model name, equipment, description |
+| `category` | The category of a model this row adds (a new name adds the category). A model that is already here keeps its own: change it on the Models sheet.<br>A category’s name.<br>Also read as: type, item type, asset type |
+| `quantity` | How many new ones this row is: 8 adds eight items, each with its own code, or eight on hand when Kept as is counted (at most 500 labeled items on one row, and 5,000 from such rows in one file). A row with a code or a serial number is one item.<br>A whole number from 1 to 9999; empty means 1.<br>Also read as: qty, how many, number of items, number of units |
+| `kept` | For a model this file adds. Items: each piece gets its own label. Counted: pieces have no labels and are only counted (sandbags, cables). Empty means items.<br>items or counted. |
+| `serial` | The maker’s serial number.<br>Text, up to 80 characters; `-` empties it.<br>Also read as: serial number, serial no, sn, s/n |
+| `status` | In service is bookable. Empty means in service for a new item and no change for one that is here. Available, In stock, In repair, Sold and Missing are read too; the check asks about other words.<br>in service, maintenance, retired or lost. |
+| `option` | Which option this item is (“PL”), when its model has options.<br>One of its model’s options, by name; `-` empties it.<br>Also read as: variant |
+| `kit` | The kit it lives in. A name that isn’t a kit yet adds one (its kit model is the name without a number at the end).<br>A kit’s code or name; `-` empties it.<br>Also read as: kit code, kit name, case |
+| `kit_main` | Yes makes it the main item of its kit (the lamp head of a light kit): the kit shows its picture and category. No stops it being the main one. Empty leaves it.<br>yes or no.<br>Also read as: main item, main, kit main item |
+| `location` | Where it lives (a cage, a shelf, a room). A new name adds the location.<br>A location’s name, up to 80 characters; `-` empties it.<br>Also read as: place, room, storage, storage location, shelf, bin, home |
+| `other_codes` | Codes it also scans as besides its label (a maker’s barcode, an old label). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing.<br>Codes separated by commas; `-` empties it.<br>Also read as: other code, also scans as, old code, old label, old barcode, upc, ean, maker barcode, manufacturer barcode, second barcode, nfc, nfc tag, rfid, rfid tag, epc |
+| `notes` | Notes for staff.<br>Text, up to 2,000 characters; `-` empties it.<br>Also read as: note, comments |
 
 Example:
 
@@ -164,14 +166,14 @@ The people who borrow gear.
 
 **Matching:** By id (the export writes it), then by email. With neither, the row matches the one borrower with exactly that name and no email. Otherwise it adds a borrower.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `id` | No | A number the export writes; empty for a new one | This program’s number for them. Leave it as exported. | – |
-| `name` | Yes, to add | Text, up to 120 characters | Their name. A file with First Name and Last Name columns instead is read as one name. | full name, student, person, borrower |
-| `email` | No | An email address; `-` empties it | Their email address. | email address, e-mail |
-| `phone` | No | Text, up to 40 characters; `-` empties it | A phone number. | phone number, mobile |
-| `group` | No | Text, up to 80 characters; `-` empties it | Their class, team or year. | class, team, year, group name, company, organization, company name |
-| `notes` | No | Text, up to 2,000 characters; `-` empties it | Notes for staff. | note |
+| Column | What goes in it |
+| --- | --- |
+| `id` | This program’s number for them. Leave it as exported.<br>A number the export writes; empty for a new one. |
+| `name` | **Needed to add.** Their name. A file with First Name and Last Name columns instead is read as one name.<br>Text, up to 120 characters.<br>Also read as: full name, student, person, borrower |
+| `email` | Their email address.<br>An email address; `-` empties it.<br>Also read as: email address, e-mail |
+| `phone` | A phone number.<br>Text, up to 40 characters; `-` empties it.<br>Also read as: phone number, mobile |
+| `group` | Their class, team or year.<br>Text, up to 80 characters; `-` empties it.<br>Also read as: class, team, year, group name, company, organization, company name |
+| `notes` | Notes for staff.<br>Text, up to 2,000 characters; `-` empties it.<br>Also read as: note |
 
 Example:
 
@@ -189,18 +191,18 @@ Bookings with what they ask for: one row per line (a model or a kit model and ho
 
 **Never:** A sheet adds bookings. It never changes one that is here: change that on its page. A booking can’t come in as out, because gear goes out by scanning.
 
-| Column | Needed | Format | Meaning | Also read as |
-| --- | --- | --- | --- | --- |
-| `booking` | Yes, to add | The number from an export, or any word for a new one | Which booking the row belongs to. | booking id, booking number, reservation, order |
-| `borrower` | Yes, to add | Their email, or their name, or # and their id | Who it is for. They must be on the Borrowers sheet already. | borrower email, email, name, student |
-| `pickup` | Yes, to add | YYYY-MM-DD HH:MM in the program’s time zone (Excel’s 3/14/2027 9:30 AM is read when month and day can’t be swapped) | When it is picked up. In Excel, format the pickup and return columns as text before saving, or Excel rewrites them. | pickup at, start, from, out |
-| `return` | Yes, to add | YYYY-MM-DD HH:MM in the program’s time zone, like pickup | When it comes back. After the pickup. | return at, due, end, to, in |
-| `status` | No | reserved, returned, cancelled or draft (out only on a booking already here, as exported) | Reserved holds the gear (checked against what is free). Returned and cancelled are history and hold nothing. Empty means reserved. | – |
-| `note` | No | Text, up to 2,000 characters | A note on the booking (the first row of the booking that has one). | notes |
-| `model` | No | A model’s name | A model this line asks for. Fill model or kit model, not both. | item, equipment |
-| `kit_model` | No | A kit model’s name | A kit model this line asks for. | kit, kit model name |
-| `option` | No | One of the model’s options by name, or any | For a model with options: which one the line asks for. Empty or “any” takes whichever is free. | variant |
-| `qty` | No | A whole number from 1 to 9999; empty means 1 | How many. | quantity, count, how many |
+| Column | What goes in it |
+| --- | --- |
+| `booking` | **Needed to add.** Which booking the row belongs to.<br>The number from an export, or any word for a new one.<br>Also read as: booking id, booking number, reservation, order |
+| `borrower` | **Needed to add.** Who it is for. They must be on the Borrowers sheet already.<br>Their email, or their name, or # and their id.<br>Also read as: borrower email, email, name, student |
+| `pickup` | **Needed to add.** When it is picked up. In Excel, format the pickup and return columns as text before saving, or Excel rewrites them.<br>YYYY-MM-DD HH:MM in the program’s time zone (Excel’s 3/14/2027 9:30 AM is read when month and day can’t be swapped).<br>Also read as: pickup at, start, from, out |
+| `return` | **Needed to add.** When it comes back. After the pickup.<br>YYYY-MM-DD HH:MM in the program’s time zone, like pickup.<br>Also read as: return at, due, end, to, in |
+| `status` | Reserved holds the gear (checked against what is free). Returned and cancelled are history and hold nothing. Empty means reserved.<br>reserved, returned, cancelled or draft (out only on a booking already here, as exported). |
+| `note` | A note on the booking (the first row of the booking that has one).<br>Text, up to 2,000 characters.<br>Also read as: notes |
+| `model` | A model this line asks for. Fill model or kit model, not both.<br>A model’s name.<br>Also read as: item, equipment |
+| `kit_model` | A kit model this line asks for.<br>A kit model’s name.<br>Also read as: kit, kit model name |
+| `option` | For a model with options: which one the line asks for. Empty or “any” takes whichever is free.<br>One of the model’s options by name, or any.<br>Also read as: variant |
+| `qty` | How many.<br>A whole number from 1 to 9999; empty means 1.<br>Also read as: quantity, count, how many |
 
 Example:
 

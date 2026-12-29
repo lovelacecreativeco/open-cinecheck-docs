@@ -1,6 +1,6 @@
 ---
 title: Made to be extended
-description: The rules the code keeps, and where to go for each kind of change.
+description: "The rules the code keeps, and where to go for each kind of change."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/extending.md
 ---
 
@@ -48,13 +48,23 @@ The best answer is a setting. Then a plugin. Then one file. "Several places in t
 | Decide who may do what | Settings → Roles, and a plugin's own `permissions` | [roles.md](/settings/roles) |
 | Add pages, tables or a menu link | A plugin: `pages`, `migrations`, `menu` | [plugins.md](/developers/plugin-contract) |
 | Refuse or hold a booking or a check-out | The hooks `beforeBooking` and `beforeCheckout` | [plugins.md](/developers/plugin-contract) |
+| Send something other than our emails | An automatic email's event, or the `autoEmail` hook | [plugins.md](/developers/plugin-contract#automatic-emails) |
 | Do something after gear moves | `afterCheckout`, `afterCheckin`, or an event for Webhooks | [plugins.md](/developers/plugin-contract) |
 | Scan another way (a phone's tag reader, a scale) | `scanWay`, a button at every scan box | [plugins.md](/developers/plugin-contract#another-way-to-scan-scanway) |
-| Work with another kind of RFID reader | One entry in `src/plugins/tags/readers.ts` | [tags.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/tags.md) |
-| Look for pictures of gear somewhere else | `pictureSearch`, or one entry in `src/plugins/picture-search/sources.ts` | [pictures.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/pictures.md) |
+| Work with another kind of RFID reader | One entry in `src/plugins/tags/readers.ts` | [tags.md](/plugins/tags) |
+| Look for pictures of gear somewhere else | `pictureSearch`, or one entry in `src/plugins/picture-search/sources.ts` | [pictures.md](/plugins/picture-search) |
 | Put a button on an item's or a kit's page | `recordLinks` | [plugins.md](/developers/plugin-contract) |
+| Put a button on any other record's page: a person's, an invoice's, one of another plugin's | `aboutLinks` | [plugins.md](/developers/plugin-contract) |
+| Offer something for a whole list on Home, like everybody who is late | `listLinks` | [plugins.md](/developers/plugin-contract) |
+| Let Find know what your plugin has | `find` | [plugins.md](/developers/plugin-contract) |
+| Build a shop website of your own | The API with a website key | [shop-api.md](/developers/shop-api) |
+| Let a visitor to somebody's website call your plugin's address | `visitor` on the route | [plugins.md](/developers/plugin-contract#adding-to-the-api) |
+| Let other plugins put buttons on your page | `record` on the page | [plugins.md](/developers/plugin-contract) |
+| Offer something when gear isn’t free | `notFree` | [plugins.md](/developers/plugin-contract) |
 | Put a button under an answer at Scan | `scanLinks` | [plugins.md](/developers/plugin-contract) |
 | Stop a tag's number from checking gear out or in by itself | `beforeScan` | [plugins.md](/developers/plugin-contract) |
+| Show something on staff's Home | `homeWidgets` | [home.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/home.md#a-widget-of-your-own) |
+| Count something in reports, dashboards and alerts | `figures`, `dimensions` and `reports` | [reports.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/reports.md#a-figure-of-your-own) |
 | Add to the home page or its menu | `home`, `siteMenu` and `addresses` | [home-page.md](/settings/home-page) |
 | Take payments or send email another way | A payment or email provider plugin | [plugins.md](/developers/plugin-contract) |
 | Let another program or a phone app in | The API plugin | [api.md](/developers/api) |

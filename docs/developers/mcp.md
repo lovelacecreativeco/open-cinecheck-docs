@@ -1,6 +1,6 @@
 ---
 title: AI assistants (MCP)
-description: Connect an assistant that speaks the Model Context Protocol.
+description: "Connect an assistant that speaks the Model Context Protocol."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/mcp.md
 ---
 
@@ -40,7 +40,7 @@ program's rules (not free, a hold, a signature missing) comes back in words, as 
 A key with **Suggest settings** can help a new program find its settings: ask the assistant to "help set this up for
 how we work" (clients that offer prompts list it as `set_up`). It reads how the program is set up, asks the set-up
 guide's questions, and sends a suggestion. **It can't change a setting.** The suggestion waits under Settings → Set-up
-guide, where an administrator unticks what they don't want and presses Apply ([setup guide](/settings/setup-guide)).
+guide, where an administrator unticks what they don't want and presses Apply ([The set-up guide](/settings/setup-guide)).
 
 ## Safety
 
@@ -56,5 +56,5 @@ guide, where an administrator unticks what they don't want and presses Apply ([s
 
 `src/plugins/api/mcp.ts` answers Streamable HTTP with plain JSON: no sessions and no event streams. It speaks protocol
 `2026-07-28` (no handshake, everything on each request) and, for older clients, `2025-11-25` and `2025-06-18` with
-`initialize`. A tool's input is written from its row in `routes.ts` (the query, the `{id}` and the body's schema), so a new
+`initialize`. A tool's input is written from its row in `src/lib/operations/routes.ts` (the query, the `{id}` and the body's schema), so a new
 address is a new tool with nothing else to write; `updated_since` is left out, since it is for programs that keep a copy.

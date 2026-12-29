@@ -36,14 +36,16 @@ Every other setting is in [Configuration](/hosting/configuration). With Portaine
 ```bash
 git clone https://github.com/lovelacecreativeco/open-cinecheck
 cd open-cinecheck
-npm install
+npm install --ignore-scripts
 npm run build
-ORIGIN=http://localhost:3000 PORT=3000 BODY_SIZE_LIMIT=25M node build
+ORIGIN=http://localhost:3000 npm start
 ```
 
-Your data is in `./data/`. Use a service manager such as systemd so it starts with the computer.
+In PowerShell, the last line is `$env:ORIGIN = 'http://localhost:3000'; npm start`.
 
-`BODY_SIZE_LIMIT` matters: without it, a spreadsheet over 512 KB is refused.
+Your data is in `./data/`. Start it from the folder with the code. Use a service manager such as systemd so it starts with the computer. To keep the settings in a file, run `node --env-file=.env start.mjs`.
+
+Use `npm start`, not `node build`. They run the same server, but `node build` alone refuses a spreadsheet over 512 KB.
 
 ## With Postgres
 
@@ -58,4 +60,4 @@ The tables are made on the first start. On Postgres, `SECRET_KEY` has to be set.
 
 ## Next
 
-Open the address and do [the first run](/start/first-run). Whoever does it becomes the administrator, so do it right away.
+Open the address with `/admin` at the end and do [the first run](/start/first-run). Whoever does it becomes the administrator, so do it right away.

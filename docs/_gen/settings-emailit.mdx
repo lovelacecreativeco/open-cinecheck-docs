@@ -5,3 +5,4 @@ Change these under **Settings → Plugins → EmailIt email** (or its card on Se
 | Setting | Starts as | What it does |
 | --- | --- | --- |
 | API key | Empty (kept encrypted) | needed. From EmailIt: Credentials → API. |
+| Webhook signing secret (optional) | Empty (kept encrypted) | In EmailIt, add a webhook for <code>https&#58;//&lt;this app’s address&gt;/in/emailit/events</code> with the events email.bounced and email.complained, and paste its whsec_… here. Then the email log says which emails came back. |

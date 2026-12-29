@@ -8,3 +8,4 @@ Change these under **Settings → Plugins → Microsoft Entra sign-in** (or its 
 | Application (client) ID | Empty | needed. App registrations → your app. Redirect URI (Web): &lt;this app’s address&gt;/signin/with/microsoft/back |
 | Client secret | Empty (kept encrypted) | needed. Certificates & secrets → New client secret (its Value). |
 | Email features: let an administrator connect a mailbox for sending and reading email | Off | Off: Microsoft is asked for sign-in only. On: connecting asks for Mail.Read and Mail.Send on that mailbox. |
+| Let people connect their own Outlook | Off | Off: nobody’s own mail is asked for. On: each person on the staff can connect their own mailbox, which only they see. Needs a plugin with a mail page (Mailboxes), and in Entra the permissions IMAP.AccessAsUser.All and SMTP.Send, with “Authenticated SMTP” allowed for the mailboxes. |

@@ -6,6 +6,7 @@ description: "What the app does for you, and what is left to you."
 ## What the app does
 
 - **Passwords** are kept as hashes. Wrong ones are limited, many sent at once too, and the answer never says whether an account exists.
+- **A [second step](/team/signing-in)** at sign-in, for the roles you choose: a passkey, or a code from an app.
 - **Keys and passwords you type into Settings** are encrypted with the server's own key.
 - **Every page and action is checked on the server** against the person's [role](/settings/roles).
 - **Anything another site tries to send is refused**, except to the API and from a payment provider, which prove who they are another way.
@@ -17,13 +18,14 @@ description: "What the app does for you, and what is left to you."
 
 - Use [https](/hosting/reverse-proxy).
 - Set `SECRET_KEY`, or keep a copy of `secret.key`.
+- Turn on the second step, at least for administrators.
 - Give each person their own account with only [what they need](/settings/roles).
 - [Update](/hosting/updates) it.
 - Leave `PLUGIN_UPLOADS` off unless you write your own plugins. An uploaded plugin can read and change everything.
 
 ## Pages without a sign-in
 
-Only a few, and only if you install the plugin behind them: the shop, the customer portal's sign-in, and links to a single invoice, quote or contract. Those links are long and random, so send them only to the person they are for.
+Your [home page](/settings/home-page), and a few more if you install the plugin behind them: the shop, the customer portal's sign-in, and links to a single invoice, quote or contract. Those links are long and random, so send them only to the person they are for.
 
 ## Found a hole?
 

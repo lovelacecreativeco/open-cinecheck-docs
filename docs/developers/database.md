@@ -1,6 +1,6 @@
 ---
 title: The database layer
-description: How SQLite and Postgres sit behind one store, and how custody is kept right.
+description: "How SQLite and Postgres sit behind one store, and how custody is kept right."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/database.md
 ---
 
@@ -12,7 +12,7 @@ Both sit behind one async store in `src/lib/server/db.ts`; nothing else opens a 
 | Where it runs | Database | How it starts |
 |---|---|---|
 | Docker / Node, a laptop | SQLite file | `DATABASE_PATH=data/cinecheck.db` (the default) |
-| A bigger install, a district | Postgres 14 or later | `DATABASE_URL=postgres://user:password@host:5432/cinecheck` |
+| A bigger install, a district | Postgres 16 (14 and later should work, but hasn't been tried) | `DATABASE_URL=postgres://user:password@host:5432/cinecheck` |
 
 Every query is a Kysely `sql` template (parameters are always bound, never pasted into the text), compiled for
 the store's dialect and run through four helpers: `all`, `get`, `run` and `immediate` (one transaction holding the
@@ -33,7 +33,7 @@ boolean), an alias on every subquery in `FROM`, no `group_concat`. A condition r
 0/1 in SQLite and true/false in Postgres: test it for truth, never `=== 1`. An `INSERT` reports its new id either
 way (`lastInsertRowid`; on Postgres the store adds `RETURNING *`).
 
-**No Cloudflare D1** (Dec 4): its free tier's limits aren't worth it, and it has no interactive transactions,
+**No Cloudflare D1**: its free tier's limits aren't worth it, and it has no interactive transactions,
 which custody's check-then-write needs.
 
 ## Types and time
@@ -68,7 +68,7 @@ transaction where it can't.
    - write the line only if `capacity − peak ≥ requested`.
    Gear that is out past its return time holds its units with no end until it is checked in, so nothing new is
    booked onto it.
-   Counted stock and options ([stock](/catalog/counted-stock)) use the same transaction with an exact check instead of the sweep:
+   Counted stock and options ([Counted stock and options](/catalog/counted-stock)) use the same transaction with an exact check instead of the sweep:
    capacity is on hand less in repair per option, and a model whose lines can say "any option" is checked by a
    search over how those lines split between options (`src/lib/stock.ts`), never per instant alone.
 5. **Counted pieces out are a ledger, never a stored number.** `bulk_moves` rows (`out`, `back`, `missing`,
@@ -104,6 +104,8 @@ TEST_PG=postgres://postgres:password@localhost:5432/postgres npx vitest run
 TEST_PG=postgres://postgres:password@localhost:5432/postgres npx vitest run --config verify/vitest.config.ts
 E2E_PG=postgres://postgres:password@localhost:5432/postgres npm run test:e2e
 ```
+
+The browser tests start their server with a Unix command: on Windows, run them in WSL or with `npm run ci:local`.
 
 ## Audit
 

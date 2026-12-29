@@ -5,8 +5,11 @@
 | [Quick checkout](/plugins/quick-checkout) | A short checkout of a few things, built by scanning. Limits on how many items and how many days, set here. | everyone |
 | [Walk-in checkout](/plugins/walk-in) | For someone at the counter with nothing booked: choose them and start scanning. It’s due back the next day at a set time. | schools |
 | [Borrowing limits](/plugins/borrowing-limits) | Cap how many bookings one person holds at once, and how many of one thing they can have over the same days. | schools, rental houses |
-| [Opening hours and closures](/plugins/hours) | Your weekly opening hours, holidays and closed days. Pick-ups and returns outside them are refused, with the reason and the next open time. A return already due on a day you close later moves to the next open day. | everyone |
+| [Opening hours and closures](/plugins/hours) | Your weekly opening hours, holidays and closed days. Pick-ups and returns outside them are refused, with the reason and the next open time. Closing a day shows the bookings it falls on first, moves the returns, and tells the people. | everyone |
 | [Reminders](/plugins/reminders) | Emails borrowers before a pick-up, before gear is due back, once it is overdue, and when everything is back. You write the words. | everyone |
+| [Morning list](/plugins/morning-list) | Emails the day to the counter each morning: who picks up, what comes back and what is late. | everyone |
+| [Shift notes](/plugins/shift-notes) | Short notes for the next person at the counter, on Home until they are read or done. | everyone |
+| [Long loans](/plugins/long-loans) | Asks people who keep gear for months whether they still have it, and shows who hasn’t answered. | everyone |
 | [Calendar](/plugins/calendar) | A week of pick-ups and returns for staff, and a private calendar feed to subscribe to from a phone or calendar app. | everyone |
 | [Waitlist](/plugins/waitlist) | Put someone on a waitlist for gear that isn’t free. When it frees up the entry says so and they are emailed; staff book it with one press. | everyone |
 | [Equipment handoff](/plugins/handoff) | Pass a booking from one borrower to another on a planned day: asked by staff, approved by an administrator, then handed over with one press. | schools |
@@ -26,26 +29,29 @@
 
 | Plugin | What it does | Good for |
 | --- | --- | --- |
+| [Tasks](/plugins/tasks) | What the staff have to do: whose it is, by when, and the booking, item or person it is about. | everyone |
 | [Holds, strikes and no-shows](/plugins/holds) | Put someone on hold so they can’t book or take gear out. Late returns and bookings nobody collected add strikes; enough strikes place a hold. Uncollected bookings are let go so the gear is free. | schools, rental houses |
 | [Training and certifications](/plugins/certifications) | Name the certifications your program gives (drone pilot, lighting safety), say which gear needs which, and record who holds them. Gear that needs one goes out only to someone who holds it. | schools, rental houses |
 | [Time tracking](/plugins/time-tracking) | Staff clock in and out. Administrators see hours per person for any dates and download them as a spreadsheet. | schools |
 | [Staffing schedule](/plugins/staffing) | Schedule staff to cover the counter (and labs) in a repeating week. Staff say when they can work; the app suggests shifts from how busy each half hour has been. | schools, rental houses |
 | [Student workers](/plugins/student-workers) | Keep each student worker’s details for the school’s paperwork and download their weekly time card, from Time tracking’s shifts. | schools |
+| [Group email](/plugins/group-email) | One message to everyone who is late, picks up on a day, is in a class or has the same gear, looked over before it goes. | everyone |
 | [Class rosters](/plugins/rosters) | Bring in your classes and who is in each from a spreadsheet: checked column by column and row by row before anything is saved. New students are added, everyone joins their class, and their group follows it. | schools |
 
-### Rooms and labs
+### Rooms, labs and vehicles
 
 | Plugin | What it does | Good for |
 | --- | --- | --- |
 | [Room bookings](/plugins/rooms) | Book rooms and stages for a time. Staff request, an administrator approves, and two approved times never overlap. | schools |
+| [Vehicles](/plugins/vehicles) | Vans, trucks and cars, each with the gear that lives in it: booked in one press, scanned out with one label, and never in two places at once. | rental houses, schools |
 | [Lab check in and out](/plugins/lab-checkin) | People check in to a lab at a kiosk, agreeing to that lab’s rules, and check out when they leave. Staff see who’s in each lab now. | schools |
 
 ### Reports
 
 | Plugin | What it does | Good for |
 | --- | --- | --- |
-| [Insights](/plugins/insights) | The count cards for Dashboards and scheduled reports: bookings made and gone out, what’s out, what’s overdue, what’s borrowed most. Install it with Dashboards; it has no page of its own. Counts only, never names. | everyone |
-| [Dashboards and scheduled reports](/plugins/dashboards) | A dashboard of cards from Insights that each person arranges, starting from a default an administrator sets. Reports are emailed as a CSV to chosen staff every day or week. | everyone |
+| [Insights](/plugins/insights) | Count cards for Home: bookings made and gone out, what’s out, what’s overdue, what’s borrowed most. With Reports and dashboards they can be sent as a file too. It has no page of its own. Counts only, never names. | everyone |
+| [Reports and dashboards](/plugins/dashboards) | Every figure the program and its plugins count, in reports with any days beside the days before. Dashboards each person puts together, goals, alerts, and files sent by themselves. | everyone |
 | [Counter screen](/plugins/counter-screen) | A screen for the office or the counter, readable from across the room. It shows today’s pickups, what is due back today and what is overdue, with counts and the first few names. It updates itself every minute. | everyone |
 
 ### Looking after the gear
@@ -53,7 +59,7 @@
 | Plugin | What it does | Good for |
 | --- | --- | --- |
 | [Maintenance flags](/plugins/maintenance) | Flag an item that needs service. A flagged item can’t go out until someone clears the flag. | everyone |
-| [Inventory audits](/plugins/audits) | Scan every label in a model, kit, category or the whole room, and see what’s there, what’s missing and what turned up. Queue new labels for the missing or worn and print them together. | everyone |
+| [Inventory audits](/plugins/audits) | Scan every label in a model, kit, category, one place or the whole room, and see what’s there, what’s missing, what’s out and what turned up. Queue new labels for the missing or worn and print them together. | everyone |
 | [Tags (NFC and RFID)](/plugins/tags) | Put NFC or RFID tags on gear and cases. Tap one with an Android phone, or read a whole case at once with an RFID reader. | everyone |
 | [Incidents and repairs](/plugins/incidents) | Report damage, a loss or a problem with gear, follow it up and repair it. While an incident is open the gear can’t be booked or go out. | everyone |
 | [Label stocks](/plugins/label-stocks) | Describe the label sheets and rolls you buy by their numbers, choose what prints on them, and print on them from the Labels page. | everyone |
@@ -64,8 +70,10 @@
 | --- | --- | --- |
 | [Terms](/plugins/terms) | Write your terms, cancellation policy or house rules once, and choose which documents print them: invoices, quotes, refunds, signed agreements. | rental houses |
 | [Pricing and invoices](/plugins/pricing) | Day rates on models and kit models, rules for counting days, late fees, damage and loss charges, quotes, invoices made from bookings, deposits and credit notes. | rental houses |
+| [Job profit](/plugins/profit) | What each booking earned after its costs: its invoices, less what was rented in, ordered, driven, repaired, and what a day of your own gear costs you. | rental houses |
+| [Time on bookings](/plugins/booking-time) | How long staff worked on each booking, from prep to putting it back, and what that cost. With Job profit it is part of what a booking earned. | rental houses |
 | [Packages](/plugins/packages) | Gear that rents together under one name at one price, like a 3-ton grip and electric package. Customers take it whole and can add other gear beside it. | rental houses |
-| [CRM](/plugins/crm) | Companies and the people at them, linked to the people who borrow: a timeline of their bookings, invoices and notes, and invoices billed to a company. | rental houses |
+| [CRM](/plugins/crm) | Companies and the people at them, linked to the people who borrow: a timeline of their bookings, invoices and notes, deals from the first word to won or lost, and invoices billed to a company. | rental houses |
 | [Projects and jobs](/plugins/projects) | Group several bookings (prep, shoot, wrap) into one project for a customer, with deliveries and collections, billable services and job results. | rental houses |
 | [Insurance certificates](/plugins/insurance) | Keep certificates of insurance for borrowers (and companies, with the CRM). Optionally refuse checkout without a valid one, or with too little coverage for the gear going out. | rental houses |
 | [Storefront](/plugins/storefront) | A public rental website: your gear with pictures and day rates, and what is free for the dates a customer picks. A cart and checkout with a damage waiver or their own insurance, and a deposit paid online. About and locations pages, made for search engines. | rental houses |
@@ -82,14 +90,17 @@
 | [Postmark email](/plugins/postmark) | Send the program’s email through your Postmark account instead of an SMTP server. | everyone |
 | [EmailIt email](/plugins/emailit) | Send the program’s email through your EmailIt account instead of an SMTP server. | everyone |
 | [Webhooks](/plugins/webhooks) | Post bookings, checkouts, returns and catalog changes to other systems as signed JSON, with retries and a delivery log. | everyone |
+| [Mailboxes](/plugins/mailbox) | Your own email inside the program: read, answer and sort it here, and share a conversation on the booking, company or deal it is about. | everyone |
 | [Google Workspace sign-in](/plugins/google) | Staff sign in with their Google Workspace account. Optionally, connect one Gmail mailbox to send the program’s email and let the AI helper read its inbox. | everyone |
 | [Microsoft Entra sign-in](/plugins/microsoft) | Staff sign in with their Microsoft 365 work account. Optionally, connect one Outlook mailbox to send the program’s email and let the AI helper read its inbox. | schools, rental houses |
 | [API](/plugins/api) | For other programs, phone apps and AI assistants: the catalog, availability, bookings, check-out and check-in and borrowers, and what other plugins add. Programs use keys administrators make; people sign in from an app as themselves. | everyone |
 | [Slack alerts](/plugins/slack) | Post a short message to a Slack channel when a booking is made, or gear goes out, comes back or is overdue. Also when a payment comes in or an incident is reported. Sent in the background, retried, with a log. | everyone |
 | [Microsoft Teams alerts](/plugins/teams) | Post a short card to a Microsoft Teams channel when a booking is made, or gear goes out, comes back or is overdue. Also when a payment comes in or an incident is reported. Sent in the background, retried, with a log. | everyone |
+| [Workflows](/plugins/workflows) | When something happens, do something: put together from steps, with conditions, waits, loops and questions to people. | everyone |
 
-### Everything else
+### Searching
 
 | Plugin | What it does | Good for |
 | --- | --- | --- |
+| [Keywords](/plugins/keywords) | Words of your own on gear, people, bookings and every other record, and one list of everything that has a word. | everyone |
 | [Notifications](/plugins/notify) | A bell in the top bar with the unread count, and a page of what happened that matters to you. It lists a booking made online, gear overdue, an incident opened, a payment received, and other plugins’ own news. Each person chooses which kinds they get, and by email too. | everyone |
