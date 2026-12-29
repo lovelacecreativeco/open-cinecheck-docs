@@ -31,18 +31,33 @@ Handing gear over early adds no day. If they collect late, the days start when t
 ## From booking to paid
 
 1. **While you book**, each line shows its rate and the form keeps a total.
-2. On the booking, press **Make an invoice**. It starts as a draft.
+2. On the booking, press **Make an invoice**. It starts as a draft, with one short line for each kind of gear.
 3. Add a discount or a charge if you need to. Late fees, damage and lost pieces are suggested, and you keep or drop them. A lost piece is offered at its value and owes no late fee. If it has no value set, you write the amount before you can keep it.
-4. **Issue it.** It gets a number and can't be changed.
-5. Send the customer the link, or the PDF.
-6. If it came back late after you issued the invoice, the booking says how much late fee isn't billed yet. **Make a second invoice** charges it.
-7. **Record a payment taken here**, or let them pay online with [Stripe](/plugins/stripe) or [PayPal](/plugins/paypal).
+4. **Issue it.** It gets a number and can't be changed. With [email](/settings/email) set up, the button is **Issue and email it**.
+5. No email? Send the customer the link, or the PDF. Anyone who has the link can open it.
+6. **Take a payment**: how much, and how. Or let them pay online with [Stripe](/plugins/stripe) or [PayPal](/plugins/paypal).
 
 <Shot name="flow/invoice-draft" alt="A draft invoice: lines worked out from the booking, ready to change" />
 
 <Shot name="plugins/pricing-invoice-customer" alt="What the customer sees when they open the link" both />
 
-<Shot name="flow/invoice-pdf" alt="The invoice as a PDF" />
+<Shot name="flow/invoice-pdf" alt="The invoice as a PDF, with the gear in groups and a sum for each" />
+
+Gear is grouped by category, with a sum for each group. [Documents](/settings/documents#how-gear-is-listed) changes how.
+
+## When something changes
+
+| When | Do this |
+| --- | --- |
+| It came back late or broken | **Bill more for this rental** |
+| The invoice was a mistake, and nothing is paid | **Void this invoice**. It can't be undone; make a new one from the booking |
+| It was a mistake, and something is paid | **Refund: issue a credit note** |
+| A payment was recorded by mistake | **Remove** it. Its receipt stays listed, and prints as void |
+| Half now, half later | **Bill in parts**, on the booking |
+| They want something to sign | **Make a contract**, on the booking |
+| End of the day | **Cash drawer** counts what should be in it |
+
+Change the invoice after a contract was made, and the contract's page says that the two differ.
 
 <Shot name="plugins/pricing" alt="Invoices, and what is owed on each" both />
 
@@ -57,6 +72,11 @@ Make a quote from a booking, or from nothing. Send it, and the customer accepts 
 - **Versions** offer a choice: a bigger light kit at another price. The customer picks one.
 - A **deposit** can be an amount or a percent.
 - The invoice made from an accepted quote keeps its prices.
+- The quote says when the customer **first opened it**.
+- **Ask for a change** is on the customer's page too. What they write is on the quote, and under your bell.
+- They said yes on the phone, or signed on paper? Write that down on the quote yourself.
+
+<Shot name="paper/quote" alt="A quote as the customer’s PDF" />
 
 <Shot name="plugins/pricing-quotes" alt="Every quote" />
 
@@ -101,15 +121,13 @@ Under **Payment methods**, list how people pay you. **Cash drawer** opens with a
 
 ## Good to know
 
-- There is **one tax rate**.
+- There is **one tax rate** at a time. A new one can wait in the settings, with the day it starts.
 - A refund is recorded here, and you send the money back yourself. It isn't sent to Stripe or PayPal.
 - Greek, Chinese and Japanese letters can't be printed on PDFs yet. The page says so first.
 
 ## Settings
 
 <Settings />
-
-<Shot name="plugin-settings/pricing" alt="The settings page of Pricing and invoices" />
 
 ## Works with
 

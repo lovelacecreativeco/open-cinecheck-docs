@@ -15,17 +15,41 @@ import Works from '../_gen/works-time-tracking.mdx';
 
 Each person presses **Clock in** when they start and **Clock out** when they leave, with a note if they like.
 
-Administrators open **Hours** to see totals for any dates, add a shift somebody forgot, fix a wrong one with a reason, and download a CSV.
+Administrators open **Everyone's hours** to see totals for any dates, add a shift somebody forgot, fix a wrong one with a reason, and download a CSV.
 
 <Shot name="plugins/time-tracking-hours" alt="Hours for everyone between two dates" />
 
-For rounding and time cards to sign, add [Student workers](/plugins/student-workers).
+## One clock everybody shares
+
+Nobody has to sign in to the app on the counter computer to clock in.
+
+1. Each person opens **Time clock → The shared clock** and chooses a PIN. They get a number.
+2. On the counter's own screen, sign in, open **Time clock → Open the shared clock** and press **Lock this screen as a kiosk**. Or add **Clock in or out** to a [kiosk](/plugins/kiosks).
+3. They type their number and PIN. The same button clocks in, and later out.
+
+<Shot name="flow/shared-clock" alt="The shared clock after somebody clocked in: their name shows large" both />
+
+- The name shows large, so a wrong number is noticed at once. After a few seconds the screen is empty for the next person.
+- Two presses within a minute count as one. Five wrong PINs shut that number for five minutes.
+- **Forgot the PIN?** An administrator clears it, or sets a new one, under **Everyone's hours → The shared clock**.
+
+## Somebody forgot to clock out
+
+After 16 hours the shift ends by itself. Nobody knows when they left, so it counts **nothing** until you say. Home tells an administrator, and **Everyone's hours** lists it under **Nobody clocked out**. The number of hours is a setting; 0 leaves it open.
+
+## Ready for the pay run
+
+Choose the days on **Everyone's hours** and press **Approve everybody's hours**, or **Approve** beside one person.
+
+- A shift nobody clocked out of waits until somebody fixes it.
+- Change an approved shift, and it has to be approved again.
+- Your own hours need another administrator.
+
+For rounding and time cards to sign, add [Student workers](/plugins/student-workers). For hours on one booking, add [Time on bookings](/plugins/booking-time).
 
 ## Settings
 
 <Settings />
-
-<Shot name="plugin-settings/time-tracking" alt="The settings page of Time tracking" />
 
 ## Works with
 

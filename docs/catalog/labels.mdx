@@ -1,33 +1,54 @@
 ---
 title: "Labels"
-description: "Print them, reprint them, and design your own."
+description: "Print them, print them again, and label a delivery before it is on the list."
 ---
 
-<Shot name="core/labels" alt="The Print labels page" both />
+<Shot name="core/labels" alt="The Print labels page: the stock, and your own labels drawn as they print" both />
 
 Every label has a QR code with the item's code in it. The code is written out too, so it can be typed if the label is scratched.
 
-## What you can print on
+## Print
 
-- **US Letter sheet of 30**, 2.625 × 1 inch.
-- **A roll of 2 × 1 inch labels**, for a label printer.
-- **Anything else**, by its measurements, with [Label stocks](/plugins/label-stocks).
+1. Choose the sheet or roll. This device remembers it.
+2. Look at the pictures. They are your own labels, drawn as they print. One that would lose something, like a long serial number, says which and what.
+3. Press one, and you get the PDF. Print it at **100%**, or “Actual size”. A label scaled to fit won't line up.
 
-## Which labels
+| | |
+| --- | --- |
+| **Sheets** | US Letter, 30 to a page, 2.625 × 1 inch |
+| **Rolls** | 2 × 1 inch, for a label printer |
+| **Anything else** | By its measurements, with [Label stocks](/plugins/label-stocks) |
 
-**Print a different set** narrows it: labels never printed yet, one model, only kits, or everything. A sheet with some labels peeled off can be used again: say how many are gone.
+A sheet with some labels gone? Say how many, and printing starts after them.
 
 <Shot name="flow/labels-pdf" alt="The PDF of a sheet of labels, each with a QR code, a name and a code" />
 
-## Design your own
+## Which labels
 
-Press **Design labels** to change what prints. Pick a size, then drag things into place, or move them with the arrow keys.
+- **Print a different set** narrows it: one model, only kits, or everything.
+- Tick pieces on **Items** or **Kits** and press **Print their labels**. Then add others by scanning or typing a code.
+- **Printed lately** prints the same ones again.
 
-<Shot name="core/labels-design" alt="The label designer with a sample label" />
+## The print list
 
-- **Add text**: your own words, or things like `{{name}}`, `{{code}}`, `{{serial}}` and `{{program}}` that are filled in on each label.
-- **Add a box**, **Add a QR code**, or **Add the kit's items**.
-- Text shrinks to fit, and the page says when it does.
-- **Start again** goes back to the built-in layout.
+New gear puts its label on a list by itself, so nothing goes on a shelf without one. **Labels** says how many are waiting. Press **See the print list** and print them together.
 
-Each size keeps its own design. Print one page first and hold it against your label sheet.
+<Shot name="core/labels-list" alt="The print list: labels waiting to be printed" />
+
+- Printing takes them off. If the sheet jams, **Put back** brings that sheet's labels back.
+- **A worn label:** press **Print its label** on the item's page, then **Print later: put on the print list**.
+- Gear you brought in with codes of its own isn't put on the list: it has its labels.
+
+## Blank labels
+
+A delivery to unpack? Print the labels first.
+
+1. Under **Blank labels**, say how many and print the sheet.
+2. Stick one on each thing as it comes out of the box.
+3. Open the model, and under **Add items** scan the labels one after another. Each makes an item. A kit you make takes one too.
+
+A blank label scanned at the counter says that it isn't on any gear yet.
+
+## Make them yours
+
+[Design your own](/catalog/label-design). A barcode already on your gear works too: type it into **Other codes** on the item's page.

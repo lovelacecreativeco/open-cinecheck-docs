@@ -1,33 +1,40 @@
 ---
 title: "People who run the counter"
-description: "Add staff, choose what each may do, and change passwords."
+description: "Add staff, choose what each may do, and take somebody off."
 ---
 
 <Shot name="settings/people" alt="The people who run the counter, each with a role" />
 
 ## Add someone
 
-Open **Add someone**. Give their name, email, a first password and a role. They sign in with the email and can change the password themselves.
+1. Open **Settings → People → Add someone**. Give a name, an email and a [role](/settings/roles).
+2. Leave the password empty and they get a link to choose their own. The link works once, for three days. It goes by [email](/settings/email). No email set up yet? The page shows you the link, once: **Copy** it and hand it over.
+
+You can also type a first password, and they change it on [their account](/team/your-account).
 
 ## Change what they may do
 
-Choose another [role](/settings/roles) beside their name. You can only give a role within what you may do yourself, and only an administrator makes another administrator.
+Choose another role beside their name. You can only give a role within what you may do yourself, and only an administrator makes another administrator.
 
-## Passwords
+## Somebody can't get in
 
-- **Your own:** open **Your password and devices**.
-- **Forgot it?** Ask an administrator. The sign-in page says the same.
-- **Someone else's:** an administrator sets a new one beside their name.
-- **Nobody can get in:** reset it from the server. See [locked out](/hosting/backups#locked-out).
+- **Forgot the password?** An administrator gives them a link to choose a new one.
+- **Lost a phone or a laptop, or left a computer open?** Open the person and press **Sign … out everywhere**. Then see [a lost phone](/team/signing-in#a-lost-phone).
+- **Nobody can get in?** Reset it from the server. See [locked out](/hosting/backups#locked-out).
 
-With [Google](/plugins/google) or [Microsoft](/plugins/microsoft) sign-in, staff use their work account instead.
+## Somebody leaves
 
-<Shot name="core/signin" alt="The sign-in page" both />
+Shifts, classes, tasks and deliveries don't leave with a person. They stay in their name, and nobody does them.
 
-## A lost phone, or a computer left open
+1. Open the person, then press **Remove**.
+2. The page lists what they still hold. Untick what should stay as it is.
+3. Choose who gets it, tick **Yes, remove**, and press **Remove**.
 
-Open **Your password and devices** and press **Sign out my other devices**. You stay signed in where you are. An administrator can do the same for someone else. A screen locked as a kiosk under that name goes back to the sign-in page.
+<Shot name="core/leaving" alt="Removing somebody: what they still hold, and who gets it" both />
 
-## Remove someone
+- They are signed out everywhere at once. What they did keeps their name.
+- A shift or delivery that overlaps something the other person has isn't given. The page says which ones have nobody.
+- **Links and keys they made keep working.** Tick a calendar link to turn it off.
+- Not sure who takes over? Remove them now. **People who left**, at the end of the list, brings the same page back.
 
-Press **Remove** beside their name. What they did stays in the history. The last administrator can't be removed.
+The last administrator can't be removed.

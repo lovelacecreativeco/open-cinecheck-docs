@@ -1,6 +1,6 @@
 ---
 title: "Email"
-description: "Choose how it is sent. Until then, nothing is."
+description: "Choose how it is sent, which emails go by themselves, and see what became of each."
 ---
 
 The app sends no email until you set this up. Reminders, receipts and sign-in links all need it.
@@ -9,22 +9,59 @@ The app sends no email until you set this up. Reminders, receipts and sign-in li
 
 ## Set it up
 
-1. Choose how to send it:
-   - **SMTP**, your own mail server or your school's. You need its address, port, user name and password.
-   - [Postmark](/plugins/postmark) or [EmailIt](/plugins/emailit), once their plugin is installed.
-   - A connected [Google](/plugins/google) or [Microsoft](/plugins/microsoft) mailbox.
+A new install shows only **SMTP** and **Don't send email**. The others are in the list once you did what this table says.
+
+| You have | Do this first |
+| --- | --- |
+| Email with your own address, from any provider | Nothing. Choose **SMTP** and type what your provider's help says for “outgoing mail” |
+| A Gmail or Outlook mailbox | Install [Google](/plugins/google) or [Microsoft](/plugins/microsoft) sign-in, fill in its settings, tick **Email features** there and connect the mailbox |
+| An account with Postmark or EmailIt | Install [Postmark](/plugins/postmark) or [EmailIt](/plugins/emailit) and give it its key |
+
+Then, under **Settings → Email**:
+
+1. Choose how it is sent, and fill it in.
 2. Fill in **From**. Use an address your mail server may send as.
 3. **Save**, then press **Send a test**.
 
 If your server's settings come from the environment, the page shows them and they are changed [there](/hosting/configuration#email).
 
-## What gets sent
+:::tip The first emails often land in junk mail
+Tell people so, and ask them to mark one as not junk.
+:::
 
-| Email | When | Turn it on |
-| --- | --- | --- |
-| Your booking is made | As it is booked | The tick box on this page |
-| Pickup soon, due soon, overdue, thank you | By the clock | [Reminders](/plugins/reminders) |
-| A signed copy | On signing | The agreement plugins |
-| Invoice and quote links | When you send them | [Pricing](/plugins/pricing) |
-| Gear is free | As it frees up | [Waitlist](/plugins/waitlist) |
-| Sign-in links | When a customer asks | [Customer portal](/plugins/portal) |
+Each email has your logo and main color, and a button where it has a link. The logo shows once your program has its own `https` address.
+
+## Automatic emails
+
+**Automatic emails** lists every email the program sends by itself. Turn each on or off, and change what it says. Each plugin adds its own.
+
+<Shot name="settings/email-automatic" alt="Automatic emails: each with when it goes, to whom, and a switch" />
+
+| Email | From |
+| --- | --- |
+| Booking made, changed or cancelled; ready to pick up; choose a password; something stopped working | The app |
+| Pickup soon, due soon, overdue, everything is back | [Reminders](/plugins/reminders) |
+| The day's list | [Morning list](/plugins/morning-list) |
+| A signed copy | The agreement plugins |
+| Invoices, quotes and what became of them | [Pricing](/plugins/pricing) |
+| Gear is free | [Waitlist](/plugins/waitlist) |
+| Sign-in links | [Customer portal](/plugins/portal) |
+
+Want another tool to do the sending? Turn the email off here and connect that tool with [Webhooks](/plugins/webhooks). It is still told when each moment comes. To put your own steps in an email's place, use a [workflow](/plugins/workflows).
+
+## Recent email
+
+**Recent email** says what became of each.
+
+<Shot name="settings/email-recent" alt="Recent email: each with who it went to and whether it was sent" />
+
+| It says | It means |
+| --- | --- |
+| Sent | Your mail server took it |
+| Waiting | It couldn't be sent, and is tried again by itself for up to three days |
+| May have gone | The connection broke at the last moment. Ask the person before you press **Send again** |
+| Came back | The address doesn't take email |
+
+## Emails that came back
+
+The person's page says so too, until an email to them stays. Postmark and EmailIt report this once you connect it, in their plugin's settings. With a mail server of your own, the notice comes to your **From** address instead.

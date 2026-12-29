@@ -17,7 +17,7 @@ Four emails that chase people so you don't have to.
 
 1. Set up [email](/settings/email).
 2. Choose when each goes and which are on, under Settings below.
-3. Change the wording on the **Reminders** page, or keep ours.
+3. Change the wording on the **Reminders** page, or keep ours. The same emails are under **Settings → Email → Automatic emails**.
 
 They go out by themselves, about once a minute. Each is sent **once** for each booking and time, even after a restart. If the booking's time changes, the reminder for the new time still goes.
 
@@ -25,12 +25,16 @@ They go out by themselves, about once a minute. Each is sent **once** for each b
 | --- | --- |
 | Pickup soon | Some hours before pickup |
 | Due back soon | Some hours before the return |
-| Overdue | Some hours after it was due |
+| Overdue | Some hours after it was due, and again every few days if you like |
 | Everything is back | As the last piece is checked in |
 
 ## Your own words
 
 Each email has a subject and a text. Use placeholders for what changes: `{{borrower}}`, `{{booking}}`, `{{pickup}}`, `{{return}}`, `{{items}}` and `{{business}}`.
+
+## Late gear
+
+The overdue email names only what is still out. It can carry the **Still out** list as a PDF, so people know what to look for. Set a number of days, and it goes again while something is out, ten times at most.
 
 ## Good to know
 
@@ -39,8 +43,6 @@ There are no text messages. For alerts to your own team, see [Slack](/plugins/sl
 ## Settings
 
 <Settings />
-
-<Shot name="plugin-settings/reminders" alt="The settings page of Reminders" />
 
 ## Works with
 
