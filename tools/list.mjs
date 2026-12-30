@@ -14,9 +14,10 @@ const opened = async (page) => {
 };
 /** A cart with a package, opened, and a thing beside it. */
 const packed = async (page) => {
-	const d = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+	// A Tuesday to Thursday about seven weeks on: the counter is shut at weekends.
+	const n = 52 + ((9 - new Date(Date.now() + 52 * 864e5).getUTCDay()) % 7), d = (k) => new Date(Date.now() + k * 864e5).toISOString().slice(0, 10);
 	for (const [name, at] of [['Interview package', '/packages'], ['Gimbal stabilizer', '/gear']]) {
-		await page.goto(`${at}?from=${d(52)}&to=${d(54)}`);
+		await page.goto(`${at}?from=${d(n)}&to=${d(n + 2)}`);
 		await page.locator('li.product', { hasText: name }).getByRole('button').first().click(); await page.getByText(/in your cart|added/i).first().waitFor();
 	}
 	await page.goto('/cart'); await page.locator('li.line summary').first().click();

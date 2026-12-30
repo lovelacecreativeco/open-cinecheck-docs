@@ -4,7 +4,7 @@ description: "Every column of every sheet, how rows match, and what else a headi
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/spreadsheets.md
 ---
 
-Every table can be exported and imported as CSV from **Spreadsheets** (in the menu under Catalog). This page is
+Every table can be exported and imported as CSV from **Spreadsheets** (in the menu under Resources). This page is
 written from the same column lists the app uses (`src/lib/sheets.ts`); `npm test` fails when it is out of date.
 
 ## Rules for every sheet

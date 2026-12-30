@@ -49,11 +49,17 @@ they print.
 To take them again you need three running copies of the app on fresh databases: a rental house on port 5411, a school on
 5412, and one never set up on 5413. Give each its own `DATABASE_PATH`, never a database somebody uses.
 
+Start the school with `BRAVE_API_URL=http://127.0.0.1:6203/brave` and `PICTURES_TEST_ORIGIN=http://127.0.0.1:6203` too: the picture
+search then finds the samples' own pictures and asks nobody outside.
+
 Set `ZONE` (and `TZ`) to the same time zone for the three copies and for every command below. Pick one where it is morning
 on a weekday now, like `ZONE=Asia/Dhaka`, so the counter is open in the pictures. The pictures don't show the zone.
 
 1. Fill them. In the app's repository run `scripts/seed-rental.mjs` for 5411, and `scripts/seed-demo.mjs` and
-   `scripts/seed-plugins.mjs` for 5412. Then, here, `node tools/seed.mjs`.
+   `scripts/seed-plugins.mjs` for 5412. Then, still there, `ONLY=nothing node scripts/gallery-shots.mjs http://localhost:5411
+   http://localhost:5412 "" <any folder>`: it installs every plugin and adds suppliers, incidents and audits, and with
+   `ONLY=nothing` takes no pictures. Then, here, `node tools/seed.mjs`: it installs
+   the plugins each one shows and gives them something to show.
 2. `node tools/past.mjs <database file>`, once for the rental house and once for the school: eight weeks of finished bookings,
    so reports have something to show.
 3. `node tools/mail.mjs`, and leave it running: a pretend mail server (ports 6205 and 6206). No email leaves the computer.

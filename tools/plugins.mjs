@@ -1,11 +1,13 @@
 // Reads every plugin's facts from the app's own registry into data/plugins.json, and says what changed. Run before
 // tools/reference.mjs, after the app's plugins change:   node tools/plugins.mjs [path to open-cinecheck]
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const APP = resolve(process.argv[2] ?? '../open-cinecheck'), F = 'data/plugins.json';
 // The app's own bundler puts the registry in one file, which stays inside the app's node_modules so its packages are found.
-const { rolldown } = await import(pathToFileURL(`${APP}/node_modules/rolldown/dist/index.mjs`).href);
+// (Its packages may stand a folder or more above it, as in a git worktree.)
+let at = APP; while (!existsSync(`${at}/node_modules/rolldown`)) { if (at === dirname(at)) throw new Error(`Run npm install in ${APP} first.`); at = dirname(at); }
+const { rolldown } = await import(pathToFileURL(`${at}/node_modules/rolldown/dist/index.mjs`).href);
 const out = `${APP}/node_modules/.cache/docs-registry.mjs`;
 const bundle = await rolldown({ input: `${APP}/src/plugins/registry.ts`, platform: 'node', external: (id) => !/^([./\\\\]|[A-Za-z]:)/.test(id), logLevel: 'silent' });
 await bundle.write({ file: out, format: 'esm', codeSplitting: false });

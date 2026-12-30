@@ -38,6 +38,8 @@ const pick = async (sel, start) => sel.selectOption({ label: (await sel.locator(
 const unfold = (p) => p.evaluate(() => document.querySelectorAll('main details').forEach((d) => (d.open = true)));
 const today = async (p) => { await p.goto('/admin/bookings/new'); return (await p.locator('input[type=datetime-local]').first().inputValue()).slice(0, 10); };
 const plus = (d, n, time = '') => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10) + (time && 'T' + time);
+/** Like plus, but on to the next day the samples are open: never a Saturday, a Sunday or January 1. */
+const openDay = (d, n, time = '') => { let to = plus(d, n); while ([0, 6].includes(new Date(to + 'T12:00:00Z').getUTCDay()) || to.endsWith('-01-01')) to = plus(to, 1); return to + (time && 'T' + time); };
 const codesOf = async (p, q) => [...(await (await p.request.get('/admin/items?q=' + encodeURIComponent(q))).text()).matchAll(/class="code[^"]*"[^>]*>([0-9A-Z]{6})</g)].map((m) => m[1]);
 const scan = async (p, code) => { const box = p.locator('input[name=code]').first(); await box.fill(code); const post = p.waitForResponse((r) => r.request().method() === 'POST', { timeout: 4000 }).catch(() => null); await box.press('Enter'); await post; await p.waitForTimeout(500); };
 const book = async (p, who, from, to, gear, stop = false) => {
@@ -129,7 +131,7 @@ flow('sheets', ['import-paste', 'import-check', 'import-done'], 'rental', async 
 // ---- Booking, scanning, bringing back ----
 flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', 'checkin-result', 'problem'], 'rental', async (p) => {
 	const d = await today(p);
-	await book(p, 'Maya Chen', plus(d, 0, '14:00'), plus(d, 3, '12:00'), [['Mirrorless camera', 1], ['Tripod', 2], ['SD card 64 GB', 2]], true);
+	await book(p, 'Maya Chen', plus(d, 0, '14:00'), openDay(d, 3, '12:00'), [['Mirrorless camera', 1], ['Tripod', 2], ['SD card 64 GB', 2]], true);
 	await top(p); await shoot(p, 'booking-filled', { h: 1300 });
 	await press(p, 'Book it'); const at = p.url(); if (!/bookings\/\d+/.test(at)) throw new Error('the booking was not made');
 	// A camera that is on the shelf: the booking's page offers those codes to hand over by hand.
@@ -145,7 +147,7 @@ flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', '
 	await p.goto('/admin/settings/rules'); await p.locator('form[action*=setDefault]').first().locator('[name=value]').fill('3'); await p.locator('form[action*=setDefault]').first().locator('[name=on]').check(); await press(p, 'Save', p.locator('form[action*=setDefault]').first());
 	const f = p.locator('form:has([name=t_borrower])'); await pick(f.locator('[name=t_borrower]'), 'Leo Grant'); await pick(f.locator('[name=t_gear]'), 'Camcorder'); await f.locator('[name=t_pickup]').fill(plus(d, 1, '10:00')); await f.locator('[name=t_return]').fill(plus(d, 7, '10:00')); await press(p, 'Try it', f);
 	await shoot(p, 'rules-try', { clip: 'section:has([name=t_borrower])' });
-	await book(p, 'Leo Grant', plus(d, 1, '10:00'), plus(d, 7, '10:00'), [['Slider', 1]]);
+	await book(p, 'Leo Grant', openDay(d, 1, '10:00'), openDay(d, 7, '10:00'), [['Slider', 1]]);
 	await shoot(p, 'booking-refused', { h: 1500 });
 });
 
@@ -153,7 +155,7 @@ flow('counter', ['get-ready', 'what-would-work'], 'rental', async (p) => {
 	await p.goto('/admin/bookings/5'); const c = await codeOnPage(p, 'Gimbal stabilizer'); if (!c) throw new Error('no gimbal to set aside');
 	await scan(p, c); await top(p); await shoot(p, 'get-ready', { h: 1100, phone: true });
 	const d = await today(p);
-	await book(p, 'Maya Chen', plus(d, 1, '10:00'), plus(d, 2, '16:00'), [['Camcorder', 4]], true); await p.getByRole('button', { name: /^When is it free.*Camcorder/ }).first().click();
+	await book(p, 'Maya Chen', openDay(d, 1, '10:00'), openDay(d, 2, '16:00'), [['Camcorder', 4]], true); await p.getByRole('button', { name: /^When is it free.*Camcorder/ }).first().click();
 	await p.locator('#instead-h').waitFor(); await shoot(p, 'what-would-work', { clip: 'section:has(> #instead-h), div:has(> #instead-h)', phone: true });
 });
 
@@ -267,9 +269,9 @@ flow('labels', ['paper/repair-ticket'], 'school', async (p) => {
 
 // ---- The shop, the portal, the kiosk ----
 flow('shop', ['shop-dates', 'shop-cart', 'shop-checkout', 'shop-done'], 'rental', async (p) => {
-	const d = plus(new Date().toISOString().slice(0, 10), 7);
-	await p.goto('/gear'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(plus(d, 3)); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
-	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/gear?from=${d}&to=${plus(d, 3)}`); await press(p, adds.nth(1));
+	const d = openDay(new Date().toISOString().slice(0, 10), 7), back = openDay(d, 3);
+	await p.goto('/gear'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(back); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
+	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/gear?from=${d}&to=${back}`); await press(p, adds.nth(1));
 	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1100 });
 	await p.goto('/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
 	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1500 });
@@ -309,8 +311,8 @@ flow('portal', ['portal-signin', 'portal', 'portal-moretime', 'portal-waiting', 
 }, { guest: true });
 flow('kiosk', ['kiosk-gear', 'kiosk-invoice'], 'rental', async (p) => {
 	await p.goto('/admin/p/kiosks'); await p.locator('main a[href*="/admin/p/kiosks/open?k="]').first().click(); await settle(p); await press(p, 'Lock this screen as a kiosk');
-	await press(p, /^Rent gear/); const d = plus(new Date().toISOString().slice(0, 10), 8);
-	await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(plus(d, 2)); await press(p, /^Next: choose/);
+	await press(p, /^Rent gear/); const d = openDay(new Date().toISOString().slice(0, 10), 8);
+	await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(openDay(d, 2)); await press(p, /^Next: choose/);
 	const add = p.getByRole('button', { name: /^Add .* to my list/ }); await press(p, add.first()); if ((await add.count()) > 1) await press(p, add.nth(1)); await top(p); await shoot(p, 'kiosk-gear', { h: 1300 });
 	await p.getByRole('link', { name: /^Next: see your invoice/ }).first().click(); await settle(p); await shoot(p, 'kiosk-invoice', { h: 1300 });
 }, { own: true });

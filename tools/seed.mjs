@@ -1,6 +1,8 @@
 // Adds what the app's own seeding scripts leave out, so every page has something to show. Run after them (see README).
 // Each step runs once: it looks for its own result first. A step that fails says so and the rest go on.
+import { readFileSync } from 'node:fs';
 import { session, close, settle, latestRead } from './lib.mjs';
+import { HOME } from './list.mjs';
 let bad = 0;
 const step = async (label, fn) => { try { await fn(); console.log('ok   ', label); } catch (e) { bad++; console.log('FAILED', label, '|', String(e.message).split('\n').slice(0, 3).join(' ').slice(0, 260)); } };
 const has = async (p, t) => (await p.getByText(t).count()) > 0;
@@ -29,7 +31,9 @@ const fieldsAndPlaces = async (p, site, fields, places) => {
 
 const school = async () => {
 	const p = await session('school');
-	await install(p, ['rosters', 'semesters', 'productions', 'insights', 'teams', 'waitlist', 'calendar']);
+	// Every plugin whose pictures aren't taken at the rental house, and the calendar, which both show.
+	const every = JSON.parse(readFileSync('data/plugins.json', 'utf8')).map((x) => x.id);
+	await step('school: its plugins', () => install(p, [...every.filter((id) => !HOME.rental.includes(id)), 'calendar']));
 	const day = await dayer(p), open_ = await opener(p);
 	await fieldsAndPlaces(p, 'school', [['Purchase date', 'date', ''], ['Brand', 'text', '']], ['Cage A', 'Cage B', 'Repair bench', 'Studio 1']);
 	await step('school: emails of the people already here', async () => {
@@ -130,6 +134,9 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 };
 const rental = async () => {
 	const p = await session('rental');
+	await step('rental: its plugins', () => install(p, [...HOME.rental, 'waitlist']));
+	// The gallery's script turns the two agreements on here for a picture of its own; this rental house signs terms instead.
+	await step('rental: no agreements', async () => { for (const id of ['checkout-agreement', 'user-agreement']) { await p.goto('/admin/settings/plugins/' + id); const b = p.getByRole('button', { name: /^Uninstall/ }).first(); for (let i = 0; i < 2 && (await b.count()); i++) await press(p, /^Uninstall/); } });
 	const day = await dayer(p);
 	await step('rental: emails', async () => {
 		for (const [name, email] of [['Ada Park', 'ada@harborlight.example'], ['Ben Ortiz', 'ben@example.com'], ['Maya Chen', 'maya@example.com'], ['Leo Grant', 'leo@example.com'], ['Noor Haddad', 'noor@example.com']]) await mail(p, name, email);
