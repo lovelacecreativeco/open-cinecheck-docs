@@ -1,14 +1,15 @@
 {
-	// Cloudflare Workers: `npm run deploy` builds the site and sends build/ up. The docs answer under /docs; worker.js sends
-	// everything else there. When the main site is on opencinecheck.com, take that line out of routes and put in its place
-	// { "pattern": "opencinecheck.com/docs", "zone_name": "opencinecheck.com" } and the same with /docs/*.
+	// Cloudflare Workers: `npm run deploy` builds the site and sends build/ up. The docs answer under /docs. The
+	// rest of opencinecheck.com is the main site (the repository open-cinecheck-website, a worker of its own): don't add that
+	// address here as a custom domain, or the docs take it over. worker.js sends docs.opencinecheck.com to the docs.
 	// For a copy of your own, change the addresses here, and set SITE_URL when building.
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "open-cinecheck-docs",
 	"main": "worker.js",
 	"compatibility_date": "2026-12-01",
 	"routes": [
-		{ "pattern": "opencinecheck.com", "custom_domain": true },
+		{ "pattern": "opencinecheck.com/docs", "zone_name": "opencinecheck.com" },
+		{ "pattern": "opencinecheck.com/docs/*", "zone_name": "opencinecheck.com" },
 		{ "pattern": "docs.opencinecheck.com", "custom_domain": true }
 	],
 	"workers_dev": false,

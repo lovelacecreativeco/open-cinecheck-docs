@@ -16,8 +16,8 @@ npm run check      # opens every built page on a desk and a phone, light and dar
 The site is on Cloudflare Workers. `npm run deploy` builds it and sends it up (`wrangler.jsonc`; the first time, Wrangler
 asks you to sign in). Run `npm run check` before.
 
-Everything in it answers under `/docs`, so another site can have the rest of the address. `worker.js` sends
-docs.opencinecheck.com, and for now opencinecheck.com itself, to the docs.
+Everything in it answers under `/docs`, and the main site has the rest of the address. `worker.js` sends
+docs.opencinecheck.com to the docs.
 
 For a copy at an address of your own, change the addresses in `wrangler.jsonc` and `worker.js`, and set `SITE_URL` (like
 `https://example.org`) when you build, so links in the sitemap and previews are right.
