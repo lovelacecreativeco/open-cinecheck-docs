@@ -5,7 +5,7 @@ custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/
 ---
 
 Your website can show your gear, take orders and let customers look after their rentals, in your own design. It asks this program
-for everything over the [API](/developers/api), with a **website key** that may stand in a public page.
+for everything over the [API](/docs/developers/api), with a **website key** that may stand in a public page.
 
 You don't need this to have a shop. The Storefront plugin has one of its own at `/gear`. This is for when you have a website and want
 the shop in it.
@@ -142,4 +142,4 @@ Turn a key off on the same page and the website is refused from then on. When yo
 ten minutes to notice.
 
 Every address with a real request and answer is in [the reference](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/rest-business.md). A plugin of yours can add addresses for
-visitors too: mark a route `visitor: 'only'` ([plugins.md](/developers/plugin-contract)).
+visitors too: mark a route `visitor: 'only'` ([plugins.md](/docs/developers/plugin-contract)).

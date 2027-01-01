@@ -53,11 +53,11 @@ PORT=3100 ORIGIN=http://localhost:3100 npm start
 
 ### `file is not a database`
 
-`DATABASE_PATH` names a file that isn't a CineCheck database, or one that was cut short while it was copied. Look at the path first. If the file is damaged, put back a copy: [Backups](/hosting/backups).
+`DATABASE_PATH` names a file that isn't a CineCheck database, or one that was cut short while it was copied. Look at the path first. If the file is damaged, put back a copy: [Backups](/docs/hosting/backups).
 
 ### `database is locked`
 
-Something else has been writing to the SQLite file for more than 5 seconds. Only one server may use a file. Keep it on the computer's own disk, not in a shared or synced folder. For more than one server, use [Postgres](/developers/database).
+Something else has been writing to the SQLite file for more than 5 seconds. Only one server may use a file. Keep it on the computer's own disk, not in a shared or synced folder. For more than one server, use [Postgres](/docs/developers/database).
 
 ### It asks to set up again, and the records are gone
 
@@ -67,7 +67,7 @@ The server opened another database. `DATABASE_PATH` is read from the folder the 
 
 ### “That email and password don’t match an account.”
 
-It says the same for a wrong email and a wrong password, so nobody can find out who has an account. An administrator can send a link to choose a new password under Settings → People. If the only administrator is locked out: [Locked out?](/hosting/backups#locked-out)
+It says the same for a wrong email and a wrong password, so nobody can find out who has an account. An administrator can send a link to choose a new password under Settings → People. If the only administrator is locked out: [Locked out?](/docs/hosting/backups#locked-out)
 
 ### “Too many wrong tries from this browser. Wait 15 minutes, or ask an administrator to change the password.”
 
@@ -75,7 +75,7 @@ Wait, or have the password changed. “Too many tries for this account right now
 
 ### Everybody gets “Too many sign-in tries from this network right now. Wait a minute and try again.”
 
-Behind a proxy, every visitor can look like the proxy. Set `ADDRESS_HEADER` and `XFF_DEPTH` as in [Behind a proxy](/hosting/reverse-proxy).
+Behind a proxy, every visitor can look like the proxy. Set `ADDRESS_HEADER` and `XFF_DEPTH` as in [Behind a proxy](/docs/hosting/reverse-proxy).
 
 ### Signed out after a while
 
@@ -89,14 +89,14 @@ A sign-in lasts 7 days. It also ends when the password is changed, or when an ad
 | “That code isn’t right, or it was used already. Type the one your app shows now, or a backup code.” | Wait for the next code. Still refused? The phone's clock is off: set it to the network's time |
 | “Too many wrong codes. Wait 15 minutes, or use your passkey if you have one.” | Ten wrong ones shut codes for 15 minutes. A passkey still works |
 | “This server has a new key, so it can’t check your app’s codes any more. Use a backup code or a passkey, or ask an administrator to take your second step away.” | `SECRET_KEY` was changed or lost. Sign in as it says, then set up the app again on Your account |
-| “This server has no key of its own right now, so it can’t keep an app for you. …” | Set `SECRET_KEY` ([Configuration](/hosting/configuration)) and restart |
+| “This server has no key of its own right now, so it can’t keep an app for you. …” | Set `SECRET_KEY` ([Configuration](/docs/hosting/configuration)) and restart |
 | “Your role needs a second step at sign-in, and this is your only one. Add another first. …” | Add the new one before you remove the old one |
 
 **No passkey button?** The program needs an address of its own that starts with `https://`, set in `ORIGIN`. An address made of
 numbers can't have passkeys. Use an authenticator app there.
 
 **Phone and backup codes both gone?** An administrator opens the person under Settings → People and takes the second step away. For the
-only administrator, whoever runs the server uses [one command](/hosting/backups#locked-out).
+only administrator, whoever runs the server uses [one command](/docs/hosting/backups#locked-out).
 
 ### Signing in with Google or Microsoft
 
@@ -115,7 +115,7 @@ Every form is refused with 403 when the browser's address isn't the one the serv
 
 ### “Your role doesn’t allow this. Ask an administrator if you need it.”
 
-An administrator gives the permission under Settings → Roles: [Roles](/settings/roles).
+An administrator gives the permission under Settings → Roles: [Roles](/docs/settings/roles).
 
 ### “This screen is locked as a kiosk. A staff member can unlock it at /admin/kiosk.”
 
@@ -127,7 +127,7 @@ The form was larger than `BODY_SIZE_LIMIT`, 25 MB with `npm start`. Send fewer p
 
 ### “Too many requests”
 
-A public page was opened too often from one network in a minute. If ordinary visitors see it, the server is taking all of them for one: see [Behind a proxy](/hosting/reverse-proxy).
+A public page was opened too often from one network in a minute. If ordinary visitors see it, the server is taking all of them for one: see [Behind a proxy](/docs/hosting/reverse-proxy).
 
 ### “This page is switched off”
 
@@ -155,7 +155,7 @@ The scanner must press Enter after the code. Most do; the setting is often calle
 
 ### The same label is refused
 
-The refusal says why, and nothing has moved. Each reason, and what to do, is in [the counter guide](/counter/scan-out).
+The refusal says why, and nothing has moved. Each reason, and what to do, is in [the counter guide](/docs/counter/scan-out).
 
 ## Email
 
@@ -188,11 +188,11 @@ Passwords in Settings were saved with a key this server no longer has. Put back 
 
 ### A minute job stopped
 
-`/healthz?jobs` answers 503 when the jobs that run by themselves have stopped, or one has failed for an hour. Settings → System status says which and since when. With several servers on one Postgres, exactly one has them on: see `JOBS` in [Configuration](/hosting/configuration).
+`/healthz?jobs` answers 503 when the jobs that run by themselves have stopped, or one has failed for an hour. Settings → System status says which and since when. With several servers on one Postgres, exactly one has them on: see `JOBS` in [Configuration](/docs/hosting/configuration).
 
 ### Something is wrong right after an update
 
-Database changes run by themselves when the server starts, and there is no way back to an older version on the same database. Put back the copy you made before updating, together with the version you had: [Updating](/hosting/updates).
+Database changes run by themselves when the server starts, and there is no way back to an older version on the same database. Put back the copy you made before updating, together with the version you had: [Updating](/docs/hosting/updates).
 
 ## Plugins
 
@@ -206,7 +206,7 @@ The plugin's own database change failed. Its records are still there, and everyt
 
 ### An uploaded plugin isn't on the list
 
-The log says why, after `plugin file`. The file's name must be the plugin's id with `.mjs`. [Plugins](/developers/plugin-contract) lists every check.
+The log says why, after `plugin file`. The file's name must be the plugin's id with `.mjs`. [Plugins](/docs/developers/plugin-contract) lists every check.
 
 ## Working on the code
 
@@ -255,7 +255,7 @@ Each refusal has a `code` to decide on and a `message` to show a person.
 | 401 `signed_out` | The person's app was signed out. Connect it again with a new code |
 | 429 `too_many` | More than 120 requests a minute with one key. Wait the seconds in `Retry-After` |
 
-The whole list is in [the REST API](/developers/api).
+The whole list is in [the REST API](/docs/developers/api).
 
 ## What the log says
 

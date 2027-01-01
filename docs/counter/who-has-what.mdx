@@ -1,16 +1,32 @@
 ---
 title: "Who has what"
-description: "Every piece that is out, by person."
+description: "Every piece that is out, in a list you can sort and filter."
 ---
 
 **Who has what** answers the question you get asked most.
 
-<Shot name="core/who" alt="Who has what: each person, what they have and when it is due" both />
+<Shot name="core/who" alt="Who has what: a row for each piece that is out, with who has it, its code, its category and when it is due" both />
 
-- People are listed with everything they have out and when it is due back. Late ones are marked.
-- **Who has this one?** finds a single piece by its code, serial number or name. It only looks: it never checks anything in.
-- Counted gear shows as a number, like “25 × Sandbag”.
+There is one row for each thing that is out: who has it, its code, its category, when it is due and how many days late it is. What is latest comes first. Counted gear shows as a number, like “25 × Sandbag”.
 
-Nobody at the counter? The [API](/plugins/api) answers the same question for other programs and assistants.
+**Who has this one?** finds a single piece by its code, serial number or name. It only looks: it never checks anything in.
 
-<Shot name="core/who-school" alt="Who has what at a school" />
+## It works like a spreadsheet
+
+[Bookings](/docs/counter/booking) is the same kind of list.
+
+- **Press a heading** to sort by it, and again to turn the order around.
+- **Filter** narrows it: a class, a category, an instructor, some days.
+- **Columns** chooses what you see. The device remembers it.
+- **Grouped by** puts everything one person has together, with how many.
+- **Download as CSV**, under the list, saves every row of what is shown.
+
+<Shot name="core/who-school" alt="Who has what at a school, with the class and who teaches it" />
+
+Plugins add columns of their own. [Pricing](/docs/plugins/pricing) shows what a rental comes to and what is still owed, [Class rosters](/docs/plugins/rosters) the class and who teaches it, [Projects](/docs/plugins/projects) the project. Turn the plugin off and its columns are gone.
+
+## The same thing has the same color
+
+Each category, class, company and project keeps one color wherever it shows, so you can find a row without reading all of them. Its name always stands in the tag. [How colors work](/docs/settings/colors#colors-that-mean-something).
+
+Nobody at the counter? The [API](/docs/plugins/api) answers the same question for other programs and assistants.

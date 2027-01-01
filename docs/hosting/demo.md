@@ -84,6 +84,6 @@ means a visitor starts again. Look up its memory limit before you choose; this p
 
 ## See also
 
-- [Every setting](/hosting/configuration)
+- [Every setting](/docs/hosting/configuration)
 - [A test site](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/test-site.md): one copy with sample records for your own team, that stays.
 - [The demo's own pages](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/demo.md), for people who change the code.

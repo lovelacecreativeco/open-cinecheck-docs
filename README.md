@@ -1,7 +1,8 @@
 # Open CineCheck docs
 
 The documentation site for [Open CineCheck](https://github.com/lovelacecreativeco/open-cinecheck), built with
-Docusaurus. The pages are in `docs/`, the pictures in `static/img/shots/`.
+Docusaurus. The front page is `src/pages/index.tsx`. The docs are in `docs/` and served at `/docs`, with their pictures in
+`static/img/shots/`.
 
 ```bash
 npm install
@@ -63,6 +64,7 @@ on a weekday now, like `ZONE=Asia/Dhaka`, so the counter is open in the pictures
 2. `node tools/past.mjs <database file>`, once for the rental house and once for the school: eight weeks of finished bookings,
    so reports have something to show.
 3. `node tools/mail.mjs`, and leave it running: a pretend mail server (ports 6205 and 6206). No email leaves the computer.
+   `node tools/letters.mjs <the app's folder> <the rental house's database file>` too: the letters Mailboxes reads.
 4. `MAIL_PORT=6205 node tools/seed2.mjs`: colleagues with roles, bills, shifts, time off, tasks, deals, goals.
 5. `npm run shots` takes the still pictures (`tools/list.mjs`). `npm run shots -- core/items` takes only those.
    Each run also looks for faults in the app: text cut off, controls that overlap, text too faint.

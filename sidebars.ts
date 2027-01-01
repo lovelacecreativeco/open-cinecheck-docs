@@ -20,7 +20,7 @@ const sidebars: SidebarsConfig = {
     plugin('Rooms, labs and vehicles', ['rooms', 'lab-checkin', 'vehicles']),
     plugin('Reports', ['dashboards', 'insights', 'counter-screen', 'notify']),
     plugin('Looking after the gear', ['incidents', 'maintenance', 'audits', 'tags', 'label-stocks', 'picture-search', 'keywords']),
-    plugin('Business', ['pricing', 'packages', 'profit', 'booking-time', 'crm', 'projects', 'supply', 'insurance', 'storefront', 'portal', 'stripe', 'paypal']),
+    plugin('Business', ['pricing', 'packages', 'profit', 'booking-time', 'crew', 'crm', 'projects', 'supply', 'insurance', 'storefront', 'portal', 'stripe', 'paypal']),
     plugin('Connections', ['workflows', 'mailbox', 'api', 'webhooks', 'slack', 'teams', 'postmark', 'emailit', 'google', 'microsoft']),
   ],
   hosting: ['hosting/overview', 'hosting/install', 'hosting/reverse-proxy', 'hosting/configuration', 'hosting/backups', 'hosting/updates', 'hosting/security', 'hosting/privacy', 'hosting/student-ids', 'hosting/troubleshooting', 'hosting/demo'],

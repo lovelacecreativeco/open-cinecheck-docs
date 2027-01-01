@@ -3,7 +3,7 @@ title: Permissions
 description: "Everything a role can allow."
 ---
 
-Tick these when you [make a role](/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.
+Tick these when you [make a role](/docs/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.
 
 ## The app's own
 
@@ -13,11 +13,11 @@ Tick these when you [make a role](/settings/roles). **Staff** has every one not 
 | `allow_once` | Make a checkout that Settings → Rules or a plugin refused, once, with a reason kept on record (administrators' by default) |
 | `checkout` | Scan or count gear out, hand over what waits |
 | `checkin` | Scan or count gear back, mark it back by hand, check a whole kit in with a reason |
-| `backdate` | Record a return at its real earlier time, up to 48 hours back, with a reason (administrators' by default; [the day the app is down](/counter/when-it-is-down)) |
+| `backdate` | Record a return at its real earlier time, up to 48 hours back, with a reason (administrators' by default; [the day the app is down](/docs/counter/when-it-is-down)) |
 | `catalog` | Add and change models, items, kits and kit models (not their day rates and values: Pricing's administrators set those) |
 | `labels` | Print labels |
 | `borrowers` | The borrowers list and each borrower's page |
-| `reports` | Who has what, and the spreadsheets' exports |
+| `reports` | Who has what, the catalog's spreadsheets, and lists as CSV files |
 | `settings.see` | Open Settings and change their own password |
 | `settings` | Change settings, plugins, email, documents, imports and backups; open System status and Activity; merge two records of one person, or combine two of the same gear (administrators' by default) |
 | `staff` | Add and remove staff, reset passwords, choose roles (administrators' by default) |
@@ -33,7 +33,8 @@ Some add more:
 
 | Permission | Plugin | What it allows |
 | --- | --- | --- |
-| Approve productions (`productions.approve`) | [Productions](/plugins/productions) | Approve, send back and take back approvals. Administrators always can. |
-| See what bookings earn (`profit.use`) | [Job profit](/plugins/profit) | Costs and margins, on bookings, projects and in reports. |
-| See and set what staff cost (`booking-time.costs`) | [Time on bookings](/plugins/booking-time) | What an hour of each person costs. Whoever sees margins in Job profit sees sums made of it, and could work one out from a booking one person did alone. |
-| Sign in from a phone or app (`api.connect`) | [API](/plugins/api) | Make a code for an app of their own. It can do only what their role allows. |
+| Approve productions (`productions.approve`) | [Productions](/docs/plugins/productions) | Approve, send back and take back approvals. Administrators always can. |
+| See and set what crew costs (`crew.costs`) | [Crew on jobs](/docs/plugins/crew) | What people get, what a place on a booking costs, and what the customer pays for it. |
+| See what bookings earn (`profit.use`) | [Job profit](/docs/plugins/profit) | Costs and margins, on bookings, projects and in reports. |
+| See and set what staff cost (`booking-time.costs`) | [Time on bookings](/docs/plugins/booking-time) | What an hour of each person costs. Whoever sees margins in Job profit sees sums made of it, and could work one out from a booking one person did alone. |
+| Sign in from a phone or app (`api.connect`) | [API](/docs/plugins/api) | Make a code for an app of their own. It can do only what their role allows. |

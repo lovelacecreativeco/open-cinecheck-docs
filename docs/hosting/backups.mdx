@@ -11,9 +11,9 @@ description: "One file, somewhere else, regularly."
 
 ### Every night, by itself
 
-Tick **Make a copy every night** on the same page, and choose the hour and how many to keep. Each copy is opened and checked, and the oldest go. [Home](/counter/home) says so when one fails.
+Tick **Make a copy every night** on the same page, and choose the hour and how many to keep. Each copy is opened and checked, and the oldest go. [Home](/docs/counter/home) says so when one fails.
 
-The copies go in `backups`, beside the database. That saves you from a mistake but not from a broken disk. To put them on another disk, name a folder in [`BACKUP_DIR`](/hosting/configuration#nightly-copy) and restart. With Docker, uncomment the two `backups` lines in `compose.yaml` first, and let the app write there:
+The copies go in `backups`, beside the database. That saves you from a mistake but not from a broken disk. To put them on another disk, name a folder in [`BACKUP_DIR`](/docs/hosting/configuration#nightly-copy) and restart. With Docker, uncomment the two `backups` lines in `compose.yaml` first, and let the app write there:
 
 ```bash
 sudo mkdir -p /mnt/another-disk/cinecheck && sudo chown 1000:1000 /mnt/another-disk/cinecheck
@@ -80,6 +80,6 @@ docker compose exec cinecheck node scripts/reset-admin.mjs teacher@example.org '
 ```
 
 - The password needs 10 characters or more.
-- It takes their [second step](/team/signing-in) away too, for a lost phone, and signs them out everywhere.
+- It takes their [second step](/docs/team/signing-in) away too, for a lost phone, and signs them out everywhere.
 - If administrators needed a second step, they don't any more. Tick it again under **Settings → Roles** once you are in.
 - Is your database somewhere else? Set `DATABASE_PATH` or `DATABASE_URL` first, to what the server itself has.

@@ -2196,6 +2196,320 @@
   ]
  },
  {
+  "id": "crew",
+  "name": "Crew on jobs",
+  "description": "Put people on a booking: your own staff, freelancers and companies. Ask them by email, see who is where on one plan, and count what they cost.",
+  "category": "Business",
+  "bestFor": [
+   "rental",
+   "education",
+   "higher-ed"
+  ],
+  "adds": [
+   "A crew list: staff, freelancers without a sign-in, and staffing companies",
+   "Places on a booking: what somebody does, from when to when, and where",
+   "A plan of who is where, one or two weeks at a time: drag a job onto a person",
+   "A question by email or link with a yes or a no: the first yes has it",
+   "Nobody on two bookings at the same time",
+   "What the crew costs in a booking’s profit, and what the customer pays for it on the bill"
+  ],
+  "worksWith": [
+   {
+    "id": "pricing",
+    "line": "what the customer pays for crew is a line of its own on a new quote or invoice, and the costs page says when there is one already."
+   },
+   {
+    "id": "staffing",
+    "line": "shifts and approved time off show on the plan."
+   },
+   {
+    "id": "vehicles",
+    "line": "trips somebody drives show on the plan."
+   },
+   {
+    "id": "projects",
+    "line": "deliveries somebody drives show on the plan."
+   },
+   {
+    "id": "calendar",
+    "line": "crew shows on the week."
+   },
+   {
+    "id": "workflows",
+    "line": "a workflow can start when somebody says yes or no, or when a place is still open."
+   }
+  ],
+  "menu": [
+   {
+    "label": "Crew",
+    "href": "/p/crew",
+    "group": "crew",
+    "icon": "who",
+    "sub": [
+     {
+      "label": "Your jobs",
+      "href": "/p/crew/mine"
+     },
+     {
+      "label": "Crew list",
+      "href": "/p/crew/people",
+      "admin": true
+     },
+     {
+      "label": "Add somebody",
+      "href": "/p/crew/add",
+      "admin": true
+     }
+    ]
+   }
+  ],
+  "settings": [
+   {
+    "key": "warn_days",
+    "label": "Say so when a place is open this many days ahead",
+    "type": "number",
+    "default": 3,
+    "min": 0,
+    "max": 60,
+    "hint": "Once for each booking, under the bell and by email if that is on. 0 says nothing."
+   },
+   {
+    "key": "tell",
+    "label": "Who gets the email about open places",
+    "type": "text",
+    "maxLength": 300,
+    "default": "",
+    "hint": "One or more addresses, with commas between them. The email itself is switched on under Settings, Email, Automatic emails."
+   }
+  ],
+  "fields": [],
+  "permissions": [
+   {
+    "key": "crew.costs",
+    "label": "See and set what crew costs",
+    "hint": "What people get, what a place on a booking costs, and what the customer pays for it.",
+    "admin": true
+   }
+  ],
+  "events": [
+   {
+    "type": "asked",
+    "label": "Somebody is asked for a job (Crew on jobs plugin)",
+    "actions": [
+     "crew_asked"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "answered",
+    "label": "Somebody says yes or no to a job, or backs out (Crew on jobs plugin)",
+    "actions": [
+     "crew_yes",
+     "crew_no",
+     "crew_backed_out"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "put_on",
+    "label": "Somebody is put on a job (Crew on jobs plugin)",
+    "actions": [
+     "crew_put_on"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "off",
+    "label": "Somebody is taken off a job, or it is cancelled (Crew on jobs plugin)",
+    "actions": [
+     "crew_off"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "short",
+    "label": "A job begins soon with nobody on a place (Crew on jobs plugin)",
+    "actions": [
+     "due_crew_short"
+    ],
+    "about": "booking"
+   },
+   {
+    "type": "question_stopped",
+    "label": "A question to the crew is taken back (Crew on jobs plugin)",
+    "actions": [
+     "crew_ask_stopped"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "place_added",
+    "label": "A place for crew is added to a booking (Crew on jobs plugin)",
+    "actions": [
+     "crew_place_added"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "place_changed",
+    "label": "A place for crew is changed (Crew on jobs plugin)",
+    "actions": [
+     "crew_place_changed"
+    ],
+    "about": "crew_place"
+   },
+   {
+    "type": "place_removed",
+    "label": "A place for crew is taken off a booking (Crew on jobs plugin)",
+    "actions": [
+     "crew_place_removed"
+    ]
+   },
+   {
+    "type": "cost_set",
+    "label": "What a place for crew costs is written down (Crew on jobs plugin)",
+    "actions": [
+     "crew_cost_set"
+    ],
+    "about": "crew_place",
+    "permission": "crew.costs"
+   },
+   {
+    "type": "pay_set",
+    "label": "What somebody on the crew gets is changed (Crew on jobs plugin)",
+    "actions": [
+     "crew_pay_set"
+    ],
+    "about": "crew_member",
+    "permission": "crew.costs"
+   },
+   {
+    "type": "person_added",
+    "label": "Somebody is added to the crew list (Crew on jobs plugin)",
+    "actions": [
+     "crew_person_added"
+    ],
+    "about": "crew_member"
+   },
+   {
+    "type": "person_changed",
+    "label": "Somebody on the crew list is changed, or their days away are (Crew on jobs plugin)",
+    "actions": [
+     "crew_person_changed",
+     "crew_away"
+    ],
+    "about": "crew_member"
+   },
+   {
+    "type": "person_removed",
+    "label": "Somebody is taken off the crew list (Crew on jobs plugin)",
+    "actions": [
+     "crew_person_removed"
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "key": "",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "on"
+    ]
+   },
+   {
+    "key": "booking",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "along",
+     "keep"
+    ]
+   },
+   {
+    "key": "place",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "ask",
+     "all",
+     "stop",
+     "on",
+     "off",
+     "drop"
+    ]
+   },
+   {
+    "key": "people",
+    "admin": true,
+    "kiosk": false,
+    "actions": []
+   },
+   {
+    "key": "person",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "away",
+     "back",
+     "remove"
+    ]
+   },
+   {
+    "key": "add",
+    "admin": true,
+    "kiosk": false,
+    "actions": [
+     "add",
+     "staff"
+    ]
+   },
+   {
+    "key": "mine",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "yes",
+     "no",
+     "out"
+    ]
+   },
+   {
+    "key": "costs",
+    "admin": false,
+    "kiosk": false,
+    "actions": [
+     "save",
+     "pay"
+    ]
+   }
+  ],
+  "public": [
+   "ask"
+  ],
+  "files": [],
+  "kiosk": [],
+  "email": false,
+  "payments": false,
+  "signIn": false,
+  "hooks": [
+   "afterCancel",
+   "afterReopen",
+   "bookingCosts",
+   "extraCharges",
+   "bookingNotices",
+   "bookingLinks",
+   "waiting",
+   "find",
+   "staffHolds",
+   "staffLeaves",
+   "tick"
+  ]
+ },
+ {
   "id": "lab-checkin",
   "name": "Lab check in and out",
   "description": "People check in to a lab at a kiosk, agreeing to that lab’s rules, and check out when they leave. Staff see who’s in each lab now.",
@@ -5032,6 +5346,7 @@
    "keepsPerson",
    "bookingPrice",
    "bookingIncome",
+   "bookingColumns",
    "bookingsBehind",
    "lateGrace",
    "bookingLinks",
@@ -6438,6 +6753,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "bookingColumns",
    "keepsPerson",
    "staffHolds",
    "staffLeaves",
@@ -9170,6 +9486,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "bookingColumns",
    "keepsPerson",
    "forgetPerson",
    "staffHolds",

@@ -10,7 +10,7 @@ labels and setup. Everything else (rooms, lab check-in, time tracking, productio
 An administrator can also **upload their own** plugin file, if the server's owner allows it (see "Write your own").
 Nothing is ever downloaded: no marketplace, no code fetched at run time.
 
-Why it is built this way, and which part to use for what you want to change: [extending.md](/developers/extending).
+Why it is built this way, and which part to use for what you want to change: [extending.md](/docs/developers/extending).
 
 - **Start here:** [Rules](#rules), [Write your own](#write-your-own), [The bundled plugins](#the-bundled-plugins),
   [Installing and uninstalling](#installing-and-uninstalling).
@@ -154,6 +154,8 @@ interface Plugin {
     aboutLinks?(ctx: HookContext, e: AboutRecord): BlockLink[];
     // read-only: something to do about a whole list in “Needs attention” on Home
     listLinks?(ctx: StaffContext, e: AttentionList): BlockLink[];
+    // read-only: your own columns on Bookings and Who has what
+    bookingColumns?(ctx: StaffContext, e: ListAsk): BookingColumn[];
     // read-only: what fits the words typed in Find
     find?(ctx: StaffContext, e: { words: string }): FoundHere | null;
     // read-only: buttons when a new booking is refused because gear isn't free
@@ -281,6 +283,7 @@ interface PluginPage {
 | `aboutLinks` (AboutRecord) | `kind`, `id` |
 | `pageLinks` | `href` |
 | `listLinks` (AttentionList) | `list`, `count`, `bookingIds` |
+| `bookingColumns` (ListAsk) | `list`, `bookingIds`, `wanted?` |
 | `find` | `words` |
 | `notFree` (NotFree) | `bookingId?`, `may`, `borrowerId`, `from`, `to`, `lines` |
 | `scanLinks` (ScannedEvent) | `found`, `id`, `code`, `tag`, `may` |
@@ -311,7 +314,7 @@ Does your plugin name a staff member who still has something to do, like a shift
 
 ### Somebody asks to be forgotten
 
-Does your plugin keep something about a borrower? Their details can go by hand, or on a schedule ([What is kept](/hosting/privacy)).
+Does your plugin keep something about a borrower? Their details can go by hand, or on a schedule ([What is kept](/docs/hosting/privacy)).
 
 - `keepsPerson` answers who has to stay, as `{ borrowerId, why }`, with `why` in a few words: "an unpaid invoice". You get up to 500 people at once,
   so ask your tables once. With `before`, the schedule asks: somebody your plugin has seen since then stays too.
@@ -321,7 +324,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
 
 ### How each hook behaves
 
-- **The database may be SQLite or Postgres.** Write SQL both understand (see [The database layer](/developers/database): `lower(x)` rather than
+- **The database may be SQLite or Postgres.** Write SQL both understand (see [The database layer](/docs/developers/database): `lower(x)` rather than
   `COLLATE NOCASE`, `lower(x) LIKE lower(?)`, ISO text for times). A migration's `sql` runs on both unless it gives
   a `postgres` text too; give one when the two differ (an id that numbers itself, triggers). The agreement plugins'
   `agreement-kit.ts` has `idColumn(d)` and append-only triggers for each.
@@ -343,7 +346,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
 - `stockSupply` (optional; nothing changes while no plugin answers it) is stock lent for a time, such as a
   subrental: `{ key, qty, optionId, start, end, itemIds }` for a labeled model. See **Stock lent for a time** below.
 - `beforeBooking` is asked inside the booking's transaction, before anything is written. Every plugin is asked, after
-  the core's own rules (Settings → Rules, [rules.md](/settings/rules)), and every refusal is listed with the plugin's name (a
+  the core's own rules (Settings → Rules, [rules.md](/docs/settings/rules)), and every refusal is listed with the plugin's name (a
   hold means nothing here); its reason is shown as it is. Staff holding `allow_once` may make the booking anyway, with
   a reason that is kept on record, so a refusal here is a rule, not a lock. A refusal about a time gives `field: 'pickup'` or
   `field: 'return'`, and the booking form shows it under that box instead of over the gear list (Opening hours does).
@@ -368,6 +371,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
   (Workflows: “Write to everybody who is late”). `list` is `overdue`, `dropped_off`, `short` or `not_collected`, `bookingIds` the first 200.
   Home waits for the answer, so keep it to a quick read. A `note` on a link stands beside its button: that it is
   already looked after (“It is on: next Mon, 9 AM”).
+- `bookingColumns` adds columns to **Bookings** and **Who has what**: [Columns on lists](#columns-on-lists).
 - `find` adds what your plugin has to **Find** (Ctrl K): answer `{ label, rows: [{ label, note, href, icon }] }`, the best first. Six
   are shown, only inside the app. `findSettings` in `src/lib/find-setting.ts` matches words the way the rest of Find does. Both get a
   `StaffContext`: `staffRole` and `can(permission)` for whoever is looking, who may already open your plugin.
@@ -386,7 +390,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
 - `pictureSearch` looks for pictures of gear for a model's page. Answer `from` (where you look, "Brave") with `results`, or a
   `problem` in words; `null` while you aren't set up. With no `words` the page only asks whether to offer the search: answer
   `from` and look for nothing. Say where the pictures are and no more: the core fetches them, from public addresses only, and
-  keeps the one somebody picks ([pictures.md](/plugins/picture-search)). The first answer is used.
+  keeps the one somebody picks ([pictures.md](/docs/plugins/picture-search)). The first answer is used.
 - `beforeBookingChange` is asked inside the core's transaction before a booking's gear lines change (`what:
   'lines'`: adding, lowering or scanning out more than booked, with `line` the gear and its number `from` and `to`: Packages refuses to take a package apart) or its return time moves (`what: 'return'`, with `returnAt` the new time: Opening hours refuses one when the room is closed) or a reservation for a later day is handed over now (`what:
   'pickup'`: its pickup moves to now). The first
@@ -545,6 +549,35 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
 - `import { readSignature, sectionsOf } from 'plugin-api'` gives the shared sign-form reading (a tick per
   section, a typed name, a PNG drawing or "I can't draw") that the two agreement plugins use.
 
+## Columns on lists
+
+**Bookings** and **Who has what** are tables somebody sorts, narrows and downloads. A plugin puts what it knows about a booking
+beside it: Pricing what it comes to and what is still owed, Class rosters the class and who teaches it, Projects the project.
+
+```ts
+bookingColumns: async (ctx, e) => {
+  const rows = e.bookingIds.length ? await myRows(ctx.db, e.bookingIds) : [];
+  return [{
+    key: 'crew', label: 'Crew', kind: 'tags', shown: true, choices: await teamNames(ctx.db),
+    cells: rows.map((r) => ({ bookingId: r.booking_id, tags: [r.team] }))
+  }];
+}
+```
+
+- **Answer with your columns even when `bookingIds` is empty.** That is how **Columns** knows what there is to choose.
+- `e.list` is `bookings` or `out`. You are asked about at most 100 bookings at a time.
+- `key` never changes: what people chose to show is kept by it. It is yours alone, so two plugins can both have a `total`.
+- `kind` is `text`, `tags` (each in its own color) or `money` (to the right). `shown: true` puts it in sight; without it,
+  it waits under **Columns**. Show what most people need, and leave the rest there.
+- `choices` are the tags there can be. With them, the list can be narrowed to one.
+- A cell is `text` or `tags`. `sort` is what it sorts by when that isn't the words: cents for money, a date for a day.
+  `note` says what kind of figure it is ("estimate"), `href` is a page of this program, `tone` is `ok`, `warn` or `danger`.
+- `e.wanted` has the columns somebody is looking at. Leave out the cells of the others when they take time to work out.
+- Sorting or narrowing by your column asks about every booking that matches, up to 5,000. Keep it to a query or two.
+- You get a `StaffContext`: leave out what this person may not see (`ctx.can('…')`).
+
+The CSV file has the same columns. When the plugin is turned off they are gone, and what people chose is kept for when it is back.
+
 ## What a plugin can ask the core (`ctx.core`)
 
 A plugin never writes to the core's own tables. It asks, and the core makes the same checks its pages make. Exact types and what each
@@ -583,6 +616,8 @@ Every call is awaited. One that changes something answers `{ ok: true }`, or `{ 
 | `fieldsOf` | A list of `{ key, label, group, value, shown }` |
 | `modelPictures` | `{ models, kitModels }`, each `{ src, alt, w, h, count }` by id |
 | `gearPictures` | A list of `{ id, src, alt, w, h, from, from_url }`, or null |
+| `pictureLinks` | A list of `{ id, model_id, kit_model_id, name, url, site, state, why, site_allowed, created_at }` |
+| `addPictureLink` | `{ ok, link }`: null when it has that one already. Or `{ ok, message }` |
 | `changeItem` | What is wrong, by field. Empty when it is saved |
 | `extraCharges` | A list of `{ plugin, label, qty, unitCents }` |
 | `bookingCosts` | A list of `{ plugin, bookingId, label, cents }`. Only what is known and what everybody may see: use `bookingResults` |
@@ -620,7 +655,7 @@ Every call is awaited. One that changes something answers `{ ok: true }`, or `{ 
 - With `studentId` and an empty email, the person is found by that ID.
 - `updateBorrower` is for a page that has proved who someone is, like the Customer portal. A new `group` becomes a group record, so rules can use
   it; `''` clears it.
-- **A student ID is never kept readable**, only as a keyed hash and its last four characters ([student-ids.md](/hosting/student-ids)). An ID
+- **A student ID is never kept readable**, only as a keyed hash and its last four characters ([student-ids.md](/docs/hosting/student-ids)). An ID
   is 3 to 40 letters and digits, and belongs to one person. For a list you keep a while, like a roster waiting to be imported, keep what `sealStudentId`
   answers; the other two take it in place of the ID.
 
@@ -685,6 +720,7 @@ with `borrowerId`). It is never negative. It answers 0 for a model that isn't th
 | `sheet?(key, 'csv' \| 'xlsx')` | One of the app's spreadsheets as a file: `items`, `models`, `bookings` |
 | `workbook?(name, header, rows)` | Your own rows as an Excel file, to attach or hand out |
 | `shortages?(bookingId?)` | What reserved bookings can't be filled with any more, for one booking or all |
+| `outNow?()` | Every piece that is out and who has it, and counted stock by how many, by when it is due: what **Who has what** shows |
 | `waysOut?(bookingId)` | The same for one booking, with what is free instead and when there would be enough |
 | `shortWithout?(itemId)` | Which bookings would be short if this item were not there |
 | `kitContents?(kitModelId)`, `setKitContents?(kitModelId, lines)` | What a kit of this kind should hold, and what most of them hold now; saving it moves no gear |
@@ -695,6 +731,9 @@ with `borrowerId`). It is never negative. It answers 0 for a model that isn't th
 | `fieldsOf?(kind, id)` | The details kept on a record beyond its own columns |
 | `modelPictures?({ modelIds, kitModelIds })`, `gearPictures?(of)` | The main picture of each model; every picture of one |
 | `addGearPicture?(of, picture, about)`, `mainGearPicture?(of, id)`, `removeGearPicture?(of, id)` | Adds one (JPEG, PNG or WebP, up to 3 MB, 8 a model), makes it the main one, takes it off |
+| `pictureSites?()`, `setPictureSites?(sites)` | The sites pictures may be fetched from by their links; sets that whole list |
+| `pictureLinks?({ state, before, id, limit })`, `addPictureLink?(of, url)` | Pictures asked for by their links and what became of each; asks for one, fetched in the background |
+| `retryPictureLink?(id)`, `forgetPictureLink?(id)` | Tries one that failed again; gives up on one |
 
 `itemValues` answers each item's own Value, else its model's, else what a plugin with the `itemValues` hook says. `modelValues` does the same for one
 piece of a counted model.
@@ -750,7 +789,7 @@ piece of a counted model.
 | `use(pluginId, service, args)` | Calls a [service](#services-plugins-offer-each-other) of another plugin. `null` when it isn't installed |
 | `pluginEvents()`, `kioskModes?()`, `apiParts?()` | What installed plugins add: events, kiosk choices, API addresses |
 | `events?()` | Everything that can happen here, the core's events and installed plugins', with the audit actions that mean each. One with a `permission` is only for whoever has it |
-| `operations?()` | Everything the program can be asked to do, as [the API](/developers/api) lists it, installed or not |
+| `operations?()` | Everything the program can be asked to do, as [the API](/docs/developers/api) lists it, installed or not |
 | `operate?(op, args, staffId)` | Does one of them as a member of staff, by what their role allows today. Throws, in words, when it can't, and then nothing of it was done |
 | `pluginPages?()` | The pages installed plugins have in the menu now: `label` and `href`, as `pageLinks` is asked about them |
 | `recordPages?()` | Every kind of record that has a page now, with its name and the start of its address |
@@ -758,8 +797,8 @@ piece of a counted model.
 | `staffMay?(staffId, permission)` | Whether a member of staff may do something, as their role stands now |
 | `cause?()` | The cause `because` gave the work this runs in, or nothing |
 | `because?(cause, fn)` | Puts a cause such as `workflows:12` on every audit line that `fn` writes, so a plugin can tell its own work from other people's |
-| `home?(staffId)` | One member of staff's [Home](/counter/home): what it shows, what they may add, one widget, arranging it |
-| `reports?(staffId)` | The [reports](/plugins/dashboards) as one member of staff may see them: sections, figures, one report, one figure by something. `null` for the id means everything, for a program's key that was given that right |
+| `home?(staffId)` | One member of staff's [Home](/docs/counter/home): what it shows, what they may add, one widget, arranging it |
+| `reports?(staffId)` | The [reports](/docs/plugins/dashboards) as one member of staff may see them: sections, figures, one report, one figure by something. `null` for the id means everything, for a program's key that was given that right |
 | `currency?()` | The currency prices are kept in here, like USD |
 | `setupNow?(plugin?)`, `setupQuestions?()` | How the program is set up; the set-up guide's questions |
 | `proposeSetup?({ … })`, `setupProposal?(id)` | Suggests changes to the set-up. Nothing changes until a person applies them |
@@ -864,15 +903,19 @@ The exact shapes are beside each service, in `src/plugins/<id>/index.ts` (Pricin
 | **pricing** `priceListOf` (`companyId`) | The company's price list in words, or null |
 | **pricing** `makeSample`, `sampleInvoices`, `removeSample` (`bookingId`) | The sample invoice of a new rental house |
 | **productions** `instructorApproves` | Does the class's instructor approve? |
+| **crew** `calendar` (`from`, `to`) | Who is on a booking and places nobody is on, for the Calendar |
+| **crew** `busy` (`from`, `to`) | Jobs staff are on between two instants, as `BusyTime`. **Yours can answer it too:** Crew's plan shows what every plugin says keeps somebody, and `off: true` (they are away) stops them from being put on a job unless whoever plans says so |
 | **productions** `calendar` (`from`, `to`) | Shoot days, for the Calendar |
 | **projects** `projectOfBooking` (`bookingId`) | The project a booking is a job of, or null |
 | **projects** `results` (`projectId`) | What a project earned and cost |
+| **projects** `busy` (`from`, `to`) | Deliveries staff drive |
 | **projects** `calendar` (`from`, `to`) | Deliveries and collections, for the Calendar |
 | **rosters** `classes` | Every class, with its instructor and term |
 | **rosters** `students` (`classId`) | Who is in a class |
 | **rosters** `classesOf` (`borrowerId`) | The classes a person is in |
 | **semesters** `periods` | The terms that have begun, with their days. **Yours can answer it too:** the Dashboard offers every plugin's |
 | **semesters** `termNamed`, `termOn` (`name`; `day`) | A term by its name; the term a day is in |
+| **staffing** `busy` (`from`, `to`) | Published shifts and approved time off, never what the time off is for |
 | **staffing** `calendar` (`from`, `to`) | Shifts and time off, for the Calendar |
 | **tasks** `calendar` (`from`, `to`) | Tasks on the day they are due, for the Calendar |
 | **rooms** `calendar` (`from`, `to`) | Booked rooms, for the Calendar and its feed |
@@ -894,6 +937,7 @@ The exact shapes are beside each service, in `src/plugins/<id>/index.ts` (Pricin
 | **terms** `shown` (`kind`, `at`, `fill?`) | The terms a record signed now would keep. Writes nothing |
 | **time-tracking** `clockedOut` (`shifts`) | For people (`{ staffId, at }`) at work at that moment, when they clocked out |
 | **time-tracking** `worked` (`from`, `to`) | Finished shifts that began in these days: `{ staffId, in, out }` |
+| **vehicles** `busy` (`from`, `to`) | Trips staff drive |
 | **waitlist** `forPerson` (`borrowerId`) | What somebody waits for, whether they may join by themselves, and whether they are emailed |
 | **waitlist** `selfJoin` | The gear people may wait for by themselves; null while they may not |
 | **waitlist** `join`, `leave` (`borrowerId`, `key`, `qty`, `from`, `to`; `borrowerId`, `id`) | Somebody joins, or stops waiting for something of theirs |
@@ -935,11 +979,14 @@ of the core without them leaves them `undefined`; a plugin checks before calling
   `{ kitId }`), tags among them, by their own page's checks. `kind` is `'nfc'` or `'rfid'` for a tag's number.
 - `gearPictures(of)`, `addGearPicture(of, bytes, { shows, from? })`, `mainGearPicture(of, id)` and `removeGearPicture(of, id)` read and
   change the pictures of a model or a kit model (`{ modelId }` or `{ kitModelId }`), by the rules of its page.
+- `addPictureLink(of, url)` asks for a picture by its link. It is fetched in the background, only from a site an administrator allowed
+  (`pictureSites()`, `setPictureSites(sites)`); a link to another one waits. `pictureLinks({ state?, before?, id?, limit? })` says how each went,
+  `retryPictureLink(id)` tries a failed one again and `forgetPictureLink(id)` gives up on one.
 - `tryScans({ way: 'out', bookingId } | { way: 'in', bookingId? }, codes)` answers what scanning each code in turn would do, at most 500,
   without doing it: the scans run in a transaction that is undone. Plugins' refusals count; nothing is sent.
 - `apps` is signing in from a phone or app: `code()` for the signed-in person, `list(everyone?)` and `end(ref, everyone?)`.
 - `setupNow(plugin?)`, `setupQuestions()`, `proposeSetup({ source, summary?, answers?, changes? })` and `setupProposal(id)` read
-  how the program is set up and suggest changes, which only a person applies ([The set-up guide](/settings/setup-guide)).
+  how the program is set up and suggest changes, which only a person applies ([The set-up guide](/docs/settings/setup-guide)).
 - `setServiceStatus({ itemId | kitId, to: 'in_service' | 'maintenance' | 'retired' | 'lost', force? })` sets an item's or a
   kit's status by the core's own rules, inside the caller's transaction. Anything but `in_service` takes it out of
   what availability counts, so it can't be booked or scanned out. Refused while the item or kit is out with
@@ -962,7 +1009,7 @@ repairs (`core.use('incidents', 'supplierRepairs')`) and say one was ordered (`n
 
 ## Counted stock and options
 
-Since counted stock and options ([Counted stock and options](/catalog/counted-stock)), a model can be counted (no items, a quantity on hand) and can
+Since counted stock and options ([Counted stock and options](/docs/catalog/counted-stock)), a model can be counted (no items, a quantity on hand) and can
 have options (PL, EF). Old plugins keep working: every new field is optional, and a call without it means what it
 meant before.
 
@@ -1016,7 +1063,7 @@ A plugin that answers `stockSupply` lends a labeled model stock for set dates (t
 plugin's subrentals). Each entry is a **lot**: `key` (a positive integer unique to the plugin), `qty` (1 to 999),
 `optionId` (the option it stands in for, or null), `start` and `end` (ISO times) and `itemIds` (the items that have
 arrived for it, made with `core.addItems`). The core counts a lot as its own bucket in the exact stock search
-([Counted stock and options](/catalog/counted-stock)): `qty` less the arrived items, plus those of its items still loose and in service. Outside its
+([Counted stock and options](/docs/catalog/counted-stock)): `qty` less the arrived items, plus those of its items still loose and in service. Outside its
 dates the lot is held by two fixed demands (from the beginning of time to `start`, and from `end` on), so **only a
 booking whose whole time is inside the dates can be given a lent unit**, and two bookings that each stick out of the
 dates are never both counted on one unit (a per-hour count would do that; `tests/unit/supply.test.ts` compares the
@@ -1098,7 +1145,7 @@ customer first opened something doesn't count your own look. It never says who.
 ## The program's front (home page, menu, short addresses)
 
 Everything staff use is under `/admin`; the rest of the site is public. The main address `/` is the program's
-[home page](/settings/home-page), a core page. A plugin may add to it in three ways, each optional, and the core names no
+[home page](/docs/settings/home-page), a core page. A plugin may add to it in three ways, each optional, and the core names no
 plugin:
 
 - **`addresses`** gives its public pages short addresses: `{ '/gear': 'shop', '/about': 'shop/about' }` opens
@@ -1123,7 +1170,7 @@ how many of something there are. `tests/unit/home.test.ts` does all of it with a
 
 ## The bundled plugins
 
-- What each one is for: [Plugins](/plugins).
+- What each one is for: [Plugins](/docs/plugins).
 - How each one works inside, with its tables and what it asks of others: [plugins-inside.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/plugins-inside.md).
 
 Good ones to read before you write yours:
@@ -1236,7 +1283,7 @@ Required fields are in **bold**; the rest may be left out.
 | `stats` | **`items`** [{ **label**, **value**, hint, href }] (big numbers; with `href` the number links to what it counts, an address on this site such as `/p/productions#approved` for a section with that `id`) |
 | `cards` | **`items`** [{ icon, **title**, text }], `label` (icons from `PLUGIN_ICONS`) |
 | `bars` | **`title`**, **`items`** [{ **label**, **value** }], `note` (a line under the title: what is counted), `unit` (a word, or `[one, many]` such as `['checkout', 'checkouts']`; a bar chart drawn in SVG, the numbers always shown). **Numbers over time are `over: 'time'`**, never a table: the items are times in order, drawn as columns (up to 12) or a line, with their numbers and a CSV under it; `say` on an item is its whole date for the readout (“Dec 14 to Dec 20”). `spans(from, to, zone)` in `kit.ts` cuts dates into days, weeks or months |
-| `table` | **`caption`**, **`columns`**, **`rows`** [{ **cells**, actions }], `empty`. A cell is text, a number, or { text, href, tone, status, note }; `status` is a booking's or an item's state (`out`, `overdue`, `reserved`, `in_service`), drawn in the color it has on every page, so use it instead of a `tone`; `note` is a quieter second line under it (an email under a name). A row action is { **label**, **action**, **values**, confirm, tone }: a button posting `values` to `action` (with `confirm`, behind a dialog). Send every row: past 25 (or the number the reader chose) the app shows the first ones with **Show more** under them. `first` starts it shorter (10, say), for one of several tables on a page. `figures` names the columns that hold figures, by their place from 0 (`[1, 2, 3, 4]` of Item, Qty, Days, Per day, Total): they stand at the right on every screen, and on a phone the last of them stands at the right of the row's first words. A table with `foot` or in a `paper` section is never cut. On a phone each row is a few lines, led by its first cell, so put the name there; a cell of `—`, or an empty one, is left out. |
+| `table` | **`caption`**, **`columns`**, **`rows`** [{ **cells**, actions }], `empty`. A cell is text, a number, or { text, href, tone, status, note }; `status` is a booking's or an item's state (`out`, `overdue`, `reserved`, `in_service`), drawn in the color it has on every page, so use it instead of a `tone`; `note` is a quieter second line under it (an email under a name). A row action is { **label**, **action**, **values**, confirm, tone }: a button posting `values` to `action` (with `confirm`, behind a dialog). Send every row: past 25 (or the number the reader chose) the app shows the first ones with **Show more** under them. `first` starts it shorter (10, say), for one of several tables on a page. `figures` names the columns that hold figures, by their place from 0 (`[1, 2, 3, 4]` of Item, Qty, Days, Per day, Total): they stand at the right on every screen, and on a phone the last of them stands at the right of the row's first words. A table with `foot` or in a `paper` section is never cut. On a phone each row is a few lines, led by its first cell, so put the name there; a cell of `—`, or an empty one, is left out. `figures` are the columns of figures, set to the right; `tags` the columns that say what something is (a category, a class, a company, a project), each name in its own color. Both are positions: 0 is the first column. |
 | `form` | **`action`**, **`submit`**, **`fields`**, `title`, `tone` (`danger`, or `quiet` for a form that isn't the page's main action), `inline`, `id`, `layout` (`pairs`, `groups` or `folds`), `submitCount` (`{ none, some }`: the button's words by how many boxes are ticked, with `{n}` for the number), `submitTop` (a long form: the button above the fields too), `method` (`get`) |
 | `copy` | **`label`**, **`value`**, `hint`: a read-only box with a Copy button (with JavaScript), for a link someone is meant to pass on |
 | `links` | **`items`** [{ **label**, **href**, current, primary, count, print }]; `print: true` is a paper to print (a delivery note, a sheet of labels): drawn with the printer, and opens in a tab of its own, so add `view=1` to its `/p/<id>/files/…` address; a paper to send is a plain link named “Download … (PDF)”; buttons by default (`primary`: the page's main action, a solid button); `style: 'choices'` with a `label` draws them as chips for views of one page (a date range), the `current` one marked, each with its `count` when given ("Open 3"; a page with counted chips needs no stat tiles repeating them); `style: 'plain'` is a line of text links; `style: 'list'` with a `label` is a short labeled list of text links ("Money": Quotes, Cash drawer…) |
@@ -1560,7 +1607,7 @@ then offers it by that name, so somebody can ask for more than 60 minutes. Witho
 plugin's id (others are dropped), at most 20. Every plugin also has `<id>.use` (its pages and menu) and `<id>.admin`
 (its `admin` pages, `adminActions` and `admin` menu entries). A page or menu entry may name its own `permission`.
 Pages get `ctx.can(permission)`; `ctx.staffRole` stays `'admin'` for someone holding `<id>.admin`. Guards run on the
-server. See [Roles and permissions](/settings/roles).
+server. See [Roles and permissions](/docs/settings/roles).
 
 A menu entry may also say where it stands among the links plugins add to its group (`place: 'first' | 'last'`) and be
 shown only while one of the plugin's yes-or-no settings is on (`whileSetting: 'apps'`).
@@ -1620,7 +1667,7 @@ apiRoutes: [
 
 ### Addresses for a visitor to somebody's own website
 
-An address is for staff and their programs unless you say otherwise. With `visitor` a [website key](/developers/shop-api) may call it too,
+An address is for staff and their programs unless you say otherwise. With `visitor` a [website key](/docs/developers/shop-api) may call it too,
 and that key stands in a public page. So hold such an address to what a public page of yours may show anybody:
 
 - **`visitor: 'only'`**: it is for visitors. Staff, apps, assistants and workflows aren't offered it. `'too'`: for them as well.
@@ -1676,18 +1723,18 @@ export const pageApi: PageApi = {
 - An action that sends an email answers `{ ok: false, waiting: true }` when it will go by itself later: that counts as done,
   so nobody sends it twice.
 - Pricing's invoices are the bundled example: `src/plugins/pricing/api-invoices.ts`. An address, once released, keeps its
-  name and its fields ([extending.md](/developers/extending)).
+  name and its fields ([extending.md](/docs/developers/extending)).
 
 ## An API handler (optional core route)
 
 `api?: (ctx: HookContext & ApiHost, req: ApiRequest) => ApiAnswer` (to add an address, use `apiRoutes` above instead) answers `/api/v1/…`: the core's route
 (`src/routes/api/v1/[...path]`) hands every request to the first installed plugin with one, and answers 404 when none
-is installed. The bundled API plugin also answers AI assistants there ([Connecting an AI assistant (MCP)](/developers/mcp)). `req` is `{ method, path, query, headers, body, network }` (body at most 1 MB, `network` a keyed hash
+is installed. The bundled API plugin also answers AI assistants there ([Connecting an AI assistant (MCP)](/docs/developers/mcp)). `req` is `{ method, path, query, headers, body, network }` (body at most 1 MB, `network` a keyed hash
 of the address). The answer is `{ status, json, headers? }` (no `json`: no body); only `allow`, `retry-after`, `www-authenticate` and `x-ratelimit-*` headers pass,
 and no CORS headers are ever sent. No cookie is read: the handler checks its own keys. An app's token (`cca_…`) is read by the core, which
 hands the handler the person in `ctx.person` (what they may do is asked again on every request), with `ctx.origin`, `ctx.connect(code, device)` and
 `ctx.signOut()` to sign an app in and out, `ctx.core.apiParts()` for what installed plugins add, and `ctx.runPart(op, call)` to run one. The bundled API
-plugin ([The REST API](/developers/api)) is the one user.
+plugin ([The REST API](/docs/developers/api)) is the one user.
 
 ## Not built yet
 

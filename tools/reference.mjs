@@ -1,7 +1,7 @@
 // Writes what can be looked up, from the app itself: each plugin's facts and settings (docs/_gen/), the reference
 // pages, and the pages copied from the app's own docs folder. Run it after the app changes:
 //   node tools/reference.mjs [path to open-cinecheck]
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import sharp from 'sharp';
 
@@ -48,24 +48,24 @@ for (const p of plugins) {
 	if (p.permissions.length) out.push('### Permissions it adds', '', ...p.permissions.map((q) => `- **${cell(q.label)}**: ${cell(q.hint ?? '')}`), '');
 	writeFileSync(`docs/_gen/settings-${p.id}.mdx`, out.join('\n'));
 	const works = p.worksWith.filter((w) => byId[w.id]);
-	writeFileSync(`docs/_gen/works-${p.id}.mdx`, works.length ? works.map((w) => `- **[${words(byId[w.id].name)}](/plugins/${w.id})**: ${cell(w.line).replace(/\.$/, '')}.`).join('\n') + '\n' : 'It works alone and needs no other plugin.\n');
+	writeFileSync(`docs/_gen/works-${p.id}.mdx`, works.length ? works.map((w) => `- **[${words(byId[w.id].name)}](/docs/plugins/${w.id})**: ${cell(w.line).replace(/\.$/, '')}.`).join('\n') + '\n' : 'It works alone and needs no other plugin.\n');
 }
 
 // The list of every plugin, by kind.
 const ORDER = ['Checkout', 'Agreements', 'People', 'Spaces', 'Reports', 'Gear care', 'Business', 'Connections', 'Other'];
 const kinds = ORDER.filter((k) => plugins.some((p) => p.category === k));
 const KIND = { Checkout: 'Checking gear out', Other: 'Searching', People: 'People', Spaces: 'Rooms, labs and vehicles', 'Gear care': 'Looking after the gear', Business: 'Business', Connections: 'Connections', Reports: 'Reports', Agreements: 'Agreements' };
-writeFileSync('docs/_gen/plugin-list.mdx', kinds.map((k) => `### ${KIND[k] ?? k}\n\n| Plugin | What it does | Good for |\n| --- | --- | --- |\n${plugins.filter((p) => p.category === k).map((p) => `| [${words(p.name)}](/plugins/${p.id}) | ${cell(p.description)} | ${audience(p)} |`).join('\n')}\n`).join('\n'));
+writeFileSync('docs/_gen/plugin-list.mdx', kinds.map((k) => `### ${KIND[k] ?? k}\n\n| Plugin | What it does | Good for |\n| --- | --- | --- |\n${plugins.filter((p) => p.category === k).map((p) => `| [${words(p.name)}](/docs/plugins/${p.id}) | ${cell(p.description)} | ${audience(p)} |`).join('\n')}\n`).join('\n'));
 
 mkdirSync('docs/reference', { recursive: true });
 const head = (title, description, extra = '') => `---\ntitle: ${title}\ndescription: ${JSON.stringify(description)}\n${extra}---\n\n`;
 const withSettings = plugins.filter((p) => p.settings.length);
 writeFileSync('docs/reference/settings.mdx', head('Every plugin setting', 'Each setting of each plugin, what it starts as and what it does.', 'toc_max_heading_level: 2\n') +
-	`Every setting a plugin has: ${plugins.reduce((n, p) => n + p.settings.length, 0)} of them, on ${withSettings.length} plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/settings/overview).\n\n` +
-	withSettings.map((p) => `## ${words(p.name)}\n\n[About ${words(p.name)}](/plugins/${p.id})\n\n| Setting | Starts as | What it does |\n| --- | --- | --- |\n${settingRows(p)}\n`).join('\n'));
+	`Every setting a plugin has: ${plugins.reduce((n, p) => n + p.settings.length, 0)} of them, on ${withSettings.length} plugins. A plugin's settings are under **Settings → Plugins**, on its own page. The app's own settings are on [Settings](/docs/settings/overview).\n\n` +
+	withSettings.map((p) => `## ${words(p.name)}\n\n[About ${words(p.name)}](/docs/plugins/${p.id})\n\n| Setting | Starts as | What it does |\n| --- | --- | --- |\n${settingRows(p)}\n`).join('\n'));
 
 const events = plugins.filter((p) => p.events.length);
-writeFileSync('docs/_gen/events.mdx', `| Event | Sent when | Plugin |\n| --- | --- | --- |\n${events.flatMap((p) => p.events.map((e) => `| \`${p.id}.${e.type}\` | ${cell(e.label.replace(/ \([^)]*plugin\)$/, ''))} | [${words(p.name)}](/plugins/${p.id}) |`)).join('\n')}\n`);
+writeFileSync('docs/_gen/events.mdx', `| Event | Sent when | Plugin |\n| --- | --- | --- |\n${events.flatMap((p) => p.events.map((e) => `| \`${p.id}.${e.type}\` | ${cell(e.label.replace(/ \([^)]*plugin\)$/, ''))} | [${words(p.name)}](/docs/plugins/${p.id}) |`)).join('\n')}\n`);
 
 const hooks = {};
 for (const p of plugins) for (const h of p.hooks) (hooks[h] ??= []).push(p);
@@ -87,8 +87,8 @@ const COPIED = {
 	'TROUBLESHOOTING.md': ['docs/hosting/troubleshooting.md', 'Troubleshooting', 'Find the message you see, and what to do about it.'],
 	'database.md': ['docs/developers/database.md', 'The database layer', 'How SQLite and Postgres sit behind one store, and how custody is kept right.']
 };
-const TO = { ...Object.fromEntries(Object.entries(COPIED).map(([k, v]) => [k, '/' + v[0].replace(/^docs\//, '').replace(/\.md$/, '')])), 'outage.md': '/counter/when-it-is-down', 'home-page.md': '/settings/home-page', 'lessons.md': `${REPO}/blob/main/docs/lessons.md`, 'rules.md': '/settings/rules', 'roles.md': '/settings/roles', 'stock.md': '/catalog/counted-stock', 'setup-guide.md': '/settings/setup-guide', 'plugin-crossings.md': '/plugins', 'plugin-audiences.md': '/plugins', 'gallery.md': '/plugins', 'plugin-outcomes.md': '/plugins', 'home.md': '/counter/home', 'reports.md': '/plugins/dashboards', 'tags.md': '/plugins/tags', 'pictures.md': '/plugins/picture-search', 'DEPLOYMENT.md': '/hosting/overview',
-	'DEPLOYMENT.md#backups': '/hosting/backups', 'DEPLOYMENT.md#behind-a-proxy': '/hosting/reverse-proxy', 'DEPLOYMENT.md#updating': '/hosting/updates', 'DEPLOYMENT.md#locked-out': '/hosting/backups#locked-out', '../README.md#locked-out': '/hosting/backups#locked-out', 'USAGE.md': '/', 'guides/plugins.md': '/plugins', 'guides/counter.md': '/counter/scan-out', 'guides/settings.md': '/settings/overview', 'guides/rental.md': '/plugins/pricing', 'guides/workflows.md': '/plugins/workflows', 'guides/reports.md': '/plugins/dashboards', 'guides/getting-started.md': '/start/first-run' };
+const TO = { ...Object.fromEntries(Object.entries(COPIED).map(([k, v]) => [k, '/' + v[0].replace(/\.md$/, '')])), 'outage.md': '/docs/counter/when-it-is-down', 'home-page.md': '/docs/settings/home-page', 'lessons.md': `${REPO}/blob/main/docs/lessons.md`, 'rules.md': '/docs/settings/rules', 'roles.md': '/docs/settings/roles', 'stock.md': '/docs/catalog/counted-stock', 'setup-guide.md': '/docs/settings/setup-guide', 'plugin-crossings.md': '/docs/plugins', 'plugin-audiences.md': '/docs/plugins', 'gallery.md': '/docs/plugins', 'plugin-outcomes.md': '/docs/plugins', 'home.md': '/docs/counter/home', 'reports.md': '/docs/plugins/dashboards', 'tags.md': '/docs/plugins/tags', 'pictures.md': '/docs/plugins/picture-search', 'DEPLOYMENT.md': '/docs/hosting/overview',
+	'DEPLOYMENT.md#backups': '/docs/hosting/backups', 'DEPLOYMENT.md#behind-a-proxy': '/docs/hosting/reverse-proxy', 'DEPLOYMENT.md#updating': '/docs/hosting/updates', 'DEPLOYMENT.md#locked-out': '/docs/hosting/backups#locked-out', '../README.md#locked-out': '/docs/hosting/backups#locked-out', 'USAGE.md': '/docs', 'guides/plugins.md': '/docs/plugins', 'guides/counter.md': '/docs/counter/scan-out', 'guides/settings.md': '/docs/settings/overview', 'guides/rental.md': '/docs/plugins/pricing', 'guides/workflows.md': '/docs/plugins/workflows', 'guides/reports.md': '/docs/plugins/dashboards', 'guides/getting-started.md': '/docs/start/first-run' };
 /** Where a link in one of the app's docs goes here: a page of this site, or the file itself. A part of a page (#…) is kept only where the page is a copy. */
 const link = (f, h = '') => {
 	if (TO[f + h]) return TO[f + h] + (h && COPIED[f] ? h : '');
@@ -112,7 +112,13 @@ const contract = readFileSync(join(APP, 'docs/plugins.md'), 'utf8').replace(/\r\
 const hookDoc = /\n## Webhooks: what is posted\n([\s\S]*?)\n## /.exec(contract)[1].trim();
 writeFileSync('docs/_gen/webhook-body.mdx', hookDoc.replace(/^\*\*Check the signature\*\* before/m, '## Check the signature\n\nDo this before').replace(/^\*\*The same event can arrive twice\*\* (\([^)]*\))\. /m, '## The same event can arrive twice\n\nFor example, $1. ').replace(/^\*\*Addresses\.\*\* /m, '## Addresses\n\n') + '\n');
 const roleRows = readFileSync(join(APP, 'docs/roles.md'), 'utf8').split('\n').filter((l) => l.startsWith('| `') && !l.includes('<plugin>')).map((l) => l.split('|').slice(1, 3).map((x) => x.trim().replace(/\]\((?!https?:|\/|#)((?:\.\.\/)?[\w./-]+)(#[\w-]+)?\)/g, (m, f, h) => `](${link(f, h)})`)));
-writeFileSync('docs/reference/permissions.mdx', head('Permissions', 'Everything a role can allow.') + `Tick these when you [make a role](/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.\n\n## The app's own\n\n| Permission | What it allows |\n| --- | --- |\n${roleRows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n')}\n\n## Each plugin's\n\nEvery installed plugin adds two:\n\n- **Use** opens its pages (\`<plugin>.use\`).\n- **Manage** opens its administrator pages and changes how it works (\`<plugin>.admin\`). Administrators' by default.\n\nSome add more:\n\n| Permission | Plugin | What it allows |\n| --- | --- | --- |\n${plugins.flatMap((p) => p.permissions.map((q) => `| ${cell(q.label)} (\`${q.key}\`) | [${words(p.name)}](/plugins/${p.id}) | ${cell(q.hint ?? '')} |`)).join('\n')}\n`);
+writeFileSync('docs/reference/permissions.mdx', head('Permissions', 'Everything a role can allow.') + `Tick these when you [make a role](/docs/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.\n\n## The app's own\n\n| Permission | What it allows |\n| --- | --- |\n${roleRows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n')}\n\n## Each plugin's\n\nEvery installed plugin adds two:\n\n- **Use** opens its pages (\`<plugin>.use\`).\n- **Manage** opens its administrator pages and changes how it works (\`<plugin>.admin\`). Administrators' by default.\n\nSome add more:\n\n| Permission | Plugin | What it allows |\n| --- | --- | --- |\n${plugins.flatMap((p) => p.permissions.map((q) => `| ${cell(q.label)} (\`${q.key}\`) | [${words(p.name)}](/docs/plugins/${p.id}) | ${cell(q.hint ?? '')} |`)).join('\n')}\n`);
+
+// The front page's pictures are the README's own.
+const FRONT = join(APP, 'docs/assets/readme'), front = {};
+mkdirSync('static/img/front', { recursive: true });
+for (const f of readdirSync(FRONT).sort()) { copyFileSync(join(FRONT, f), join('static/img/front', f)); const m = await sharp(join(FRONT, f)).metadata(); front[f.replace('.webp', '')] = [m.width, m.height]; }
+writeFileSync('data/front.json', '{\n' + Object.entries(front).map(([k, v]) => `"${k}": [${v}]`).join(',\n') + '\n}\n');
 
 // How big each picture is, so a page never jumps while one loads.
 const sizes = {};

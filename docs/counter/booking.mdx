@@ -9,13 +9,13 @@ A booking holds gear for someone between two times. It never lets you promise mo
 
 ## Make one
 
-1. Press **New booking** on [Home](/counter/home), or **Make a booking** on a person's page.
+1. Press **New booking** on [Home](/docs/counter/home), or **Make a booking** on a person's page.
 2. Choose the person. In a long list, type part of a name or group first and press **Find**.
 3. Set the pickup and the return. **What's free** updates for those times.
 4. Type how many of each thing. **Find gear** narrows the list.
 5. Press **Book it**.
 
-With [Pricing](/plugins/pricing) on, each line shows its day rate and the form keeps a running total, so you can answer “how much?” on the phone.
+With [Pricing](/docs/plugins/pricing) on, each line shows its day rate and the form keeps a running total, so you can answer “how much?” on the phone.
 
 <Shot name="core/booking-new" alt="New rental at a rental house, with each day rate and how many are free" both />
 
@@ -23,7 +23,7 @@ With [Pricing](/plugins/pricing) on, each line shows its day rate and the form k
 
 They are at the counter with the gear in their arms? Choose who and when, then press **Start scanning instead**. Each label you scan is added and goes out.
 
-If that is most of your day, install [Quick checkout](/plugins/quick-checkout) or [Walk-in checkout](/plugins/walk-in).
+If that is most of your day, install [Quick checkout](/docs/plugins/quick-checkout) or [Walk-in checkout](/docs/plugins/walk-in).
 
 <Shot name="core/booking-new-school" alt="A new booking at a school: the student, the class and the gear" />
 
@@ -31,20 +31,20 @@ If that is most of your day, install [Quick checkout](/plugins/quick-checkout) o
 
 ## No end date
 
-A camera a teacher keeps, a kit that lives in a studio: tick **No end date** under the return time. It is never late, no reminder goes out, and its gear isn't free for anyone else until it is back. A booking with a price, or under a [rule](/settings/rules) about how long, needs a return time.
+A camera a teacher keeps, a kit that lives in a studio: tick **No end date** under the return time. It is never late, no reminder goes out, and its gear isn't free for anyone else until it is back. A booking with a price, or under a [rule](/docs/settings/rules) about how long, needs a return time.
 
-[Long loans](/plugins/long-loans) asks those people now and then whether they still have it.
+[Long loans](/docs/plugins/long-loans) asks those people now and then whether they still have it.
 
 ## When it is refused
 
 A booking can be refused for two reasons, and the form always says which.
 
 - **Not enough is free.** The page says [what would work](#when-what-they-want-isnt-free).
-- **A rule says no.** For example, cameras may go out for one day at most. The form names every rule and [where to change it](/settings/rules).
+- **A rule says no.** For example, cameras may go out for one day at most. The form names every rule and [where to change it](/docs/settings/rules).
 
 <Shot name="flow/booking-refused" alt="A booking refused by a rule, with the rule named and a way to allow it once" />
 
-An administrator, or anyone whose role has [Allow a refused booking once](/settings/roles), can tick a box, give a reason and book it anyway. The reason stays on the booking.
+An administrator, or anyone whose role has [Allow a refused booking once](/docs/settings/roles), can tick a box, give a reason and book it anyway. The reason stays on the booking.
 
 ## When what they want isn't free
 
@@ -52,7 +52,7 @@ Press **When is it free?** beside the gear, or just press **Book it**. Either wa
 
 - the next dates it is free for as long: press them, and the booking has them;
 - something of the same category that is free: press it, and it takes the other one's place;
-- a place on the [waitlist](/plugins/waitlist), with everything filled in.
+- a place on the [waitlist](/docs/plugins/waitlist), with everything filled in.
 
 <Shot name="flow/what-would-work" alt="What would work: the next dates the gear is free for as long, and a place on the waitlist" both />
 
@@ -62,7 +62,7 @@ Open the booking. Everything is on its page:
 
 - **Change the number** on a line, or **Add gear to this booking**.
 - **Change the pickup time** and **Change the return time**.
-- **Hand it over now** when they come early. With the gear [set aside](/counter/scan-out#get-it-ready-before-they-come), it is **They're here early**. The pickup moves to now and the price stays as booked.
+- **Hand it over now** when they come early. With the gear [set aside](/docs/counter/scan-out#get-it-ready-before-they-come), it is **They're here early**. The pickup moves to now and the price stays as booked.
 - **Note** is for staff: “her brother picks it up”. It stands at the top of the booking and on the pull list.
 - **Close this booking** when part of it is back and nobody is coming for the rest.
 - **Cancel this booking** when nothing has gone out. **Put it back** undoes that until its return time, if the gear is still free.
@@ -80,6 +80,8 @@ Open the booking. Everything is on its page:
 | Cancelled | Never collected, or called off |
 
 <Shot name="core/bookings" alt="The Bookings list, with what is due and what is late" both />
+
+The list works [like a spreadsheet](/docs/counter/who-has-what#it-works-like-a-spreadsheet): sort by a heading, filter it, choose its columns, download it. A rental house sees what each one comes to and what is still owed.
 
 <Shot name="core/bookings-all" alt="Every booking, finished ones included" />
 

@@ -30,7 +30,7 @@ administrator.
 - **On Postgres, set it.** Without it, passwords, API keys and student IDs can't be saved.
 - **Make one** with `openssl rand -hex 32`, before anyone types a password into Settings.
 - **Keep it.** A new key can't read what the old one saved: those fields must be typed again. Student IDs are cleared once at start,
-  and come back when the rosters are imported again ([student-ids.md](/hosting/student-ids)).
+  and come back when the rosters are imported again ([student-ids.md](/docs/hosting/student-ids)).
 - **To set it later** without losing anything, use the text in `secret.key`.
 - **The server never replaces its own key.** If another key was used before, it doesn't make a new one: put the old one back.
 
@@ -41,7 +41,7 @@ administrator.
 - **`PG_POOL_MAX`** (default: `10`): The most Postgres connections at once.
 - **`MIGRATIONS_DIR`**, **`PG_MIGRATIONS_DIR`** (default: `migrations/sqlite`, `migrations/postgres`): Where the core's migrations are, if you moved them.
 
-See [database.md](/developers/database) for how the two databases behave the same, and how to run the tests on Postgres.
+See [database.md](/docs/developers/database) for how the two databases behave the same, and how to run the tests on Postgres.
 
 ## Email
 
@@ -54,20 +54,20 @@ or EmailIt through their plugins. An SMTP server can also be given here; the pag
 
 ## Nightly copy
 
-- **`BACKUP_DIR`** (default: `backups`, beside the SQLite file): The folder a copy of everything goes to each night, best on another disk. Naming one turns the copy on; Settings → Backup has the hour, how many stay, and the switch. SQLite only: [Backups](/hosting/backups).
+- **`BACKUP_DIR`** (default: `backups`, beside the SQLite file): The folder a copy of everything goes to each night, best on another disk. Naming one turns the copy on; Settings → Backup has the hour, how many stay, and the switch. SQLite only: [Backups](/docs/hosting/backups).
 
 ## Plugins
 
 - **`PLUGIN_UPLOADS`** (default: off): `on` lets administrators upload their own plugin files (`.mjs`). An uploaded plugin runs with the app's full rights and can read and change every record: turn this on only if you trust everyone who can sign in as an administrator.
 - **`PLUGIN_DIR`** (default: `data/plugins` (beside the SQLite file)): Where uploaded plugin files are kept. Back this folder up with the database.
-- **`WEBHOOKS_ALLOW_HTTP`** (default: off): The Webhooks plugin posts over https only, or plain http to the server itself. `1` also allows plain http to your own network (n8n or Home Assistant beside CineCheck), and lets the step **Send a web request** of a [workflow](/developers/workflows) call this server and your own network, by http or https. Without it that step reaches only the internet.
+- **`WEBHOOKS_ALLOW_HTTP`** (default: off): The Webhooks plugin posts over https only, or plain http to the server itself. `1` also allows plain http to your own network (n8n or Home Assistant beside CineCheck), and lets the step **Send a web request** of a [workflow](/docs/developers/workflows) call this server and your own network, by http or https. Without it that step reaches only the internet.
 - **`JOBS`** (default: on): `off` stops the background jobs (reminders, webhook retries, holds, sweeps). For a second copy of the app on the same database, or tests.
 - **`SLOW_MS`** (default: `3000`): A page that takes this many milliseconds or longer gets a line in the log, `[slow]` with the page's name and the time, and is counted on System status. Nothing about who opened it or what was on it. `off` keeps no count.
 - **`MEMORY_LIMIT`** (default: `1g`; Docker Compose only): The most memory the container may use, so a runaway program can't take the whole server with it. Docker starts it again if it reaches it. With tens of thousands of items, give it `2g`.
 
 ## A demo server
 
-- **`DEMO`** (default: off): `on` makes this a server for strangers to try the program on: each visitor gets a copy of a made-up rental house or school, and nothing leaves the server. It never opens a real database, and doesn't start when `DATABASE_URL` is set. [A demo server](/hosting/demo) has the rest.
+- **`DEMO`** (default: off): `on` makes this a server for strangers to try the program on: each visitor gets a copy of a made-up rental house or school, and nothing leaves the server. It never opens a real database, and doesn't start when `DATABASE_URL` is set. [A demo server](/docs/hosting/demo) has the rest.
 - **`DEMO_MINUTES`** (default: `60`): How long a visitor's copy stays after they last used it, 5 to 1440.
 - **`DEMO_VISITORS`** (default: `40`): The most visitors with a copy at the same time, 1 to 500. The next one is told when a place is free.
 

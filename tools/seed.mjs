@@ -145,7 +145,7 @@ const rental = async () => {
 	await step('rental: a project', async () => {
 		await p.goto('/admin/p/projects'); if (await p.locator('main a[href*="/admin/p/projects/project?id="]').count()) return;
 		const f = p.locator('#new'); await f.locator('[name=name]').fill('Harbor Lights feature'); await pick(f.locator('[name=type]'), 'Feature film');
-		await pick(f.locator('[name=borrower]'), 'Ada Park'); await pick(f.locator('[name=company]'), 'Harbor Light Films'); await f.locator('[name=location]').fill('Pier 7, Long Beach'); await press(f, 'Make the project'); await p.goto('/admin/p/projects'); if (!(await p.locator('main a[href*="/admin/p/projects/project?id="]').count())) throw new Error(await words(p));
+		await pick(f.locator('[name=borrower]'), 'Ada Park'); await pick(f.locator('[name=company]'), 'Harbor Light Films'); await f.locator('[name=location]').fill('Pier 7, Port Ellis'); await press(f, 'Make the project'); await p.goto('/admin/p/projects'); if (!(await p.locator('main a[href*="/admin/p/projects/project?id="]').count())) throw new Error(await words(p));
 	});
 	await step('rental: its jobs', async () => {
 		await p.goto('/admin/p/projects'); await p.locator('main a[href*="/admin/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); const at = p.url();
@@ -159,7 +159,7 @@ const rental = async () => {
 		for (const [n, unit, r, c] of [['Camera technician', 'A day', '350.00', '220.00'], ['Overtime', 'An hour', '65.00', '45.00'], ['Van delivery', 'Each', '85.00', '40.00'], ['Prep and test', 'An hour', '60.00', '35.00']]) { await p.goto('/admin/p/projects/services'); if (await has(p, n)) continue; const f = p.locator('#add'); await f.locator('[name=name]').fill(n); const u = f.locator('[name=unit]'); const opts = (await u.locator('option').allTextContents()).map((x) => x.trim()); await u.selectOption({ label: opts.find((o) => o === unit) ?? opts.at(-1) }); await f.locator('[name=rate]').fill(r); await f.locator('[name=cost]').fill(c); await press(f, 'Add the service'); }
 		await p.goto('/admin/p/projects/runs'); if (!(await has(p, 'Nothing to deliver'))) return;
 		await p.goto('/admin/p/projects'); await p.locator('main a[href*="/admin/p/projects/project?id="]').first().click(); await p.waitForURL(/id=\d+/); await open(p); const f = p.locator('form:has(button:text-is("Plan it"))');
-		await f.locator('[name=booking]').selectOption({ index: 1 }); await f.locator('[name=address]').fill('Pier 7, Long Beach\nGate code 0412, ask for Ada'); await f.locator('[name=start]').fill(day(0, '13:00')); await f.locator('[name=end]').fill(day(0, '15:00')); await f.locator('[name=cost]').fill('40.00'); await press(f, 'Plan it');
+		await f.locator('[name=booking]').selectOption({ index: 1 }); await f.locator('[name=address]').fill('Pier 7, Port Ellis\nGate code 0412, ask for Ada'); await f.locator('[name=start]').fill(day(0, '13:00')); await f.locator('[name=end]').fill(day(0, '15:00')); await f.locator('[name=cost]').fill('40.00'); await press(f, 'Plan it');
 	});
 	await step('rental: the AI helper is set up', async () => {
 		await p.goto('/admin/settings/plugins/assistant'); const e = p.locator('[name=endpoint]'); if (await e.inputValue()) return;
@@ -187,7 +187,7 @@ const rental = async () => {
 			for (const [k, v] of Object.entries(sel)) await f.locator(`[name=${k}]`).selectOption(v);
 			await press(f, button);
 		};
-		await add('Add the location', { street: '120 Pine Ave', name: 'Main counter', city: 'Long Beach', region: 'CA', postal: '90802', phone: '(562) 555-0142', hours: 'Monday to Friday, 9 AM to 5 PM' });
+		await add('Add the location', { street: '120 Pine Ave', name: 'Main counter', city: 'Port Ellis', region: 'CA', postal: '90000', phone: '(555) 010-0142', hours: 'Monday to Friday, 9 AM to 5 PM' });
 		await add('Add them', { name: 'Jordan Avery', role: 'Founder', bio: 'Jordan ran camera departments for ten years, then opened the counter that was missing.' }, { kind: 'founder' });
 		await add('Add them', { name: 'Robin Hale', role: 'Rental manager', bio: 'Robin checks every kit before it goes out.' }, { kind: 'staff' });
 	});

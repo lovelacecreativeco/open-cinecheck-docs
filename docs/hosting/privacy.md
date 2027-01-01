@@ -13,7 +13,7 @@ the app keeps about people, and who on staff sees it, so the program can write i
   went out and came back, and when.
 - **Student IDs** (a school, or Class rosters): never readable. A keyed hash made with the server's key (`SECRET_KEY`,
   or its own `secret.key` file, which a backup leaves out), to match a roster row or a typed ID, and the end of the ID to show (none of an ID under 6 characters). Student workers
-  keeps a worker's ID the same way. See [student-ids.md](/hosting/student-ids).
+  keeps a worker's ID the same way. See [student-ids.md](/docs/hosting/student-ids).
 - **Staff:** name, email, role and a password hash, and a hash of a link to choose one while it waits, at most three days (or a Google or Microsoft account, with those plugins).
   For each browser they are signed in on: which browser and system it is ("Chrome on Windows"), when they signed in and when it was last
   used, to the quarter of an hour. No address and no version. Only they see that list. It goes when they sign out, and is no use after 7 days.
@@ -29,7 +29,7 @@ the app keeps about people, and who on staff sees it, so the program can write i
 - **An ID card scanned as gear** is refused in words, and its number is never shown back or kept.
 - **Two records of one person** can be merged by an administrator. The second record is then deleted.
 - Staff see borrowers and bookings; administrators change settings, plugins and staff. With custom roles
-  ([Roles and permissions](/settings/roles)) a role may see less; `borrowers` is the permission that shows borrowers.
+  ([Roles and permissions](/docs/settings/roles)) a role may see less; `borrowers` is the permission that shows borrowers.
 - **Picture search** (off until an administrator installs it): the words a staff member types to find a picture of gear are
   sent from the server to the search it is set to, Brave (api.search.brave.com) or your own SearXNG. The server fetches the
   small pictures and the one chosen from the sites they are on, so those sites see this server, never the person. Nothing about
@@ -102,6 +102,16 @@ delete them when you are done. Cells a spreadsheet would read as a formula start
 A trip keeps who drove, by staff member or by a name somebody typed, with a note. The typed name and the note are cleared when the
 customer of that booking is removed. A staff member who leaves gives their planned trips on; past ones keep their name, as shifts do.
 The activity record holds ids and days, never a driver's name.
+
+## The Crew on jobs plugin
+
+The crew list keeps a freelancer's or a company's name, email, phone, usual pay, days away and notes. For staff it keeps only what they
+do, their pay and days away: the name and email stay on their staff record.
+
+- **Who sees pay:** administrators, and roles with "See and set what crew costs". Everybody else gets the plan without a figure.
+- **The link in a question** opens that one question: the job, when, where, and what is offered. It shows no customer and no other person.
+- **Taking somebody off the list** deletes their email, phone, pay, notes, days away and the words of their answers. Their name stays on
+  the jobs they did. The activity record holds ids and days, never a name or an amount.
 
 ## The Mailboxes plugin
 
@@ -260,7 +270,7 @@ carries the network's key until it is paid, kept or let go.
 A search of the shop that finds nothing is counted by its words and the day, for 90 days, so staff see what to buy next. Nothing says who
 searched, and words that read like an email, a phone number or an address aren't kept.
 
-**On your own website** ([a website key](/developers/shop-api)) the same is kept, and a customer's session also names the sites
+**On your own website** ([a website key](/docs/developers/shop-api)) the same is kept, and a customer's session also names the sites
 it is for. The site's page keeps the visitor's cart, order and session tokens in the visitor's browser. Your website's
 own privacy page should say so.
 

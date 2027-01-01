@@ -1,0 +1,50 @@
+/* The front page. Colors and type are the docs' own (src/css/custom.css). */
+.front { width: 100%; max-width: 1200px; margin: 0 auto; padding: 4.5rem 1.5rem 6rem; }
+.front img { display: block; width: 100%; height: auto; }
+.front h1 { max-width: 15ch; margin: 0; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.02; letter-spacing: -0.025em; }
+.front h2 { margin: 0 0 0.75rem; font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -0.015em; }
+.front p { margin: 0; max-width: 58ch; font-size: 1.0625rem; color: var(--ifm-color-content-secondary); }
+.front-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; margin-bottom: 3rem; }
+.front-top h1 { grid-row: span 2; }
+.front-top p { font-size: 1.1875rem; line-height: 1.5; }
+.front-go { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 1.5rem; }
+.go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem; border: 1px solid var(--oc-btn); border-radius: 6px; background: var(--oc-btn); color: var(--oc-btn-text); font-weight: 600; }
+.go:hover { background: var(--oc-btn-hover); color: var(--oc-btn-text); text-decoration: none; }
+.go.quiet { background: transparent; border-color: var(--ifm-color-content-secondary); color: var(--ifm-font-color-base); }
+.go.quiet:hover { background: var(--oc-quiet); color: var(--ifm-font-color-base); }
+.plain, .front .more a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.plain:hover, .front .more a:hover { text-decoration-thickness: 2px; }
+.front .more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; }
+
+.front-job { padding: 5rem 0 1rem; }
+.front-job > h2 { font-size: clamp(1.875rem, 4.5vw, 3rem); }
+.front-job dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 3rem 0 0; }
+.front-job dl > div { border-top: 2px solid var(--ifm-font-color-base); padding-top: 0.875rem; }
+.front-job dt { font-size: 1.0625rem; font-weight: 700; }
+.front-job dd { margin: 0.25rem 0 0; color: var(--ifm-color-content-secondary); }
+
+.part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: 3.5rem; align-items: center; margin-top: 6rem; }
+.part.flip { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+.part.flip .words { order: 2; }
+.part.wide { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.part.wide .words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3.5rem; }
+.part.wide .words h2 { grid-row: span 2; }
+
+.front-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 3.5rem; margin-top: 7rem; padding-top: 3rem; border-top: 1px solid var(--oc-line); }
+.front-end pre { margin: 0 0 1rem; padding: 1rem 1.25rem; border: 1px solid var(--oc-line); border-radius: 6px; background: var(--ifm-code-background); color: var(--ifm-font-color-base); overflow-x: auto; }
+.front-end pre code { border: 0; background: none; padding: 0; }
+
+@media (max-width: 996px) {
+  .front { padding-top: 2.5rem; }
+  .front-top, .part, .part.flip, .front-end { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .part { margin-top: 4.5rem; }
+  .part.flip .words { order: 0; }
+  .part.wide .words { grid-template-columns: minmax(0, 1fr); }
+  .front-job dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .front-go { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .front { padding-inline: 1rem; }
+  .front-job { padding-top: 3.5rem; }
+  .front-job dl { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+}

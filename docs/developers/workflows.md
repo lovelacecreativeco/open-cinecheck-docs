@@ -64,7 +64,7 @@ comes), or every workflow here.
 | Telling people | Notify staff, Send an email (with a PDF if you like), Post in a chat, Ask a person |
 | Other systems | Send a web request |
 | Other workflows | Run a workflow, Raise a signal |
-| Everything else | Each thing the [API](/developers/api) can read or do is a step: make a booking, check gear in, place a hold, issue an invoice, approve a room |
+| Everything else | Each thing the [API](/docs/developers/api) can read or do is a step: make a booking, check gear in, place a hold, issue an invoice, approve a room |
 
 **Ask a person** asks somebody on the staff a yes or no question, waits for the answer, and goes one way or the other. When
 nobody answers in time it takes a third way.
@@ -149,9 +149,9 @@ It answers `202` at once, and the workflow begins right after. What was sent is 
 
 **Out:** **Send a web request** calls any address on the internet and reads the answer. Put a password in the step's secret box:
 it is encrypted, and shown to nobody, not in a run either. It posts over https. The server itself and
-machines on your own network can be called only when the server's owner allows it, since the answer is there to read (`WEBHOOKS_ALLOW_HTTP`, [configuration](/hosting/configuration)).
+machines on your own network can be called only when the server's owner allows it, since the answer is there to read (`WEBHOOKS_ALLOW_HTTP`, [configuration](/docs/hosting/configuration)).
 
-Programs can also build, publish and read workflows over the [API](/developers/api).
+Programs can also build, publish and read workflows over the [API](/docs/developers/api).
 
 ## Limits
 
@@ -187,6 +187,7 @@ With every plugin installed, 412 things that happen can start a workflow, beside
 | Incidents and repairs | Opened, given to somebody, put on a booking, status, note, picture, which part, repair opened, changed, quoted or ordered, money owed and paid, deleted | The same, and the repair ticket’s PDF |  |
 | Rooms and labs | Room asked for, approved, denied, cancelled; a room added, changed, out of use, deleted; in and out of a lab | Ask, approve, deny, cancel; add, change and delete rooms; who is in |  |
 | Vehicles | Out, back, trip planned, paper or service due, added, details changed, cost written down, off the road and on it again | Add, change, trips, papers, costs, days off the road, loadouts | A status set by hand: where it is comes from the scans |
+| Crew on jobs | Somebody asked, answered, put on or taken off; a place added, changed or removed; a job near with nobody on it; a cost or somebody’s pay changed; somebody added, changed or taken off the list | Add places, ask, put on, take off, move with the booking; add and change people and their days away; costs | |
 | The team | Clocked in and out, forgot to, hours approved; a timer started, stopped or left on, time written on a booking, what somebody costs changed; shifts published, added, given to somebody else, taken off; time off asked for, approved, declined, taken back | Shifts, clock, approving hours, staff time on a booking and what an hour costs, time off and vacation days, when somebody can work, shift notes, notices | Freelancer offers |
 | Companies and deals | Company and contact saved or deleted, note added; deal added, moved, won, lost, tied to a quote or a project | Add, change, find, link, note; add, move and tie deals |  |
 | Mailboxes | A conversation is shared, an email comes in to a shared one, a label says so | Read shared conversations | Reading somebody's own mail: that is theirs alone |
@@ -197,7 +198,7 @@ With every plugin installed, 412 things that happen can start a workflow, beside
 | Emails | Any automatic email is due | Send one, take one over, list what was sent | |
 | The program | A plugin or a rule changed, a backup made, staff joined or left | Who is on the staff, and the history of any record | Adding and removing staff: a person does that |
 
-Each plugin adds its own while it is installed, and a plugin of yours does too ([writing one](/developers/plugin-contract)).
+Each plugin adds its own while it is installed, and a plugin of yours does too ([writing one](/docs/developers/plugin-contract)).
 
 ## Held against a paid competitor
 

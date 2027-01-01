@@ -5,12 +5,12 @@ custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/
 ---
 
 Other programs and phone apps read the catalog, bookings, borrowers and invoices, make and change bookings, check gear out
-and in, and add borrowers, through JSON at `/api/v1/`. AI assistants use the same addresses as tools ([Connecting an AI assistant (MCP)](/developers/mcp)).
+and in, and add borrowers, through JSON at `/api/v1/`. AI assistants use the same addresses as tools ([Connecting an AI assistant (MCP)](/docs/developers/mcp)).
 **[Every address with a real request and answer](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/rest.md)** has pages of its own.
 
 There are three ways in. A **program** uses a key an administrator makes. A **person** signs in from an app and can do there
 what their role allows here. And **your own website** can show your shop and take orders with a key that may stand in a public page:
-[The shop on your own website](/developers/shop-api). Installed plugins can add addresses of their own.
+[The shop on your own website](/docs/developers/shop-api). Installed plugins can add addresses of their own.
 
 It is the **API** plugin: while the plugin is uninstalled every address answers 404, and no key works. Uninstalling turns every key off for good and signs every app out: installing it again brings none back, so make new keys.
 
@@ -33,10 +33,11 @@ name and one or more scopes:
 | `borrowers:write` | Add borrowers and change their name, email, phone and group |
 | `borrowers:remove` | Take somebody's details off for good, when they ask to be forgotten |
 | `emails:read` | Read who was emailed, the subject and whether it went (never the words), and the automatic emails with their words |
+| `pictures:sites` | Choose the sites pictures may be fetched from when they are given by a link |
 | `emails:write` | Turn automatic emails on or off and change their words; send a failed email again, or stop one that is waiting |
 | `activity:read` | Read who did what and when, in the words of the Activity page (names of borrowers only with `borrowers:read`) |
 | `staff:read` | Read who is on the staff: name and role, never an email address |
-| `setup:suggest` | Read how the program is set up (never a password or key) and suggest changes, which an administrator applies ([The set-up guide](/settings/setup-guide)) |
+| `setup:suggest` | Read how the program is set up (never a password or key) and suggest changes, which an administrator applies ([The set-up guide](/docs/settings/setup-guide)) |
 | `shifts:read`, `shifts:clock` | Read who worked when; clock people in and out with their own number and PIN (while Time tracking is installed) |
 | `waitlist:read`, `waitlist:write` | Read who waits for gear; put people on the waitlist, book it for them, take them off (while the Waitlist is installed) |
 | `more-time:read`, `more-time:write` | Read who asks to keep a rental longer; say yes, which moves the return time, or no (while the Customer portal is installed) |
@@ -56,6 +57,8 @@ name and one or more scopes:
 | `audits:read`, `audits:write` | Read audits and what they found; start, scan into and close one, and count something regularly (while Inventory audits is installed) |
 | `rooms:read`, `rooms:write`, `rooms:manage` | Read rooms and their bookings; ask for a room; say yes or no to rooms, and add them (while Room bookings is installed) |
 | `vehicles:read`, `vehicles:write`, `vehicles:manage` | Read vehicles, their papers and trips; write trips, papers, costs and days off the road; add and change vehicles (while Vehicles is installed) |
+| `crew:read`, `crew:write`, `crew:manage` | Read places on bookings, who is on them and the crew list; answer a question for a job; add places, ask, put people on and change the list (while Crew on jobs is installed) |
+| `crew-costs:read`, `crew-costs:write` | Read what crew get and what is billed for them; change it (while Crew on jobs is installed) |
 | `schedule:read`, `schedule:manage` | Read the staffing schedule; change the staffing schedule (while Staffing schedule is installed) |
 | `service:read`, `service:write` | Read flags and the service log; flag gear and log service (while Maintenance flags is installed) |
 | `invoices:write`, `invoices:manage` | Make and issue invoices; void invoices and write credit notes (while Pricing and invoices is installed) |
@@ -156,7 +159,7 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /connect` | none | Sign a person in from an app (above) |
 | `POST /sign-out` | any | Sign this app out |
 | `GET /me` | any | The key's name and scopes, or the person and what their role allows; the program's name, words and time zone; the time now |
-| `GET /home`, `PATCH /home` | any | The person's own [Home](/counter/home), with what each widget shows now; arrange it one step at a time. A key has none (409) |
+| `GET /home`, `PATCH /home` | any | The person's own [Home](/docs/counter/home), with what each widget shows now; arrange it one step at a time. A key has none (409) |
 | `GET /home/widgets`, `GET /home/widget` | any | What they may put on it, and what one widget shows: for a phone's own home screen, say |
 | `GET /lookup?code=` | catalog:read | What a scanned code is: an item, a kit or counted stock |
 | `GET /models`, `GET /models/{id}` | catalog:read | Models, with their picture, options and how many are in service; `q` filters by name, `category_id` by category |
@@ -185,6 +188,11 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /models/{id}/pictures`, `POST /kit-models/{id}/pictures` | catalog:write | Add one (below). Answers with the pictures there now, as do the next two |
 | `PATCH /models/{id}/pictures`, `PATCH /kit-models/{id}/pictures` | catalog:write | Choose the `main` one |
 | `DELETE /models/{id}/pictures?picture=`, `DELETE /kit-models/{id}/pictures?picture=` | catalog:write | Take one off |
+| `GET /picture-sites` | catalog:read | The sites pictures may be fetched from by their links |
+| `PATCH /picture-sites` | pictures:sites | Set that whole list (`sites`). `example.com` covers every address under it |
+| `GET /picture-links` | catalog:read | Pictures asked for by their links, newest first, and what became of each: `waiting`, `done` or `failed` with `why` |
+| `POST /picture-links` | catalog:write | Ask for one: `url`, and `model_id` or `kit_model_id`. Fetched in the background, once its site is allowed |
+| `POST /picture-links/{id}/retry`, `DELETE /picture-links/{id}` | catalog:write | Try a failed one again, or give up on one. An app’s person needs `settings` |
 | `PATCH /models/{id}/details` | details:write | Set a detail of a model |
 | `DELETE /models/{id}` | catalog:remove | Delete a model that was never booked |
 | `GET /sheets` | sheets:read | A spreadsheet of everything |
@@ -311,6 +319,17 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /vehicles/{id}/costs`, `POST /vehicles/{id}/blocks`, `DELETE /vehicle-blocks/{id}` | vehicles:write | Write down a service or a cost; keep one off the road; let it be booked again |
 | `POST /vehicles`, `PATCH /vehicles/{id}`, `DELETE /vehicles/{id}`, `DELETE /vehicle-costs/{id}` | vehicles:manage | Add, change and stop keeping a vehicle; remove a line of its log |
 | `POST /vehicles/{id}/loadouts`, `POST /vehicles/{id}/loadouts/stop` | vehicles:manage | Offer a package as a loadout; stop offering it |
+| `GET /crew-places`, `GET /crew-places/{id}` | crew:read | List places on bookings, by booking or by person; one place with who is on it (Crew on jobs adds these) |
+| `GET /crew`, `GET /crew/{id}`, `GET /crew-asks`, `GET /crew-away` | crew:read | The crew list; who was asked and what they said; days away |
+| `POST /crew-asks/{id}/yes`, `POST /crew-asks/{id}/no`, `POST /crew-places/{id}/leave` | crew:write | Answer a question for somebody; say they can't come after all |
+| `POST /crew-places`, `PATCH /crew-places/{id}`, `DELETE /crew-places/{id}` | crew:manage | Add places to a booking, change one, take it off |
+| `POST /crew-places/{id}/ask`, `POST /crew-asks/{id}/stop` | crew:manage | Ask somebody for a place; take the question back |
+| `POST /crew-places/{id}/person`, `DELETE /crew-places/{id}/person` | crew:manage | Put somebody on; take them off |
+| `POST /bookings/{id}/crew/move`, `POST /bookings/{id}/crew/keep` | crew:manage | After the booking moved: move its places along, or keep them where they are |
+| `POST /crew`, `POST /crew/staff`, `PATCH /crew/{id}`, `DELETE /crew/{id}` | crew:manage | Add a freelancer or a company, add somebody on staff, change them, take them off the list |
+| `POST /crew/{id}/away`, `DELETE /crew-away/{id}` | crew:manage | Write down days somebody is away; remove them |
+| `GET /crew-costs`, `GET /crew-costs/{id}`, `GET /crew-pay` | crew-costs:read | What each place costs and is billed at; what each person usually gets |
+| `PATCH /crew-costs/{id}`, `PATCH /crew-pay/{id}` | crew-costs:write | Change either |
 | `GET /schedule` | schedule:read | List the published schedule (Staffing schedule adds these) |
 | `POST /schedule`, `DELETE /schedule/{id}`, `POST /schedule/publish` | schedule:manage | Put a shift on the schedule; take a shift off the schedule; publish the schedule |
 | `POST /schedule/{id}/give` | schedule:manage | Give a shift to somebody else |
@@ -386,6 +405,7 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /projects/{id}/close` | projects:write | Close and lock a project |
 | `POST /bookings/{id}/deliveries` | projects:write | Plan a delivery or a collection |
 | `GET /bookings/{id}/short` | bookings:read | What a booking is short of, and what would work |
+| `GET /out` | bookings:read | What is out now, who has it, and how late it is |
 | `GET /shortages` | bookings:read | What reserved bookings are short of |
 | `POST /deliveries/{id}/done`, `POST /deliveries/{id}/cancel` | projects:write | Mark a delivery done; take a delivery off the plan |
 | `POST /projects/{id}/reopen` | projects:manage | Reopen a closed project |
@@ -466,7 +486,7 @@ plugins add, and a unit test fails when a route is missing from it.
 | `GET /setup`, `GET /setup/questions` | setup:suggest | How the program is set up, and the set-up guide's questions |
 | `POST /setup/suggestions`, `GET /setup/suggestions/{id}` | setup:suggest | Suggest changes, and see what became of them |
 | `GET /openapi.json` | none | This list for programs, with every parameter and shape |
-| `POST /mcp` | any key | For AI assistants ([Connecting an AI assistant (MCP)](/developers/mcp)) |
+| `POST /mcp` | any key | For AI assistants ([Connecting an AI assistant (MCP)](/docs/developers/mcp)) |
 | `GET /tasks` | tasks:read | List tasks (Tasks adds these) |
 | `GET /tasks/{id}` | tasks:read | One task |
 | `POST /tasks` | tasks:write | Add a task |
@@ -524,7 +544,7 @@ POST /api/v1/bookings/12/count-in
 ### A whole case at once
 
 With the Tags plugin, an RFID reader's app sends every tag it read in one go: `POST /tag-reads`. The answer says what can go out or
-come in, what is missing and what is unknown, and nothing changes until a person confirms it ([tags.md](/plugins/tags)). A tag is put on an item or a
+come in, what is missing and what is unknown, and nothing changes until a person confirms it ([tags.md](/docs/plugins/tags)). A tag is put on an item or a
 kit with `POST /items/{id}/codes` or `/kits/{id}/codes`.
 
 ### Adding a picture
@@ -536,7 +556,7 @@ POST /api/v1/models/2/pictures
 
 A JPEG, PNG or WebP up to 3 MB, at most 8 on each. `shows` is read out to people who can't see it; `from` may be left out. The
 model's `updated_at` changes, so a program keeping a copy hears of it. Searching the web for one is only on the page
-([pictures.md](/plugins/picture-search)).
+([pictures.md](/docs/plugins/picture-search)).
 
 ### Printing labels
 
@@ -574,7 +594,7 @@ A refusal isn't kept, so the same request can be sent again once it can be done.
 
 ### Invoices
 
-Invoices are the Pricing plugin's own addresses, added the way any plugin can ([Writing a plugin](/developers/plugin-contract), "Adding to the API"). They
+Invoices are the Pricing plugin's own addresses, added the way any plugin can ([Writing a plugin](/docs/developers/plugin-contract), "Adding to the API"). They
 are worked out the way its pages and PDFs are; while Pricing isn't installed both addresses answer 404 with
 the code `not_installed` and a sentence saying so. Each invoice has `number` (null on a draft), `status` (draft, open,
 paid or void), `created_at`, `issued_at`, `due_on`, `paid_at`, `updated_at`, `currency`, `borrower_id`, `booking_id`,
@@ -672,7 +692,7 @@ Every refusal of the API itself is JSON in one shape:
 
 ## Not yet
 
-- **Borrowers signing in where there is no shop.** Customers can, on your own website ([The shop on your own website](/developers/shop-api)).
+- **Borrowers signing in where there is no shop.** Customers can, on your own website ([The shop on your own website](/docs/developers/shop-api)).
 - **Notices sent to a phone.** An app asks `/today`, or a program listens with the Webhooks plugin.
 - Signing in to connect an assistant (OAuth).
 - Adding and deleting models and items, and writes to invoices.

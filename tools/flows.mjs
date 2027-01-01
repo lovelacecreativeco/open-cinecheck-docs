@@ -128,6 +128,15 @@ flow('sheets', ['import-paste', 'import-check', 'import-done'], 'rental', async 
 	await press(p, /^(Apply|Add)/); await top(p); await shoot(p, 'import-done', { h: 900 });
 });
 
+// Made-up sites: nothing answers there, so the pictures stay on their way. Once only: after that the site is allowed.
+flow('sheets', ['picture-links-check', 'settings/pictures'], 'rental', async (p) => {
+	await p.goto('/admin/sheets?sheet=models');
+	await p.locator('input[type=file]').first().setInputFiles({ name: 'models.csv', mimeType: 'text/csv', buffer: Buffer.from('Name,Image URL\nCamcorder,https://images.harbor-rentals.example/camcorder.jpg\nTripod,https://images.harbor-rentals.example/tripod.jpg\nHeadphones,https://photos.old-program.example/71.jpg\n') });
+	await press(p, 'Check it'); await p.getByRole('checkbox', { name: /harbor-rentals/ }).check(); await press(p, 'Allow the ticked sites');
+	await p.getByText('photos.old-program.example isn’t an allowed site yet').waitFor(); await shoot(p, 'picture-links-check', { h: 1000 });
+	await press(p, /^Apply/); await p.goto('/admin/settings/pictures'); await shoot(p, 'settings/pictures', { h: 1000, phone: true });
+});
+
 // ---- Booking, scanning, bringing back ----
 flow('counter', ['booking-filled', 'booking-refused', 'scan-out', 'hand-over', 'checkin-result', 'problem'], 'rental', async (p) => {
 	const d = await today(p);
@@ -155,7 +164,7 @@ flow('counter', ['get-ready', 'what-would-work'], 'rental', async (p) => {
 	await p.goto('/admin/bookings/5'); const c = await codeOnPage(p, 'Gimbal stabilizer'); if (!c) throw new Error('no gimbal to set aside');
 	await scan(p, c); await top(p); await shoot(p, 'get-ready', { h: 1100, phone: true });
 	const d = await today(p);
-	await book(p, 'Maya Chen', openDay(d, 1, '10:00'), openDay(d, 2, '16:00'), [['Camcorder', 4]], true); await p.getByRole('button', { name: /^When is it free.*Camcorder/ }).first().click();
+	await book(p, 'Maya Chen', openDay(d, 6, '10:00'), openDay(d, 7, '16:00'), [['Camcorder', 6]], true); await p.getByRole('button', { name: /^When is it free.*Camcorder/ }).first().click();
 	await p.locator('#instead-h').waitFor(); await shoot(p, 'what-would-work', { clip: 'section:has(> #instead-h), div:has(> #instead-h)', phone: true });
 });
 

@@ -73,16 +73,17 @@ What a piece of gear is (“Field recorder”). Each item is one labeled unit of
 | `in_repair` | How many of those on hand are in repair, so not bookable.<br>For counted stock, a whole number from 0.<br>Also read as: repair |
 | `options` | The one choice a booking makes for this model. Options the row names that the model doesn’t have yet are added; none is ever taken away (do that on its page).<br>What they are, a colon, then the options: “Mount: PL, EF”. Counted: “Color: Red = 10, Blue = 5”.<br>Also read as: variants, option |
 | `stock_location` | Where counted stock is kept. A new name adds the location. Left out for a model whose pieces have labels: each has its own, on the Items sheet.<br>A location’s name, up to 80 characters; `-` empties it.<br>Also read as: storage location |
+| `picture_link` | Its pictures, fetched in the background after the import, up to 8. They come after the ones it has. One it has from that link already is left as it is. Only from sites an administrator allowed (Settings → Pictures from links); a link to another one waits until it is.<br>A web address that starts with https://, of the picture itself. Several with a space or comma between.<br>Also read as: picture url, picture links, picture urls, image url, image urls, image link, image links, image src, photo url, photo urls, photo link, photo links, thumbnail url, picture, pictures, image, images, photo, photos |
 
 Example:
 
 ```csv
-name,category,description,kept,on_hand,in_repair,options,stock_location
-Mirrorless camera body,Cameras,Battery and one memory card included.,items,,,,
-Field recorder,Audio,,items,,,,
-Tripod,Cameras,"Fluid head, 75 mm bowl.",items,,,,
-Prime lens,Cameras,,items,,,"Mount: PL, EF",
-Sandbag,Grip,25 lb.,counted,40,0,,Cage A
+name,category,description,kept,on_hand,in_repair,options,stock_location,picture_link
+Mirrorless camera body,Cameras,Battery and one memory card included.,items,,,,,
+Field recorder,Audio,,items,,,,,
+Tripod,Cameras,"Fluid head, 75 mm bowl.",items,,,,,
+Prime lens,Cameras,,items,,,"Mount: PL, EF",,
+Sandbag,Grip,25 lb.,counted,40,0,,Cage A,
 ```
 
 ## Kit models (`kit_models`)
@@ -95,13 +96,14 @@ What a kit is (“Interview audio kit”). Each kit is one labeled case of a kit
 | --- | --- |
 | `name` | **Needed to add.** The kit model’s name.<br>Text, up to 120 characters.<br>Also read as: kit model, kit type |
 | `main_model` | The model that stands for this kind of kit (the lamp head of a light kit): the kit model and its kits show its category, and its picture when they have none of their own. Import the Models sheet first.<br>A model’s name; `-` empties it.<br>Also read as: main item model, lead model |
+| `picture_link` | Its pictures, fetched in the background after the import, up to 8. Only from sites an administrator allowed (Settings → Pictures from links); a link to another one waits until it is.<br>A web address that starts with https://, of the picture itself. Several with a space or comma between.<br>Also read as: picture url, picture links, picture urls, image url, image urls, image link, image links, image src, photo url, photo urls, photo link, photo links, thumbnail url, picture, pictures, image, images, photo, photos |
 
 Example:
 
 ```csv
-name,main_model
-Interview audio kit,Field recorder
-Camera kit,Mirrorless camera body
+name,main_model,picture_link
+Interview audio kit,Field recorder,
+Camera kit,Mirrorless camera body,
 ```
 
 ## Kits (`kits`)
@@ -149,15 +151,16 @@ Every labeled unit of gear. An export has one row each; a list that says how man
 | `location` | Where it lives (a cage, a shelf, a room). A new name adds the location.<br>A location’s name, up to 80 characters; `-` empties it.<br>Also read as: place, room, storage, storage location, shelf, bin, home |
 | `other_codes` | Codes it also scans as besides its label (a maker’s barcode, an old label). They replace the ones it has. A column headed rfid, epc or nfc adds tags and replaces nothing.<br>Codes separated by commas; `-` empties it.<br>Also read as: other code, also scans as, old code, old label, old barcode, upc, ean, maker barcode, manufacturer barcode, second barcode, nfc, nfc tag, rfid, rfid tag, epc |
 | `notes` | Notes for staff.<br>Text, up to 2,000 characters; `-` empties it.<br>Also read as: note, comments |
+| `picture_link` | A picture for the row’s model, fetched in the background after the import. A model that has a picture keeps what it has. Only from sites an administrator allowed (Settings → Pictures from links); a link to another one waits until it is.<br>A web address that starts with https://, of the picture itself. Several with a space or comma between.<br>Also read as: picture url, picture links, picture urls, image url, image urls, image link, image links, image src, photo url, photo urls, photo link, photo links, thumbnail url, picture, pictures, image, images, photo, photos |
 
 Example:
 
 ```csv
-code,model,category,quantity,kept,serial,status,option,kit,kit_main,location,other_codes,notes
-,Mirrorless camera body,Cameras,,,MC-1001,in_service,,,,Cage A,,
-,Tripod,Support,2,,,in_service,,,,Cage B,,
-,Tripod,Support,,,,in_service,,,,Cage B,,Leg lock sticks a little.
-,Field recorder,Audio,,,FR-0042,in_service,,Interview audio kit 1,yes,,,
+code,model,category,quantity,kept,serial,status,option,kit,kit_main,location,other_codes,notes,picture_link
+,Mirrorless camera body,Cameras,,,MC-1001,in_service,,,,Cage A,,,
+,Tripod,Support,2,,,in_service,,,,Cage B,,,
+,Tripod,Support,,,,in_service,,,,Cage B,,Leg lock sticks a little.,
+,Field recorder,Audio,,,FR-0042,in_service,,Interview audio kit 1,yes,,,,
 ```
 
 ## Borrowers (`borrowers`)

@@ -28,14 +28,14 @@ const config: Config = {
   i18n: {defaultLocale: 'en', locales: ['en']},
   presets: [
     ['classic', {
-      docs: {sidebarPath: './sidebars.ts', routeBasePath: '/', breadcrumbs: true},
+      docs: {sidebarPath: './sidebars.ts', routeBasePath: 'docs', breadcrumbs: true},
       blog: false,
       theme: {customCss: './src/css/custom.css'},
     } satisfies Preset.Options],
   ],
   themes: [
     ['@easyops-cn/docusaurus-search-local', {
-      hashed: true, indexBlog: false, indexPages: true, docsRouteBasePath: '/', highlightSearchTermsOnTargetPage: true, searchBarShortcutHint: true, explicitSearchResultPath: true,
+      hashed: true, indexBlog: false, indexPages: true, docsRouteBasePath: '/docs', highlightSearchTermsOnTargetPage: true, searchBarShortcutHint: true, explicitSearchResultPath: true,
     }],
   ],
   themeConfig: {
@@ -56,8 +56,8 @@ const config: Config = {
     },
     footer: {
       links: [
-        {title: 'Start', items: [{label: 'Try it with sample gear', to: '/start/try-it'}, {label: 'Install it', to: '/hosting/install'}, {label: 'First run', to: '/start/first-run'}]},
-        {title: 'Look up', items: [{label: 'Every setting', to: '/reference/settings'}, {label: 'Permissions', to: '/reference/permissions'}, {label: 'Spreadsheet columns', to: '/reference/spreadsheet-columns'}]},
+        {title: 'Start', items: [{label: 'Try it with sample gear', to: '/docs/start/try-it'}, {label: 'Install it', to: '/docs/hosting/install'}, {label: 'First run', to: '/docs/start/first-run'}]},
+        {title: 'Look up', items: [{label: 'Every setting', to: '/docs/reference/settings'}, {label: 'Permissions', to: '/docs/reference/permissions'}, {label: 'Spreadsheet columns', to: '/docs/reference/spreadsheet-columns'}]},
         {title: 'Project', items: [{label: 'Source code', href: app}, {label: 'Report a problem', href: `${app}/issues`}, {label: 'License (AGPL-3.0)', href: `${app}/blob/main/LICENSE`}]},
       ],
     },

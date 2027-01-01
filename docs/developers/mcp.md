@@ -5,7 +5,7 @@ custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/
 ---
 
 With the **API** plugin installed, an assistant that speaks MCP (the Model Context Protocol) can work with the program
-at `/api/v1/mcp`. It uses the same keys, scopes, limits and rules as the API ([The REST API](/developers/api)): each address there is a
+at `/api/v1/mcp`. It uses the same keys, scopes, limits and rules as the API ([The REST API](/docs/developers/api)): each address there is a
 tool here, run by the same code, so an assistant can do exactly what its key allows and nothing else.
 
 ## Connecting
@@ -32,7 +32,7 @@ Any client that can send a header to a remote MCP server works the same way. One
 The tools are the API's addresses, the ones installed plugins add included, named the same way: `list_items`, `get_booking`, `availability`, `create_booking`,
 `check_out`, `suggest_setup`. The list a client sees holds only the tools its key may use. Tools that only read are
 marked so, and so are the ones that change or take away what is there, so a client can ask before using them. An
-`Idempotency-Key` header on a call does its tool once, as it does for an address ([The REST API](/developers/api)). A refusal by the
+`Idempotency-Key` header on a call does its tool once, as it does for an address ([The REST API](/docs/developers/api)). A refusal by the
 program's rules (not free, a hold, a signature missing) comes back in words, as a person at the counter would see it.
 
 ## Setting the program up
@@ -40,7 +40,7 @@ program's rules (not free, a hold, a signature missing) comes back in words, as 
 A key with **Suggest settings** can help a new program find its settings: ask the assistant to "help set this up for
 how we work" (clients that offer prompts list it as `set_up`). It reads how the program is set up, asks the set-up
 guide's questions, and sends a suggestion. **It can't change a setting.** The suggestion waits under Settings → Set-up
-guide, where an administrator unticks what they don't want and presses Apply ([The set-up guide](/settings/setup-guide)).
+guide, where an administrator unticks what they don't want and presses Apply ([The set-up guide](/docs/settings/setup-guide)).
 
 ## Safety
 
