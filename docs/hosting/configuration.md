@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: "Every environment variable, with its default."
+description: "Every environment variable, with its default. What Open CineCheck reads from the environment when it starts."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/configuration.md
 ---
 

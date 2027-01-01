@@ -1,6 +1,6 @@
 ---
 title: How student IDs are kept
-description: "Scrambled with the server’s key, never readable."
+description: "Scrambled with the server’s key, never readable. How Open CineCheck matches people to a school’s own student IDs without keeping them in the clear."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/student-ids.md
 ---
 

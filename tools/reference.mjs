@@ -74,13 +74,13 @@ writeFileSync('docs/_gen/hooks.mdx', `| Hook | Plugins that use it |\n| --- | --
 // Pages the app's repository keeps: copied as they are, with their links pointed at this site (or at the source).
 const COPIED = {
 	'spreadsheets.md': ['docs/reference/spreadsheet-columns.md', 'Spreadsheet columns', 'Every column of every sheet, how rows match, and what else a heading may be called.'],
-	'configuration.md': ['docs/hosting/configuration.md', 'Configuration', 'Every environment variable, with its default.'],
-	'api.md': ['docs/developers/api.md', 'The REST API', 'Keys, scopes, addresses, errors and limits.'],
+	'configuration.md': ['docs/hosting/configuration.md', 'Configuration', 'Every environment variable, with its default. What Open CineCheck reads from the environment when it starts.'],
+	'api.md': ['docs/developers/api.md', 'The REST API', 'Keys, scopes, addresses, errors and limits. Read the catalog, make bookings, and check gear out and in from another program, through JSON.'],
 	'mcp.md': ['docs/developers/mcp.md', 'AI assistants (MCP)', 'Connect an assistant that speaks the Model Context Protocol.'],
 	'extending.md': ['docs/developers/extending.md', 'Made to be extended', 'The rules the code keeps, and where to go for each kind of change.'],
 	'plugins.md': ['docs/developers/plugin-contract.md', 'The plugin contract', 'Every hook, page block and service a plugin can use.'],
 	'privacy.md': ['docs/hosting/privacy.md', 'What it keeps about people', 'What the app and each plugin store, who sees it, and how to answer a request.'],
-	'student-ids.md': ['docs/hosting/student-ids.md', 'How student IDs are kept', 'Scrambled with the server’s key, never readable.'],
+	'student-ids.md': ['docs/hosting/student-ids.md', 'How student IDs are kept', 'Scrambled with the server’s key, never readable. How Open CineCheck matches people to a school’s own student IDs without keeping them in the clear.'],
 	'shop-api.md': ['docs/developers/shop-api.md', 'A shop on your own website', 'Show your gear, prices and free days on your own site, and take orders there.'],
 	'workflows.md': ['docs/developers/workflows.md', 'Workflows in full', 'Every trigger, step and rule, what a run does, and how a program starts one.'],
 	'demo.md': ['docs/hosting/demo.md', 'A demo server', 'Let anybody try the app: each visitor gets a sample program of their own.'],

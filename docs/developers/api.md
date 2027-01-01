@@ -1,6 +1,6 @@
 ---
 title: The REST API
-description: "Keys, scopes, addresses, errors and limits."
+description: "Keys, scopes, addresses, errors and limits. Read the catalog, make bookings, and check gear out and in from another program, through JSON."
 custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api.md
 ---
 

@@ -30,6 +30,7 @@ const config: Config = {
     ['classic', {
       docs: {sidebarPath: './sidebars.ts', routeBasePath: '/', breadcrumbs: true},
       blog: false,
+      sitemap: {ignorePatterns: ['/docs/search']},
       theme: {customCss: './src/css/custom.css'},
     } satisfies Preset.Options],
   ],
@@ -58,7 +59,7 @@ const config: Config = {
       links: [
         {title: 'Start', items: [{label: 'Try it with sample gear', to: '/docs/start/try-it'}, {label: 'Install it', to: '/docs/hosting/install'}, {label: 'First run', to: '/docs/start/first-run'}]},
         {title: 'Look up', items: [{label: 'Every setting', to: '/docs/reference/settings'}, {label: 'Permissions', to: '/docs/reference/permissions'}, {label: 'Spreadsheet columns', to: '/docs/reference/spreadsheet-columns'}]},
-        {title: 'Project', items: [{label: 'Source code', href: app}, {label: 'Report a problem', href: `${app}/issues`}, {label: 'License (AGPL-3.0)', href: `${app}/blob/main/LICENSE`}]},
+        {title: 'Project', items: [{label: 'About Open CineCheck', href: 'https://opencinecheck.com/'}, {label: 'Source code', href: app}, {label: 'Report a problem', href: `${app}/issues`}, {label: 'License (AGPL-3.0)', href: `${app}/blob/main/LICENSE`}]},
       ],
     },
     prism: {theme: codeColors, darkTheme: darkCodeColors, additionalLanguages: ['bash', 'json', 'nginx', 'ini', 'http']},
