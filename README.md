@@ -1,8 +1,8 @@
 # Open CineCheck docs
 
 The documentation site for [Open CineCheck](https://github.com/lovelacecreativeco/open-cinecheck), built with
-Docusaurus. The front page is `src/pages/index.tsx`. The docs are in `docs/` and served at `/docs`, with their pictures in
-`static/img/shots/`.
+Docusaurus and served at [opencinecheck.com/docs](https://opencinecheck.com/docs). The pages are in `docs/`, with their
+pictures in `static/img/shots/`. The main page at opencinecheck.com isn't part of it.
 
 ```bash
 npm install
@@ -11,14 +11,16 @@ npm run build      # the finished site, in build/ (a broken link or a missing pi
 npm run check      # opens every built page on a desk and a phone, light and dark, and looks for faults
 ```
 
-## Put it on Cloudflare
+## Put it online
 
-Set `SITE_URL` to the address the site will have (like `https://docs.example.org`), so links in the sitemap and
-previews are right.
+The site is on Cloudflare Workers. `npm run deploy` builds it and sends it up (`wrangler.jsonc`; the first time, Wrangler
+asks you to sign in). Run `npm run check` before.
 
-- **Workers:** `npm run deploy` builds the site and sends it up (`wrangler.jsonc`; the first time, Wrangler asks you to
-  sign in).
-- **Pages:** connect the repository, with the build command `npm run build` and the output folder `build`.
+Everything in it answers under `/docs`, so another site can have the rest of the address. `worker.js` sends
+docs.opencinecheck.com, and for now opencinecheck.com itself, to the docs.
+
+For a copy at an address of your own, change the addresses in `wrangler.jsonc` and `worker.js`, and set `SITE_URL` (like
+`https://example.org`) when you build, so links in the sitemap and previews are right.
 
 ## Reference pages
 

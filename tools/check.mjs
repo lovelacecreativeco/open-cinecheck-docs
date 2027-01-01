@@ -23,8 +23,9 @@ if (spare.length) notes.push(`${spare.length} pictures on no page: ${spare.join(
 // The built pages, in a browser.
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = createServer((q, s) => {
-	const path = decodeURIComponent(new URL(q.url, 'http://x').pathname);
-	const f = [join('build', path), join('build', path + '.html'), join('build', path, 'index.html')].find((x) => existsSync(x) && statSync(x).isFile());
+	// Served under /docs, as online: an address outside it isn't this site's.
+	const all = decodeURIComponent(new URL(q.url, 'http://x').pathname), path = /^\/docs(\/|$)/.test(all) ? all.slice(5) || '/' : null;
+	const f = path === null ? undefined : [join('build', path), join('build', path + '.html'), join('build', path, 'index.html')].find((x) => existsSync(x) && statSync(x).isFile());
 	s.writeHead(f ? 200 : 404, { 'content-type': TYPES[extname(f ?? '')] ?? 'text/html' });
 	s.end(readFileSync(f ?? 'build/404.html'));
 });

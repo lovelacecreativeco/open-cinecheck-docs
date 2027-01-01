@@ -2,8 +2,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes} from 'prism-react-renderer';
 
-// Where the site is served. Cloudflare Pages sets CF_PAGES_URL; set SITE_URL for your own domain.
-const url = process.env.SITE_URL ?? process.env.CF_PAGES_URL ?? 'https://open-cinecheck-docs.pages.dev';
+// Where the site is served, always under /docs. Set SITE_URL to put a copy of it at an address of your own.
+const url = process.env.SITE_URL ?? 'https://opencinecheck.com';
 const app = 'https://github.com/lovelacecreativeco/open-cinecheck';
 
 // Code in light mode: GitHub's colors, darkened to stay readable (4.5 to 1) on the page's gray.
@@ -17,7 +17,7 @@ const config: Config = {
   tagline: 'Equipment checkout you run yourself',
   favicon: 'img/favicon.svg',
   url,
-  baseUrl: '/',
+  baseUrl: '/docs/',
   trailingSlash: false,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
@@ -28,14 +28,14 @@ const config: Config = {
   i18n: {defaultLocale: 'en', locales: ['en']},
   presets: [
     ['classic', {
-      docs: {sidebarPath: './sidebars.ts', routeBasePath: 'docs', breadcrumbs: true},
+      docs: {sidebarPath: './sidebars.ts', routeBasePath: '/', breadcrumbs: true},
       blog: false,
       theme: {customCss: './src/css/custom.css'},
     } satisfies Preset.Options],
   ],
   themes: [
     ['@easyops-cn/docusaurus-search-local', {
-      hashed: true, indexBlog: false, indexPages: true, docsRouteBasePath: '/docs', highlightSearchTermsOnTargetPage: true, searchBarShortcutHint: true, explicitSearchResultPath: true,
+      hashed: true, indexBlog: false, indexPages: true, docsRouteBasePath: '/', highlightSearchTermsOnTargetPage: true, searchBarShortcutHint: true, explicitSearchResultPath: true,
     }],
   ],
   themeConfig: {

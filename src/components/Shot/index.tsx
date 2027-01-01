@@ -1,4 +1,5 @@
 import React from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import sizes from '@site/data/shots.json';
 
 type Size = [number, number];
@@ -6,11 +7,12 @@ const all = sizes as unknown as Record<string, Size>;
 
 function Picture({file, alt, eager}: {file: string; alt: string; eager?: boolean}) {
   if (!all[file]) throw new Error(`No picture "${file}" (run npm run shots, or fix its name).`);
+  const at = useBaseUrl('/img/shots/');
   const one = (f: string, only: string) => {
     const [w, h] = all[f];
     return (
-      <a className={`shot ${only}`} href={`/img/shots/${f}.webp`} target="_blank" rel="noreferrer" aria-label={`${alt} (open the picture at full size)`}>
-        <img src={`/img/shots/${f}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <a className={`shot ${only}`} href={`${at}${f}.webp`} target="_blank" rel="noreferrer" aria-label={`${alt} (open the picture at full size)`}>
+        <img src={`${at}${f}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </a>
     );
   };

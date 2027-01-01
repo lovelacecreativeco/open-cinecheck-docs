@@ -114,12 +114,6 @@ writeFileSync('docs/_gen/webhook-body.mdx', hookDoc.replace(/^\*\*Check the sign
 const roleRows = readFileSync(join(APP, 'docs/roles.md'), 'utf8').split('\n').filter((l) => l.startsWith('| `') && !l.includes('<plugin>')).map((l) => l.split('|').slice(1, 3).map((x) => x.trim().replace(/\]\((?!https?:|\/|#)((?:\.\.\/)?[\w./-]+)(#[\w-]+)?\)/g, (m, f, h) => `](${link(f, h)})`)));
 writeFileSync('docs/reference/permissions.mdx', head('Permissions', 'Everything a role can allow.') + `Tick these when you [make a role](/docs/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.\n\n## The app's own\n\n| Permission | What it allows |\n| --- | --- |\n${roleRows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n')}\n\n## Each plugin's\n\nEvery installed plugin adds two:\n\n- **Use** opens its pages (\`<plugin>.use\`).\n- **Manage** opens its administrator pages and changes how it works (\`<plugin>.admin\`). Administrators' by default.\n\nSome add more:\n\n| Permission | Plugin | What it allows |\n| --- | --- | --- |\n${plugins.flatMap((p) => p.permissions.map((q) => `| ${cell(q.label)} (\`${q.key}\`) | [${words(p.name)}](/docs/plugins/${p.id}) | ${cell(q.hint ?? '')} |`)).join('\n')}\n`);
 
-// The front page's pictures are the README's own.
-const FRONT = join(APP, 'docs/assets/readme'), front = {};
-mkdirSync('static/img/front', { recursive: true });
-for (const f of readdirSync(FRONT).sort()) { copyFileSync(join(FRONT, f), join('static/img/front', f)); const m = await sharp(join(FRONT, f)).metadata(); front[f.replace('.webp', '')] = [m.width, m.height]; }
-writeFileSync('data/front.json', '{\n' + Object.entries(front).map(([k, v]) => `"${k}": [${v}]`).join(',\n') + '\n}\n');
-
 // How big each picture is, so a page never jumps while one loads.
 const sizes = {};
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
