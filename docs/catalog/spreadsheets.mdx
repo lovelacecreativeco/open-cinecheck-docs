@@ -26,7 +26,7 @@ There is a sheet for categories, models, kit models, kits, items, people and boo
 - **An empty cell changes nothing.** A dash (`-`) empties a value.
 - **A sheet never deletes anything.**
 - **Problems are named by row**, so you can fix them in the file.
-- **Undo** takes an import back for 24 hours.
+- **Undo this import** takes it back for 24 hours. What was used or changed since stays, and the page says so. It is for administrators.
 - An export brought straight back in changes nothing.
 - **A gear list can carry its models' columns**, such as a day rate or a brand. They go on models that have none. A model that has another keeps it, and the check says so.
 
@@ -42,17 +42,33 @@ Your list may already have a link to each picture, from an old program or a shop
 
 <Shot name="flow/picture-links-check" alt="A checked spreadsheet that names a site its pictures are on, with a button to allow it" />
 
-Use the picture's own address. A link to a shop's page about the thing doesn't work, and neither does a sharing page. Several links in a cell bring several pictures, up to the 8 a model can have.
+Use the picture's own address. A link to a shop's page about the thing doesn't work, and neither does a sharing page.
 
-**Settings → Pictures from links** has the allowed sites. It starts empty, so nothing is fetched until you add one. `example.com` covers every address under it. The page also lists what is waiting and what couldn't be fetched, and why.
+| In the cell | What happens |
+| --- | --- |
+| One link | That picture |
+| Several, with a space or a comma between | All of them, up to the 8 a model can have |
+| A link it has already | Nothing. It isn't fetched twice |
+| A link on a site you haven't allowed | It waits, and comes once the site is allowed |
+| Something that isn't a web address | The row comes in without it, and the check says which row |
+
+On the Items sheet a link is for the item's model, and only when that model has no picture yet.
+
+**Settings → Pictures from links** has the allowed sites. It starts empty, so nothing is fetched until you add one. `example.com` covers every address under it. Taking a site off leaves the pictures you have.
+
+The page also lists what is waiting and what couldn't be fetched, and why. A site that doesn't answer is asked again after 10 minutes and after an hour. After that it is listed there with **Try again**. Don't want the ones that wait for a site? Press **Forget them**.
 
 <Shot name="settings/pictures" alt="The allowed sites, and a picture that waits for its site" both />
 
-**Undo** takes the import back, and the pictures it brought go too.
+**Undo** takes the import back, and the pictures it brought go too. An export has the links, so pictures come along when you move to another Open CineCheck.
 
 ## How rows are matched
 
 Items and kits match by **code**. People match by **email**. Models match by **name**. The page says it for each sheet, and [spreadsheet columns](/docs/reference/spreadsheet-columns) has the full rules.
+
+## The older page for a plain list
+
+**Short gear list**, at `/admin/import`, still takes a plain list of items, with the same 24 hours to undo. Use the **Items** sheet for anything new.
 
 ## Limits
 

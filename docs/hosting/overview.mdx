@@ -19,9 +19,24 @@ You do the rest yourself, in the browser: [the first run](/docs/start/first-run)
 
 ## What you need
 
-- A computer that stays on: a small server, a mini PC, a NAS or a rented machine. A few hundred bookings a week need very little.
+- A computer that stays on, with a disk that stays: a small server, a mini PC, a NAS or a rented machine. A few hundred bookings a week need very little.
 - [Docker](https://docs.docker.com/get-docker/), or [Node](https://nodejs.org) 22.18 or newer.
 - An address people can type.
+
+:::warning Hosts that don't fit
+Some hosts start a program for each request, or lose its files on a restart. There the jobs that run every minute stop, and an SQLite file is lost.
+:::
+
+## Docker or Node
+
+| | Docker | Node |
+| --- | --- | --- |
+| You need | Docker with Compose | Node 22.18 or newer |
+| Start | `docker compose up -d --build` | `npm start` |
+| Your data | The `cinecheck-data` volume | The `data` folder beside the code |
+| Starts again by itself | Yes | Only if you set up a service |
+
+Both take one command to start, and keep everything in one place.
 
 ## Choose a database
 
@@ -33,6 +48,8 @@ You do the rest yourself, in the browser: [the first run](/docs/start/first-run)
 
 SQLite is the default and the one tested most. Both behave the same.
 
+**Choose before you start.** No tool moves your records from one to the other. Before you rely on a Postgres of your own, you can [run the tests against it](/docs/developers/database#running-the-tests-on-postgres).
+
 ## Then
 
 1. [Install it](/docs/hosting/install)
@@ -40,4 +57,4 @@ SQLite is the default and the one tested most. Both behave the same.
 3. [Set up backups](/docs/hosting/backups)
 4. Do [the first run](/docs/start/first-run)
 
-To let strangers try it, run [a demo server](/docs/hosting/demo) on a machine of its own.
+To try it with your team first, set up [a test site](/docs/hosting/test-site) with made-up records. To let strangers try it, run [a demo server](/docs/hosting/demo) on a machine of its own.

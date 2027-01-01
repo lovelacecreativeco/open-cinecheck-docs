@@ -1,11 +1,12 @@
 // Writes what can be looked up, from the app itself: each plugin's facts and settings (docs/_gen/), the reference
-// pages, and the pages copied from the app's own docs folder. Run it after the app changes:
+// pages, and the plugin contract. Run it after the app changes:
 //   node tools/reference.mjs [path to open-cinecheck]
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, posix, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
-const APP = process.argv[2] ?? '../open-cinecheck';
+import { APP } from './app.mjs';
 const REPO = 'https://github.com/lovelacecreativeco/open-cinecheck';
 const plugins = JSON.parse(readFileSync('data/plugins.json', 'utf8'));
 const byId = Object.fromEntries(plugins.map((p) => [p.id, p]));
@@ -71,47 +72,22 @@ const hooks = {};
 for (const p of plugins) for (const h of p.hooks) (hooks[h] ??= []).push(p);
 writeFileSync('docs/_gen/hooks.mdx', `| Hook | Plugins that use it |\n| --- | --- |\n${Object.keys(hooks).sort().map((h) => `| \`${h}\` | ${hooks[h].slice(0, 5).map((p) => `[${words(p.name)}](${REPO}/tree/main/src/plugins/${p.id})`).join(', ')}${hooks[h].length > 5 ? ` and ${hooks[h].length - 5} more` : ''} |`).join('\n')}\n`);
 
-// Pages the app's repository keeps: copied as they are, with their links pointed at this site (or at the source).
-const COPIED = {
-	'spreadsheets.md': ['docs/reference/spreadsheet-columns.md', 'Spreadsheet columns', 'Every column of every sheet, how rows match, and what else a heading may be called.'],
-	'configuration.md': ['docs/hosting/configuration.md', 'Configuration', 'Every environment variable, with its default. What Open CineCheck reads from the environment when it starts.'],
-	'api.md': ['docs/developers/api.md', 'The REST API', 'Keys, scopes, addresses, errors and limits. Read the catalog, make bookings, and check gear out and in from another program, through JSON.'],
-	'mcp.md': ['docs/developers/mcp.md', 'AI assistants (MCP)', 'Connect an assistant that speaks the Model Context Protocol.'],
-	'extending.md': ['docs/developers/extending.md', 'Made to be extended', 'The rules the code keeps, and where to go for each kind of change.'],
-	'plugins.md': ['docs/developers/plugin-contract.md', 'The plugin contract', 'Every hook, page block and service a plugin can use.'],
-	'privacy.md': ['docs/hosting/privacy.md', 'What it keeps about people', 'What the app and each plugin store, who sees it, and how to answer a request.'],
-	'student-ids.md': ['docs/hosting/student-ids.md', 'How student IDs are kept', 'Scrambled with the server’s key, never readable. How Open CineCheck matches people to a school’s own student IDs without keeping them in the clear.'],
-	'shop-api.md': ['docs/developers/shop-api.md', 'A shop on your own website', 'Show your gear, prices and free days on your own site, and take orders there.'],
-	'workflows.md': ['docs/developers/workflows.md', 'Workflows in full', 'Every trigger, step and rule, what a run does, and how a program starts one.'],
-	'demo.md': ['docs/hosting/demo.md', 'A demo server', 'Let anybody try the app: each visitor gets a sample program of their own.'],
-	'TROUBLESHOOTING.md': ['docs/hosting/troubleshooting.md', 'Troubleshooting', 'Find the message you see, and what to do about it.'],
-	'database.md': ['docs/developers/database.md', 'The database layer', 'How SQLite and Postgres sit behind one store, and how custody is kept right.']
-};
-const TO = { ...Object.fromEntries(Object.entries(COPIED).map(([k, v]) => [k, '/' + v[0].replace(/\.md$/, '')])), 'outage.md': '/docs/counter/when-it-is-down', 'home-page.md': '/docs/settings/home-page', 'lessons.md': `${REPO}/blob/main/docs/lessons.md`, 'rules.md': '/docs/settings/rules', 'roles.md': '/docs/settings/roles', 'stock.md': '/docs/catalog/counted-stock', 'setup-guide.md': '/docs/settings/setup-guide', 'plugin-crossings.md': '/docs/plugins', 'plugin-audiences.md': '/docs/plugins', 'gallery.md': '/docs/plugins', 'plugin-outcomes.md': '/docs/plugins', 'home.md': '/docs/counter/home', 'reports.md': '/docs/plugins/dashboards', 'tags.md': '/docs/plugins/tags', 'pictures.md': '/docs/plugins/picture-search', 'DEPLOYMENT.md': '/docs/hosting/overview',
-	'DEPLOYMENT.md#backups': '/docs/hosting/backups', 'DEPLOYMENT.md#behind-a-proxy': '/docs/hosting/reverse-proxy', 'DEPLOYMENT.md#updating': '/docs/hosting/updates', 'DEPLOYMENT.md#locked-out': '/docs/hosting/backups#locked-out', '../README.md#locked-out': '/docs/hosting/backups#locked-out', 'USAGE.md': '/docs', 'guides/plugins.md': '/docs/plugins', 'guides/counter.md': '/docs/counter/scan-out', 'guides/settings.md': '/docs/settings/overview', 'guides/rental.md': '/docs/plugins/pricing', 'guides/workflows.md': '/docs/plugins/workflows', 'guides/reports.md': '/docs/plugins/dashboards', 'guides/getting-started.md': '/docs/start/first-run' };
-/** Where a link in one of the app's docs goes here: a page of this site, or the file itself. A part of a page (#…) is kept only where the page is a copy. */
-const link = (f, h = '') => {
-	if (TO[f + h]) return TO[f + h] + (h && COPIED[f] ? h : '');
-	if (TO[f] && (!h || COPIED[f])) return TO[f] + h;
-	return f.startsWith('../') ? `${REPO}/blob/main/${f.slice(3)}${h}` : `${REPO}/blob/main/docs/${f}${h}`;
-};
-for (const [file, [out, title, description]] of Object.entries(COPIED)) {
-	let t = readFileSync(join(APP, 'docs', file), 'utf8').replace(/\r\n/g, '\n').replace(/^# .*\n+/, '');
-	// Pictures of the app's own docs aren't here.
-	t = t.replace(/<picture>[\s\S]*?<\/picture>\n*/g, '').replace(/^!\[[^\]]*\]\([^)]*\)\n+/gm, '');
-	// GitHub's notes ("> [!WARNING]") are this site's own.
-	t = t.replace(/^> \[!(\w+)\]\n((?:>.*\n?)+)/gm, (m, k, body) => `:::${{ important: 'info', caution: 'danger' }[k.toLowerCase()] ?? k.toLowerCase()}\n${body.replace(/^> ?/gm, '').trimEnd()}\n:::\n`);
-	t = t.replace(/\]\((?!https?:|\/|#)((?:\.\.\/)?[\w./-]+)(#[\w-]+)?\)/g, (m, f, h) => `](${link(f, h)})`);
-	t = t.replace(/(?<![/[`])`?\bdocs\/([a-z-]+\.md)`?(?!\]|#)/g, (m, f) => `[${COPIED[f]?.[1] ?? f.replace('.md', '').replaceAll('-', ' ')}](${link(f)})`);
-	mkdirSync(join(out, '..'), { recursive: true });
-	writeFileSync(out, head(title, description, `custom_edit_url: ${REPO}/blob/main/docs/${file}\n`) + t);
-}
+// The one page the app's repository keeps: the plugin contract, which the app shows under Settings → Plugins too. Every other
+// page is written here. Copied as it is; its links to this site lose the address, those to a file go to the source.
+const CONTRACT = 'src/lib/plugin-api.md';
+const contract = readFileSync(join(APP, CONTRACT), 'utf8').replace(/\r\n/g, '\n');
+let page = contract.replace(/^# .*\n+/, '').replaceAll('](https://opencinecheck.com/docs', '](/docs');
+// GitHub's notes ("> [!WARNING]") are this site's own.
+page = page.replace(/^> \[!(\w+)\]\n((?:>.*\n?)+)/gm, (m, k, body) => `:::${{ important: 'info', caution: 'danger' }[k.toLowerCase()] ?? k.toLowerCase()}\n${body.replace(/^> ?/gm, '').trimEnd()}\n:::\n`);
+page = page.replace(/\]\((?!https?:|\/|#)([\w./-]+)(#[\w-]+)?\)/g, (m, f, h = '') => `](${REPO}/blob/main/${posix.join('src/lib', f)}${h})`);
+page = page.replace(/(?<![\w/[])opencinecheck\.com(\/docs\/[\w/-]+(?:#[\w-]+)?)/g, '[opencinecheck.com$1]($1)');
+writeFileSync('docs/developers/plugin-contract.md', head('The plugin contract', 'Every hook, page block and service a plugin can use.', `custom_edit_url: ${REPO}/blob/main/${CONTRACT}\n`) + page);
 
-// What a webhook posts, and what a role may do, from the same docs.
-const contract = readFileSync(join(APP, 'docs/plugins.md'), 'utf8').replace(/\r\n/g, '\n');
+// What a webhook posts, from the same page, and what a role may do, from the code.
 const hookDoc = /\n## Webhooks: what is posted\n([\s\S]*?)\n## /.exec(contract)[1].trim();
 writeFileSync('docs/_gen/webhook-body.mdx', hookDoc.replace(/^\*\*Check the signature\*\* before/m, '## Check the signature\n\nDo this before').replace(/^\*\*The same event can arrive twice\*\* (\([^)]*\))\. /m, '## The same event can arrive twice\n\nFor example, $1. ').replace(/^\*\*Addresses\.\*\* /m, '## Addresses\n\n') + '\n');
-const roleRows = readFileSync(join(APP, 'docs/roles.md'), 'utf8').split('\n').filter((l) => l.startsWith('| `') && !l.includes('<plugin>')).map((l) => l.split('|').slice(1, 3).map((x) => x.trim().replace(/\]\((?!https?:|\/|#)((?:\.\.\/)?[\w./-]+)(#[\w-]+)?\)/g, (m, f, h) => `](${link(f, h)})`)));
+const { CORE_PERMISSIONS } = await import(pathToFileURL(join(APP, 'src/lib/permissions.ts')).href);
+const roleRows = CORE_PERMISSIONS.map((q) => [`${cell(q.label)} (\`${q.key}\`)`, [q.hint ?? '', q.admin ? 'Administrators’ by default.' : ''].filter(Boolean).join(' ')]);
 writeFileSync('docs/reference/permissions.mdx', head('Permissions', 'Everything a role can allow.') + `Tick these when you [make a role](/docs/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.\n\n## The app's own\n\n| Permission | What it allows |\n| --- | --- |\n${roleRows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n')}\n\n## Each plugin's\n\nEvery installed plugin adds two:\n\n- **Use** opens its pages (\`<plugin>.use\`).\n- **Manage** opens its administrator pages and changes how it works (\`<plugin>.admin\`). Administrators' by default.\n\nSome add more:\n\n| Permission | Plugin | What it allows |\n| --- | --- | --- |\n${plugins.flatMap((p) => p.permissions.map((q) => `| ${cell(q.label)} (\`${q.key}\`) | [${words(p.name)}](/docs/plugins/${p.id}) | ${cell(q.hint ?? '')} |`)).join('\n')}\n`);
 
 // How big each picture is, so a page never jumps while one loads.
@@ -120,4 +96,4 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.is
 const ROOT = 'static/img/shots';
 await Promise.all((existsSync(ROOT) ? walk(ROOT) : []).filter((f) => f.endsWith('.webp')).map(async (f) => { const m = await sharp(f).metadata(); sizes[relative(ROOT, f).replaceAll('\\', '/').replace(/\.webp$/, '')] = [Math.round(m.width / 2), Math.round(m.height / 2)]; }));
 writeFileSync('data/shots.json', '{\n' + Object.keys(sizes).sort().map((k) => `"${k}": [${sizes[k]}]`).join(',\n') + '\n}\n');
-console.log(`${plugins.length} plugins, ${Object.keys(sizes).length} pictures, ${Object.keys(COPIED).length} pages copied.`);
+console.log(`${plugins.length} plugins, ${Object.keys(sizes).length} pictures`);

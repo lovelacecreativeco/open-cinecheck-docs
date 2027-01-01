@@ -13,42 +13,69 @@ A school's shows when you are open, how borrowing works and where to go.
 
 ## Change it
 
-Open **Settings → Home page**. The first time, a card on Home takes you there.
+Open **Settings → Home page**. Administrators change it; anyone who can open Settings can look. The first time, a card on Home offers **See it**, **Change it** and **Keep it as it is**, and goes once you choose.
 
 <Shot name="settings/home-page" alt="The Home page settings: headline, words, photo, address and steps" />
 
 1. Write a headline and a line or two under it. A box left empty shows the usual words, given beside it.
-2. Add a photo. Wide works better than tall. JPEG, PNG or WebP, up to 3 MB. Say what it shows, for people who can't see it.
-3. Give an address, phone and email. What you leave empty isn't shown.
-4. Press **See it before saving** to look at it first. Only people who can change settings see it. Then save it for everyone, or keep editing.
+2. Add a photo. Wide works better than tall. JPEG, PNG or WebP; one over 3 MB is made smaller for you. Where and when it was taken, which a phone writes into the file, is removed before anyone sees it. Say what it shows, for people who can't see it.
+3. Give an address, phone and email. What you leave empty isn't shown. With no address, the Storefront's locations are.
+4. Press **See it before saving** to look at it first. Only people who can change settings see it; visitors keep the page from before. Then press **Save it for everyone** or **Keep editing**. What you typed stays until you save it or throw it away.
 
 - **Notice** is one line for now, like "Closed for winter break until January 6".
 - **How it works** is three steps. Write your own, or hide them.
 - **Where the photo is cut, keep** says which part of the photo always shows: the top, the middle or the bottom.
-- **Show the kinds of gear you have** lists your categories, for a program with no shop. It never says how many you have or where they are.
-- **Let visitors look through all of it** adds a page at `/gear` with a search: names, kinds and pictures. It is off until you turn it on. With the Storefront on, `/gear` is the shop's instead.
+- **Show the kinds of gear you have** lists your categories with a picture of each, for a program with no shop. It is off until you turn it on. It never says how many you have or where they are.
+- **Let visitors look through all of it** adds a page at `/gear` with a search: names, kinds and pictures of what you have at least one of. Retired and lost gear isn't on it. The kinds on the home page open it. It is off until you turn it on. With the Storefront on, `/gear` is the shop's instead.
 - **Show the home page**: turned off, your main address opens the staff sign-in.
 
 <Shot name="core/gear-list" alt="A school's list of gear for visitors: pictures, names and kinds, with a search" both />
 
-Without a photo, a large picture of your gear fills its place: what you lend most, or with the Storefront what rents for most.
+Without a photo, a large picture of your gear fills its place: what you lend most, or with the Storefront what rents for most. It has to be at least 800 pixels wide. With none, your opening hours stand there.
 
 Staff get in with **Staff sign-in**, at the foot of the page. Once signed in, **Home page** at the foot of the menu shows them what visitors see.
 
 With no shop, **Ask for gear** goes to **Find us**, where your email and phone are. On the list of gear, each thing has **Ask for this**: an email with its name as the subject, or a call when you give only a phone.
 
+## What is on it
+
+From the top, each part only when there is something to show:
+
+1. The menu: your name or logo, the pages your plugins add, and **Sign in** and the cart at the end.
+2. Your notice.
+3. The headline, a line or two under it, and your photo. Under them, whether you are open now and the buttons to see the gear or ask for it.
+4. **When do you need it?**, with the Storefront: a pick-up and a return date. With Opening hours, a day you are closed is refused right there, with the next day to use.
+5. Packages and kinds of gear.
+6. **How it works**, in three steps.
+7. **Find us**: address, phone, email and opening hours.
+
+It works without JavaScript, on a phone, in light and dark. Search engines may list it.
+
 ## What plugins add
 
 | Plugin | What it adds |
 |---|---|
-| [Storefront](/docs/plugins/storefront) | Dates to choose, packages, kinds of gear and your locations. Its pages are at `/gear`, `/packages`, `/cart`, `/about` and `/locations`. |
-| [Customer portal](/docs/plugins/portal) | **Sign in** in the menu, or **My account** for a signed-in customer, at `/account`. It shows once [email](/docs/settings/email) is set up. |
+| [Storefront](/docs/plugins/storefront) | Dates to choose, packages, kinds of gear and your locations |
+| [Customer portal](/docs/plugins/portal) | **Sign in** in the menu, or **My account** for a signed-in customer. It shows once [email](/docs/settings/email) is set up. |
 | [Opening hours](/docs/plugins/hours) | Whether you are open now, the week and closed days soon. |
 
-A part with nothing to show isn't there.
+## Addresses
+
+| Address | What opens | Needs |
+| --- | --- | --- |
+| `/` | The home page | |
+| `/gear` | Gear to rent, and a page for each thing | Storefront |
+| `/gear` | Your gear to look through, by name and picture | No Storefront, and **Let visitors look through all of it** on |
+| `/packages` | Packages | Storefront and [Packages](/docs/plugins/packages) |
+| `/cart` | The cart and checkout | Storefront |
+| `/about`, `/locations` | About you, and where you are | Storefront, once filled in. Until then `/about` opens the home page |
+| `/account` | A customer's rentals, invoices and details | Customer portal |
+| `/admin` | Everything staff use | A staff account |
+
+An address that isn't there says so with your menu still on top, and the way to the home page and the gear.
 
 ## Old addresses
 
-Since version 0.26 staff pages are under `/admin`. Bookmarks from before still work: `/bookings/12` goes on to `/admin/bookings/12`. Only the main address is different: bookmark `/admin` for the staff's Home.
+Since version 0.26 staff pages are under `/admin`. Bookmarks from before still work: `/bookings/12` goes on to `/admin/bookings/12`, and an old shop link (`/pub/storefront/shop`) to `/gear`. A cart or a customer sign-in from before is asked for once more. Only the main address is different: bookmark `/admin` for the staff's Home.
 
 Printed labels, links you already emailed, the API, webhooks, and the addresses you gave Google, Microsoft, Stripe and PayPal stay the same.

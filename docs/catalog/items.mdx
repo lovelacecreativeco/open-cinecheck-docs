@@ -5,7 +5,20 @@ description: "Each labeled piece: where it is, who has it, and what has happened
 
 <Shot name="core/items" alt="The list of items: code, status, where it is, serial number and kit" both />
 
-The list says at a glance **who has** each piece. Search by code, serial number, model or kit. The chips above the list show only what is out, late, in maintenance, retired or lost.
+The list says at a glance **who has** each piece. Search by code, serial number, model or kit. The chips above the list show only what is in service, out, late, in maintenance, retired or lost.
+
+## A list is like a spreadsheet {#a-list-is-like-a-spreadsheet}
+
+Items, models, kits, kit models and [people](/docs/people) all work this way, and so do the longer lists your plugins add.
+
+- **Press a heading** to sort by it, and again to turn it around. Rows with nothing in that column come last. Beside a heading with people’s names is a link that sorts by last name, and back to first.
+- **Filter** narrows it: items by category, by location, in a kit or loose, and by any [field of your own](/docs/settings/custom-fields) that has a list of answers. What you chose stands above the list, each with a cross to take it off.
+- **Columns** chooses what you see: when it is due back, where it is kept, a field of your own, a plugin's day rate. The device remembers it. **As usual** puts them back.
+- **The address keeps all of it**, so a list can be bookmarked or sent.
+
+<Shot name="core/list-filters" alt="Filter open on the list of items: category, location, in a kit or loose" both />
+
+<Shot name="core/list-columns" alt="Columns open on the list of items: a tick for each column to show" both />
 
 <Shot name="core/items-find" alt="Finding items by typing part of a name" />
 
@@ -14,9 +27,12 @@ The list says at a glance **who has** each piece. Search by code, serial number,
 <Shot name="core/item" alt="An item that is out: who has it and when it is due are at the top" both />
 
 - **Who has it** is at the top, with when it is due.
-- **Details**: serial number, location, value, when you bought it.
+- **Details**: model, status, serial number, location and kit. **Other codes** are other numbers for the same piece, such as the maker's barcode or an old label.
+- **Notes**, and your own fields.
 - **History**: every time it went out, came back or was changed.
-- **Also scans as**: other codes for the same piece, such as the maker's barcode or an old label.
+- **What your plugins know about it**, each in a box of its own: when it was last [serviced](/docs/plugins/maintenance), what was [broken](/docs/plugins/incidents), its [keywords](/docs/plugins/keywords).
+
+**Edit** in the corner of a box changes that box.
 
 <Shot name="core/item-edit" alt="Changing one section of an item’s page" />
 
@@ -31,6 +47,8 @@ The list says at a glance **who has** each piece. Search by code, serial number,
 
 Taking a piece out of service checks the bookings ahead. If one would be short, the page names it first.
 
+Gear that is gone is **Retired** or **Lost**, not deleted, so its history stays. Only an item that has never been out can be deleted.
+
 <Shot name="core/items-out" alt="The Items list, only what is out" />
 
 ## Replace one
@@ -39,6 +57,10 @@ On the item's page, open **Replace this item** and say whether it is worn out or
 
 ## Change many at once
 
-Tick items on the list to give them all a status, location, value or purchase date together. **Model** moves items that were put in under the wrong name. More match than fit on the page? Tick the whole page and press **All … that match**, up to 500 at a time.
+1. Tick items on the list. A bar above it says how many.
+2. More match than fit on the page? Press **All … that match**, up to 500 at a time.
+3. Press **Change them**. Fill in only what should change: status, location, value, purchase date, a field of your own or a plugin's. An empty box leaves that as it is, and **Empty** clears it.
+
+**Model** moves items that were put in under the wrong name. Their labels and history stay. **Print their labels** is on the same bar.
 
 <Shot name="flow/bulk-items" alt="Items ticked, with the box to change their status and location together" />

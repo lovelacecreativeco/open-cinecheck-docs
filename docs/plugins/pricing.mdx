@@ -43,21 +43,21 @@ Handing gear over early adds no day. If they collect late, the days start when t
 
 <Shot name="flow/invoice-pdf" alt="The invoice as a PDF, with the gear in groups and a sum for each" />
 
-Gear is grouped by category, with a sum for each group. [Documents](/docs/settings/documents#how-gear-is-listed) changes how.
+Gear is grouped by category, with a sum for each group. [Documents](/docs/settings/documents#how-gear-is-listed) changes how. On paper each kind of gear is one line: its name with the codes under it, how many, how many days, the price a day and the total. The dates and the price list are said once, at the top.
 
 ## When something changes
 
 | When | Do this |
 | --- | --- |
 | It came back late or broken | **Bill more for this rental** |
-| The invoice was a mistake, and nothing is paid | **Void this invoice**. It can't be undone; make a new one from the booking |
+| The invoice was a mistake, and nothing is paid | **Void this invoice**, near the foot of the invoice. It can't be undone; make a new one from the booking |
 | It was a mistake, and something is paid | **Refund: issue a credit note** |
 | A payment was recorded by mistake | **Remove** it. Its receipt stays listed, and prints as void |
 | Half now, half later | **Bill in parts**, on the booking |
 | They want something to sign | **Make a contract**, on the booking |
 | End of the day | **Cash drawer** counts what should be in it |
 
-Change the invoice after a contract was made, and the contract's page says that the two differ.
+A contract says what the invoice says: the same lines, with the waiver and every charge or discount you added, and the same total. Change the invoice after a contract was made, and the contract's page says that the two differ.
 
 <Shot name="plugins/pricing" alt="Invoices, and what is owed on each" both />
 
@@ -65,16 +65,17 @@ Change the invoice after a contract was made, and the contract's page says that 
 
 ## Quotes
 
-Make a quote from a booking, or from nothing. Send it, and the customer accepts or declines from a link. Accepting one that isn't booked yet books the gear.
+Make a quote from a booking, or from nothing. Send it, and the customer accepts or declines from a link. Accepting one that isn't booked yet books the gear, if it is still free.
 
 <Shot name="plugins/pricing-quote" alt="A draft quote with its lines, deposit and details" />
 
+- Say **how long it is good for**, and add lines of your own.
 - **Versions** offer a choice: a bigger light kit at another price. The customer picks one.
 - A **deposit** can be an amount or a percent.
 - The invoice made from an accepted quote keeps its prices.
 - The quote says when the customer **first opened it**.
 - **Ask for a change** is on the customer's page too. What they write is on the quote, and under your bell.
-- They said yes on the phone, or signed on paper? Write that down on the quote yourself.
+- They said yes on the phone, or signed on paper? Write that down on the quote or the contract yourself.
 
 <Shot name="paper/quote" alt="A quote as the customer’s PDF" />
 
@@ -86,7 +87,11 @@ A price list takes a percent off your day rates for the people and companies you
 
 <Shot name="plugins/pricing-price-lists" alt="Price lists and who has one" />
 
-New invoices and quotes for them use it, and each line says so. A person's own list comes before their company's.
+1. Open **Finances → Price lists**, make one with its percent, and open it to give a category another percent.
+2. **Give it to a person** on their own page: choose it under **Price list**, which is there once you have made one. For several people, tick them on the list and open **Change several at once**, or use the spreadsheet.
+3. **Give it to a company** on **Price lists**. The company's page in the [CRM](/docs/plugins/crm) has a link there.
+
+New invoices and quotes for them use it, and each line says so. A person's own list comes before their company's. An invoice you issued before keeps its prices.
 
 <Shot name="plugins/pricing-price-list" alt="One price list and who gets it" />
 

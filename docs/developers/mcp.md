@@ -1,7 +1,6 @@
 ---
 title: AI assistants (MCP)
 description: "Connect an assistant that speaks the Model Context Protocol."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/mcp.md
 ---
 
 With the **API** plugin installed, an assistant that speaks MCP (the Model Context Protocol) can work with the program

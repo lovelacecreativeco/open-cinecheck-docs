@@ -15,8 +15,7 @@ import Works from '../_gen/works-webhooks.mdx';
 
 1. **Add an endpoint**: the address to post to.
 2. Tick the events it should get, or every one.
-3. Copy the signing secret. It is shown once.
-
+3. Copy the signing secret. It is shown once. The other system uses it to check that a message came from you.
 4. Press **Send a test**, then look under **Recent deliveries**.
 
 Each event is posted as JSON and signed. If your server doesn't answer, it is tried five more times, over about nine hours.
@@ -29,7 +28,7 @@ No code? [Workflows](/docs/plugins/workflows) can call an address as a step, and
 
 ## Good to know
 
-Addresses have to be `https`, unless your server allows plain `http` on [your own network](/docs/hosting/configuration#plugins).
+Addresses have to be `https`, unless they are on the same computer or your server allows plain `http` on [your own network](/docs/hosting/configuration#plugins).
 
 ## Settings
 

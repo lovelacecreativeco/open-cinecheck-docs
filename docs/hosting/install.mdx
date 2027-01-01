@@ -5,6 +5,8 @@ description: "With Docker, or with Node. Install Open CineCheck on your own serv
 
 ## With Docker
 
+There is no published image: Docker builds it from the code.
+
 ```bash
 git clone https://github.com/lovelacecreativeco/open-cinecheck
 cd open-cinecheck
@@ -23,13 +25,17 @@ Then start it:
 docker compose up -d --build
 ```
 
-Your data is in the `cinecheck-data` volume. `/healthz` answers `ok` when it is up.
+Your data is in the `cinecheck-data` volume. `/healthz` answers `ok` when it is up. Docker asks there every 30 seconds. It starts the app again if it stops, and when the server restarts. Inside, the app runs as the user `node`, not as root.
+
+The server makes its own key for what you type into Settings. To keep that key yourself, set [`SECRET_KEY`](/docs/hosting/configuration#the-secret-key) before the first start.
 
 :::warning `ORIGIN` has to match exactly
 If it says `http://localhost:3000` and people open `http://192.168.1.20:3000`, every form is refused, with a page that says so. Set it to what is in the address bar.
 :::
 
-Every other setting is in [Configuration](/docs/hosting/configuration). With Portainer, Dockhand or another Docker manager, fill in the same names there.
+Every other setting is in [Configuration](/docs/hosting/configuration). `HOST_PORT` in `.env` picks another port than 3000.
+
+**With Portainer, Dockhand or another Docker manager,** make the stack from the Git repository (branch `main`, compose path `compose.yaml`). Pasting the compose file isn't enough, since the image is built from the code. Fill in the same names as in `.env` there.
 
 ## With Node
 
@@ -43,9 +49,9 @@ ORIGIN=http://localhost:3000 npm start
 
 In PowerShell, the last line is `$env:ORIGIN = 'http://localhost:3000'; npm start`.
 
-Your data is in `./data/`. Start it from the folder with the code. Use a service manager such as systemd so it starts with the computer. To keep the settings in a file, run `node --env-file=.env start.mjs`.
+Your data is in `./data/`. Start it from the folder with the code: it finds `data` and `migrations` from there. It listens on port 3000 on every network address; `PORT` and `HOST` change that. Use a service manager such as systemd so it starts with the computer. To keep the settings in a file, run `node --env-file=.env start.mjs`.
 
-Use `npm start`, not `node build`. They run the same server, but `node build` alone refuses a spreadsheet over 512 KB.
+Use `npm start`, not `node build`. They run the same server, but `node build` alone refuses a spreadsheet or a file over 512 KB, where `npm start` takes up to 25 MB.
 
 ## With Postgres
 
@@ -56,7 +62,22 @@ DATABASE_URL=postgres://cinecheck:password@db.example.org:5432/cinecheck
 SECRET_KEY=the output of: openssl rand -hex 32
 ```
 
-The tables are made on the first start. On Postgres, `SECRET_KEY` has to be set.
+The tables are made on the first start, so the user in that address has to be allowed to make them. On Postgres, `SECRET_KEY` has to be set.
+
+## Build here, run there
+
+`npm run build` writes everything to `build`, about 30 MB. To run it on another computer, take these with you:
+
+- `build`, `node_modules` and `migrations`
+- `package.json` and `start.mjs`
+- `scripts/reset-admin.mjs`, for [the day you are locked out](/docs/hosting/backups#locked-out)
+
+| In `build` | What it is |
+| --- | --- |
+| `index.js` | The server. `start.mjs` starts it |
+| `handler.js` | The same, to use inside a Node server of your own |
+| `server` | The pages, forms and addresses |
+| `client` | Scripts, styles and fonts for the browser, each also stored compressed. Browsers keep the ones in `client/_app/immutable` for a year, since a changed file gets a new name |
 
 ## Next
 

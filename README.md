@@ -32,8 +32,14 @@ npm run plugins
 npm run reference
 ```
 
-It also copies the app's own developer docs (API, MCP, plugins, extending) into `docs/developers/`. Change those in the
-app's repository, not here.
+They look for the app in `../open-cinecheck`; name another folder after the command, like `npm run reference -- ../my-copy`.
+
+Four more are written by the app's own scripts, run in the app's folder: the spreadsheet columns, `docs/developers/rest/`, and
+`modules`, `server-modules` and `components` in `docs/developers/code/`. [Working on the code](docs/developers/working-on-the-code.md)
+has the commands. The plugin contract is the one page kept with the app, which shows it too: change it there.
+
+The app's tests read every page here: an address, a field, a setting or a command that is gone from the code is named. Run
+`npm test` in the app's folder after changing a developer page.
 
 Write around them, not in them.
 
@@ -80,4 +86,4 @@ The address and folders of the computer that took them are replaced in every pic
 
 ## License
 
-AGPL-3.0-or-later, like the app.
+AGPL-3.0-only, like the app.

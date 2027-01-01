@@ -7,7 +7,7 @@ import Facts from '../_gen/facts-paypal.mdx';
 import Settings from '../_gen/settings-paypal.mdx';
 import Works from '../_gen/works-paypal.mdx';
 
-Customers pay on PayPal's own page, and the money goes to you.
+Customers pay on PayPal's own page, and the money goes to you. This app never sees a card number.
 
 <Facts />
 
@@ -16,6 +16,8 @@ Customers pay on PayPal's own page, and the money goes to you.
 1. In PayPal's developer pages, make an app and copy its **client ID** and **secret**.
 2. Paste both below. Leave **Live payments** off and try it with PayPal's sandbox.
 3. When it works, paste the live ones and turn it on.
+
+Every open invoice now has a **Pay** button on the customer's copy. It is marked paid only when PayPal says so.
 
 It needs [Pricing](/docs/plugins/pricing).
 

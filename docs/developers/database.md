@@ -1,7 +1,6 @@
 ---
 title: The database layer
 description: "How SQLite and Postgres sit behind one store, and how custody is kept right."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/database.md
 ---
 
 ## Two databases, one store

@@ -43,15 +43,23 @@ Turn on **Let them ask for more time** in the settings. A customer can then ask 
 <Shot name="flow/portal-moretime" alt="A customer asking to keep a rental longer" />
 
 - Somebody else has the gear by then: they are told at once, with the latest day that does work. They never see who has it.
-- Otherwise it waits for you, on [Home](/docs/counter/home) and on the rental's page. **Yes** changes the return time, by the usual rules. **No** keeps it, with a line about why.
+- Otherwise it waits for you, on [Home](/docs/counter/home) and on the rental's page. **Yes** changes the return time, by the usual rules, and you can give a shorter time than they asked for. **No** keeps it, with a line about why.
 
 <Shot name="flow/portal-moretime-staff" alt="Asked for more time: what the customer asks for, whether the gear is free, with Yes and No" />
 
-Both answers are emailed. The invoice isn't changed: add the extra days on it yourself.
+Both answers are emailed. Each of those emails can be switched off or reworded under [Automatic emails](/docs/settings/email#automatic-emails). The invoice isn't changed: add the extra days on it yourself.
 
 ## Waiting for gear
 
-With the [Waitlist](/docs/plugins/waitlist) they can ask to be told when gear is free. With [Incidents](/docs/plugins/incidents) they can report broken or lost gear while they have it. Each has its own switch, off to begin with.
+With the [Waitlist](/docs/plugins/waitlist) they can ask to be told when gear is free. Turn on **Let people join by themselves** in its settings.
+
+- They choose anything on your shop, how many and when. Gear that isn't free also has **Tell me when it is free** on its own page and in the cart, which fills this in.
+- When it is free they get an email. It says that nothing is booked yet: you book it from the Waitlist once they answer.
+- **Stop waiting** takes a thing off again. They can wait for five things at once, and never see who has the gear.
+
+## Reporting a problem
+
+With [Incidents](/docs/plugins/incidents) they can report broken or lost gear while they have it. Turn on **Let people report a problem while the gear is with them** in its settings.
 
 ## Settings
 

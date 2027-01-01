@@ -29,7 +29,7 @@ Gear is late, so its borrower gets an email and you get a notice. You put a work
 
 1. Press **New workflow** and choose what starts it.
 2. Press **+** where a step should go, and pick what it does. Its boxes stand beside the drawing.
-3. Press **Put something in** to fill a box with what is known, such as the borrower's name.
+3. Press **Put in** to fill a box with what is known, such as the borrower's name.
 4. Press **Try it**. It walks through with a real booking, shows each email and notice, and changes nothing.
 5. Press **Publish**. Is it gray? A step still has an empty box: look for **Not ready** on the drawing.
 
@@ -39,7 +39,7 @@ Gear is late, so its borrower gets an email and you get a notice. You put a work
 | --- | --- |
 | Something happens | A booking is made, gear goes out, an invoice is paid |
 | On a schedule | Every weekday at 10, or the first of the month |
-| By hand | A button of your own on every booking's page |
+| By hand | A button of your own on any record's page, or on a plugin's page such as the Calendar |
 | An automatic email is due | Your steps take the email's place |
 | Another system calls | A web address with a secret |
 | A signal, or another workflow | Workflows that work together |
@@ -48,19 +48,21 @@ Gear is late, so its borrower gets an email and you get a notice. You put a work
 
 - **Ask a person** waits for a yes or a no, and goes one way or the other.
 - **Wait** holds for two hours, or until the day before the pickup.
-- **Send an email** can carry a PDF, such as an invoice or a pull list.
+- **Send an email** can carry a file: an invoice, a contract, a pull list, a whole spreadsheet, or any list the workflow found, as an Excel file.
+- **Asking an AI model** can sort an incoming email, answer yes or no, or find the gear it asks for. It needs the [AI booking helper](/docs/plugins/assistant) with a model set, and the words are sent there. Put a person behind anything that matters.
 - Almost everything you can do in the app is a step too: make a booking, place a hold, issue an invoice.
 
 ## When something goes wrong
 
-**Runs** lists each time one ran, what each step did, and why one stopped. **Go on from there** picks up at the step that failed. Pressed Publish too early? **Turn it off**. Older versions are kept.
+**Runs** lists each time one ran, what each step did, and why one stopped. **Go on from there** picks up at the step that failed. Pressed Publish too early? **Turn it off**. Older versions are kept, and any of them can come back.
+
+Whoever published a workflow hears when a run fails, or the administrators when that person has left.
 
 ## Good to know
 
 - A workflow acts as the person who published it, and can do only what their role allows. Take that right away, or remove the person, and it stops.
 - One that runs 500 times in an hour turns itself off and says so.
 - A wait can end up to a minute late.
-- Asking an AI model needs the [AI booking helper](/docs/plugins/assistant) with a model set. Put a person behind anything that matters.
 - Every trigger, every step and the limits: [Workflows in full](/docs/developers/workflows).
 
 ## Settings

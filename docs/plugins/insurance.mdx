@@ -13,12 +13,17 @@ import Works from '../_gen/works-insurance.mdx';
 
 ## How it works
 
-Add a certificate for a person or, with the [CRM](/docs/plugins/crm), for a whole company: the insurer, policy number, coverage, the day it runs out and the file.
+1. Open a person's page and go to **Insurance**.
+2. Open **Add a certificate**: the insurer, policy number, coverage, the day it runs out and the file (PDF, JPEG or PNG, up to 5 MB).
+
+The same box lists the ones they have, and their company's. A company's certificate covers everybody there. Add it on **Insurance** in the menu, which needs the [CRM](/docs/plugins/crm). That page also lists everyone's, the first to run out on top.
 
 Turn on **Refuse checkout without a valid certificate** and it is checked at the counter. Checkout is refused when:
 
 - there isn't one, or it has run out;
 - its coverage is less than the gear is worth, or less than the **Coverage needed** you set on a model.
+
+The other way is a [damage waiver](/docs/plugins/pricing#the-damage-waiver): a percent on the invoice.
 
 The holder can be emailed some days before it runs out. With the [Customer portal](/docs/plugins/portal) they upload the new one themselves.
 

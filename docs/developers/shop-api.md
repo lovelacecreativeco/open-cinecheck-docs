@@ -1,7 +1,6 @@
 ---
 title: A shop on your own website
 description: "Show your gear, prices and free days on your own site, and take orders there."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/shop-api.md
 ---
 
 Your website can show your gear, take orders and let customers look after their rentals, in your own design. It asks this program
@@ -141,5 +140,5 @@ A visitor's network may ask 120 times a minute, and one key 3,000 times.
 Turn a key off on the same page and the website is refused from then on. When you change a key's sites, a browser that asked before may take
 ten minutes to notice.
 
-Every address with a real request and answer is in [the reference](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/rest-business.md). A plugin of yours can add addresses for
-visitors too: mark a route `visitor: 'only'` ([plugins.md](/docs/developers/plugin-contract)).
+Every address with a real request and answer is in [the reference](/docs/developers/rest/). A plugin of yours can add addresses for
+visitors too: mark a route `visitor: 'only'` ([The plugin contract](/docs/developers/plugin-contract)).

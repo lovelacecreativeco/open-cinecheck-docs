@@ -1,0 +1,81 @@
+---
+title: "A test site"
+description: "A copy on a server with made-up records, for your own team to try before real people use it. How to put it up, fill it and start over."
+---
+
+A test site is one copy of the app on a server, filled with made-up records. Your team signs in and tries things, and what they do stays.
+
+| You want | Use |
+| --- | --- |
+| A quick look on your own computer | [Try it with sample gear](/docs/start/try-it) |
+| A copy for your team, that stays | This page |
+| Strangers looking around, each with a copy that goes away | [A demo server](/docs/hosting/demo) |
+
+## 1. Put it on a server
+
+[Install it with Docker](/docs/hosting/install#with-docker), on an address of its own.
+
+1. In `.env`, set `ORIGIN` to the address you will open, exactly: `https://test.example.org`, or `http://192.168.1.20:3000`.
+2. Behind a proxy or a tunnel, set `ADDRESS_HEADER` and `XFF_DEPTH` too. See [an address with https](/docs/hosting/reverse-proxy#tell-the-app-about-it).
+3. Start it. `/healthz` answers `ok` when it is up.
+4. Don't do the first run yet. The script in the next step does it for you.
+
+Leave [email](/docs/settings/email) off, unless you want real mail to go out. The app works without it.
+
+## 2. Fill it with sample records
+
+A script opens a browser and fills the site, the way a person would. It needs a **fresh** site: one that still shows the setup page.
+
+Run it from your own computer. Get it ready once:
+
+```bash
+git clone https://github.com/lovelacecreativeco/open-cinecheck
+cd open-cinecheck
+npm ci
+npx playwright install chromium
+```
+
+Then choose one. Each starts with the setup page, so you can't run both.
+
+**A rental house,** Harbor Rentals:
+
+```bash
+node scripts/seed-rental.mjs https://test.example.org
+```
+
+It has gear with day rates and tax, and a company with its contact and a price list, *Production house 15%*. Four customers have five rentals, with some gear out. One invoice is billed to the company, with a damage waiver. There is a shop, a *Front counter* kiosk, the counter screen, the calendar and a week of staffing.
+
+**A school gear room,** Northside High Media:
+
+```bash
+node scripts/seed-demo.mjs https://test.example.org
+node scripts/seed-plugins.mjs https://test.example.org
+```
+
+The second script installs plugins and puts something in some of them: a lab with its rules, a room, an open shift, and a *Camera basics* certification that the mirrorless cameras need.
+
+To see a student sign, install [Checkout agreement](/docs/plugins/checkout-agreement) and [User agreement](/docs/plugins/user-agreement) yourself. The script leaves them out: once they are on, every scan waits for a signature.
+
+## 3. Sign in
+
+Open the address with `/admin` at the end. The password is `correct horse battery`.
+
+| Sample | Email |
+| --- | --- |
+| Rental house | `owner@example.org` |
+| School | `teacher@example.org` |
+
+:::warning Change that password
+Everyone who reads this page knows it. If the site can be reached from the internet, change it under [Your account](/docs/team/your-account) right away.
+:::
+
+## Start over, or switch to the other sample
+
+This deletes everything on the test site:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+In a Docker manager, stop the stack, delete its `cinecheck-data` volume and start it again. The next visit shows the setup page, and you can run a script again.

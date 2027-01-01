@@ -3,7 +3,7 @@ title: "An address with https"
 description: "Put nginx, Caddy or Traefik in front. Examples that put Open CineCheck behind https, so passwords and signatures travel safely."
 ---
 
-Passwords and signatures should travel over `https`. A proxy in front of the app takes care of that.
+Passwords and signatures should travel over `https`. A proxy in front of the app takes care of that: Caddy, nginx, Traefik, a load balancer or a tunnel.
 
 ## Caddy
 
@@ -42,6 +42,12 @@ ADDRESS_HEADER=x-forwarded-for
 XFF_DEPTH=1
 ```
 
+`ORIGIN` is the address outside, with `https`. Sign-in cookies are then sent over `https` only.
+
 Without the last two, every visitor seems to come from the proxy. The limit on wrong passwords then counts everybody together, and one person's typos could lock out the rest. A busy minute on your home page could shut visitors out too. **Settings → System status** says so when it sees a proxy.
 
 `XFF_DEPTH` is how many proxies are in front. The server says at start which address it counts.
+
+## Every form is refused after a move
+
+`ORIGIN` doesn't match what is in the address bar. Set it to that, exactly, and restart. [Why the app is strict about it](/docs/hosting/security#forms-from-another-site).

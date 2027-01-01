@@ -14,10 +14,13 @@ import Works from '../_gen/works-incidents.mdx';
 ## Report one
 
 - From a check-in, press **Came back damaged?**
-- From a booking, press **Missing or damaged?** beside the piece.
+- On a booking, tick the pieces under **Items handed over**, then press **Missing or damaged?** under the list.
+- On the page of the piece itself or its kit, under **Damage and problems**, open **Report damage or a problem**. For [counted gear](/docs/catalog/counted-stock) it is on the model's page, with how many.
 - Or open **Incidents** and choose **Report damage or a problem**.
 
 Say what is wrong and add photos. **Which part** offers what was written before. Write a part the same way each time, and a [report](/docs/plugins/dashboards) counts which one breaks most. The gear is out of service at once. If a booking ahead would be short, the page names it first.
+
+The piece's own page then says what is wrong, and keeps what was wrong before under **Settled before**.
 
 ## Follow it
 
@@ -27,7 +30,7 @@ An incident moves through **Open**, **Investigating**, **Waiting on repair**, an
 
 **Open a repair ticket** for who is fixing it, what it costs and when it is due. Closing the ticket puts the gear back in service. **Written off** retires it.
 
-- **Who follows it up** gives the incident to somebody. They hear of it under their bell.
+- **Who follows it up** gives the incident to somebody. They hear of it under their bell, and **Incidents** shows them what is theirs.
 - **The ticket on paper (PDF)**, inside the open ticket, is a page to go with the gear. Your costs aren't on it.
 - On the ticket, **Make a quote** charges for the repair before the work, and **Make a purchase order** asks the [supplier](/docs/plugins/supply).
 - With [Pricing](/docs/plugins/pricing), the cost can go on the borrower's invoice.
@@ -42,13 +45,13 @@ An incident with **Lost or missing** marks the gear lost. If somebody pays for i
 - **They bought a new one, or you let it go:** an administrator picks that under **Settle it another way** and says why.
 - **It turned up after all:** the page asks what to do about the money, and **Give money back** writes that down.
 
-**Incidents → What is owed** lists everybody who still owes for gear, the late ones first.
+**Incidents → What is owed** lists everybody who still owes for gear, the late ones first. It also lists lost gear that nobody has written anything about.
 
 <Shot name="plugins/incidents-owed" alt="What is owed: who still owes for gear, how much and since when" />
 
 It works without Pricing. When an invoice already charges for the gear, nothing is written down here too, so nobody is asked twice. Nothing is paid online here: you write the payment down.
 
-Three emails can go with it. They are off until you turn them on under **Settings → Email → Automatic emails**. A late payment can also stop that person from booking: that is a setting, off to begin with.
+Three emails can go with it: that gear has to be paid for, that the day is near or has passed, and the receipt. They are off until you turn them on under **Settings → Email → Automatic emails**. A late payment can also stop that person from booking: that is a setting, off to begin with.
 
 Notes and photos are for staff only.
 

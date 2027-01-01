@@ -1,7 +1,6 @@
 ---
 title: Workflows in full
 description: "Every trigger, step and rule, what a run does, and how a program starts one."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/workflows.md
 ---
 
 A workflow does something by itself when something happens: "when an invoice is issued, wait until it is due, look whether it

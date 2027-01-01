@@ -1,7 +1,6 @@
 ---
-title: Spreadsheet columns
+title: "Spreadsheet columns"
 description: "Every column of every sheet, how rows match, and what else a heading may be called."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/spreadsheets.md
 ---
 
 Every table can be exported and imported as CSV from **Spreadsheets** (in the menu under Resources). This page is

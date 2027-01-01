@@ -9,7 +9,7 @@ description: "What the app does for you, and what is left to you."
 - **A [second step](/docs/team/signing-in)** at sign-in, for the roles you choose: a passkey, or a code from an app.
 - **Keys and passwords you type into Settings** are encrypted with the server's own key.
 - **Every page and action is checked on the server** against the person's [role](/docs/settings/roles).
-- **Anything another site tries to send is refused**, except to the API and from a payment provider, which prove who they are another way.
+- **Anything another site tries to send is refused**, except to the API and from a payment provider, which [prove who they are another way](#forms-from-another-site).
 - **Photos anyone can open** lose what a phone hides in them, like where they were taken. Photos on an incident keep it, since only staff see them.
 - **Nothing is loaded from elsewhere**: no outside fonts, scripts or trackers.
 - **An audit log** keeps who did what, by number and without names.
@@ -22,6 +22,42 @@ description: "What the app does for you, and what is left to you."
 - Give each person their own account with only [what they need](/docs/settings/roles).
 - [Update](/docs/hosting/updates) it.
 - Leave `PLUGIN_UPLOADS` off unless you write your own plugins. An uploaded plugin can read and change everything.
+
+## Forms from another site
+
+The app takes a form only from its own address, `ORIGIN`. Anything else is answered with 403 and a page that says which address to open.
+
+Two places take something from elsewhere, because it carries its own proof:
+
+| Address | Its proof |
+| --- | --- |
+| `/api/v1/…` | A key. Even then, what a plain HTML form can send is refused |
+| `/in/…` | The provider's signature or secret |
+
+For programmers: this check is `src/lib/server/cross-site.ts`. It is stricter than SvelteKit's own, which is turned off.
+
+## Security headers
+
+The app sets these on every page, so you don't need to add any in the proxy.
+
+| Header | Value |
+| --- | --- |
+| `Content-Security-Policy` | `default-src 'self'`, and the table below |
+| `X-Frame-Options` | `DENY` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `same-origin` |
+| `Permissions-Policy` | `camera=(self), microphone=(), geolocation=()` |
+
+| Part of the policy | What it allows |
+| --- | --- |
+| `script-src` | Its own scripts, and one that starts the page, by a value that belongs to that answer. No other inline script |
+| `style-src` | Its own styles. No `style=""` attributes, except one fixed one of SvelteKit's, by its hash |
+| `img-src` | Its own pictures, `data:` and `blob:` |
+| `connect-src`, `font-src`, `base-uri` | Its own address only |
+| `form-action` | Its own address. Public pages may also go on to an `https` address, for paying |
+| `frame-ancestors`, `object-src` | Nothing |
+
+`Strict-Transport-Security` isn't set by the app, since only you know whether `https` is there to stay. Add it in the proxy if you want it.
 
 ## Pages without a sign-in
 

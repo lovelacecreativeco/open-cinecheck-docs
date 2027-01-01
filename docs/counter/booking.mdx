@@ -5,6 +5,8 @@ description: "Choose who, when and what, and see what is free as you go."
 
 A booking holds gear for someone between two times. It never lets you promise more than you have.
 
+It names *what kind* and *how many*. Which piece it is, is decided when you scan. So five free camcorders can be promised to five people, and nobody has to pick one now.
+
 <Shot name="flow/booking-filled" alt="A new booking with a person, two dates and two things chosen" />
 
 ## Make one
@@ -31,7 +33,7 @@ If that is most of your day, install [Quick checkout](/docs/plugins/quick-checko
 
 ## No end date
 
-A camera a teacher keeps, a kit that lives in a studio: tick **No end date** under the return time. It is never late, no reminder goes out, and its gear isn't free for anyone else until it is back. A booking with a price, or under a [rule](/docs/settings/rules) about how long, needs a return time.
+A camera a teacher keeps, a kit that lives in a studio: tick **No end date** under the return time. It is never late, no reminder goes out, and its gear isn't free for anyone else until it is back. Give it a return time later under **Change the return time**. A booking with a price, or under a [rule](/docs/settings/rules) about how long, needs a return time.
 
 [Long loans](/docs/plugins/long-loans) asks those people now and then whether they still have it.
 
@@ -44,7 +46,7 @@ A booking can be refused for two reasons, and the form always says which.
 
 <Shot name="flow/booking-refused" alt="A booking refused by a rule, with the rule named and a way to allow it once" />
 
-An administrator, or anyone whose role has [Allow a refused booking once](/docs/settings/roles), can tick a box, give a reason and book it anyway. The reason stays on the booking.
+An administrator, or anyone whose role has [Allow a refused booking once](/docs/settings/roles), can tick **Allow this once**, give a reason and press **Book it anyway**. The reason stays on the booking.
 
 ## When what they want isn't free
 
@@ -58,14 +60,21 @@ Press **When is it free?** beside the gear, or just press **Book it**. Either wa
 
 ## Change it later
 
-Open the booking. Everything is on its page:
+Open the booking. Under the list of what is on it:
 
-- **Change the number** on a line, or **Add gear to this booking**.
+- **Change the numbers** has every line's number in one form.
+- **Add gear to this booking** adds something else.
+
+**Change this booking** has the rest, one line each to open:
+
 - **Change the pickup time** and **Change the return time**.
-- **Hand it over now** when they come early. With the gear [set aside](/docs/counter/scan-out#get-it-ready-before-they-come), it is **They're here early**. The pickup moves to now and the price stays as booked.
-- **Note** is for staff: “her brother picks it up”. It stands at the top of the booking and on the pull list.
+- **Add a note** is for staff: “her brother picks it up”. It stands at the top of the booking and on the pull list.
 - **Close this booking** when part of it is back and nobody is coming for the rest.
 - **Cancel this booking** when nothing has gone out. **Put it back** undoes that until its return time, if the gear is still free.
+
+A longer time or more gear is refused when it would leave somebody else short, and the page says who comes next.
+
+They came early? Press **Hand it over now**. With the gear [set aside](/docs/counter/scan-out#get-it-ready-before-they-come), it is **They're here early**. The pickup moves to now and the price stays as booked.
 
 <Shot name="core/booking-reserved" alt="A reserved booking: what is on it and what can be changed" />
 
@@ -86,5 +95,7 @@ The list works [like a spreadsheet](/docs/counter/who-has-what#it-works-like-a-s
 <Shot name="core/bookings-all" alt="Every booking, finished ones included" />
 
 **Bookings → Overdue** is everything that is late. The search box on the list finds a booking by person, number, gear or a label's code.
+
+Late gear stays promised to the person who has it. It isn't counted as free until it is scanned in.
 
 <Shot name="core/bookings-overdue" alt="The late bookings, with who has the gear and since when" />

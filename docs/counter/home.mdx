@@ -22,27 +22,74 @@ It is made of **widgets**, small parts that each show one thing. To begin with:
 
 1. Press **Edit Home**.
 2. Press **Add a widget**. Pick a kind at the left or search, choose a size, and press **Add**.
-3. Drag a widget by its handle, or move it with its arrows. Pull its right edge to make it wider.
+3. Drag a widget by its handle, or move it with its arrows. Pull its right edge, or press a size, to make it wider.
 4. Press **Done**. Every step is kept as you make it.
 
 <Shot name="core/home-edit" alt="Editing Home: each widget has a handle, arrows, sizes and a cross" both />
 
 <Shot name="core/home-add" alt="Adding a widget: the kinds at the left and what each shows" />
 
-- **Choose shortcuts** adds pages to **Shortcuts** and puts them in order.
-- **Note** holds your own words. **Heading** puts a title over the widgets under it.
-- **Reset** gives you back the Home everybody starts from.
-- Nobody else sees your changes. You are only offered widgets your role may see.
+- Some widgets have a choice in their corner, like **Today**, **Tomorrow** and **Next 7 days**. It is kept too.
+- **Note** holds your own words. **Heading** puts a title over the widgets under it. You can have several of both.
+- **Reset Home** gives you back the Home everybody starts from.
+- On a phone the widgets stand under each other, in the same order.
+- Nobody else sees your changes. You are only offered widgets your role may see. If your role changes, a widget you may no longer see goes, and comes back if you may again.
+- A widget that can't be read says so in its own place. The rest of Home works.
 
-Every [plugin](/docs/plugins) can add widgets: your shifts, invoices that are past due, vehicles on the road, unread email.
+### Shortcuts
+
+**Choose shortcuts** adds and removes the pages in **Shortcuts**, up to 24. Any page in your menu can be one, and so can **New booking** and **Add a person**. Drag a row up or down to change the order, or use the arrow keys on its handle. Until you choose any, it shows the ones a counter needs most.
 
 ### The Home everybody starts from
 
-Somebody who may change settings can arrange their own Home and press **Start everybody from this Home**. People who have changed theirs keep it.
+Somebody who may change settings can arrange their own Home and press **Start everybody from this Home**. People who have changed theirs keep it. Notes are never copied: they are one person's words.
+
+### Every widget
+
+| From | Widgets |
+| --- | --- |
+| The app itself | Shortcuts, The day in numbers, Needs attention, Waiting for you, Picking up, Due back, The week ahead, Latest bookings, Out now, Overdue, Gear in numbers, In maintenance, Labels to print, New borrowers, Where you left off, Latest activity, System status, Note, Heading |
+| [Calendar](/docs/plugins/calendar) | The day, hour by hour |
+| [Certifications](/docs/plugins/certifications) | Training that runs out |
+| [Crew on jobs](/docs/plugins/crew) | Crew still to find, Who works where |
+| [CRM](/docs/plugins/crm) | Latest CRM notes, New companies, My deals, Deals to ask about |
+| [Incidents and repairs](/docs/plugins/incidents) | Open incidents, Repairs under way |
+| [Insights](/docs/plugins/insights) | Bookings booked and bookings that went out, each over time too; items checked in, most borrowed gear, checkouts by day of the week, gear nobody took out, share of the time out and what the gear is worth, both by category; lab visits, staff hours, room bookings, productions approved |
+| [Insurance certificates](/docs/plugins/insurance) | Insurance that runs out |
+| [Inventory audits](/docs/plugins/audits) | Open audits |
+| [Job profit](/docs/plugins/profit) | Bookings that keep too little |
+| [Lab check in and out](/docs/plugins/lab-checkin) | In a lab now |
+| [Mailboxes](/docs/plugins/mailbox) | Unread email, Email waiting for an answer |
+| [Maintenance flags](/docs/plugins/maintenance) | Due for service |
+| [Notifications](/docs/plugins/notify) | Unread notifications |
+| [Pricing and invoices](/docs/plugins/pricing) | Owed to you, Past due invoices, Invoices coming due, Paid in, Paid in week by week, Quotes waiting for an answer, Drafts to finish |
+| [Productions](/docs/plugins/productions) | Productions to approve |
+| [Projects and jobs](/docs/plugins/projects) | Projects under way, Deliveries, Collections |
+| [Reports and dashboards](/docs/plugins/dashboards) | Any figure, with the days before it |
+| [Room bookings](/docs/plugins/rooms) | Rooms booked, Room requests to decide |
+| [Shift notes](/docs/plugins/shift-notes) | Shift notes |
+| [Staffing schedule](/docs/plugins/staffing) | On shift today, Your shifts |
+| [Suppliers and subrentals](/docs/plugins/supply) | Orders on their way, Orders to pay, Bills to pay, Hired gear to send back |
+| [Tasks](/docs/plugins/tasks) | Your tasks, Tasks still open |
+| [Time on bookings](/docs/plugins/booking-time) | Your timer |
+| [Time tracking](/docs/plugins/time-tracking) | Clocked in now, Your hours this week |
+| [Vehicles](/docs/plugins/vehicles) | Vehicles on the road, Vehicle papers that run out |
+| [Waitlist](/docs/plugins/waitlist) | Waitlist |
+| [Workflows](/docs/plugins/workflows) | Start a workflow, Workflow runs that failed |
+
+A plugin's widgets are there while it is installed. Uninstall it and they go from everybody's Home; install it again and they are back where they were. The same goes for a shortcut to one of its pages.
+
+For one that isn't here, a programmer can add [a widget or figure of your own](/docs/developers/your-own-widget-or-figure).
+
+## Write to everybody who is late
+
+With [Workflows](/docs/plugins/workflows) on, the late gear under **Needs attention** has **Write to everybody who is late**. It shows the emails first, and you decide whether to turn it on. Once it is on, the same place says when it runs next.
 
 ## Short of gear
 
 A camera breaks, or doesn't come back, and next week's booking needs it. The app looks every ten minutes and says so on Home, in the bookings list under **Short of gear**, and on the booking's page, with what is free in its place.
+
+It says so again when the pickup is close, and stops when the gear is there. A [workflow](/docs/plugins/workflows) can write to somebody the moment it happens.
 
 ## Every morning
 

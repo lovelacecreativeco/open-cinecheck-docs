@@ -15,21 +15,50 @@ Every number the app and its plugins count is in one place, and means the same t
 
 ## Reports
 
-**Reports → Reports** lists them by what they are about: bookings, sales, money, purchases, profit, gear, care, people, staff, rooms. Put a star on the ones you open often and they stand on top.
+**Reports → Reports** lists them by what they are about: bookings, sales, money, purchases, profit, gear, care, people, staff, rooms. Search by a word, or put a star on the ones you open often and they stand on top.
 
 <Shot name="plugins/dashboards-all" alt="The list of reports, by what they are about" />
 
 Every report works the same way:
 
 1. **Choose the days.** Today, the last 7, 30, 90 or 365, this or last month, quarter or year, or any two dates. With [Semesters](/docs/plugins/semesters), a term.
-2. **Choose what to hold them against.** The days before, the same days last year, or nothing.
+2. **Choose what to hold them against.** The days before, the same days last year, or nothing. A term stands beside the term before. Days that aren't over stand beside as many days, never beside a whole month or term.
 3. **Press a figure to draw it.** The chart shows the days before behind it, and **The numbers** lists them.
-4. **Narrow it** to one category, group, room or company.
+4. **Narrow it** to one category, group, room or company. Every figure on the page follows.
 5. **Take it with you.** **PDF** and **CSV** hold what the page shows. **Copy the link** opens the same view for somebody else.
 
-A figure marked **now** is how things stand this minute, whatever days you choose.
+A figure marked **now** is how things stand this minute, whatever days you choose. What exactly is counted stands above the chart. Press a column's heading in a list to sort by it.
 
-A report comes with the plugin that counts it. Uninstall the plugin and it goes; install it again and the report has its past.
+A report comes with the plugin that counts it. Uninstall the plugin and it goes; install it again and the report has its past. Every number is counted from the records when you ask for it, so there is no total that can be wrong.
+
+## Which reports there are
+
+You see the ones that your plugins count and your role may open.
+
+| About | Reports |
+| --- | --- |
+| Bookings | Overview · Returns and lateness · How far ahead, how long · Productions · Projects and deliveries |
+| Sales | Overview · Income by gear · Quotes · Online orders · Deals · From booked to paid |
+| Money | Collected · What is owed · Tax |
+| Purchases | Overview · Gear rented in |
+| Profit | Overview · By project · What bookings earned |
+| Gear | What is used · What is often all out · What nobody takes out · What there is · What there is too little of |
+| Repairs and care | Service and repairs · Damage and losses |
+| People | Who comes · Who stopped coming · Holds and strikes · Companies |
+| Staff | At the counter · Hours · Tasks · Crew on jobs · Staff time on bookings · Where paid hours go |
+| Rooms and vehicles | Rooms · Labs · Vehicles |
+
+## What to buy, and what to sell
+
+Five reports under **Gear** help with next year's budget.
+
+| Report | What it tells you |
+| --- | --- |
+| **What is used** | What goes out most, and how much of the time. Every hour counts, nights and weekends too, so 30% is busy: that is most working days |
+| **What is often all out** | On how many days a model had nothing left on the shelf, if only for an hour. Look here first before you buy more of something |
+| **What nobody takes out** | What sat on the shelf in these days, the dearest first. Gear that came later isn't on it |
+| **What there is** | How many you have, and what they are worth |
+| **What there is too little of** | What people waited for. It needs the [Waitlist](/docs/plugins/waitlist) |
 
 ## Dashboards
 
@@ -39,6 +68,7 @@ A report comes with the plugin that counts it. Uninstall the plugin and it goes;
 
 - **New dashboard** makes one of your own, empty or copied from another. Only you see it until you share it.
 - **Edit** adds, moves and resizes widgets, as on [Home](/docs/counter/home). A widget is a figure, a chart, a list, a goal, a heading or a note.
+- **The days** at the top count for every widget. A dashboard remembers the ones it starts from.
 - **Open this one first** makes it the one you see when you press Dashboards. An administrator can choose one for everybody.
 
 From a report, **More** puts the figure that is drawn on a dashboard or on your Home.
@@ -55,7 +85,9 @@ From a report, **More** puts the figure that is drawn on a dashboard or on your 
 
 <Shot name="plugins/dashboards-tracking" alt="Tracking: a goal, an alert and a report that is sent by itself" both />
 
-An alert is looked at about once an hour. It stands under the bell, and goes by email if you turn on **Alert on a figure** under **Settings → Email → Automatic emails**. When something stops, its row says so.
+An alert is looked at about once an hour. It stands under the bell, and goes by email if you turn on **Alert on a figure** under **Settings → Email → Automatic emails**. It can also start a [workflow](/docs/plugins/workflows).
+
+When something stops, its row says so: an alert whose figure is gone, one set by somebody who may no longer see it, or a report that didn't go out.
 
 ## Read a chart
 
@@ -70,9 +102,13 @@ Touch it, point at it, or use the left and right arrow keys: it reads out each d
 
 ## Good to know
 
-- **Profit** and **Margin on bookings** are two sums. Profit takes the money that came in and went out in these days. [Margin on bookings](/docs/plugins/profit) takes the bookings that came back in these days, with everything ever spent on them.
+- **Profit** and **Margin on bookings** are two sums. Profit takes the money that came in and went out in these days. [Margin on bookings](/docs/plugins/profit) takes the bookings that came back in these days, with everything ever spent on them, your own gear by the day included.
+- Somebody who may not see one part of **Profit** doesn't see it at all, since a part of it would be a wrong number.
+- What [staff time](/docs/plugins/booking-time) cost isn't in **Profit**. It is in the margin.
 - A run missed while the server was off isn't sent later.
 - Cards from [Insights](/docs/plugins/insights) can be on a dashboard too.
+- Another program can read all of it through [the API](/docs/developers/api), and a workflow can decide by a number. Goals and reports can be set there too. A key has no dashboard or alert of its own, since those belong to a person.
+- You can add [a figure of your own](/docs/developers/your-own-widget-or-figure).
 
 ## Settings
 

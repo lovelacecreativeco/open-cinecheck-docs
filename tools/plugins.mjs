@@ -1,9 +1,10 @@
 // Reads every plugin's facts from the app's own registry into data/plugins.json, and says what changed. Run before
 // tools/reference.mjs, after the app's plugins change:   node tools/plugins.mjs [path to open-cinecheck]
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-const APP = resolve(process.argv[2] ?? '../open-cinecheck'), F = 'data/plugins.json';
+import { APP } from './app.mjs';
+const F = 'data/plugins.json';
 // The app's own bundler puts the registry in one file, which stays inside the app's node_modules so its packages are found.
 // (Its packages may stand a folder or more above it, as in a git worktree.)
 let at = APP; while (!existsSync(`${at}/node_modules/rolldown`)) { if (at === dirname(at)) throw new Error(`Run npm install in ${APP} first.`); at = dirname(at); }

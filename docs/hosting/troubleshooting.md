@@ -1,7 +1,6 @@
 ---
 title: Troubleshooting
 description: "Find the message you see, and what to do about it."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/TROUBLESHOOTING.md
 ---
 
 Find the message you see, and what to do about it. Messages in curly quotes are CineCheck's own words. Messages in `code` come from Node, npm or the database.
@@ -216,7 +215,7 @@ SvelteKit writes those types itself. `npm run check` does it first. For your edi
 
 ### `Property 'name' is missing in type '{}' but required in type '$$ComponentProps'`
 
-The component needs a prop you didn't pass. Its header says which props it takes, and so does [Shared components](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/components.md).
+The component needs a prop you didn't pass. Its header says which props it takes, and so does [Shared components](/docs/developers/code/components).
 
 ### `This reference only captures the initial value of …`
 
@@ -236,7 +235,7 @@ Everything under `/admin` is opened on purpose. Name the permission your address
 
 ### A browser test fails alone and passes with the others
 
-The browser tests share one database and run in the order of their names: `01-first-run.spec.ts` makes the people the later ones use. Run it together with yours. See [Tests](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/DEVELOPMENT.md#tests).
+The browser tests share one database and run in the order of their names: `01-first-run.spec.ts` makes the people the later ones use. Run it together with yours. See [Tests](/docs/developers/working-on-the-code#tests).
 
 ### `Executable doesn't exist at … chromium`
 

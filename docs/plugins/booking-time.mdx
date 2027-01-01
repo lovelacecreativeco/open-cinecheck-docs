@@ -18,18 +18,27 @@ Prep, pulling, checking in and putting away take hours that no invoice shows. Th
 Everybody who works on bookings needs **Use Time on bookings** on their [role](/docs/settings/roles). *Staff* has it, and so do the ready-made roles that handle gear. A role you made before you had this plugin may not.
 
 1. Open a booking and press **Start my timer** when you begin.
-2. Press **Stop my timer** when you are done. Starting on another booking stops the first.
+2. Press **Stop my timer** when you are done. Starting on another booking stops the first. Two people working is two lots of time, each with their own timer.
 3. Forgot? Press the staff time on the booking, then **Write down time**. You can write it for somebody who helped you too.
 
 **Resources → Time on bookings** shows today's and tomorrow's bookings, each with its own button.
 
 <Shot name="plugins/booking-time" alt="My time: a timer for each of today’s and tomorrow’s rentals" both />
 
-Nobody wrote anything? Their scans are read instead: the time between them, with long breaks left out. The page says that it is an estimate, and it mostly reads too low.
+### When nobody wrote anything
+
+Their scans are read instead: the time between them, with long breaks left out.
+
+- The page says that it is an estimate. It mostly reads too low, since nobody scans while they clean a lens.
+- A scan made while your timer runs isn't counted again.
+- Minutes you type for prep, pulling or checking in stand in place of that day's scans for it, and the page says so. Time to clean and put away comes on top.
+- A booking with no time at all says so beside its margin. If it really took none, write down 0 minutes.
 
 ## Say what an hour costs
 
-Under **What staff cost**, write what each person is paid, by the hour or by the year, and what comes on top. With [Job profit](/docs/plugins/profit), the hours are then a cost of the booking. Before the work is done, the margin uses what the last bookings took.
+Under **Resources → Time on bookings → What staff cost**, write what each person is paid, by the hour or by the year, and what comes on top: payroll taxes, insurance, paid days off. With [Job profit](/docs/plugins/profit), the hours are then a cost of the booking.
+
+Before the work is done, the margin takes what a piece took in the last half year, once five bookings have come back. Until then, say in the settings how many minutes a booking takes you. Leave it at 0 and the margin says that it isn't known.
 
 <Shot name="plugins/booking-time-costs" alt="What an hour of each person costs" />
 
@@ -40,7 +49,10 @@ Under **What staff cost**, write what each person is paid, by the hour or by the
 - **Who sees hours:** everybody whose role has **Use Time on bookings**.
 - **Who sees pay:** administrators, and every role with **See and set what staff cost**. Of the ready-made roles, *Manager*, *Accounting* and *Human Resources* have it. Untick it under **Settings → Roles** if you don't want that.
 - **Pay can be guessed** from the margin of a booking one person did alone. **Count everybody at the average** in the settings prevents that.
-- The reports go by booking, customer, kind of work and gear, never by person.
+- Whoever sees margins also sees what the hours on a booking came to.
+- **Reports → Staff time on bookings** shows which bookings, customers and gear take the most work, and what an hour of it leaves over. With [Time tracking](/docs/plugins/time-tracking), **Where paid hours go** shows how much of the clocked hours was on bookings.
+- The reports never go by person, and nobody is ranked: hurried prep costs more in broken gear than it saves.
+- A technician you charge for as a service in [Projects](/docs/plugins/projects) has a cost there already. Don't write their hours here too.
 - Overtime and weekend pay aren't told apart.
 
 ## Settings

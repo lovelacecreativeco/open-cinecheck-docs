@@ -1,12 +1,11 @@
 ---
 title: The REST API
 description: "Keys, scopes, addresses, errors and limits. Read the catalog, make bookings, and check gear out and in from another program, through JSON."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api.md
 ---
 
 Other programs and phone apps read the catalog, bookings, borrowers and invoices, make and change bookings, check gear out
 and in, and add borrowers, through JSON at `/api/v1/`. AI assistants use the same addresses as tools ([Connecting an AI assistant (MCP)](/docs/developers/mcp)).
-**[Every address with a real request and answer](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/rest.md)** has pages of its own.
+**[Every address with a real request and answer](/docs/developers/rest/)** has pages of its own.
 
 There are three ways in. A **program** uses a key an administrator makes. A **person** signs in from an app and can do there
 what their role allows here. And **your own website** can show your shop and take orders with a key that may stand in a public page:
@@ -151,7 +150,7 @@ The full list, with every parameter and shape, is the OpenAPI 3 document at `/ap
 It is written from the same route table the server dispatches on (`src/lib/operations/routes.ts`), with what installed
 plugins add, and a unit test fails when a route is missing from it.
 
-[Address by address](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/api/rest.md) shows each one with its parameters, fields and statuses, a real request and the real answer to it.
+[Address by address](/docs/developers/rest/) shows each one with its parameters, fields and statuses, a real request and the real answer to it.
 
 | Method and path | Scope | What |
 | --- | --- | --- |
@@ -544,7 +543,7 @@ POST /api/v1/bookings/12/count-in
 ### A whole case at once
 
 With the Tags plugin, an RFID reader's app sends every tag it read in one go: `POST /tag-reads`. The answer says what can go out or
-come in, what is missing and what is unknown, and nothing changes until a person confirms it ([tags.md](/docs/plugins/tags)). A tag is put on an item or a
+come in, what is missing and what is unknown, and nothing changes until a person confirms it ([Tags (NFC and RFID)](/docs/plugins/tags)). A tag is put on an item or a
 kit with `POST /items/{id}/codes` or `/kits/{id}/codes`.
 
 ### Adding a picture
@@ -556,7 +555,7 @@ POST /api/v1/models/2/pictures
 
 A JPEG, PNG or WebP up to 3 MB, at most 8 on each. `shows` is read out to people who can't see it; `from` may be left out. The
 model's `updated_at` changes, so a program keeping a copy hears of it. Searching the web for one is only on the page
-([pictures.md](/docs/plugins/picture-search)).
+([Picture search](/docs/plugins/picture-search)).
 
 ### Printing labels
 

@@ -13,14 +13,14 @@ Press **Print today on paper** on [Home](/docs/counter/home). It prints what is 
 
 A big job shows its first few pieces on screen, with a link to the rest. The printed sheet has every piece.
 
-**Tomorrow** prints the next day. [Morning list](/docs/plugins/morning-list) sends the day by email as well, before you open. Paper has no sign-in, so shred it when the day is done.
+**Tomorrow** prints the next day. A page printed yesterday is still better than none. [Morning list](/docs/plugins/morning-list) sends the day by email as well, before you open. Paper has no sign-in, so shred it when the day is done.
 
 ## While it is down
 
 1. **Going out:** one form for each person. Copy the code from every label. Have them sign.
 2. **Coming back:** write the time and the code of each piece. The time is what they are judged by.
 3. Don't promise gear for later. You can't see what is booked.
-4. Tell whoever runs the server.
+4. Tell whoever runs the server. They start with [the checks below](#for-whoever-runs-the-server).
 
 ## When it is back
 
@@ -32,7 +32,9 @@ Do the returns first.
 
 <Shot name="core/scan-earlier" alt="Scan, with a notice that returns are being recorded at an earlier time" both />
 
-Then make a booking for each form of what went out, and scan or type each code.
+Then make a booking for each form of what went out, with the return time from the form, and scan or type each code.
+
+Keep the paper until someone has checked it against the bookings.
 
 A return can go back 48 hours at most, and never before the piece went out. The record keeps both times: when it came back, and when you typed it in. With [Holds](/docs/plugins/holds) on, a late strike given in the meantime comes off by itself if the return was on time.
 
@@ -40,4 +42,7 @@ Administrators can do this. Others need the permission **Record a return at its 
 
 ## For whoever runs the server
 
-Start with [System status](/docs/settings/system-status) and [troubleshooting](/docs/hosting/troubleshooting). A monitor can watch `/healthz?jobs`.
+Start with [System status](/docs/settings/system-status) and [troubleshooting](/docs/hosting/troubleshooting). A monitor can [watch it from outside](/docs/settings/system-status#watch-it-from-outside).
+
+- **Restarting is safe.** Nothing is half done: bookings and scans are written completely or not at all.
+- **A backup brings back the day it was made.** After you [put one back](/docs/hosting/backups#put-one-back), type in everything since then, from the paper and from the emails that were sent.

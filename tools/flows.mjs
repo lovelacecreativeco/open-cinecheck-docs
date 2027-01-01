@@ -281,9 +281,9 @@ flow('shop', ['shop-dates', 'shop-cart', 'shop-checkout', 'shop-done'], 'rental'
 	const d = openDay(new Date().toISOString().slice(0, 10), 7), back = openDay(d, 3);
 	await p.goto('/gear'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(back); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
 	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/gear?from=${d}&to=${back}`); await press(p, adds.nth(1));
-	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1100 });
+	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1400 });
 	await p.goto('/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
-	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1500 });
+	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1800 });
 	const before = (await letters()).length; await press(p, /^(Book now|Email me the link)/);
 	let link; for (let i = 0; i < 20 && !link && (await p.getByRole('heading', { name: /email/i }).count()); i++) { await p.waitForTimeout(250); link = /https?:\/\/[^\s"<>]*\/(?:pub\/storefront|cart|order)[^\s"<>]*/.exec(unwrap((await letters()).slice(before)))?.[0]; }
 	if (link) { await p.goto(link); await press(p, /^Confirm/); } await top(p); await shoot(p, 'shop-done', { h: 1300 });
@@ -318,12 +318,15 @@ flow('portal', ['portal-signin', 'portal', 'portal-moretime', 'portal-waiting', 
 	await press(p, g.locator('button').last()); await top(p); await shoot(p, 'portal-waiting', { h: 1300 });
 	const s = await session('rental'); await s.goto('/admin/p/portal/more-time'); await shoot(s, 'portal-moretime-staff', { h: 1000 }); await s.context().close();
 }, { guest: true });
-flow('kiosk', ['kiosk-gear', 'kiosk-invoice'], 'rental', async (p) => {
+flow('kiosk', ['kiosk-gear', 'kiosk-invoice', 'kiosk-details', 'kiosk-done'], 'rental', async (p) => {
 	await p.goto('/admin/p/kiosks'); await p.locator('main a[href*="/admin/p/kiosks/open?k="]').first().click(); await settle(p); await press(p, 'Lock this screen as a kiosk');
 	await press(p, /^Rent gear/); const d = openDay(new Date().toISOString().slice(0, 10), 8);
 	await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(openDay(d, 2)); await press(p, /^Next: choose/);
 	const add = p.getByRole('button', { name: /^Add .* to my list/ }); await press(p, add.first()); if ((await add.count()) > 1) await press(p, add.nth(1)); await top(p); await shoot(p, 'kiosk-gear', { h: 1300 });
 	await p.getByRole('link', { name: /^Next: see your invoice/ }).first().click(); await settle(p); await shoot(p, 'kiosk-invoice', { h: 1300 });
+	await p.getByRole('link', { name: /^Next: your details/ }).first().click(); await settle(p);
+	await p.getByLabel(/name/i).first().fill('Mina Solberg'); await p.getByLabel(/^Email/).fill('mina@example.com'); const w = p.locator('#ins-waiver'); if (await w.count()) await w.check(); const t = p.locator('#terms'); if (await t.count()) await t.check();
+	await top(p); await shoot(p, 'kiosk-details', { h: 1500 }); await p.locator('main button[type=submit], main form button').last().click(); await settle(p); await top(p); await shoot(p, 'kiosk-done', { h: 1300 });
 }, { own: true });
 
 function readdirPics() {

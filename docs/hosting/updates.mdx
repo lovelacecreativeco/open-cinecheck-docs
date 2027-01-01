@@ -22,11 +22,13 @@ and restart the server.
 
 The database is brought up to date when the app starts. Your records and settings stay.
 
-**From before 0.26:** staff pages moved under `/admin`, and the main address is now public. Old staff addresses go on to the new ones. Printed labels, sent links and the API stay the same.
+Nothing updates itself: you get a new version when you do this. What is on the branch `main` is the released version, with its number in `package.json`. **Settings → System status** shows yours.
+
+**From before 0.26:** staff pages moved under `/admin`, and the main address is now public. Old staff addresses go on to the new ones. Printed labels, sent links, the API, and the addresses you gave sign-in and payment providers stay the same.
 
 ## Going back
 
-An older version can't always read a newer database. To go back, use the older code **and** the backup you took before the update.
+The database is only ever brought forward, and an older version can't always read a newer one. To go back, use the older code **and** the backup you took before the update.
 
 ## If you changed the code
 

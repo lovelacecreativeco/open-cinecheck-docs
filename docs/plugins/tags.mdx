@@ -31,42 +31,46 @@ No real tag or reader was used in building this. It was tested with made-up ones
 
 1. Open an item or a kit and press **Add a tag**. For a whole shelf, open **Tags → Tag gear** and scan a label first.
 2. Hold an Android phone to the tag, or read it with a USB reader.
-3. Scan the next label. On a phone, **Use camera** reads one label and closes.
+3. Scan the next label. On a phone, press **Next: scan a label**, or **Use camera**: it reads one label and closes.
 
 A second new tag right after the first waits: maybe the next label was forgotten. Scan that label and the tag goes on it, or press **Put it on … too**.
 
+A tag that is on something else never moves by itself. Take it off there first.
+
 <Shot name="plugins/tags-add" alt="Tagging one kit: its tags so far and the box for the next one" both />
 
-Have the numbers in a list already? Put them in the Items or Kits sheet, in a column headed `rfid`, `epc` or `nfc`. It adds tags to the codes a piece has and replaces none. In **Other codes** on the page, write the word before the number when it is digits only: `rfid:301400000000000000005678`. Without it, a number like that could be a barcode, and **Add a tag** asks which it is. A printed barcode read there by mistake isn't kept.
+Have the numbers in a list already? Put them in the Items or Kits sheet, in a column headed `rfid`, `epc` or `nfc`. It adds tags to the codes a piece has and replaces none. The sheet's **Other codes** column does replace them. In **Other codes** on the page, write the word before the number when it is digits only: `rfid:301400000000000000005678`. Without it, a number like that could be a barcode, and **Add a tag** asks which it is. A printed barcode read there by mistake isn't kept. Was a short number taken for the wrong kind? Press **It is an RFID tag** beside it. That button shows once you have [chosen a reader](#choose-your-rfid-reader).
 
-One tag is on one thing. The same number counts as the same tag however a reader writes it: capitals, colons, spaces, `0x` before it, or backwards.
+One tag is on one thing. The same number counts as the same tag however a reader writes it: capitals, colons, spaces, in groups of four, `0x` or the tag's control bytes before it, backwards, or as the ten digits some desk readers type. A phone or bank card that makes up a new number at each tap is refused.
 
-The phone also writes a link on the tag. Hold any phone to it, an iPhone too, and it opens the gear's page for signed-in staff. Anyone else sees whose it is and how to reach you.
+A tag's number finds its gear at every scan box, in spreadsheets and in the API, even with this plugin off.
+
+The phone also writes a link on the tag. Hold any phone to it, an iPhone too, and it opens the gear's page for signed-in staff. Anyone else sees whose it is and how to reach you, and nothing about the gear. Something already written on a tag is left alone unless you press **Write our link over it**.
 
 ## Tap instead of scanning
 
-On an Android phone, **Tap tags** is beside **Use camera** at check-out, check-in and Scan. Press it once, then hold the phone to one tag after another. It needs Chrome and an `https` address. Where a phone can't do it, the button isn't there.
+On an Android phone, **Tap tags** is beside **Use camera** at check-out, check-in and Scan. Press it once, then hold the phone to one tag after another. It needs Chrome and an `https` address. Where a phone can't do it, the button isn't there. An iPhone can only open the link on a tag.
 
-At **Scan**, a case with nothing out says how many of its pieces are in. A tag that is on nothing yet offers **Put this tag on something**.
+At **Scan**, a case with nothing out says how many of its pieces are in, with **Read this case** once a reader is chosen. A tag that is on nothing yet offers **Put this tag on something**.
 
 ## Choose your RFID reader
 
 In this plugin's settings, pick the kind you have:
 
 - **It types like a keyboard**: a USB or Bluetooth reader that types each number.
-- **It sends text over USB (a serial port)**: Chrome or Edge on a computer.
+- **It sends text over USB (a serial port)**: each number as a line of plain text. It needs Chrome or Edge on a computer. Set its speed in the settings too.
 - **Its app makes a list**: save it as CSV, text or JSON, or copy and paste it.
 - **Its app sends the list here by itself**, through the [API](/docs/plugins/api).
 
-Any one computer or phone can use another kind. Choose it on the page that reads, and that device remembers.
+Any one computer or phone can use another kind. Choose it on the page that reads, and that device remembers. Most readers can be set to one of these four. One that speaks only its maker's own language needs its maker's app.
 
-Once a reader is chosen, an RFID tag never checks gear out or in by itself. Pull the trigger at an ordinary scan box and it says **Nothing has changed yet**; press **See what was read** to look at the list. With **None** chosen, an RFID tag counts as a label, which suits a small reader that reads one tag at a time.
+Once a reader is chosen, an RFID tag never checks gear out or in by itself. Pull the trigger at an ordinary scan box and it says **Nothing has changed yet**; press **See what was read** to look at the list. Labels and phone taps still go through at once. With **None** chosen, an RFID tag counts as a label, which suits a small reader that reads one tag at a time.
 
 ## Read a case
 
 1. On a booking, beside the scan box, press **Read tags to check out** or **Read tags to check in**.
-2. Read. The page says **Listening**, and each piece ticks in as it answers: “4 of 6”.
-3. Press **Next: check out**. Nothing has changed yet.
+2. Read. The page says **Listening**, and each piece ticks in as it answers: “4 of 6”. Does it say **Not listening**? Press the button beside it. A tag heard twice counts once.
+3. Press **Next: check out** or **Next: check in**. Nothing has changed yet.
 
 <Shot name="plugins/tags-live" alt="A case being read: 2 of 3 in big figures, and the pieces ticked as they answer" both />
 
@@ -77,7 +81,7 @@ The top line is the answer: “9 of 13 pieces are here. 3 didn’t answer, 1 to 
 Below it:
 
 - **Can go out**, ticked. A case says how many of its pieces were read.
-- **Not read**: it has a tag and should be there, but didn't answer.
+- **Not read**: it has a tag and should be there, but didn't answer. A case with one of these isn't ticked until you tick it. Found it? **Read again** adds it to the same list.
 - **No RFID tag, check by eye**: a reader can't see these, so they are never called missing. A piece with only an NFC tag is one of them.
 - **Can't go out**, and why.
 - **Yours, but not needed**: the reader heard the shelf behind you too. Folded away.
@@ -86,15 +90,15 @@ Below it:
 
 Gear moves, so a list more than two hours old starts with nothing ticked. **Read again** then starts a new list. When gear comes back with no booking chosen and it is out with several people, only one person's pieces are ticked, and the page says so.
 
-Then press **Check out**. If something has to happen first, like a signature, the page says so with the button to do it, and brings you back to the list. Every piece goes through the ordinary scan, so signatures and holds still count.
+Then press **Check out**. If something has to happen first, like a signature, the page says so with the button to do it, and brings you back to the list. Every piece goes through the ordinary scan, so signatures, holds and training still count. A case goes out as one. It comes back piece by piece, as what is really in it.
 
-Called away? The list waits for two hours, on the booking's page and on **Read many at once**.
+Called away? The list waits for two hours, on the booking's page and on **Read many at once**. **Put this list away** ends it.
 
 ## Walk the room
 
-With [Inventory audits](/docs/plugins/audits) on, start an audit there and press **Read tags** on its page. Walk one shelf, then press **Record**: the whole read goes into the audit at once. **Read the next shelf** goes straight on.
+With [Inventory audits](/docs/plugins/audits) on, start an audit there and press **Read tags** on its page. Walk one shelf. The top line says how many pieces of the audit this read adds. Press **Record**, and the whole read goes into the audit at once. **Read the next shelf** goes straight on.
 
-**Just look** changes nothing. It says if a case is whole, and what each tag is on. Gear that answers from the next shelf is listed apart, under **Also heard**, so it never makes your case look short.
+**Just look** changes nothing. It says if a case is whole, what each tag is on and where that should be. Gear that answers from the next shelf is listed apart, under **Also heard**, so it never makes your case look short.
 
 One read holds up to 2,000 tags.
 
@@ -105,8 +109,9 @@ With the [API](/docs/plugins/api) plugin, a reader's app can send its list by it
 ## What it doesn't do
 
 - Watch a door by itself.
-- Find one tag by its signal.
+- Find one tag by its signal, or turn a reader's power up or down.
 - Program RFID tags. Buy them with numbers already on them; most are.
+- Tell two odd numbers apart. Some readers put four characters that say how long a number is before it, like `3000`, and those are taken off. A tag whose own longer number begins that way counts as the same tag.
 
 ## Settings
 

@@ -13,11 +13,14 @@ import Works from '../_gen/works-storefront.mdx';
 
 ## Open your shop
 
-1. Under **Storefront**, put gear on the shop: which model, a sentence for customers and a picture. Without one, the model's own picture is used.
-2. Add your locations and, if you like, the people on the About page.
-3. Fill in the settings: your name, what you do, pickup and return times.
-4. Read **Before customers book**. It lists what still needs doing, like setting up email.
-5. Press **Open the shop** and look.
+1. Install [Pricing](/docs/plugins/pricing) too, and give your gear day rates and pictures.
+2. On the page of a model or kit model, tick **On the shop** and write its **Shop description**. Many at once? Tick them on the list and open **Change several at once**, or use the spreadsheet. Only administrators can.
+3. Under **Storefront**, add your locations and, if you like, the people on the About page.
+4. Fill in **Shop settings**: your name, what you do, pickup and return times, the longest rental, the deposit, and whether you confirm each order.
+5. Read **Before customers book**. It lists what still needs doing, like setting up email.
+6. Press **Open the shop** and look.
+
+Customers see the model's own first picture. To show another one only in the shop, open **Picture on the shop** on its page, once it is on the shop.
 
 <Shot name="plugins/storefront" alt="The Storefront page: orders, gear on the shop, people and locations" />
 
@@ -27,7 +30,7 @@ Your [home page](/docs/settings/home-page) then opens with dates to choose, your
 
 ## What a customer does
 
-They choose dates and see how many of each are free. The dates stay with them on every page.
+Nobody signs up first. They choose dates and see how many of each are free. The dates stay with them on every page.
 
 With [Opening hours](/docs/plugins/hours), a day you are closed is refused as soon as it is chosen, with the next open day to use.
 
@@ -39,7 +42,7 @@ They add gear to the cart from the list and stay on it, so adding five things is
 
 <Shot name="flow/shop-checkout" alt="Checking out: who they are, the waiver and the total" />
 
-Then they see their booking. If you take a deposit, it says the booking is held and how much to pay. They can copy the page's address or print it.
+Then they see their booking. If you take a deposit, it says the booking is held and how much to pay. With [Stripe](/docs/plugins/stripe) or [PayPal](/docs/plugins/paypal), it has a button to pay it. They can copy the page's address or print it.
 
 <Shot name="flow/shop-done" alt="The order is booked, with the total and what happens next" />
 
@@ -52,9 +55,11 @@ Then they see their booking. If you take a deposit, it says the booking is held 
 
 ## What you do
 
-The shop opens to the public once something is on it. Until then, only staff see it. Take the last thing off, and it closes.
+The shop opens to the public once something is on it. Until then, its pages are closed to everybody. Take the last thing off, and it closes.
 
-The order is a booking like any other, with its invoice. New ones are listed under **Online orders**. If you turn on **Staff confirm each order**, nothing is paid until you say yes.
+The order is a booking like any other, with its invoice. New ones are listed under **Online orders** on the Storefront page, and under the bell with [Notifications](/docs/plugins/notify). [Home](/docs/counter/home) shows each when it is due out. If you turn on **Staff confirm each order**, nothing is paid until you say yes.
+
+Customers can't cancel or change a rental online. They ask you.
 
 ## Gear isn't held for nothing
 
@@ -62,11 +67,13 @@ An order keeps gear from everybody else, so something has to stand behind it.
 
 | The order | How long it holds |
 | --- | --- |
-| A deposit to pay online | 30 minutes while they pay. Then it is let go and the customer gets an email. The minutes are a setting; 0 keeps every order until you cancel it |
+| A deposit to pay online | 30 minutes while they pay, and pressing **Pay** gives them the time to finish. Then it is let go and the customer gets an email. The minutes are a setting; 0 keeps every order until you cancel it |
 | No deposit to pay online | Until they open the link you emailed them. Then it is booked |
 | No email set up | Until you accept or refuse it on **Storefront** |
 
-You can keep an unpaid order as it is, for somebody who will pay at the counter. One person can have only a few unpaid orders at a time.
+You can keep an unpaid order as it is, for somebody who will pay at the counter: press **Keep it without**. One person, and one internet connection, can have only a few unpaid orders at a time.
+
+Money that comes after an order was let go is marked there. Give it back or book the gear again, then press **It’s sorted out**.
 
 ## What people looked for
 
@@ -78,7 +85,7 @@ The Storefront page counts what visitors searched for and didn't find, by its wo
 - Without [Pricing](/docs/plugins/pricing) the shop has no prices: people book, and you tell them the cost.
 - Set up [email](/docs/settings/email) first. Someone whose email is on file already has to confirm it is them.
 - There are no discount codes.
-- Have a website already? It can show your gear, take orders and let customers sign in, by the same rules. See [a shop on your own website](/docs/developers/shop-api).
+- Have a website already? Link to `/gear` or `/packages` from it. Or let it show your gear, take orders and let customers sign in itself, in your own design and by the same rules. See [a shop on your own website](/docs/developers/shop-api).
 - Orders are priced at the shop's rates, whatever [price list](/docs/plugins/pricing#price-lists) the customer has.
 
 ## Settings

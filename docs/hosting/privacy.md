@@ -1,7 +1,6 @@
 ---
 title: What it keeps about people
 description: "What the app and each plugin store, who sees it, and how to answer a request."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/privacy.md
 ---
 
 CineCheck is run by the program that installs it, on its own server. Nothing is sent to us. This page says what
@@ -13,11 +12,11 @@ the app keeps about people, and who on staff sees it, so the program can write i
   went out and came back, and when.
 - **Student IDs** (a school, or Class rosters): never readable. A keyed hash made with the server's key (`SECRET_KEY`,
   or its own `secret.key` file, which a backup leaves out), to match a roster row or a typed ID, and the end of the ID to show (none of an ID under 6 characters). Student workers
-  keeps a worker's ID the same way. See [student-ids.md](/docs/hosting/student-ids).
+  keeps a worker's ID the same way. See [How student IDs are kept](/docs/hosting/student-ids).
 - **Staff:** name, email, role and a password hash, and a hash of a link to choose one while it waits, at most three days (or a Google or Microsoft account, with those plugins).
   For each browser they are signed in on: which browser and system it is ("Chrome on Windows"), when they signed in and when it was last
   used, to the quarter of an hour. No address and no version. Only they see that list. It goes when they sign out, and is no use after 7 days.
-- **A second step at sign-in** ([Your team](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/guides/team.md#signing-in)): for a passkey its public key and the name its owner gave it, never a
+- **A second step at sign-in** ([Your team](/docs/team/overview)): for a passkey its public key and the name its owner gave it, never a
   fingerprint or a face: those stay on the device. For an authenticator app its key, encrypted with the server's key. Backup codes as hashes only.
   With each, when it was added and last used. An administrator sees that somebody has one, and can take it away.
 - **The audit log** says which staff member did what and when, about which record (by id). Settings → Activity shows it in

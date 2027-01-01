@@ -17,8 +17,8 @@ Open the booking from [Home](/docs/counter/home). The cursor waits in **Scan an 
 Fetch the gear when the counter is quiet, and the pickup takes one press.
 
 1. Open the booking. Before its pickup day the box says **Scan what you take off the shelf**. On the day itself, press **They aren't here yet? Get it ready first**.
-2. Scan each piece. It is **set aside** for that person: nothing is out yet.
-3. When they come, check the pieces against the list and press **Hand over all**.
+2. Scan each piece. It is **set aside** for that person: nothing is out yet. Counted gear is set aside by number, under **Counted gear**.
+3. When they come, check the pieces against the list and press **Hand over all**. If they have to sign, they do it now.
 
 <Shot name="flow/get-ready" alt="Getting a booking ready: what is set aside, and what is still to fetch" both />
 
@@ -32,30 +32,31 @@ The scan is refused and the page offers to add it. If you started with **Start s
 
 ## When a scan is refused
 
-The reason is written out, with what to do about it. The common ones:
+The box says **Not checked out**, and nothing has moved. The reason is written out, with what to do about it. The common ones:
 
 | It says | What to do |
 | --- | --- |
 | It is out with someone else | Press **Check it in from #12 and check it out here**: one press does both |
 | The return time has passed | Change the return time, then scan |
-| They're on hold | The box says until when. Someone who may lift [holds](/docs/plugins/holds) can do it |
+| They're on hold | The box says until when. Someone who may lift [holds](/docs/plugins/holds) can do it on the person's page |
 | It is in maintenance | Take another one, or put it back in service on its page |
 | It is another option than was booked | Scan the right one, such as the PL mount |
 | They need a certification | Grant it, if they have had the training |
+| They need an [insurance certificate](/docs/plugins/insurance) | Press the button in the box, then scan again |
 | A signature is needed first | Press **Sign now** and hand them the screen |
 
 <Shot name="flow/scan-refused" alt="A scan refused because the student does not hold a certification, with a button to grant it" />
 
-When something only has to **wait**, such as a signature, the scanned piece is kept under **Waiting to go out**. One press sends it once the wait is over.
+When something only has to **wait**, such as a signature, the scanned piece is kept under **Waiting to go out**. Once the wait is over, press **Check out the waiting item**. You don't scan it again.
 
 ## Without a label
 
-No scanner, or no labels yet? Each line has **No label to scan?**. It lists the free pieces with their codes and serial numbers. Press the one you are handing over.
+No scanner, or no labels yet? Open **No label to scan?** under what is on the booking. It lists the free pieces for each line, with their codes and serial numbers. Press the one you are handing over.
 
 <Shot name="flow/hand-over" alt="The free pieces of a model listed on a booking, each with a button to hand it over" />
 
 ## Some of it now, the rest later
 
-Just scan what they are taking. The booking says how many are still to go out, and you can come back to it.
+Just scan what they are taking. The booking says how many are still to go out, and it stays on Home until all of it is out.
 
 <Shot name="core/booking-out" alt="A booking with its gear out: what each piece is and when it is due" both />

@@ -1,7 +1,6 @@
 ---
 title: Configuration
 description: "Every environment variable, with its default. What Open CineCheck reads from the environment when it starts."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/configuration.md
 ---
 
 CineCheck reads a few settings from the environment when it starts. Everything else (the program's name, logo,
@@ -30,7 +29,7 @@ administrator.
 - **On Postgres, set it.** Without it, passwords, API keys and student IDs can't be saved.
 - **Make one** with `openssl rand -hex 32`, before anyone types a password into Settings.
 - **Keep it.** A new key can't read what the old one saved: those fields must be typed again. Student IDs are cleared once at start,
-  and come back when the rosters are imported again ([student-ids.md](/docs/hosting/student-ids)).
+  and come back when the rosters are imported again ([How student IDs are kept](/docs/hosting/student-ids)).
 - **To set it later** without losing anything, use the text in `secret.key`.
 - **The server never replaces its own key.** If another key was used before, it doesn't make a new one: put the old one back.
 
@@ -41,7 +40,7 @@ administrator.
 - **`PG_POOL_MAX`** (default: `10`): The most Postgres connections at once.
 - **`MIGRATIONS_DIR`**, **`PG_MIGRATIONS_DIR`** (default: `migrations/sqlite`, `migrations/postgres`): Where the core's migrations are, if you moved them.
 
-See [database.md](/docs/developers/database) for how the two databases behave the same, and how to run the tests on Postgres.
+See [The database layer](/docs/developers/database) for how the two databases behave the same, and how to run the tests on Postgres.
 
 ## Email
 

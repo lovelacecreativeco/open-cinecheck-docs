@@ -27,18 +27,18 @@ No server of your own? Choose Brave.
 
 1. Sign up at `api-dashboard.search.brave.com` and choose the **Search** plan.
 2. Make an API key there.
-3. Paste it into the plugin's settings and save.
+3. Paste it into the plugin's settings and save. It is kept encrypted and never sent to a browser.
 4. Open **Picture search** in the menu and press **Test it**.
 
-**Most searches in a month** stops the search at that number until next month. It starts at 1,000, what Brave's free $5 pays for.
+**Most searches in a month** stops the search at that number until next month. It starts at 1,000, what Brave's free $5 pays for. Everybody's searches count together, and a test counts as one. 0 means no limit.
 
 ## Set up SearXNG
 
-1. In its `settings.yml`, add `json` to the list `formats` under `search`, then restart it. It is off by default.
-2. Type its address into the plugin's settings. One on your own network is fine, like `http://searxng:8080`.
+1. In its `settings.yml`, add `json` to the list `formats` under `search`, then restart it. It is off by default, and on most public SearXNG sites too.
+2. Type its address into the plugin's settings. One on your own network is fine, like `http://searxng:8080`. A user name and password are sent only over `https` or on your own network.
 3. Open **Picture search** and press **Test it**.
 
-If it says this server was taken for a robot, let it through in SearXNG's `limiter.toml` (`pass_ip`).
+**Test it** says what is wrong in words, such as a SearXNG that doesn't answer programs yet. If it says this server was taken for a robot, let it through in SearXNG's `limiter.toml` (`pass_ip`).
 
 <Shot name="plugins/picture-search" alt="The Picture search page: where it looks, searches this month and Test it" both />
 
@@ -48,10 +48,12 @@ If it says this server was taken for a robot, let it through in SearXNG's `limit
 2. Say what the picture shows. That is read out to people who can't see it.
 3. Press **Use this** under the one you want.
 
-A link to the page it came from stays beside the picture. If a site won't hand its picture over, open its page, copy the picture and paste it.
+A link to the page it came from stays beside the picture. If a site won't hand its picture over, open its page, copy the picture and paste it. A picture over 3 MB isn't fetched. Did an hour go by since you searched? Search again.
+
+The small pictures come through your own server, so the sites never see who is looking.
 
 :::note Whose picture is it?
-A store's or a maker's photo still belongs to them. Your own photo, or one the maker gives out for the purpose, is the safe choice for a page the public sees.
+A store's or a maker's photo still belongs to them. Your own photo, or one the maker gives out for the purpose, is the safe choice for a page the public sees. The link to where it came from isn't permission.
 :::
 
 ## Settings

@@ -35,7 +35,7 @@ const school = async () => {
 	const every = JSON.parse(readFileSync('data/plugins.json', 'utf8')).map((x) => x.id);
 	await step('school: its plugins', () => install(p, [...every.filter((id) => !HOME.rental.includes(id)), 'calendar']));
 	const day = await dayer(p), open_ = await opener(p);
-	await fieldsAndPlaces(p, 'school', [['Purchase date', 'date', ''], ['Brand', 'text', '']], ['Cage A', 'Cage B', 'Repair bench', 'Studio 1']);
+	await fieldsAndPlaces(p, 'school', [['Warranty ends', 'date', ''], ['Lab', 'text', '']], ['Cage A', 'Cage B', 'Repair bench', 'Studio 1']);
 	await step('school: emails of the people already here', async () => {
 		for (const [name, email] of [['Ada Park', 'ada.park@example.edu'], ['Ben Ortiz', 'ben.ortiz@example.edu']]) await mail(p, name, email);
 	});
@@ -106,8 +106,9 @@ Documentary,Omar Haddad,Spring,Gus Reyes,,`);
 		await p.locator('#showGear').check(); await p.locator('#showList').check(); await press(p, 'Save the home page'); await need(p, 'Saved');
 	});
 	await step('school: a service interval', async () => {
-		await p.goto('/admin/p/maintenance/service'); if (!(await has(p, 'None set'))) return;
-		await open(p); const f = p.locator('form[id^=f-every]'); await pick(f.locator('[name=model]'), 'Camcorder'); await f.locator('[name=checkouts]').fill('25'); await f.locator('[name=days]').fill('180'); await press(f, 'Save the interval');
+		await p.goto('/admin/models'); await p.getByRole('link', { name: 'Camcorder', exact: true }).first().click(); await p.waitForURL(/\/models\/\d+/);
+		const f = p.locator('form[action="?/save"]'), times = f.locator('[name=f_maintenance__service_checkouts]'); if (await times.inputValue()) return;
+		await times.fill('25'); await f.locator('[name=f_maintenance__service_days]').fill('180'); await press(f, /^Save/);
 	});
 	await step('school: someone waiting', async () => {
 		await p.goto('/admin/p/waitlist'); if (!(await has(p, 'Nobody is waiting'))) return;
@@ -141,7 +142,7 @@ const rental = async () => {
 	await step('rental: emails', async () => {
 		for (const [name, email] of [['Ada Park', 'ada@harborlight.example'], ['Ben Ortiz', 'ben@example.com'], ['Maya Chen', 'maya@example.com'], ['Leo Grant', 'leo@example.com'], ['Noor Haddad', 'noor@example.com']]) await mail(p, name, email);
 	});
-	await fieldsAndPlaces(p, 'rental', [['Purchase date', 'date', ''], ['Owner', 'select', 'The house\nOn consignment']], ['Cage A', 'Cage B', 'Repair bench', 'Truck 1']);
+	await fieldsAndPlaces(p, 'rental', [['Warranty ends', 'date', ''], ['Condition', 'select', 'New\nGood\nWorn']], ['Cage A', 'Cage B', 'Repair bench', 'Truck 1']);
 	await step('rental: a project', async () => {
 		await p.goto('/admin/p/projects'); if (await p.locator('main a[href*="/admin/p/projects/project?id="]').count()) return;
 		const f = p.locator('#new'); await f.locator('[name=name]').fill('Harbor Lights feature'); await pick(f.locator('[name=type]'), 'Feature film');
@@ -215,7 +216,7 @@ const rental = async () => {
 	await step('rental: a consignment', async () => {
 		await p.goto('/admin/p/supply/consignments'); if (await p.locator('main table tbody tr').count()) return;
 		const f = p.locator('form[id^=f-consign]'); await pick(f.locator('[name=owner]'), 'Harbor Light Films'); await pick(f.locator('[name=gear]'), 'Gimbal');
-		const h = await (await p.request.get('/admin/items?q=Gimbal')).text(); await f.locator('[name=codes]').fill(/class="code"[^>]*>([0-9A-Z]{6})</.exec(h)[1]);
+		const h = await (await p.request.get('/admin/items?q=Gimbal')).text(); await f.locator('[name=codes]').fill(/class="code[^"]*"[^>]*>([0-9A-Z]{6})</.exec(h)[1]);
 		await f.locator('[name=percent]').fill('60'); await f.locator('[name=start]').fill(day(0)); await press(f, 'Consign it');
 		if (!(await p.locator('main table tbody tr').count())) throw new Error((await p.locator('main').innerText()).slice(0, 250));
 	});

@@ -37,6 +37,8 @@ const config: Config = {
   themes: [
     ['@easyops-cn/docusaurus-search-local', {
       hashed: true, indexBlog: false, indexPages: true, docsRouteBasePath: '/', highlightSearchTermsOnTargetPage: true, searchBarShortcutHint: true, explicitSearchResultPath: true,
+      // Written from the code, for somebody who knows the name: they would bury the pages people look for.
+      ignoreFiles: [/developers\/code\//, /developers\/rest\/shapes/],
     }],
   ],
   themeConfig: {

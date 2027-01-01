@@ -1,6 +1,6 @@
 ---
 title: Permissions
-description: "Everything a role can allow. The full list of staff permissions in Open CineCheck, the app’s own and each plugin’s."
+description: "Everything a role can allow."
 ---
 
 Tick these when you [make a role](/docs/settings/roles). **Staff** has every one not marked for administrators; **Administrator** has them all.
@@ -9,18 +9,18 @@ Tick these when you [make a role](/docs/settings/roles). **Staff** has every one
 
 | Permission | What it allows |
 | --- | --- |
-| `bookings` | Make and change bookings: new bookings, their gear and return time, cancelling |
-| `allow_once` | Make a checkout that Settings → Rules or a plugin refused, once, with a reason kept on record (administrators' by default) |
-| `checkout` | Scan or count gear out, hand over what waits |
-| `checkin` | Scan or count gear back, mark it back by hand, check a whole kit in with a reason |
-| `backdate` | Record a return at its real earlier time, up to 48 hours back, with a reason (administrators' by default; [the day the app is down](/docs/counter/when-it-is-down)) |
-| `catalog` | Add and change models, items, kits and kit models (not their day rates and values: Pricing's administrators set those) |
-| `labels` | Print labels |
-| `borrowers` | The borrowers list and each borrower's page |
-| `reports` | Who has what, the catalog's spreadsheets, and lists as CSV files |
-| `settings.see` | Open Settings and change their own password |
-| `settings` | Change settings, plugins, email, documents, imports and backups; open System status and Activity; merge two records of one person, or combine two of the same gear (administrators' by default) |
-| `staff` | Add and remove staff, reset passwords, choose roles (administrators' by default) |
+| Make and change bookings (`bookings`) | New bookings, their gear and return time, cancelling one. |
+| Allow a refused checkout once (`allow_once`) | When Settings → Rules or a plugin refuses a checkout, make it anyway with a reason, kept on record. Administrators’ by default. |
+| Check gear out (`checkout`) | Scan or count gear out on a booking and hand over what waits. |
+| Check gear in (`checkin`) | Scan or count gear back, or mark it back by hand. |
+| Record a return at its real earlier time (`backdate`) | When the app was down or gear was left without a scan: up to 48 hours back, with a reason, kept on record. It can undo a late return. Administrators’ by default. |
+| Edit the catalog (`catalog`) | Add and change models, items, kits and kit models. |
+| Print labels (`labels`) |  |
+| See and edit borrowers (`borrowers`) | The borrowers list and each borrower’s page. |
+| See reports and export spreadsheets (`reports`) | Who has what, the catalog’s spreadsheets, and lists as CSV files. |
+| Open Settings (`settings.see`) | Read the program’s settings and change their own password. |
+| Change settings (`settings`) | The program, plugins, email, documents, imports and backups. Administrators’ by default. |
+| Manage staff and roles (`staff`) | Add and remove staff, reset passwords, choose roles. Only an administrator can make someone an administrator or give a role that can do more than they can. Administrators’ by default. |
 
 ## Each plugin's
 

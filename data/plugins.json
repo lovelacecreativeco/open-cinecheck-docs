@@ -713,7 +713,7 @@
    "everyone"
   ],
   "adds": [
-   "“Add keywords” on every record’s page",
+   "Keywords on every record’s page, added and taken off there",
    "Sets for words that belong together, like Season or Department",
    "Everything that has a word, in one list",
    "Find looks for them, and a workflow can start when one is put on"
@@ -808,8 +808,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
-   "bookingLinks",
-   "recordLinks",
+   "recordParts",
    "aboutLinks",
    "find",
    "forgetPerson",
@@ -907,6 +906,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
    "tick",
    "waiting",
    "bookingNotices"
@@ -1098,6 +1098,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
    "keepsPerson",
    "forgetPerson",
    "waiting",
@@ -1122,8 +1123,8 @@
   ],
   "adds": [
    "Certifications, each valid for a number of months or for good",
-   "Models and kit models that need one",
-   "Grants and revokes per person, kept on record",
+   "A tick for each on models and kit models: the gear that needs it",
+   "What each person holds, on their own page, to grant, renew and revoke",
    "Checkout refused without the certification the gear needs"
   ],
   "worksWith": [
@@ -1202,9 +1203,7 @@
     "admin": false,
     "kiosk": false,
     "actions": [
-     "edit",
-     "need",
-     "unneed"
+     "edit"
     ]
    },
    {
@@ -1224,6 +1223,9 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordFields",
+   "fieldChanging",
+   "recordParts",
    "forgetPerson",
    "beforeBooking",
    "beforeCheckout",
@@ -2186,7 +2188,7 @@
    "scanNotes",
    "bookingNotices",
    "bookingLinks",
-   "recordLinks",
+   "recordParts",
    "bookingCosts",
    "waiting",
    "staffHolds",
@@ -3443,9 +3445,10 @@
    "everyone"
   ],
   "adds": [
-   "A Maintenance page: flag an item and say what’s wrong",
+   "Flag an item on its own page or by scanning it, and say what’s wrong",
    "A flagged item can’t go out until its flag is cleared",
-   "Service intervals per model or kit model (every N checkouts or days), a list of what’s due and a service log",
+   "How often a model or kit model is serviced (every N checkouts or days), and a list of what’s due",
+   "The last service and the next on each item’s and kit’s page",
    "What’s due on Home, and a note when it is scanned out or in"
   ],
   "worksWith": [
@@ -3544,6 +3547,8 @@
     "admin": false,
     "kiosk": false,
     "actions": [
+     "flag",
+     "clear",
      "log",
      "every",
      "unset"
@@ -3557,6 +3562,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
    "labelPieces",
    "beforeCheckout",
    "waiting",
@@ -5343,6 +5349,8 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordFields",
+   "fieldChanging",
    "keepsPerson",
    "bookingPrice",
    "bookingIncome",
@@ -5367,7 +5375,7 @@
   "adds": [
    "The margin on every booking’s page, and where each sum comes from",
    "What isn’t known yet, said beside the margin and never left out in silence",
-   "What a day of your own gear costs, kept with each booking so old margins stay true",
+   "What a day of your own gear costs, on each model and kit model, kept with each booking so old margins stay true",
    "Reports: what bookings earned, and how much of what is booked is paid"
   ],
   "worksWith": [
@@ -5386,17 +5394,7 @@
     "href": "/p/profit",
     "group": "finances",
     "icon": "chart",
-    "words": "margin profitability cost earnings loss money",
-    "sub": [
-     {
-      "label": "Margins",
-      "href": "/p/profit"
-     },
-     {
-      "label": "What our gear costs",
-      "href": "/p/profit/costs"
-     }
-    ]
+    "words": "margin margins profitability cost earnings loss money"
    }
   ],
   "settings": [
@@ -5424,7 +5422,28 @@
     "hint": "0: only when a booking costs more than it brings in."
    }
   ],
-  "fields": [],
+  "fields": [
+   {
+    "key": "day_cost",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "label": "What a day costs us",
+    "type": "money",
+    "unitSetting": "currency",
+    "column": true,
+    "admin": true,
+    "permission": "profit.use",
+    "aliases": [
+     "day cost",
+     "cost per day",
+     "daily cost",
+     "our cost"
+    ],
+    "hint": "Wear, repairs, insurance, and saving for the next one. Bookings made before keep the cost they were booked with."
+   }
+  ],
   "permissions": [
    {
     "key": "profit.use",
@@ -5484,7 +5503,9 @@
     "key": "",
     "admin": false,
     "kiosk": false,
-    "actions": []
+    "actions": [
+     "fill"
+    ]
    },
    {
     "key": "booking",
@@ -5501,7 +5522,6 @@
     "admin": false,
     "kiosk": false,
     "actions": [
-     "save",
      "set",
      "fill"
     ]
@@ -5517,6 +5537,8 @@
    "bookingCosts",
    "bookingNotices",
    "afterBooking",
+   "fieldChanging",
+   "recordParts",
    "tick"
   ]
  },
@@ -6776,7 +6798,7 @@
    "rental"
   ],
   "adds": [
-   "Certificates: insurer, policy, coverage, expiry and the file",
+   "Certificates on each person’s page: insurer, policy, coverage, expiry and the file",
    "Checkout refused without a valid certificate, or with coverage below the gear’s value (setting)",
    "A Coverage needed field on models and kit models: a floor whatever the gear is worth",
    "An email before a certificate expires"
@@ -6876,6 +6898,7 @@
    "beforeCheckout",
    "bookingSteps",
    "borrowerNotices",
+   "recordParts",
    "tick"
   ]
  },
@@ -7033,8 +7056,21 @@
     ],
     "label": "On the shop",
     "type": "yesno",
-    "hint": "Offered on the website. Its words and picture are set on the Storefront page.",
+    "hint": "Offered on the website.",
     "admin": true
+   },
+   {
+    "key": "shop_description",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "label": "Shop description",
+    "type": "text",
+    "long": true,
+    "max": 4000,
+    "admin": true,
+    "hint": "What it is and what comes with it, for customers. The first sentence is what search engines show."
    }
   ],
   "permissions": [],
@@ -7143,6 +7179,7 @@
     "kiosk": false,
     "actions": [
      "list",
+     "picture",
      "unlist",
      "person",
      "unperson",
@@ -7177,6 +7214,8 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
+   "fieldChanging",
    "tick",
    "mayPay",
    "waiting",
@@ -8190,6 +8229,13 @@
     ]
    },
    {
+    "type": "consignment_share",
+    "label": "What an owner of consigned gear gets is changed (Suppliers and subrentals plugin)",
+    "actions": [
+     "supply_consignment_share"
+    ]
+   },
+   {
     "type": "consignment_ended",
     "label": "Consigned gear goes back to its owner (Suppliers and subrentals plugin)",
     "actions": [
@@ -8246,6 +8292,8 @@
     "admin": false,
     "kiosk": false,
     "actions": [
+     "consign",
+     "share",
      "end"
     ]
    },
@@ -8342,6 +8390,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
    "tick",
    "stockSupply",
    "bookingCosts",
@@ -8363,6 +8412,7 @@
   ],
   "adds": [
    "Incidents: damage, losses and problems on items, kits and counted stock, linked to the booking and borrower",
+   "What is wrong with an item, a kit or a model, and what was before, on its own page, with a form to report more",
    "A list and a board by status, with staff-only follow-up notes",
    "Gear with an open incident is out of service: it can’t be booked, and bookings it leaves short are named and flagged",
    "Repair tickets (in house or a supplier) with costs and parts; closing one puts the gear back in service",
@@ -8677,6 +8727,7 @@
   "payments": false,
   "signIn": false,
   "hooks": [
+   "recordParts",
    "staffHolds",
    "staffLeaves",
    "bookingCosts",

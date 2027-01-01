@@ -11,7 +11,7 @@ A counted model has three numbers: **on hand**, **in repair**, and how many are 
 
 ## Hand them over
 
-Scan the model's label and every piece still to go on that booking goes out. Or press **Count out** to hand over part of it: ten now, fifteen later.
+Scan the model's label and every piece still to go on that booking goes out. Or press **Count out** to hand over part of it: ten now, fifteen later. The printed label says “(counted)” after the name.
 
 ## Count them back
 
@@ -21,7 +21,10 @@ On the booking, press **Count back** and say:
 - how many are **missing**, which leaves what you have on hand;
 - how many are **damaged**, which stay on hand but go to repair.
 
-The booking stays out until every piece is back or accounted for.
+Add a note if you like. Part of it may come back today and the rest later: the booking stays out until every piece is back or accounted for. Is it all fine? Scan the label in the booking's check-in box, and everything still out counts as back.
+
+- Damaged pieces can't be booked again until you [set the count](#change-the-numbers) yourself.
+- Pieces that are late keep their stock until somebody counts them back, so nobody else is promised them.
 
 :::note One difference on the Scan page
 A counted label scanned on **Scan** can't be checked in there, because the app can't tell whose they are. It lists the bookings that have some, so you can open the right one.
@@ -29,11 +32,17 @@ A counted label scanned on **Scan** can't be checked in there, because the app c
 
 ## Switch a model over
 
-On the model's page, open **How it is kept**. Either way needs the model to be in, not booked and not in a kit.
+On the model's page, open **How it is kept**, tick **Yes** and press the button. Either way needs the model to be in, not booked and not in a kit.
 
-- **Labeled to counted**: its items are counted on hand and then retired, so their history stays.
-- **Counted to labeled**: each piece gets a new code. Print the labels.
+- **Count it instead**: its items are counted on hand and then retired, so their history stays. Pieces in maintenance count as in repair. Print the model's one label.
+- **Give each piece a label**: each piece gets a new code. Pieces in repair start in maintenance. Print the labels.
+
+Where it is kept carries over both ways.
 
 ## Change the numbers
 
-Set **on hand** and **in repair** on the model's page. A number that would leave a booking short is refused, with the booking named.
+Set **on hand** and **in repair** on the model's page and press **Save the count**. A number that would leave a booking short is refused, with the booking named. It can't go below what is out now.
+
+## Counted, with a choice
+
+A counted model can have [options](/docs/catalog/models#options) too, like red and blue gel. Each option then has its own on hand, its own in repair and its own label.

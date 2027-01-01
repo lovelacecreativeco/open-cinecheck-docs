@@ -7,13 +7,13 @@ description: "One file, somewhere else, regularly. Back up Open CineCheck by han
 
 ## With SQLite
 
-**Settings → Backup → Download a backup** gives you one file with everything. Keep copies on another computer.
+**Settings → Backup → Download a backup** gives you one file with everything, pictures, photos and your logo included. Only administrators can. Keep copies on another computer.
 
 ### Every night, by itself
 
-Tick **Make a copy every night** on the same page, and choose the hour and how many to keep. Each copy is opened and checked, and the oldest go. [Home](/docs/counter/home) says so when one fails.
+Tick **Make a copy every night** on the same page, and choose the hour and how many to keep. Each copy is opened and checked, and the oldest go. [Home](/docs/counter/home) says so when one fails, or when none was made for two days.
 
-The copies go in `backups`, beside the database. That saves you from a mistake but not from a broken disk. To put them on another disk, name a folder in [`BACKUP_DIR`](/docs/hosting/configuration#nightly-copy) and restart. With Docker, uncomment the two `backups` lines in `compose.yaml` first, and let the app write there:
+The copies go in `backups`, beside the database. That saves you from a mistake but not from a broken disk. To put them on another disk, name a folder in [`BACKUP_DIR`](/docs/hosting/configuration#nightly-copy) and restart. That also turns the nightly copy on. With Docker, uncomment the two `backups` lines in `compose.yaml` first, and let the app write there:
 
 ```bash
 sudo mkdir -p /mnt/another-disk/cinecheck && sudo chown 1000:1000 /mnt/another-disk/cinecheck
@@ -27,7 +27,14 @@ While the app runs, recent changes are in a second file beside it. A copy of `ci
 Two things aren't in that file:
 
 - **`secret.key`**, beside the database. Copy it once and keep it safe. It opens the saved passwords and matches student IDs. If you set `SECRET_KEY` yourself, keep that instead.
-- **Plugins you uploaded**, in `data/plugins`.
+- **Plugins you uploaded**, in `data/plugins`, unless you named another folder in `PLUGIN_DIR`.
+
+With Node, both are files in `data`. With Docker, copy them out of the volume:
+
+```bash
+docker compose cp cinecheck:/app/data/secret.key .
+docker compose cp cinecheck:/app/data/plugins .
+```
 
 ## Put one back
 
@@ -47,6 +54,8 @@ docker compose run --rm --user root -v "$PWD:/from" cinecheck sh -c '
 docker compose up -d
 ```
 
+**On a new server,** put `secret.key` back before you start the app.
+
 If `secret.key` is gone, everything else still works. **Settings → Backup** offers to start with a new key, and you type the saved passwords again and import your class rosters again.
 
 ## With Postgres
@@ -60,6 +69,8 @@ Run it from `cron` for one every night. To put one back, stop the app first:
 ```bash
 pg_restore --clean --if-exists -d "$DATABASE_URL" cinecheck.dump
 ```
+
+Keep your `SECRET_KEY` with the copies. It isn't in them, and the saved passwords and student IDs can't be read without it.
 
 ## Try it once
 
@@ -81,5 +92,6 @@ docker compose exec cinecheck node scripts/reset-admin.mjs teacher@example.org '
 
 - The password needs 10 characters or more.
 - It takes their [second step](/docs/team/signing-in) away too, for a lost phone, and signs them out everywhere.
-- If administrators needed a second step, they don't any more. Tick it again under **Settings → Roles** once you are in.
+- It makes them an administrator again if they weren't, and puts their account back if it was removed.
+- If administrators needed a second step, they don't any more: on a server that lost its key, nobody could set one up. Tick it again under **Settings → Roles** once you are in.
 - Is your database somewhere else? Set `DATABASE_PATH` or `DATABASE_URL` first, to what the server itself has.

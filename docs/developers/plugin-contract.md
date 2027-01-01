@@ -1,7 +1,7 @@
 ---
 title: The plugin contract
 description: "Every hook, page block and service a plugin can use."
-custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/plugins.md
+custom_edit_url: https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/plugin-api.md
 ---
 
 CineCheck's core does checkouts: items, models, kits, borrowers, bookings, scan out, scan in, who has what,
@@ -152,6 +152,13 @@ interface Plugin {
     recordLinks?(ctx: HookContext, e: GearRecord): BlockLink[];
     // read-only: buttons on any other record's page
     aboutLinks?(ctx: HookContext, e: AboutRecord): BlockLink[];
+    // read-only: your own part of a model's, kit model's, item's, kit's, person's or booking's page
+    // (see On the record it is about)
+    recordParts?(ctx: StaffContext, e: PartOf): RecordPart | null;
+    // read-only: more fields on records, for those that depend on what is set up now
+    recordFields?(ctx: HookContext): RecordField[];
+    // one of your fields is about to change, inside the change: a throw stops it
+    fieldChanging?(ctx: HookContext, e: FieldChange): void;
     // read-only: something to do about a whole list in “Needs attention” on Home
     listLinks?(ctx: StaffContext, e: AttentionList): BlockLink[];
     // read-only: your own columns on Bookings and Who has what
@@ -281,6 +288,8 @@ interface PluginPage {
 | `borrowerNotices`, `bookingSteps`, `forgetPerson` (BorrowerEvent) | `borrowerId` |
 | `recordLinks` (GearRecord) | `kind`, `id`, `code` |
 | `aboutLinks` (AboutRecord) | `kind`, `id` |
+| `recordParts` (PartOf) | `kind`, `id` |
+| `fieldChanging` (FieldChange) | `kind`, `id`, `field`, `from`, `to` |
 | `pageLinks` | `href` |
 | `listLinks` (AttentionList) | `list`, `count`, `bookingIds` |
 | `bookingColumns` (ListAsk) | `list`, `bookingIds`, `wanted?` |
@@ -365,6 +374,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
 - `aboutLinks` adds same-app links under **More for this page** on every other record's page: a person's, a model's, and each
   plugin page that names its `record`. `kind` is what the activity record calls it (`borrower`, `invoice`). Only staff who may
   open your plugin see them.
+- `recordParts`, `recordFields` and `fieldChanging` are in [On the record it is about](#on-the-record-it-is-about).
 - `pageLinks` adds the same under a plugin's page that shows no one record: the Calendar, the list of quotes, the cash drawer. `href` is
   the page's address without `/admin`, as `core.pluginPages` lists it.
 - `listLinks` adds same-app buttons under a list in **Needs attention** on Home, for something that deals with all of it
@@ -432,9 +442,9 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
   shown on Home before its `label` ("1" then "production to approve": don't put the number in the label too),
   and beside the menu link whose `href` is the same address. Return `null` when nothing waits.
 - `homeWidgets` are what staff may put on their own Home: a figure, a list or a chart, in the sizes it comes in
-  ([Home](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/home.md#a-widget-of-your-own)). `waiting` is for what must be seen; a widget is for what somebody likes to see.
+  ([Home](/docs/developers/your-own-widget-or-figure#a-widget-of-your-own)). `waiting` is for what must be seen; a widget is for what somebody likes to see.
 - `figures`, `dimensions` and `reports` are what the plugin counts. Reports, dashboards, goals, alerts, Home, the API and
-  workflows all read them ([Reports](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/reports.md#a-figure-of-your-own)).
+  workflows all read them ([Reports](/docs/developers/your-own-widget-or-figure#a-figure-of-your-own)).
 - `scanNotes` says something about gear that just went out or came back, under the answer to the scan ("service due").
   Each is one plain line. It never stops a scan: `beforeCheckout` does that.
 - `ctx.core` is what the core does for a plugin, in hooks and on pages:
@@ -524,7 +534,7 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
   admin?, column? }`; `type` is `money` (stored as whole cents), `number`, `text`, `date` (a day, stored as 2026-07-29), `yesno` or `select` (with
   `options`). The core shows them where people already edit those records: in the record's own Edit form (a
   fieldset named for the plugin), in its list's **Change several at once** bar (a blank box leaves each ticked row
-  as it is; "Empty it on all of them" empties), and as columns of its spreadsheet (export, check, apply and Undo,
+  as it is; ticking "Empty" under it empties), and as columns of its spreadsheet (export, check, apply and Undo,
   where `-` empties a value). `column: true` adds it to the list too. `unitSetting` names one of the plugin's
   settings whose value is shown after the label ("Day rate (USD)"). `aliases` are other headings a spreadsheet may
   have for it ("daily rate"). `admin: true` means only administrators change
@@ -548,6 +558,63 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
   at it call it by its name instead of its id (`core.recordNames`).
 - `import { readSignature, sectionsOf } from 'plugin-api'` gives the shared sign-form reading (a tick per
   section, a typed name, a PNG drawing or "I can't draw") that the two agreement plugins use.
+
+## On the record it is about
+
+What your plugin knows about one model, kit model, item, kit, person or booking belongs on **that record's own page**. Nobody
+looks for a model's cost on a page named after a plugin. Ask in this order, and stop at the first yes:
+
+1. **Is it one value?** Make it a field (`fields`). It is then in the record's own Edit form, in the list as a column to add and
+   a filter, in **Change several at once**, in the spreadsheet and in the API, and you write none of that.
+2. **Is it one value, but which ones there are depends on what somebody set up?** `recordFields` answers with fields each time it is
+   asked: a tick for each certification, a menu of the price lists there are now.
+3. **Is it a short history, or something to do?** `recordParts` gives you a tray on the record: certificates with their days, what
+   is being repaired, a hold and **Lift the hold**.
+4. **Is it about no record?** Then it has a page of yours: a queue, a report, a plan, settings.
+
+**A field lives in the database, whoever shows it.** Every value is in the core's one `record_fields` table. Your plugin only says
+which fields there are. Switched off, they leave the record's page, the list, bulk edit and the spreadsheet, and the values stay; switched
+on, they are all back.
+
+### Fields that depend on what is set up
+
+`recordFields(ctx)` returns the same shape as `fields`. Two members are made for it, and `fields` may use them too:
+
+- `permission: 'profit.use'` shows the field only to staff who hold it, everywhere: page, list, bulk edit and spreadsheet.
+- `long: true` makes a `text` a box of several lines, up to 4,000 characters (`max`).
+
+Keep a field's `key` the same for as long as the thing it is about lasts (`need_12`, not the certification's name), or its values are lost.
+
+`fieldChanging(ctx, { kind, id, field, from, to })` is asked before one of your own fields changes, wherever that happens: the page, a
+list, a spreadsheet, the API. Values are as kept: whole cents, a tick as `'1'`, `null` for empty. Use it to keep a record of what it was, or
+throw to refuse in words.
+
+### A part of a record's page
+
+```ts
+recordParts: async (ctx, { kind, id }) => {
+  if (kind !== 'item') return null;               // nothing to say here
+  const due = await nextService(ctx.db, id);
+  return {
+    title: 'Service',
+    page: '',                                     // which of your pages has the actions
+    link: { label: 'All service', href: '/p/maintenance' },
+    blocks: [
+      { type: 'text', text: due ? `Next on ${due}.` : 'No service planned.' },
+      { type: 'fold', title: 'Write down a service', blocks: [
+        { type: 'form', action: 'log', submit: 'Save', fields: [{ name: 'note', label: 'What was done', type: 'text', required: true }] }
+      ] }
+    ]
+  };
+}
+```
+
+- It is a `RecordPart`: a `title`, `blocks`, and a `page` and a `link` if you need them. Say `null` when there is nothing to say or do, so nobody
+  reads an empty tray.
+- **A form presses an action of your own page.** The same action, the same right, the same refusal: nothing is written twice. Your
+  action finds the record in `ctx.record` (`{ kind, id }`); answer with a `message`, and the person stays where they are.
+- Only staff who may open your plugin see it. One that fails says so in its place, and the record's page still opens.
+- Keep it short: how this one stands first, then the form in a fold. What goes on for pages has the `link`.
 
 ## Columns on lists
 
@@ -1171,7 +1238,7 @@ how many of something there are. `tests/unit/home.test.ts` does all of it with a
 ## The bundled plugins
 
 - What each one is for: [Plugins](/docs/plugins).
-- How each one works inside, with its tables and what it asks of others: [plugins-inside.md](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/docs/plugins-inside.md).
+- How each one works inside, with its tables and what it asks of others: [plugins-inside.md](/docs/developers/plugins-inside).
 
 Good ones to read before you write yours:
 
@@ -1272,6 +1339,20 @@ returns becomes HTML: text is text, links are same-app paths only.
 **A long table is cut for you.** Send every row: the page shows the first 25 with **Show more** under them. A table with sums
 under it, and a document, are never cut.
 
+**A table is a list for you too.** From two rows on, every heading sorts it; from eight, it has a search, filters and **Columns**, all
+in the address and without JavaScript. You send the rows and do nothing else. The core reads what the cells say: “$1,200.00”, “Tue, Jan 5”,
+“2 days late” and “45 min” sort as what they are, and “—” comes last. To help it:
+
+- `sort` on a cell says what to sort by, when its words don't (`{ text: 'Soon', sort: 3 }`).
+- `people: [0]` names the columns that hold people, so they also sort by last name. One headed Who, Student, Driver or what people are
+  called here is known already.
+- `tags` and a cell's `status` or `tone` make a column a filter. So do words that come back in several rows.
+- `ordered: true` is for rows whose order means something: steps, a ranking, scenes, what the person moves up and down. They aren't sorted.
+- A heading that stays the same keeps the columns a device chose, so don't put a count or a date in one.
+
+A page that draws itself (`component`) can answer with `tables: Block[]` beside its own data, and gets them back as lists to draw with
+`Blocks`.
+
 Required fields are in **bold**; the rest may be left out.
 
 | Block | Fields |
@@ -1286,7 +1367,7 @@ Required fields are in **bold**; the rest may be left out.
 | `table` | **`caption`**, **`columns`**, **`rows`** [{ **cells**, actions }], `empty`. A cell is text, a number, or { text, href, tone, status, note }; `status` is a booking's or an item's state (`out`, `overdue`, `reserved`, `in_service`), drawn in the color it has on every page, so use it instead of a `tone`; `note` is a quieter second line under it (an email under a name). A row action is { **label**, **action**, **values**, confirm, tone }: a button posting `values` to `action` (with `confirm`, behind a dialog). Send every row: past 25 (or the number the reader chose) the app shows the first ones with **Show more** under them. `first` starts it shorter (10, say), for one of several tables on a page. `figures` names the columns that hold figures, by their place from 0 (`[1, 2, 3, 4]` of Item, Qty, Days, Per day, Total): they stand at the right on every screen, and on a phone the last of them stands at the right of the row's first words. A table with `foot` or in a `paper` section is never cut. On a phone each row is a few lines, led by its first cell, so put the name there; a cell of `—`, or an empty one, is left out. `figures` are the columns of figures, set to the right; `tags` the columns that say what something is (a category, a class, a company, a project), each name in its own color. Both are positions: 0 is the first column. |
 | `form` | **`action`**, **`submit`**, **`fields`**, `title`, `tone` (`danger`, or `quiet` for a form that isn't the page's main action), `inline`, `id`, `layout` (`pairs`, `groups` or `folds`), `submitCount` (`{ none, some }`: the button's words by how many boxes are ticked, with `{n}` for the number), `submitTop` (a long form: the button above the fields too), `method` (`get`) |
 | `copy` | **`label`**, **`value`**, `hint`: a read-only box with a Copy button (with JavaScript), for a link someone is meant to pass on |
-| `links` | **`items`** [{ **label**, **href**, current, primary, count, print }]; `print: true` is a paper to print (a delivery note, a sheet of labels): drawn with the printer, and opens in a tab of its own, so add `view=1` to its `/p/<id>/files/…` address; a paper to send is a plain link named “Download … (PDF)”; buttons by default (`primary`: the page's main action, a solid button); `style: 'choices'` with a `label` draws them as chips for views of one page (a date range), the `current` one marked, each with its `count` when given ("Open 3"; a page with counted chips needs no stat tiles repeating them); `style: 'plain'` is a line of text links; `style: 'list'` with a `label` is a short labeled list of text links ("Money": Quotes, Cash drawer…) |
+| `links` | **`items`** [{ **label**, **href**, current, primary, count, print }]; `print: true` is a paper to print (a delivery note, a sheet of labels): drawn with the printer, and opens in a tab of its own, so add `view=1` to its `/p/<id>/files/…` address; a paper to send is a plain link named “Download … (PDF)”; buttons by default (`primary`: the page's main action, a solid button); `style: 'choices'` with a `label` draws them as chips for views of one page (a date range), the `current` one marked, each with its `count` when given ("Open 3"; a page with counted chips needs no stat tiles repeating them); `style: 'plain'` is a line of text links; `style: 'list'` with a `label` is a short labeled list of text links ("Money": Quotes, Cash drawer…); `head: true` stands the row at the top right of the page, in its header, wherever it is in the list: what a person does or opens from this page, at most three, one of them `primary` |
 | `later` | **`id`** (letters, numbers, `-`, `_`), **`title`**. A chart that reads a lot: the page opens with its title in a box and asks the page's own `later(ctx, id)` for its blocks when it comes near the screen, **one after another, never two at once**, so a page of charts opens fast and is easy on the database. `later` answers `Block[]` (charts and text, no forms), or null for an id it doesn't have; the same people may ask as may open the page, and `ctx.url` is the page's own address. On a page's top level, on staff pages. Without JavaScript a link on the page draws them all. A page with more than one chart that each run their own query uses this |
 | `pictures` | **`label`** (names the grid for screen readers), **`items`** [{ **src**, **alt**, **w**, **h**, href, caption, actions }], `empty`. `src` and `href` are addresses on this site; `w` and `h` the picture's own size. A picture's actions are row actions, as in a table |
 | `section` / `fold` | **`title`**, **`blocks`**, `note`, `id` (a fold starts closed unless `open`, and opens by itself for its forms' answers) |

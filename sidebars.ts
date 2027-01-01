@@ -1,4 +1,11 @@
+import {readdirSync, readFileSync} from 'node:fs';
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+/** The API's pages of addresses in the order the app wrote them (`sidebar_position`), so a new part shows up by itself. */
+const REST = 'docs/developers/rest';
+const rest = readdirSync(REST).filter((f) => f !== 'index.md')
+  .map((f) => ({id: `developers/rest/${f.slice(0, -3)}`, at: Number(/^sidebar_position: (\d+)/m.exec(readFileSync(`${REST}/${f}`, 'utf8'))?.[1])}))
+  .sort((a, b) => a.at - b.at).map((x) => x.id);
 
 const plugin = (label: string, ids: string[]) => ({type: 'category' as const, label, collapsed: false, items: ids.map((i) => `plugins/${i}`)});
 
@@ -23,7 +30,20 @@ const sidebars: SidebarsConfig = {
     plugin('Business', ['pricing', 'packages', 'profit', 'booking-time', 'crew', 'crm', 'projects', 'supply', 'insurance', 'storefront', 'portal', 'stripe', 'paypal']),
     plugin('Connections', ['workflows', 'mailbox', 'api', 'webhooks', 'slack', 'teams', 'postmark', 'emailit', 'google', 'microsoft']),
   ],
-  hosting: ['hosting/overview', 'hosting/install', 'hosting/reverse-proxy', 'hosting/configuration', 'hosting/backups', 'hosting/updates', 'hosting/security', 'hosting/privacy', 'hosting/student-ids', 'hosting/troubleshooting', 'hosting/demo'],
-  developers: ['developers/overview', 'developers/extending', 'developers/api', 'developers/mcp', 'developers/webhooks', 'developers/shop-api', 'developers/workflows', 'developers/write-a-plugin', 'developers/plugin-contract', 'developers/database'],
+  hosting: ['hosting/overview', 'hosting/install', 'hosting/reverse-proxy', 'hosting/configuration', 'hosting/backups', 'hosting/updates', 'hosting/security', 'hosting/privacy', 'hosting/student-ids', 'hosting/troubleshooting', 'hosting/demo', 'hosting/test-site'],
+  developers: [
+    'developers/overview',
+    {type: 'category', label: 'Connect a program', collapsed: false, items: [
+      'developers/api',
+      {type: 'category', label: 'Every address', link: {type: 'doc', id: 'developers/rest/index'}, items: rest},
+      'developers/shop-api', 'developers/webhooks', 'developers/mcp', 'developers/workflows',
+    ]},
+    {type: 'category', label: 'Write a plugin', collapsed: false, items: ['developers/write-a-plugin', 'developers/plugin-contract', 'developers/your-own-widget-or-figure', 'developers/plugins-inside']},
+    {type: 'category', label: 'Change the app', collapsed: false, items: [
+      'developers/extending', 'developers/how-it-is-built', 'developers/working-on-the-code', 'developers/database', 'developers/inside-the-core', 'developers/core-and-plugins', 'developers/lessons',
+      {type: 'category', label: 'The code, page by page', link: {type: 'doc', id: 'developers/code/pages-and-forms'}, items: ['bookings', 'catalog', 'people', 'labels', 'spreadsheets', 'settings', 'signing-in', 'plugin-pages', 'public', 'demo', 'modules', 'server-modules', 'components'].map((p) => `developers/code/${p}`)},
+    ]},
+    {type: 'category', label: 'Notes from building it', items: ['plugin-outcomes', 'plugin-audiences', 'plugin-crossings', 'plugin-gaps', 'compared', 'walkthroughs', 'desktop'].map((p) => `developers/notes/${p}`)},
+  ],
 };
 export default sidebars;

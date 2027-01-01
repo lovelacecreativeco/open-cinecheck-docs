@@ -11,48 +11,79 @@ Rules are the numbers your counter runs on. Set them once and nobody has to reme
 
 | Rule | What it limits | Exceptions for |
 | --- | --- | --- |
-| Longest checkout | Days from pickup to return | Group, category, model |
+| Longest checkout | Days from pickup to return. 0: back the same day | Group, category, model |
 | Notice before pickup | Hours between booking and pickup | Group, category, model |
-| How far ahead | Days from today to the pickup | Group, category, model |
+| How far ahead | Days from today to the pickup. 0: today only | Group, category, model |
 | Most items on one checkout | Things on one booking | Group |
 | Most of one model | How many of the same thing | Group, category, model |
-| Ask for notice at the counter too | Whether staff bookings need notice | None |
+| Time between bookings | How long gear stays free after each return, to check it and charge it | Category, model |
+| Ask for notice at the counter too | Whether bookings staff make need notice. Off: only those people make themselves | None |
 
-| Time between bookings | How long gear stays free after each return, to check it and charge it | Group, category, model |
-
-Blank means no limit. Each rule can be turned off with **On** and keeps its numbers for later.
+Blank means no limit, but no checkout is ever longer than 366 days. Each rule can be turned off with **On** and keeps its numbers for later.
 
 Days are calendar days: Monday to Wednesday is 2.
 
+**Time between bookings** counts on both sides, before the next booking and after the last one. A kit takes the longest time anything inside it needs. Bookings that are already closer stay as they are: the page says how many there are, and asks with **Save it anyway**.
+
+## When they are asked
+
+Whenever a booking is made, at the counter or online, and on every change that makes it bigger:
+
+- **More gear:** the new gear is asked how long and how far ahead, and the whole booking how many.
+- **A later return:** the longest checkout.
+- **Handed over early:** the longest checkout, counted from now.
+- **Passed on to somebody else:** every rule but notice, with that person's group.
+
+Making a booking shorter or smaller is never refused.
+
 ## Exceptions
 
-Press **Add an exception** to give a group, a category or a model its own number.
+Press **Add an exception** to give a group, a category or a model its own number, or **No limit for them**.
 
 - An exception **replaces** the default, so it can be looser: 3 days for everyone, 7 for seniors.
 - When two apply, the **strictest** counts: a senior (7 days) with a cinema camera (1 day) gets 1 day.
+- A kit follows the gear in it for how long and how far ahead. It counts as one thing, and **Most of one model** asks a kit for everyone's number or the group's.
 
 ## Who may borrow what
 
 Lend a category or a model only to the groups you choose. Everyone may borrow what isn't on the list.
 
+1. Under **Who may borrow what**, choose the gear after **Lend** and the group after **Only to**, then press **Save**.
+2. Choose the same gear again to add another group.
+
+- A model with a list of its own goes by that one, not by its category's. So one camera in a closed category can be open to more people.
+- A kit follows the gear inside it.
+- Somebody with no group is refused too.
+- Gear already booked or out stays as it is.
+- A model's page says who it is lent to.
+
 ## Try a checkout
 
-Not sure which number wins? Open **Try a checkout**, choose a person, some gear and times, and press **Try it**. It shows every rule, the number that counts, where it came from, and whether it passes. Nothing is booked.
+Not sure which number wins? Open **Try a checkout**, choose a person, some gear and times, and press **Try it**. It shows every rule, the number that counts, where it came from, and whether it passes. Your plugins are asked too. Choose who makes the booking, staff or the person themselves online, since notice can differ. Nothing is booked.
 
 <Shot name="flow/rules-try" alt="Trying a checkout: each rule with the value that counts, and one that refuses it" />
 
 ## Allowed once
 
-A rule is not a wall. Someone whose role has **Allow a refused checkout once** sees a tick box and a reason on a refused booking. The booking is made, and the reason, who allowed it and what refused it stay on record.
+A rule is not a wall. Someone whose role has **Allow a refused checkout once** sees a tick box and a reason on a refused booking. The booking is made, and the reason, who allowed it and what refused it stay on record. It works the same when you add gear, change the numbers or change the return time.
+
+Only the refusals you saw are allowed. If something else refuses in the meantime, you see that first.
 
 Two things can never be allowed: gear that isn't free, and a plugin that failed to answer.
 
-The latest refusals are listed at the bottom of the Rules page. If the same one keeps coming back, the rule may be wrong.
+**Refused and allowed once**, at the bottom of the Rules page, lists the latest of both. If the same refusal keeps coming back, the rule may be wrong.
 
 ## Groups
 
-A group is a class, a year, a team or a kind of customer. Each person belongs to one, set on their page. Rename or remove groups at the bottom of the Rules page.
+A group is a class, a year, a team or a kind of customer. Each person belongs to one, chosen or typed on their page. “Film club” and “film  Club” are the same group.
+
+Under **Groups** on the Rules page, press **Change** beside one:
+
+- **Rename** it, and it is renamed for everyone in it.
+- **Remove** it, and its people have no group and its exceptions go. The last group that something is lent to can't be removed: that would lend it to everyone.
+
+Delete a model, and its exceptions go too.
 
 ## Rules that plugins add
 
-[Borrowing limits](/docs/plugins/borrowing-limits), [Opening hours](/docs/plugins/hours), [Semesters](/docs/plugins/semesters), [Holds](/docs/plugins/holds) and [Certifications](/docs/plugins/certifications) each ask their own question. Their refusals are listed and allowed once in the same way.
+[Borrowing limits](/docs/plugins/borrowing-limits), [Opening hours](/docs/plugins/hours), [Semesters](/docs/plugins/semesters), [Holds](/docs/plugins/holds) and [Certifications](/docs/plugins/certifications) each ask their own question. **Plugins with their own rules** on the page says which are on. Their refusals are listed and allowed once in the same way.

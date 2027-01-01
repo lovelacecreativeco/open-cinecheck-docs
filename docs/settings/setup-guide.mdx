@@ -3,7 +3,7 @@ title: "Set-up guide"
 description: "Ten questions, and a list of changes you can take or leave."
 ---
 
-Not sure which plugins you need? The guide asks how your place works and shows what it would change.
+Not sure which plugins you need? The guide asks how your place works (do people pay, what do they sign, what happens when something is late) and shows what it would change. It is for a new program, and for one that has outgrown its first set-up.
 
 <Shot name="settings/guide" alt="The set-up guide's questions" />
 
@@ -13,8 +13,14 @@ Not sure which plugins you need? The guide asks how your place works and shows w
 
 <Shot name="flow/guide-changes" alt="The changes the guide suggests, each with a tick box" />
 
-It only adds. It never uninstalls a plugin or turns off something you use.
+- **Nothing changes until Apply.** Each change says what it is now and what it would be: a plugin to install, a few of its settings, or a word the app uses.
+- **It only adds.** It never uninstalls a plugin or turns off something you use. An answer like “Nothing” leaves things as they are.
+- Anyone whose role may change Settings can answer and apply. Others who see Settings can read what is waiting.
 
 ## With an AI assistant
 
-An [assistant you connect](/docs/developers/mcp) can ask the same questions in conversation and suggest changes. Its suggestions wait on this page, with its reasons, until an administrator applies or dismisses them. It can't change anything itself.
+An [assistant you connect](/docs/developers/mcp) with a **Suggest settings** key can ask the same questions in conversation and suggest changes. Its suggestions wait on this page, with who suggested them and why, until an administrator applies or dismisses them. It can't change anything itself.
+
+- It can suggest more than the questions cover: any setting of any plugin, any of the app's words, its name and its time zone. Never a password or a key.
+- At most 20 suggestions wait at once, 5 of them from one key.
+- A change is checked again when you apply it, by the same rules as its own settings page. Two people pressing at once apply it once.

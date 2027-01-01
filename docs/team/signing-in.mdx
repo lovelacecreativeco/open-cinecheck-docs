@@ -16,7 +16,7 @@ Staff sign in at `/admin` with one of these:
 A second step stops somebody who has learned a password. **Nobody has to use one until an administrator says so.**
 
 1. Open **Settings → Roles → Second step at sign-in** and tick the roles that need one. Every role has its own tick, Administrator too.
-2. Press **Save**. People in those roles set one up the next time they sign in, which can be a week from now. Tick **Sign out those who have none yet** to make that today.
+2. Press **Save**. People in those roles set one up right after their password the next time they sign in, which can be a week from now. Tick **Sign out those who have none yet** to make that today.
 
 <Shot name="core/second-step-roles" alt="Second step at sign-in: a tick for each role" />
 
@@ -26,9 +26,11 @@ They choose one of two, and it takes a minute.
 | --- | --- | --- |
 | What they do | Touch the sensor or look at the phone | Type six digits that change every half minute |
 | Password as well? | No, it is enough alone | Yes |
-| Works | When your program has its own `https` address | Everywhere |
+| Works | When your program has its own `https` address | Everywhere, without JavaScript too |
 
 <Shot name="core/second-step" alt="Setting up a second step: a button that makes a passkey, or a square to scan with an app" both />
+
+It is asked however they come in: after a password, after Google or Microsoft, after a link to choose a password, and when they unlock a [kiosk](/docs/plugins/kiosks). Until it is right, nothing else opens. Each code works once.
 
 ## Backup codes
 
@@ -47,9 +49,13 @@ Is the only administrator locked out? Whoever runs the server has [one command f
 ## Good to know
 
 - **You can have one without being told to.** Open [your account](/docs/team/your-account), then **Second step at sign-in**.
-- **A new phone:** press **Move the app to a new phone** on your account, while you still have the old one or a backup code.
+- **A new phone:** press **Move the app to a new phone** on your account, while you still have the old one or a backup code. The old phone's codes stop working.
 - **No codes by email or text.** Whoever reads somebody's email could then sign in as them.
-- **Google or Microsoft already asks?** Tick **Signing in with Google or Microsoft is enough by itself**.
+- **Google or Microsoft already asks?** They don't tell us. Tick **Signing in with Google or Microsoft is enough by itself**.
 - **“That isn’t the code the app shows for this program”** comes while you set up the app. Look for this program's name in it, not another one, and type the six digits before they change.
 - After ten wrong codes, that person's codes are refused for 15 minutes. A passkey still works.
-- The person gets an email when a passkey or an app is added or removed.
+- **Adding or removing one asks for the password again**, unless you signed in within the last 15 minutes.
+- The person gets an email when a passkey or an app is added or removed. You can turn that off under [Automatic emails](/docs/settings/email).
+- **A role you make later** starts as Staff is set: where Staff needs a second step, so does the new role.
+- **Apps and API keys aren't asked.** The person who connected them was.
+- **The server's secret key was lost or changed?** Codes from apps stop working. Passkeys and backup codes still do. The sign-in page says so, and **Your account** offers to set the app up again. See [what to back up](/docs/hosting/backups).
