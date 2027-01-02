@@ -40,6 +40,7 @@ Written by `node scripts/api-docs.ts` from the code and the comments in it: chan
 | [`core-emails.ts`](#core-emailsts) | The core’s automatic emails as an administrator sees them: when each goes, to whom, and its first wording. |
 | [`core-fields.ts`](#core-fieldsts) | The fields every install keeps ([opencinecheck.com/docs/developers/core-and-plugins](/docs/developers/core-and-plugins), steps 5 and 6): who makes it, what gear is worth and how it was bought. |
 | [`core-figures.ts`](#core-figurests) | The program's own figures, what they can be told apart by, and its own reports ([opencinecheck.com/docs/plugins/dashboards](/docs/plugins/dashboards)), written to the same contract as a plugin's (Figure, Dimension and Report in plugin-api.ts). |
+| [`counter-papers.ts`](#counter-papersts) | The papers of the counter itself, each a PDF with the program's letterhead: the day's list, the two forms to fill in by hand while the app is down, the card of codes beside the scanner, and somebody's backup codes. |
 | [`cross-site.ts`](#cross-sitets) | Which writes may come from another site. |
 | [`custody.ts`](#custodyts) | Custody: bookings, availability, scan out, scan in. |
 | [`custom-fields.ts`](#custom-fieldsts) | Custom fields an administrator adds to models, kit models, items and borrowers ([opencinecheck.com/docs/developers/core-and-plugins](/docs/developers/core-and-plugins)). |
@@ -56,7 +57,7 @@ Written by `node scripts/api-docs.ts` from the code and the comments in it: chan
 | [`email.ts`](#emailts) | Sending email (Settings → Email). |
 | [`figures.ts`](#figurests) | The reports, worked out ([opencinecheck.com/docs/plugins/dashboards](/docs/plugins/dashboards)): every installed plugin's figures, dimensions and reports together with the program's own, what one member of staff may see of them, and one report, figure or list by something over some days. |
 | [`file-response.ts`](#file-responsets) | How a plugin's file goes to the browser: text (CSV, JSON, XML, an iCalendar feed), a PDF or a picture. |
-| [`find-setting.ts`](#find-settingts) | What "Find a setting" on Settings looks through: the core's pages, and every installed plugin's settings and pages, in the site's own words, each only for somebody who may open it. |
+| [`find-setting.ts`](#find-settingts) | What "Find a setting" on Settings, and Find anywhere (Ctrl K), look through: the core's pages and what is on them, every automatic email, every installed plugin's settings and pages, and the plugins that could be installed. |
 | [`find.ts`](#findts) | "Find" (the box above the areas, Ctrl K): one box for a page, a person, gear, a booking's number, a label, a setting or a guide. |
 | [`forms.ts`](#formsts) | Small helpers for reading form posts. |
 | [`free-days.ts`](#free-daysts) | "Is it free next week?": how many of a model or kit model are free on each day, and which bookings hold the rest. |
@@ -1187,6 +1188,59 @@ The program's own figures.
 **`REPORTS: Report[]`**<br>
 The program's own reports.
 
+## `counter-papers.ts`
+
+[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/server/counter-papers.ts). The papers of the counter itself, each a PDF with the program's letterhead: the day's list, the two forms to fill in by hand while the app is down, the card of codes beside the scanner, and somebody's backup codes.
+
+**`type Paper`**<br>
+A paper, or in words why it couldn't be made.
+
+```ts
+type Paper = { ok: true; pdf: Uint8Array } | { ok: false; message: string };
+```
+
+**`DAY_PAPERS = ['list', 'out', 'back'] as const`**<br>
+Which of the day's papers: the list, the form for gear going out, the one for gear coming back.
+
+**`type DayPaper`**<br>
+One of them.
+
+```ts
+type DayPaper = (typeof DAY_PAPERS)[number];
+```
+
+**`daySpec(d: Awaited<ReturnType<typeof daySheet>>, o: { day: Date; now: Date; terms: Terms; keep: Awaited<ReturnType<typeof keepAtCounter>> }): DocumentSpec`**<br>
+The day's list: who is late, who brings gear back and who picks up, each with a box to tick.
+
+- `d`: The day, from `daySheet`.
+- `o`: The day it is for, when it is printed, the program's words, and gear to keep at the counter.
+- Returns What the paper says, ready to be made into a PDF.
+
+**`handSpec(which: 'out' | 'back', terms: Terms, mayBackdate?: boolean): DocumentSpec`**<br>
+A form to fill in by hand while the app is down: one sheet, ruled to its foot.
+
+- `which`: For gear going `out`, or coming `back`.
+- `terms`: The program's words.
+- `mayBackdate`: False for somebody who can't record an earlier return: the form says who can.
+- Returns What the paper says, ready to be made into a PDF.
+
+**`dayPdf(day: Date, o: { phones: boolean; mayBackdate?: boolean; only?: DayPaper | null; now?: Date }, s?: Store): Promise<Paper>`**<br>
+What a counter needs to run a day from paper, as one file: the list and both forms, each with its own page numbers.
+
+- `day`: Any moment of the day.
+- `o`: `phones` puts phone numbers on the list; `mayBackdate` is false for somebody who can't record an earlier return; `only` leaves out the other papers.
+- Returns The file, or why it couldn't be made.
+
+**`commandCardPdf(s?: Store): Promise<Paper>`**<br>
+The command card: every code that does something when it is scanned, large enough for any scanner.
+
+**`backupCodesPdf(codes: string[], name: string, now?: Date, s?: Store): Promise<Paper | null>`**<br>
+Somebody's backup codes, to keep. The codes come from the page that shows them once: the program only has what it checks them against, so nothing is looked up here and nothing is kept.
+
+- `codes`: What the page sent.
+- `name`: Whose they are.
+- Returns The file, or null when those aren't codes.
+
 ## `cross-site.ts`
 
 [Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/server/cross-site.ts). Which writes may come from another site. SvelteKit's own check lists the kinds of form it refuses; this one lists the only two places that take a write from elsewhere, so a new kind of form, or a new endpoint that forgets to ask, is refused until someone adds it here.
@@ -1464,7 +1518,11 @@ What a request under way gets when its copy ends.
 How a demo server is set up, from the environment.
 
 ```ts
-interface DemoSettings { minutes: number; visitors: number }
+interface DemoSettings {
+	minutes: number; visitors: number;
+	/** What whoever runs the server tells its visitors, in their own words: that it is a small one, say. */
+	note?: string;
+}
 ```
 
 **`COPY_BYTES = 48 * MB`**<br>
@@ -1623,6 +1681,9 @@ interface Letterhead {
   logo: { mime: string; bytes: Uint8Array } | null;
 }
 ```
+
+**`DOC_MAX_PARTS = 200`**<br>
+The most parts of one document.
 
 **`joinPdfs(files: Uint8Array[]): Promise<Uint8Array>`**<br>
 Several documents as one file, one after another, each with its own page numbers.
@@ -1930,6 +1991,11 @@ The reports as one member of staff may see them.
 
 [Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/server/file-response.ts). How a plugin's file goes to the browser: text (CSV, JSON, XML, an iCalendar feed), a PDF or a picture. A PDF may open in the browser's viewer (`inline`) when asked and a picture always does; everything else downloads. The type is from a fixed list, never what a plugin says.
 
+**`pdfResponse(pdf: Uint8Array, name: string): Response`**<br>
+A PDF the program itself made, open in the browser's own viewer to print from. Nothing keeps a copy on the way.
+
+- `name`: The name it is saved under.
+
 **`fileResponse(out: PluginFileOut, name: string, inline?: boolean): Response`**<br>
 Answers with a plugin's file. Only the types named above go out as they are; anything else goes out as plain text, so a plugin can't serve a page or a script from this site.
 
@@ -1940,7 +2006,7 @@ Answers with a plugin's file. Only the types named above go out as they are; any
 
 ## `find-setting.ts`
 
-[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/server/find-setting.ts). What "Find a setting" on Settings looks through: the core's pages, and every installed plugin's settings and pages, in the site's own words, each only for somebody who may open it.
+[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/server/find-setting.ts). What "Find a setting" on Settings, and Find anywhere (Ctrl K), look through: the core's pages and what is on them, every automatic email, every installed plugin's settings and pages, and the plugins that could be installed. All in the site's own words, each only for somebody who may open it.
 
 **`MOST_FOUND = 20`**<br>
 How many matches one search shows.

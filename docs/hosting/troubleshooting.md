@@ -108,7 +108,7 @@ only administrator, whoever runs the server uses [one command](/docs/hosting/bac
 
 ## Forms and pages
 
-### “This page was opened at … but CineCheck was started for …”
+### “This page was opened at … but Open CineCheck was started for …”
 
 Every form is refused with 403 when the browser's address isn't the one the server was told. Set `ORIGIN` to the address people type, exactly: `https` or `http`, the name, and the port if there is one. Then restart. `http://localhost:3000` and `http://127.0.0.1:3000` are two addresses.
 

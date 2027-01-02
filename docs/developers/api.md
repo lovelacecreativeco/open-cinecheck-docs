@@ -246,7 +246,7 @@ plugins add, and a unit test fails when a route is missing from it.
 | `POST /shop-orders/{id}/keep`, `POST /shop-orders/{id}/sorted` | shop:write | Keep the gear though the deposit isn’t paid; say a payment that came too late is sorted out |
 | `GET /shop-requests`, `GET /shop-requests/{id}` | shop:read | Requests with nothing booked yet |
 | `POST /shop-requests/{id}/book`, `POST /shop-requests/{id}/refuse` | shop:write | Book one, or turn it down |
-| `POST /shop-listing`, `POST /shop-listing/remove` | shop:manage | Put gear on the shop or change its words; take it off |
+| `POST /shop-listing`, `POST /shop-listing/remove` | shop:manage | Put gear back on the shop or change its words; keep it off |
 | `GET /shop-people`, `GET /shop-places` | shop:read | Who and where the shop’s pages show |
 | `GET /shop-searches` | shop:read | What visitors searched for and didn’t find: the words and how many looked, never who |
 | `POST /shop-people`, `POST /shop-people/{id}/remove` | shop:manage | Add somebody to the About page; take them off |

@@ -15,13 +15,45 @@ Somebody who has set up a website on a server before. If that isn't you, ask the
 
 You do the rest yourself, in the browser: [the first run](/docs/start/first-run).
 
-**What it costs.** The program is free. You pay whoever rents you the server and the address, and Stripe or PayPal if you take cards. Start with 1 GB of memory.
+**What it costs.** The program is free. You pay whoever rents you the server and the address, and Stripe or PayPal if you take cards. See [how much computer you need](#how-much-computer-you-need): for most places, the smallest server they rent is enough.
 
 ## What you need
 
-- A computer that stays on, with a disk that stays: a small server, a mini PC, a NAS or a rented machine. A few hundred bookings a week need very little.
+- A computer that stays on, with a disk that stays: a small server, a mini PC, a NAS or a rented machine.
 - [Docker](https://docs.docker.com/get-docker/), or [Node](https://nodejs.org) 22.18 or newer.
 - An address people can type.
+
+## How much computer you need
+
+Running it takes little. Pick the row your records fit in.
+
+| You have about | Processor | Memory | Disk |
+| --- | --- | --- | --- |
+| 500 pieces of gear, 2,000 bookings | Half a core | 512 MB | 5 GB |
+| 5,000 pieces, 20,000 bookings | 1 core | 1 GB | 10 GB |
+| 30,000 pieces, 60,000 bookings | 2 cores or more, fast ones | 2 GB | 20 GB |
+
+The disk is mostly for photos, files and the nightly backups. The records themselves are small: 4 MB, 28 MB and 81 MB for the three rows.
+
+**Building it takes more than running it.** The server builds the program when you install and at every update. Have **2 GB of memory** for that, or 1 GB and 2 GB of swap. With 1 GB and no swap the build stops halfway.
+
+So a rented server with 1 or 2 cores and 2 GB of memory suits nearly everyone. So does any mini PC or NAS from the last few years.
+
+### What we measured
+
+Version 0.46 in Docker with SQLite, held to the size in the first column. Ten people opened pages at once, one after another without stopping, which is far busier than a real counter.
+
+| Size | Memory used | One person: a page takes | Ten at once: half are faster than | Ten at once: 19 in 20 are faster than |
+| --- | --- | --- | --- | --- |
+| First row | 50 to 73 MB | 0.04 to 0.26 s | 0.06 s | 0.5 s |
+| Second row | 57 to 130 MB | 0.02 to 0.12 s, a new booking 0.8 s | 0.06 s | 1.1 s |
+| Third row | 62 to 314 MB | 0.02 to 0.1 s, a new booking 3.4 s | 2.0 s | 5.3 s |
+
+With tens of thousands of pieces, the form for a new booking is the slowest page: it works out what is free of everything. A faster core helps it, more memory doesn't.
+
+:::tip A free server is for trying it
+Free plans sleep when nobody visits, run slowly and lose their files. That is fine for [a demo](/docs/hosting/demo), and not for your records.
+:::
 
 :::warning Hosts that don't fit
 Some hosts start a program for each request, or lose its files on a restart. There the jobs that run every minute stop, and an SQLite file is lost.

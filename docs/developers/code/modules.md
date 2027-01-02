@@ -22,6 +22,7 @@ Written by `node scripts/api-docs.ts` from the code and the comments in it: chan
 | [`device-name.ts`](#device-namets) | What to call a browser in a list of devices, from the line it sends about itself. |
 | [`earlier.ts`](#earlierts) | A return that happened before it was recorded: the app was down, gear was left in the drop box, the line was too long to scan. |
 | [`email-address.ts`](#email-addressts) | One rule for what counts as an email address, for every form, import and send. |
+| [`enhance.ts`](#enhancets) | use:enhance, for every form of the app: sent without the page being loaded again, and the page stays where it is. |
 | [`events.ts`](#eventsts) | What can happen here, as other programs and a plugin's own automations name it. |
 | [`figure-names.ts`](#figure-namests) | What a figure's dimensions are called and what one leads to, read from a table ([opencinecheck.com/docs/plugins/dashboards](/docs/plugins/dashboards)). |
 | [`figures.ts`](#figurests) | The reports' arithmetic ([opencinecheck.com/docs/plugins/dashboards](/docs/plugins/dashboards)): days gathered into weeks, months and quarters, totals, shares, the days before to hold them against, and how a figure is written. |
@@ -87,6 +88,7 @@ Written by `node scripts/api-docs.ts` from the code and the comments in it: chan
 | [`setup-guide.ts`](#setup-guidets) | The set-up guide (Settings → Set-up guide, [opencinecheck.com/docs/settings/setup-guide](/docs/settings/setup-guide)): questions about how a place works, and what each answer would change. |
 | [`sheet-limits.ts`](#sheet-limitsts) | The most a spreadsheet or a gear list may bring at once. |
 | [`sheets.ts`](#sheetsts) | Spreadsheets for every table, the pure half ([opencinecheck.com/docs/reference/spreadsheet-columns](/docs/reference/spreadsheet-columns) is written from SHEETS by the unit test). |
+| [`side-page.ts`](#side-pagets) | A page that slides in over the one somebody is on, so they can look at a cart without leaving the gear (SidePage.svelte draws it, the layout has it on every page). |
 | [`signing.ts`](#signingts) | Signing an agreement at the counter, shared by every agreement plugin (pure, unit-tested). |
 | [`stock.ts`](#stockts) | Counted stock and options, the pure half ([opencinecheck.com/docs/catalog/counted-stock](/docs/catalog/counted-stock)). |
 | [`student-id-rules.ts`](#student-id-rulests) | The shape of a student ID, shared by the core (which stores its keyed hash) and Class rosters (which checks a sheet before anything is stored), so the two always agree. |
@@ -653,6 +655,16 @@ The way somebody knows a kit is whole, or null for a key that isn't one.
 **`isEmailAddress(v: unknown): v is string`**<br>
 Can mail be sent to this? One address, not a list and without a name, because it goes into a header as it is.
 
+## `enhance.ts`
+
+[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/enhance.ts). use:enhance, for every form of the app: sent without the page being loaded again, and the page stays where it is. SvelteKit 3's own goes on to the address the form posted to, as a browser would, so a save on a list somebody filtered would lose the filter and jump to the top. Without JavaScript the address keeps what matters (actHere).
+
+**`enhance(form: HTMLFormElement, submit?: SubmitFunction): { destroy(): void }`**
+
+- `form`: The form.
+- `submit`: As SvelteKit's own: called as the form is sent; what it returns is called with the answer.
+- Returns What Svelte calls when the form goes away.
+
 ## `events.ts`
 
 [Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/events.ts). What can happen here, as other programs and a plugin's own automations name it. Each stands for one or more lines of the audit log, which is written with the change itself, so nothing is said to have happened that was undone. The names are promises: they are only added to ([opencinecheck.com/docs/developers/extending](/docs/developers/extending)). Plugins declare theirs (`events`). Pure.
@@ -875,7 +887,7 @@ interface Findable {
 ```
 
 **`CORE_SETTINGS: readonly Findable[]`**<br>
-What is on the program's own settings pages. A test checks that each page is there.
+What is on the program's own settings pages, each with its place there. Tests check that each page and place is there.
 
 **`findSettings<T extends Pick<Findable, 'label' | 'where' | 'words'>>(rows: readonly T[], typed: string): T[]`**<br>
 What a search finds: every typed word starts a word of the thing's name, its page or its other words. Names first.
@@ -2491,10 +2503,10 @@ How many are shown after the next press.
 **`moreId(i: number, m: More | undefined): string | undefined`**<br>
 The id of row `i` where a press can have added it as the first new one, so the press can land there.
 
-**`actHere(url: URL, now?: Record<string, string | undefined>, action?: string): string`**<br>
+**`actHere(url: Address, now?: Record<string, string | undefined>, action?: string): string`**<br>
 Where a form on a page with a question in its address (dates, a search) posts to: the action, with the question kept, so what comes back is the same page. `now`: what holds whatever the address says.
 
-**`moreHref(url: URL, m: More, shown: number): string`**<br>
+**`moreHref(url: Address, m: More, shown: number): string`**<br>
 The address with this many shown, landing on the first new row.
 
 ## `motion.ts`
@@ -2515,6 +2527,13 @@ A name as a list by last name has it: "Cruz, Ana". "Cruz, Ana" stays as it is, a
 
 [Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/narrow.ts). What a long list can be narrowed to and sorted by, in its address: a plain form and plain links, so it works without JavaScript, and an address can be kept or sent to somebody.
 
+**`type Address`**<br>
+The part of an address a list reads: a `URL`, or the page's own (`page.url`), which can only be read.
+
+```ts
+type Address = Pick<URL, 'pathname' | 'search'>;
+```
+
 **`interface NarrowChoice`**<br>
 One filter: its name in the address, what it is called, what is chosen now ('' for any) and what can be.
 
@@ -2534,10 +2553,10 @@ What is chosen, in words: the choice's own, or the day ("Dec 3, 2026").
 **`dayIn(v: string | null): string`**<br>
 A day as an address may hold it, or ''.
 
-**`listOf(url: URL): URLSearchParams`**<br>
+**`listOf(url: Address): URLSearchParams`**<br>
 The address without what a form left in it, and without how many rows are shown: what the list itself is.
 
-**`sortHref(url: URL, key: string, name?: string): string`**<br>
+**`sortHref(url: Address, key: string, name?: string): string`**<br>
 Where a column's heading leads: sorted by it, then the other way round, then as it was.
 
 - `key`: The column's name in `sort`.
@@ -3492,7 +3511,7 @@ interface RecordPart {
 ```
 
 **`interface FieldChange`**<br>
-A field of a record about to change, for `fieldChanging`. Both are as kept: money in whole cents, a tick as '1'.
+A field of a record about to change, for `fieldChanging`. Both are as kept: money in whole cents, a tick as '1', one that starts on and is off as '0'.
 
 ```ts
 interface FieldChange {
@@ -3835,7 +3854,11 @@ interface SettingField {
 	/** `secret`: a password or API key. Stored encrypted (SECRET_KEY), never shown back; the plugin gets the plain
 	 *  value in `ctx.settings` on the server only. */
 	/** `textarea`: several lines (terms, a note to borrowers), up to `maxLength` (default 4000) characters. */
-	type: 'text' | 'textarea' | 'number' | 'boolean' | 'monthday' | 'date' | 'secret';
+	/** `fields`: which of the program's own fields (Settings → Custom fields), ticked from a list. Kept as their names with commas,
+	 *  as `core.fieldValues` takes them; one removed since stays in the value and has no gear. `on` says whose. */
+	type: 'text' | 'textarea' | 'number' | 'boolean' | 'monthday' | 'date' | 'secret' | 'fields';
+	/** For `fields`: fields of these kinds of record are offered. */
+	on?: readonly RecordKind[];
 	/** For text and textarea: the most characters saved (text 500, textarea 4000 by default). Longer is refused. */
 	maxLength?: number;
 	default: string | number | boolean;
@@ -4639,6 +4662,8 @@ interface DocumentTable {
 	rows: Array<string[] | DocumentRow | DocumentGroup>;
 	/** Under the table, right: Subtotal, Tax (8.25%), Total… `strong` marks the one that matters. */
 	totals?: Array<{ label: string; value: string; strong?: boolean }>;
+	/** Empty boxes to write in by hand under the rows, down to the foot of the page: a form for the counter. */
+	ruled?: true;
 }
 ```
 
@@ -4668,7 +4693,14 @@ One headed part of a report on paper.
 ```ts
 interface DocumentPart {
 	heading?: string;
+	/** A quiet line or two under the heading. */
 	text?: string;
+	/** Words to read, in full ink, line by line as they are: an email, a note. */
+	body?: string;
+	/** What to write by hand ("Name", "Due back"): each with a line after it, two beside each other. */
+	lines?: string[];
+	/** Codes to scan, two beside each other, each with its name and what it does. */
+	codes?: Array<{ code: string; label: string; says?: string }>;
 	/** Numbers over time: `now` in the program's color, `was` (the days before) gray and dashed. `scale` is what stands at the
 	 *  side, from the lowest to the highest, each with its words. */
 	chart?: {
@@ -4790,7 +4822,7 @@ interface EventGives { key: string; label: string }
 **`interface CoreApi`**<br>
 What a plugin may do with the core's records. Every write goes through the core's own checks and its audit log.
 
-Its 491 lines are in the file.
+Its 494 lines are in the file.
 
 **`interface GearColumn`**<br>
 One of `gearColumns`. `as`: 'target' for a key (`m12`, `m12o3` with an option, `k5`), 'id' for a number whose kind is said by another column, 'json' for a list with `modelId`, `optionId`, `kitModelId`, `target` or `key` (a key), or `line` (a booking's line) in it. `kind` (with 'id') is that column and its word for each kind. `made` is a column that keeps the record's created_at. `add` is a count to add up, to at most `most`, where a table may have only one row of each.
@@ -5564,6 +5596,9 @@ interface RecordField {
 	/** `money`: typed as 25.00, kept as whole cents. `number`: a whole number. `date`: a day, kept as 2026-07-29.
 	 *  `yesno`: a tick. */
 	type: 'money' | 'number' | 'text' | 'date' | 'yesno' | 'select';
+	/** For `yesno`: it starts on. A record nobody changed reads as yes and has no row; taking the tick off keeps '0'. So your
+	 *  own SQL reads a missing row as yes. */
+	default?: boolean;
 	options?: Array<{ value: string; label: string }>;
 	hint?: string;
 	/** Shown after the label in brackets: the value of this plugin setting (`currency` → "Day rate (USD)"). */
@@ -5584,10 +5619,17 @@ interface RecordField {
 ```
 
 **`interface SiteLink`**<br>
-A link in the menu on top of the home page and of a plugin's own short addresses (`siteMenu`). `end`: at the far end, where people look for a cart and their account. `count` shows beside it ("Cart 2"). `signIn`: this is where a visitor signs in, so the page needn't offer the staff sign-in in its place.
+A link in the menu on top of the home page and of a plugin's own short addresses (`siteMenu`). `end`: at the far end, where people look for a cart and their account. `count` shows beside it ("Cart 2"). `signIn`: this is where a visitor signs in, so the page needn't offer the staff sign-in in its place. `drawer`: a press on it slides that page in over the one somebody is on, so a cart can be looked at without leaving the gear; without JavaScript it opens the page. The page's component is then given `drawer`, to draw itself narrow.
 
 ```ts
-interface SiteLink { label: string; href: string; end?: boolean; count?: number; signIn?: boolean }
+interface SiteLink {
+  label: string;
+  href: string;
+  end?: boolean;
+  count?: number;
+  signIn?: boolean;
+  drawer?: boolean;
+}
 ```
 
 **`interface HomePicture`**<br>
@@ -5952,6 +5994,12 @@ What a box says to do with a field: set it, empty it, leave it as it is, or why 
 type Read = { set: string } | { clear: true } | { leave: true } | { error: string };
 ```
 
+**`startOf(f: Pick<RecordField, 'type' | 'default'>): string | undefined`**<br>
+What a record nobody changed has: a tick that starts on is on.
+
+**`emptied(f: Pick<RecordField, 'type' | 'default'>): string | null`**<br>
+What emptying keeps. Nothing, but for a tick that starts on: an emptied tick is a no, and that has to be written down.
+
 **`readValue(f: RecordField, raw: string, blankClears: boolean): Read`**<br>
 What a typed value means. `blankClears`: on a record's own page an empty box empties it; in a bulk bar or a sheet an empty box leaves it alone and a dash (or the Clear tick) empties it.
 
@@ -5960,10 +6008,10 @@ What a typed value means. `blankClears`: on a record's own page an empty box emp
 - `blankClears`: An empty box empties the field.
 - Returns One of four: `set` it to this, `clear` it, `leave` it as it is, or an `error` in words.
 
-**`inputText(f: RecordField, stored: string | undefined): string`**<br>
+**`inputText(f: RecordField, kept: string | undefined): string`**<br>
 The value as typed into a box (and written to a sheet): 25.00, 3, yes, the choice's value, the text.
 
-**`shownText(f: RecordField, stored: string | undefined, unit?: string): string`**<br>
+**`shownText(f: RecordField, kept: string | undefined, unit?: string): string`**<br>
 The value as read on a page or in a list: $25.00 (with the unit), Yes, the choice's label.
 
 **`interface FieldView`**<br>
@@ -6619,6 +6667,25 @@ Reads a sheet's text against its columns. It checks each cell alone; whether a n
 The written spec of every sheet, as Markdown ([opencinecheck.com/docs/reference/spreadsheet-columns](/docs/reference/spreadsheet-columns)).
 
 - Returns The whole document.
+
+## `side-page.ts`
+
+[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/side-page.ts). A page that slides in over the one somebody is on, so they can look at a cart without leaving the gear (SidePage.svelte draws it, the layout has it on every page). It is the same page that its address opens: without JavaScript, or opened in another tab, that is what somebody gets. Back closes it.
+
+**`interface Side`**<br>
+The page that is over this one: its address in this program, and what stands on top of it.
+
+```ts
+interface Side { href: string; title: string }
+```
+
+**`openSide(side: Side): Promise<void>`**<br>
+Slides a page in over this one. A second one takes the first one's place.
+
+**`sideways(title: string): (e: MouseEvent & { currentTarget: HTMLAnchorElement; }) => void`**<br>
+For `onclick` on a link: slides its page in instead of going there. A press with a key held, and a link to the page somebody is on already, do what links do.
+
+- `title`: What stands on top of it.
 
 ## `signing.ts`
 

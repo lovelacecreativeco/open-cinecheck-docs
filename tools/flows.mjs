@@ -270,6 +270,10 @@ flow('money', ['paper/pull-list', 'paper/checkout-list', 'paper/still-out', 'pap
 	await pdf(p, '/admin/p/supply/files/po.pdf?id=1', 'paper/purchase-order', { crop: 0.62 });
 	await pdf(p, '/admin/p/pricing/files/quote.pdf?id=1', 'paper/quote', { crop: 0.8 });
 });
+flow('counter', ['paper/day', 'paper/going-out'], 'rental', async (p) => {
+	await pdf(p, '/admin/paper/day.pdf?only=list', 'paper/day', { crop: 0.72 });
+	await pdf(p, '/admin/paper/day.pdf?only=out', 'paper/going-out', { crop: 0.62 });
+});
 flow('labels', ['paper/repair-ticket'], 'school', async (p) => {
 	const a = p.locator('main a[href*=".pdf"]').first(); await p.goto('/admin/p/incidents/incident?id=1');
 	if (!(await a.count())) { await unfold(p); const f = p.locator('main form:has([name=repairer])').first(); await f.locator('[name=repairer_name]').fill('Bayside Repairs'); await f.locator('[name=estimate]').fill('60.00'); await f.locator('[name=parts]').fill('Leg lock').catch(() => {}); await press(p, /^Open the repair ticket/, f); await p.goto('/admin/p/incidents/incident?id=1'); }
@@ -277,11 +281,12 @@ flow('labels', ['paper/repair-ticket'], 'school', async (p) => {
 });
 
 // ---- The shop, the portal, the kiosk ----
-flow('shop', ['shop-dates', 'shop-cart', 'shop-checkout', 'shop-done'], 'rental', async (p) => {
+flow('shop', ['shop-dates', 'shop-filters', 'shop-drawer', 'shop-checkout', 'shop-done'], 'rental', async (p) => {
 	const d = openDay(new Date().toISOString().slice(0, 10), 7), back = openDay(d, 3);
 	await p.goto('/gear'); await p.getByLabel(/^Pick-?up date/i).fill(d); await p.getByLabel(/^Return date/).fill(back); await press(p, 'Show what’s free'); await shoot(p, 'shop-dates', { h: 1500 });
-	const adds = p.getByRole('button', { name: /^Add to cart/ }); await press(p, adds.first()); await p.goto(`/gear?from=${d}&to=${back}`); await press(p, adds.nth(1));
-	await p.goto('/cart'); await shoot(p, 'shop-cart', { h: 1400 });
+	const list = `/gear?from=${d}&to=${back}`, adds = p.getByRole('button', { name: /^Add to cart/ });
+	await p.goto(`${list}&kind=Lighting`); await shoot(p, 'shop-filters', { h: 900, phone: true });
+	await p.goto(list); await press(p, adds.first()); await p.goto(list); await press(p, adds.nth(1)); await p.getByRole('dialog', { name: 'Cart' }).getByText('Total').first().waitFor(); await shoot(p, 'shop-drawer', { h: 860, phone: true });
 	await p.goto('/cart/checkout'); await p.getByLabel('Your name').fill('Noor Haddad'); await p.getByLabel('Email address').fill('noor@example.com'); await p.getByLabel(/^Phone/).fill('555 010 0177').catch(() => {});
 	const w = p.getByLabel(/damage waiver/i).first(); if (await w.count()) await w.check(); await shoot(p, 'shop-checkout', { h: 1800 });
 	const before = (await letters()).length; await press(p, /^(Book now|Email me the link)/);

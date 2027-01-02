@@ -60,7 +60,7 @@ A script can send the same form and get JSON back. It needs these headers:
 | `accept` | `application/json` |
 | `x-sveltekit-action` | `true` |
 
-**Look at the answer's `type` and `status`, not at the HTTP status.** That is 200 even when a page here says an action "refuses with 400". Only an `error` (not found, not allowed) also comes with its own HTTP status, 404 or 403. This is SvelteKit's own shape:
+**The answer's `type` says what happened.** When a page here says an action "refuses with 400", both `status` and the HTTP status are 400. A `redirect` is the exception: its HTTP status is 200, and the 303 is in `status`. This is SvelteKit's own shape (version 3; before 0.47.0 a refusal came with HTTP status 200):
 
 | `type` | Means | Also has |
 | --- | --- | --- |

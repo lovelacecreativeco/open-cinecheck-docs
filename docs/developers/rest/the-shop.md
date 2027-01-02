@@ -21,6 +21,12 @@ What is on the shop, with prices. From the Storefront plugin (404 while it isn�
 | `kind` | `gear`, `kit`, `package` |  | gear, kit or package. |
 | `key` | text |  | Only this one, like m12 (what a page about one thing needs). |
 | `q` | text |  | Only those with these letters in their name, category or words. |
+| `category` | text |  | Only this kind of gear, as `category` says it, or packages with some in them. Say it again for another: any of them will do. |
+| `detail` | text |  | Only those that say this in a field customers can filter by: its key and the value, like f_mount:PL. Say it again for another; of one field any will do. |
+| `min_cents` | whole number |  | Only those that cost at least this a day. |
+| `max_cents` | whole number |  | Only those that cost at most this a day. |
+| `only_free` | `true`, `false` |  | With `from` and `to`: only what is free then. |
+| `sort` | `low`, `high` |  | By the price of a day, from low or from high. Left out: the shop’s order. |
 | `from` | day |  | The pick-up day, like 2027-03-14. |
 | `to` | day |  | The return day. |
 
@@ -46,6 +52,8 @@ GET /api/v1/shop/products?limit=1&from=2026-12-14&to=2026-12-16
       "day_cents": 1000,
       "currency": "USD",
       "free": 6,
+      "is_free": true,
+      "details": [],
       "pictures": [
         {
           "url": "https://gear.example.org/pictures/1-25687b675be17e09.jpg",
@@ -85,6 +93,8 @@ GET /api/v1/shop/products?kind=gear&limit=2&from=2026-12-16&to=2026-12-18
       "day_cents": 1000,
       "currency": "USD",
       "free": 6,
+      "is_free": true,
+      "details": [],
       "pictures": [
         {
           "url": "https://gear.example.org/pictures/1-25687b675be17e09.jpg",
@@ -108,6 +118,8 @@ GET /api/v1/shop/products?kind=gear&limit=2&from=2026-12-16&to=2026-12-18
       "day_cents": 25000,
       "currency": "USD",
       "free": 3,
+      "is_free": true,
+      "details": [],
       "pictures": [
         {
           "url": "https://gear.example.org/pictures/2-9fe7a36a77ca7562.jpg",
@@ -213,6 +225,7 @@ POST /api/v1/shop/cart
       "qty": 1,
       "includes": [],
       "free": 6,
+      "enough": true,
       "day_cents": 1000,
       "amount_cents": 3000,
       "url": "https://gear.example.org/gear/m4-c-stand"
@@ -274,6 +287,7 @@ x-cart: 4f0c91…
       "qty": 1,
       "includes": [],
       "free": 3,
+      "enough": true,
       "day_cents": 25000,
       "amount_cents": 75000,
       "url": "https://gear.example.org/gear/m1-cinema-camera-body"
@@ -284,6 +298,7 @@ x-cart: 4f0c91…
       "qty": 1,
       "includes": [],
       "free": 6,
+      "enough": true,
       "day_cents": 1000,
       "amount_cents": 3000,
       "url": "https://gear.example.org/gear/m4-c-stand"
@@ -358,6 +373,7 @@ x-cart: 4f0c91…
       "qty": 1,
       "includes": [],
       "free": 3,
+      "enough": true,
       "day_cents": 25000,
       "amount_cents": 75000,
       "url": "https://gear.example.org/gear/m1-cinema-camera-body"
@@ -368,6 +384,7 @@ x-cart: 4f0c91…
       "qty": 1,
       "includes": [],
       "free": 6,
+      "enough": true,
       "day_cents": 1000,
       "amount_cents": 3000,
       "url": "https://gear.example.org/gear/m4-c-stand"

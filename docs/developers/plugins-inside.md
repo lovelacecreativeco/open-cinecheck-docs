@@ -129,7 +129,7 @@ For someone who changes a plugin or writes one like it: its rules, its tables, a
   (as on Home: reserved with gear, or partly out, picked up by the end of today and not yet past its return), due
   back today and overdue, each a count and the first N names (a setting, 0–20; first names only with another) with
   booking numbers and times.
-- Every 60 seconds the data is fetched again in place with JavaScript (`invalidateAll`); without it, a meta refresh
+- Every 60 seconds the data is fetched again in place with JavaScript (`refreshAll`); without it, a meta refresh
   inside `<noscript>` reloads the page (a live meta refresh fails axe's timing rule and would fire on the next page of
   a session that moved on).
 - Names and booking numbers only.
@@ -772,7 +772,8 @@ For someone who changes a plugin or writes one like it: its rules, its tables, a
 
 `src/plugins/storefront`
 
-- What is on the shop and its words there are record fields of models and kit models (`online`, `shop_description`). A
+- What is on the shop and its words there are record fields of models and kit models (`online`, yes until somebody says no, and
+  `shop_description`). Gear with no answer is on it while there is some to rent; an update from before that kept what was off, off. A
   picture only the shop shows is added on their page (`recordParts`) and kept in `p_storefront_pictures`.
   `p_storefront_products` is a view of them.
 - A public rental website (`/gear`, `/packages`, `/about`, `/locations` and `/cart`, with its dates, packages and

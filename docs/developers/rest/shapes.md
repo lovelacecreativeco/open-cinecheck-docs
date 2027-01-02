@@ -3864,7 +3864,8 @@ What was done, in the words the page says.
 | `items[].name` | text |  |
 | `items[].qty` | whole number |  |
 | `items[].includes` | list of text |  |
-| `items[].free` | whole number, or null | How many are free for the dates, at most 99. Null without dates. |
+| `items[].free` | whole number, or null | How many are free for the dates, at most 99. Null without dates, and while the shop keeps its numbers to itself (`enough` still says). |
+| `items[].enough` | yes or no, or null | As many as asked for are free. Null without dates. |
 | `items[].day_cents` | whole number, or null | In cents. |
 | `items[].amount_cents` | whole number, or null | For all of them for the whole time, before tax. |
 | `items[].url` | text |  |
@@ -4136,7 +4137,12 @@ What was done, in the words the page says.
 | `includes` | list of text | What is in a package, like “4 × C-stand”. Empty for anything else. |
 | `day_cents` | whole number, or null | The price of one a day, in cents before tax. Null when it has none. |
 | `currency` | text, or null |  |
-| `free` | whole number, or null | How many are free for `from` to `to`, at most 99. Null without dates. |
+| `free` | whole number, or null | How many are free for `from` to `to`, at most 99. Null without dates, and for a visitor while the shop keeps its numbers to itself. |
+| `is_free` | yes or no, or null | At least one is free for `from` to `to`. Null without dates. |
+| `details` | list of object | What it says in the fields customers can filter by (Settings → Plugins → Storefront). |
+| `details[].key` | text | For `detail`. |
+| `details[].label` | text |  |
+| `details[].value` | text |  |
 | `pictures` | list of [ShopPicture](#shoppicture) |  |
 | `url` | text | Its page in the shop. |
 

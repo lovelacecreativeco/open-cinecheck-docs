@@ -73,7 +73,7 @@ interface Plugin {
   id: string; name: string; description: string; version: number;
   // run once each, in order, when first switched on
   migrations: Array<{ name: string; sql: string; postgres?: string }>;
-  // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, date, secret; text
+  // a form on its page under Settings → Plugins (text, textarea, number, boolean, monthday, date, secret, fields; text
   // with `options` is a select; `required: true` on a setting it can't work without, so Install says what
   // to add and its card shows it until filled (with `showWhen`, only while it shows); a number with
   // `decimals: N` refuses more places than N in words, never rounds them away; `showWhen: { field, value }`
@@ -531,14 +531,16 @@ Does your plugin keep something about a borrower? Their details can go by hand, 
   off: `core.use` answers null then, and the plugin falls back and says so where it matters.
 - **Record fields** (`fields`) put a value of the plugin's on the core's own records: `model`, `kit_model`, `item`
   or `borrower` (`on`, one or more). Each is `{ key, on, label, type, options?, hint?, unitSetting?, aliases?, min?, max?,
-  admin?, column? }`; `type` is `money` (stored as whole cents), `number`, `text`, `date` (a day, stored as 2026-07-29), `yesno` or `select` (with
+  admin?, column?, default? }`; `type` is `money` (stored as whole cents), `number`, `text`, `date` (a day, stored as 2026-07-29), `yesno` or `select` (with
   `options`). The core shows them where people already edit those records: in the record's own Edit form (a
   fieldset named for the plugin), in its list's **Change several at once** bar (a blank box leaves each ticked row
   as it is; ticking "Empty" under it empties), and as columns of its spreadsheet (export, check, apply and Undo,
   where `-` empties a value). `column: true` adds it to the list too. `unitSetting` names one of the plugin's
   settings whose value is shown after the label ("Day rate (USD)"). `aliases` are other headings a spreadsheet may
   have for it ("daily rate"). `admin: true` means only administrators change
-  it; everyone else sees it. Values live in the core's `record_fields` table, read back with
+  it; everyone else sees it. `default: true`, on a `yesno`, means yes until somebody says no: a record nobody has answered for has no row,
+  the form is ticked, and a no is kept as `'0'` (a yes said on purpose as `'1'`), so a query asks `value IS DISTINCT FROM '0'`. Storefront's On the shop
+  is one. Values live in the core's `record_fields` table, read back with
   `SELECT value FROM record_fields WHERE plugin = '<id>' AND field = '<key>' AND entity = 'model' AND entity_id = ?`,
   and belong to the record that was there when they were set (its `created_at` is kept beside them), so a deleted
   record's id never hands its value to a new one. Saving them is audited as counts, never the values. Pricing's day
@@ -796,6 +798,7 @@ with `borrowerId`). It is never negative. It answers 0 for a model that isn't th
 | `stockFits(modelId)` | Does every live booking of it still fit its stock? |
 | `itemValues(itemIds)`, `modelValues(modelIds)` | What gear is worth, in whole cents |
 | `fieldsOf?(kind, id)` | The details kept on a record beyond its own columns |
+| `fieldValues?(kind, ids, keys)` | Some of those details for up to 2,000 records at once, as shown: what a list or a filter needs |
 | `modelPictures?({ modelIds, kitModelIds })`, `gearPictures?(of)` | The main picture of each model; every picture of one |
 | `addGearPicture?(of, picture, about)`, `mainGearPicture?(of, id)`, `removeGearPicture?(of, id)` | Adds one (JPEG, PNG or WebP, up to 3 MB, 8 a model), makes it the main one, takes it off |
 | `pictureSites?()`, `setPictureSites?(sites)` | The sites pictures may be fetched from by their links; sets that whole list |
@@ -1041,7 +1044,8 @@ of the core without them leaves them `undefined`; a plugin checks before calling
   `countIn({ bookingId, lineId, optionId?, back, missing?, damaged?, note?, earlier? })` do the same for counted stock.
   When a person has to finish something first, `scanOut` and `countOut` answer `held: true` with an `action` (`{ label, href }`).
 - `findByCode(code)` says what a label is: `{ kind: 'item' | 'kit' | 'model', id, optionId }`, or null. `dayAtCounter(day)` is
-  one day's pick-ups, returns and what is late. `fieldsOf(kind, id)` reads the value, purchase, custom and plugin fields of a record.
+  one day's pick-ups, returns and what is late. `fieldsOf(kind, id)` reads the value, purchase, custom and plugin fields of a record,
+  and `fieldValues(kind, ids, keys)` some of them for many records at once.
 - `codesOf(of)`, `addCode(of, code, kind?)` and `removeCode(of, code)` read and change the other codes of an item or a kit (`{ itemId }` or
   `{ kitId }`), tags among them, by their own page's checks. `kind` is `'nfc'` or `'rfid'` for a tag's number.
 - `gearPictures(of)`, `addGearPicture(of, bytes, { shows, from? })`, `mainGearPicture(of, id)` and `removeGearPicture(of, id)` read and
@@ -1222,7 +1226,8 @@ plugin:
 - **`scanCommands`** adds codes to the command card (Scan → Command card): scanned in any label box, one opens `href`, a
   page of the plugin (`/p/<id>/…`). A code is GO and 5 to 18 capital letters; the first plugin to name one has it.
 - **`siteMenu`** answers links (`SiteLink`: `label`, `href`, `end` for the far end, `count` for a number beside it,
-  `signIn` for the visitor's own sign-in or account) for the menu on top of the home page and of every page with a short
+  `signIn` for the visitor's own sign-in or account, `drawer` to slide the page in over the one somebody is on, as the shop's
+  cart does; without JavaScript it opens as a page) for the menu on top of the home page and of every page with a short
   address. It is asked on each of those pages, so keep it quick.
 - **`home`** answers a `HomePart`: a pick-up and return date form (`dates`), titled `sections` of cards or tiles,
   three `steps`, an `intro` (headline, words, name), `places` and opening `hours` (mark today's row with `today`). Of dates, steps, intro, places and
@@ -1395,7 +1400,8 @@ nulls are dropped. A block that still can't be drawn (an unknown `type`, a requi
 for administrators, by a notice naming the block and what is wrong; other staff don't see it.
 
 A setting (`settings`) is { key, label, type, default, hint, min, max, maxLength }, `type` one of text, textarea,
-number, boolean, monthday, date (a calendar box; kept as `2027-01-01`) or secret. A `textarea` keeps its lines, up to `maxLength` characters (4,000 by default;
+number, boolean, monthday, date (a calendar box; kept as `2027-01-01`), secret or fields. A `fields` setting is a list of the program's own fields to tick
+(`on: ['model']` says whose), kept as their names with commas, for `core.fieldValues`. A `textarea` keeps its lines, up to `maxLength` characters (4,000 by default;
 a text setting 500), and a longer one is refused, never cut. A number setting with `min` or `max` says so on the form, and a value outside them is refused. A
 `secret` (a password or an API key) is a password box: it is stored encrypted with the server's `SECRET_KEY`, never
 shown again (the form only says whether one is set), and your plugin reads the plain value in `ctx.settings` on the
@@ -1558,7 +1564,7 @@ parties, facts (label and value pairs), a table (columns with alignment and widt
 agreement editor's small markdown, signature boxes (a PNG drawing or a typed name, with a time and a note) and an
 optional footer. The core lays it out on Letter paper with the program's letterhead (Settings → Documents: name,
 accent, logo and up to five lines), wraps long text, carries the table across pages under a repeated header, keeps
-the totals together and numbers the pages. More than 500 rows is refused in words. Overpass's Latin, Latin Extended,
+the totals together and numbers the pages. More than 2,000 rows is refused in words. Overpass's Latin, Latin Extended,
 Cyrillic and Vietnamese subsets are embedded (each only when the document uses it) and picked per character, so
 "Łukasz Dvořák-Şahin" prints as typed; a character none of them has (Greek, Chinese, Japanese) prints as "?".
 `ctx.core.unprintable?.(texts)` (optional) answers those characters, so a page that offers a PDF can say so before it
@@ -1568,6 +1574,16 @@ is made (Pricing's invoice and quote pages do). `fromLines` (optional) are lines
 Other plugins add to any document through `pdfSections`, given its `kind`, `ref` and `fill` (business, borrower,
 number, title, date: the document's own words). The Terms plugin is the example: an administrator writes terms
 once, with placeholders, and chooses which kinds print them.
+
+`parts` are more of the same, one under another, for a paper that isn't one table: each has a `heading` and any of small
+gray `text`, `table`, `body` (words of somebody's own, line by line, as in an email), `lines` (names of things to write
+in by hand, each before a line), and `codes` (QR codes in boxes, each with a label and what it does). A table with
+`ruled: true` is a form: empty rows down to the foot of the sheet.
+
+**What is for paper is a PDF.** Never print the page (`window.print()` is refused by a test): a printed page brings a
+browser's own margins, address and page breaks. Make a file (`files`, or `publicFiles` for a page outside the sign-in)
+that answers `ctx.core.document(…)`, and link to it with `print: true` in a `links` block, or with the `PaperLink`
+component. Projects' run sheet, Mailbox's conversation and the Storefront's order are examples.
 
 **A fixed record keeps what applied when it was fixed**. A document spec may carry `fixedAt`
 (ISO time): the moment the record became final (an invoice issued, a quote sent, a credit note made, an agreement

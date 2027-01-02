@@ -69,6 +69,7 @@ or EmailIt through their plugins. An SMTP server can also be given here; the pag
 - **`DEMO`** (default: off): `on` makes this a server for strangers to try the program on: each visitor gets a copy of a made-up rental house or school, and nothing leaves the server. It never opens a real database, and doesn't start when `DATABASE_URL` is set. [A demo server](/docs/hosting/demo) has the rest.
 - **`DEMO_MINUTES`** (default: `60`): How long a visitor's copy stays after they last used it, 5 to 1440.
 - **`DEMO_VISITORS`** (default: `40`): The most visitors with a copy at the same time, 1 to 500. The next one is told when a place is free.
+- **`DEMO_NOTE`** (default: none): A sentence or two of your own that visitors read where they choose a demo, up to 300 characters. For example, that it runs on a small free server.
 
 ## Only for tests
 

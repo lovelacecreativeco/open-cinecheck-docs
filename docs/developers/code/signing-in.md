@@ -15,6 +15,7 @@ Requests, answers and errors work the same everywhere: see the [API reference](/
 | [`/admin/setup`](#adminsetup) | Page, 1 action |
 | [`/admin/signin`](#adminsignin) | Page, 3 actions |
 | [`/admin/signin/second`](#adminsigninsecond) | Page, 5 actions |
+| [`/admin/signin/second/codes.pdf`](#post-adminsigninsecondcodespdf) | Endpoint |
 | [`/admin/signin/ask`](#post-adminsigninask) | Endpoint |
 | [`/admin/signin/password/[token]`](#adminsigninpasswordtoken) | Page, 1 action |
 | [`/signin/with/[plugin]`](#get-signinwithplugin) | Endpoint |
@@ -168,6 +169,43 @@ Goes on once the backup codes are kept. It takes no fields.
 
 - No sign-in needed.
 - Then goes to where they were going.
+
+## `POST /admin/signin/second/codes.pdf`
+
+Code: [`src/routes/admin/signin/second/codes.pdf/+server.ts`](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/routes/admin/signin/second/codes.pdf/%2Bserver.ts).
+
+Somebody's backup codes as a PDF, to keep. The codes come with the form from the page that just showed them: the server keeps only what it checks them against, so it can't print them later.
+
+- For somebody signed in, or whose password was right a moment ago and who is still setting up their second step.
+
+| Field | Value |
+| --- | --- |
+| `code` | One code, like `ABCD-EFGH-JKLM`; once for each, 20 at most |
+
+| Status | When |
+| --- | --- |
+| 200 | The PDF |
+| 400 | Those aren't backup codes |
+| 401 | Nobody is signed in or signing in |
+| 403 | The form came from another site |
+| 500 | The PDF couldn't be made |
+
+The request:
+
+```http
+POST /admin/signin/second/codes.pdf
+origin: https://gear.example.org
+content-type: application/x-www-form-urlencoded
+
+code=ABCD-EFGH-JKLM&code=NPQR-STUV-WXYZ
+```
+
+The answer is the file:
+
+```http
+HTTP/1.1 200 OK
+content-type: application/pdf
+```
 
 ## `POST /admin/signin/ask`
 

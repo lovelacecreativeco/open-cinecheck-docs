@@ -487,7 +487,7 @@ POST /api/v1/shop-listing
 200 OK
 
 ```json
-{ "message": "It’s on the shop." }
+{ "message": "Saved." }
 ```
 
 ## `POST /shop-listing/remove`

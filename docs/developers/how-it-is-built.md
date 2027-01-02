@@ -40,7 +40,7 @@ flowchart TD
 
 | Part | What it is |
 |---|---|
-| Framework | SvelteKit 2 with Svelte 5, TypeScript, built by Vite 8 |
+| Framework | SvelteKit 3 with Svelte 5, TypeScript, built by Vite 8 |
 | Server | `@sveltejs/adapter-node`, output in `build/`; Node 22.18 or later |
 | Database | Kysely `sql` templates over better-sqlite3 or the `postgres` package |
 | Documents | pdf-lib for labels, invoices, quotes and signed records; qrcode for codes |
@@ -54,9 +54,9 @@ defaults hold: the server sends finished HTML, then the page's script takes over
 because every page depends on who is asking or on the database.
 
 **Pages work without JavaScript.** Every change is a plain HTML form. The script only makes it quicker: `use:enhance`
-sends the form without reloading, scan boxes keep the cursor, and charts load one after another.
+(the app's own, `$lib/enhance`) sends the form without reloading and leaves the page where it is, scan boxes keep the cursor, and charts load one after another.
 
-**The adapter** is set in [svelte.config.js](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/svelte.config.js): `adapter({ out: 'build' })`. `npm start` runs
+**SvelteKit is set up** in [vite.config.ts](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/vite.config.ts): the adapter (`adapter({ out: 'build' })`), the content security policy and the import names. `npm start` runs
 [start.mjs](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/start.mjs), which allows uploads up to 25 MB and starts `build/index.js`. [Deployment](/docs/hosting/overview) has
 the rest.
 
@@ -208,7 +208,7 @@ src/
       plugin-core.ts         ctx.core: what plugins may call in the core
       auth.ts, secrets.ts    staff sign-in and sessions; encrypted settings
   plugins/<id>/              one folder per plugin; registry.ts lists them, components.ts maps their Svelte pages
-  params/short.ts            which addresses a plugin may have as a short one
+  params.ts                  which addresses a plugin may have as a short one
   routes/                    the core's pages and endpoints
 migrations/                  sqlite and postgres: the core's schema, one numbered file per change, the same in both
 examples/plugins/            a plugin you can upload, as a worked example

@@ -22,11 +22,13 @@ Requests, answers and errors work the same everywhere: see the [API reference](/
 | [`/admin/bookings/[id]/list.pdf`](#get-adminbookingsidlistpdf) | Endpoint |
 | [`/admin/scan`](#adminscan) | Page, 2 actions |
 | [`/admin/scan/commands`](#adminscancommands) | Page |
+| [`/admin/scan/commands/card.pdf`](#get-adminscancommandscardpdf) | Endpoint |
 | [`/admin/checkin`](#admincheckin) | Page, 1 action |
 | [`/admin/checkin/problem`](#admincheckinproblem) | Page, 1 action |
 | [`/admin/who`](#adminwho) | Page |
 | [`/admin/who.csv`](#get-adminwhocsv) | Endpoint |
 | [`/admin/paper`](#adminpaper) | Page |
+| [`/admin/paper/day.pdf`](#get-adminpaperdaypdf) | Endpoint |
 | [`/admin/paper/pull.pdf`](#get-adminpaperpullpdf) | Endpoint |
 
 ## `/admin`
@@ -577,6 +579,34 @@ Code: [`src/routes/admin/scan/commands/+page.server.ts`](https://github.com/love
 
 It returns `commands`.
 
+## `GET /admin/scan/commands/card.pdf`
+
+Code: [`src/routes/admin/scan/commands/card.pdf/+server.ts`](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/routes/admin/scan/commands/card.pdf/%2Bserver.ts).
+
+The command card as a PDF, each code large enough to scan from paper.
+
+- Needs `checkin`.
+
+| Status | When |
+| --- | --- |
+| 200 | The PDF |
+| 303 | Nobody is signed in: sent to `/admin/signin`, and back here after |
+| 403 | No permission to check in |
+| 500 | The PDF couldn't be made |
+
+The request:
+
+```http
+GET /admin/scan/commands/card.pdf
+```
+
+The answer is the file:
+
+```http
+HTTP/1.1 200 OK
+content-type: application/pdf
+```
+
 ## `/admin/checkin`
 
 Code: [`src/routes/admin/checkin/+page.server.ts`](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/routes/admin/checkin/%2Bpage.server.ts).
@@ -666,7 +696,39 @@ Code: [`src/routes/admin/paper/+page.server.ts`](https://github.com/lovelacecrea
 
 **Load.** The pickups and returns of one day to print, today or `?day=YYYY-MM-DD`. Phone numbers are there for someone with `borrowers`. Anyone signed in may open it.
 
-It returns `day`, `dayInput`, `keep`, `mayBackdate`, `phones`, `printed`, `tomorrow`.
+It returns `day`, `dayInput`, `keep`, `phones`, `tomorrow`.
+
+## `GET /admin/paper/day.pdf`
+
+Code: [`src/routes/admin/paper/day.pdf/+server.ts`](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/routes/admin/paper/day.pdf/%2Bserver.ts).
+
+A day on paper in one PDF: the list of who is late, due back and picking up, then two forms to fill in by hand. Phone numbers are on it for someone with `borrowers`.
+
+- Anyone signed in may ask.
+
+| Part | Where | Value |
+| --- | --- | --- |
+| `day` | query | Like `2027-01-15`; today when it is left out |
+| `only` | query | `list`, `out` or `back` for one of the three; all when it is left out |
+
+| Status | When |
+| --- | --- |
+| 200 | The PDF |
+| 303 | Nobody is signed in: sent to `/admin/signin`, and back here after |
+| 500 | The PDF couldn't be made |
+
+The request:
+
+```http
+GET /admin/paper/day.pdf?day=2027-01-15&only=list
+```
+
+The answer is the file:
+
+```http
+HTTP/1.1 200 OK
+content-type: application/pdf
+```
 
 ## `GET /admin/paper/pull.pdf`
 

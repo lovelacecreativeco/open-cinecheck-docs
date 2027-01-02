@@ -11,7 +11,7 @@ the shop in it.
 
 ## Try it in ten minutes
 
-1. Install **Storefront**, **Pricing and invoices** and **API** under **Settings → Plugins**, and put some gear on the shop. Add
+1. Install **Storefront**, **Pricing and invoices** and **API** under **Settings → Plugins**. Your gear is on the shop already; untick **On the shop** on what should stay off. Add
    **Customer portal** if customers should sign in.
 2. Open **Settings → API keys → Website keys** and press **Make the website key**. Write the address of your website, such as
    `https://www.example.com`.

@@ -27,7 +27,7 @@ How to read it:
 | Microsoft Teams alerts (new) | The same choice of events as Slack alerts | 0.5.1 |
 | Insurance certificates | The coverage a model or kit model needs, a floor whatever it is worth: a field (`min_coverage`, Coverage needed) on its page, the bulk bar and the sheets | 0.18.0 |
 | Holds and strikes | A return recorded at its real earlier time takes back a late strike that wasn't one, and lifts the hold those points placed | 0.23.0 |
-| Storefront | What is on the shop is a field (`online`, On the shop) on each model and kit model: its page, the bulk bar and the sheets; the shop's words and picture stay on the Storefront page | 0.18.0 |
+| Storefront | What is on the shop is a field (`online`, On the shop, on until somebody unticks it) on each model and kit model: its page, the bulk bar and the sheets; the shop's words and picture stay on the Storefront page | 0.18.0 |
 
 ## Open
 

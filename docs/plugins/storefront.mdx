@@ -14,19 +14,32 @@ import Works from '../_gen/works-storefront.mdx';
 ## Open your shop
 
 1. Install [Pricing](/docs/plugins/pricing) too, and give your gear day rates and pictures.
-2. On the page of a model or kit model, tick **On the shop** and write its **Shop description**. Many at once? Tick them on the list and open **Change several at once**, or use the spreadsheet. Only administrators can.
+2. All your gear is on the shop from the start, and new gear goes on by itself. On the page of a model or kit model, write its **Shop description**, or untick **On the shop** to keep it off. Many at once? Tick them on the list and press **Change them**, or use the spreadsheet. Only administrators can.
+
+   <Shot name="plugins/storefront-tick" alt="The Storefront part of a model’s page: the On the shop checkbox, ticked, and the shop description" />
+
 3. Under **Storefront**, add your locations and, if you like, the people on the About page.
 4. Fill in **Shop settings**: your name, what you do, pickup and return times, the longest rental, the deposit, and whether you confirm each order.
 5. Read **Before customers book**. It lists what still needs doing, like setting up email.
 6. Press **Open the shop** and look.
 
+### What customers see, and what they don't
+
+Something is listed while there is some of it to rent. A model with every piece lost or retired, or with pieces only inside kits, isn't listed by itself.
+
+Anything you untick is under **Kept off the shop** on the **Storefront** page, with a button that puts it back. With nothing left on it, the shop is closed to everybody outside.
+
+Packages are the other way around: tick **On the shop** on the ones you want there.
+
+**Updating from before 0.47?** What you had kept off the shop stays off. Only gear you add from then on goes on by itself.
+
 Customers see the model's own first picture. To show another one only in the shop, open **Picture on the shop** on its page, once it is on the shop.
 
-<Shot name="plugins/storefront" alt="The Storefront page: orders, gear on the shop, people and locations" />
+<Shot name="plugins/storefront" alt="The Storefront page: orders, what is kept off the shop, people and locations" />
 
 To rent whole loadouts at one price, make [packages](/docs/plugins/packages): they have their own page in the shop, at `/packages`.
 
-Your [home page](/docs/settings/home-page) then opens with dates to choose, your packages and the kinds of gear you rent. All of it is at `/gear`, with a search. Search engines can read both.
+Your [home page](/docs/settings/home-page) then opens with dates to choose, your packages and the kinds of gear you rent. All of it is at `/gear`, with a search and filters. Search engines can read both.
 
 ## What a customer does
 
@@ -36,9 +49,35 @@ With [Opening hours](/docs/plugins/hours), a day you are closed is refused as so
 
 <Shot name="flow/shop-dates" alt="The shop with dates chosen: how many are free and a price for each" />
 
-They add gear to the cart from the list and stay on it, so adding five things is five presses. If they ask for more than is free, the page says how many there are and keeps their dates. Then they check out, with the damage waiver or their own insurance certificate.
+### Finding gear
 
-<Shot name="flow/shop-cart" alt="The cart with two things in it and the total" />
+The search looks as they type, in names, kinds and descriptions. Beside the list are filters: the kind of gear, the price a day, and **Only what’s free** for their dates. They can also put the list in order of price. The number beside each choice says how many things it would leave. What they chose stays in the page's address, so they can send somebody a link to it.
+
+<Shot name="flow/shop-filters" alt="The shop narrowed to lights of one brand, with the filters on the left" />
+
+To add filters of your own, like Brand or Mount:
+
+1. Make the [field](/docs/settings/custom-fields) under **Settings → Custom fields**, kept on models.
+2. Fill it in on your gear. Many at once? Use **Change several at once** or the spreadsheet.
+3. Under **Settings → Plugins → Storefront**, tick it at **Customers can also filter by**.
+
+A filter shows once two of your things on the shop answer it differently.
+
+### The cart
+
+When they add something, the cart slides in over the page. There they change how many, take things off and see the total. Then they go on to check out, or close it and keep browsing. **Cart** in the menu opens it too.
+
+<Shot name="flow/shop-drawer" alt="The cart, open over the list of gear" both />
+
+The cart also has a page of its own at `/cart`. Without JavaScript in their browser, customers get that page instead.
+
+If they ask for more than is free, the shop says so beside the box and keeps what they typed. Then they check out, with the damage waiver or their own insurance certificate.
+
+### Keep the number to yourself
+
+Would you rather not say how many you own? Turn off **Show how many are free** in the settings. Customers then read "Free for these dates" or "Not free for these dates". If they ask for too many, they are told there aren't that many free, and to ask for fewer or try other dates. The number isn't on any page, on a [kiosk](/docs/plugins/kiosks), or in what a [website key](/docs/developers/shop-api) can read.
+
+### Checking out
 
 <Shot name="flow/shop-checkout" alt="Checking out: who they are, the waiver and the total" />
 
@@ -57,7 +96,7 @@ Then they see their booking. If you take a deposit, it says the booking is held 
 
 The shop opens to the public once something is on it. Until then, its pages are closed to everybody. Take the last thing off, and it closes.
 
-The order is a booking like any other, with its invoice. New ones are listed under **Online orders** on the Storefront page, and under the bell with [Notifications](/docs/plugins/notify). [Home](/docs/counter/home) shows each when it is due out. If you turn on **Staff confirm each order**, nothing is paid until you say yes.
+The customer can print the order as a PDF from its page. The order is a booking like any other, with its invoice. New ones are listed under **Online orders** on the Storefront page, and under the bell with [Notifications](/docs/plugins/notify). [Home](/docs/counter/home) shows each when it is due out. If you turn on **Staff confirm each order**, nothing is paid until you say yes.
 
 Customers can't cancel or change a rental online. They ask you.
 

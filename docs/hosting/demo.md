@@ -24,6 +24,7 @@ changes and its demo pages aren't there.
 | --- | --- | --- |
 | `DEMO_MINUTES` | 60 | How long a copy stays after the visitor last used it |
 | `DEMO_VISITORS` | 40 | How many visitors can have a copy at once. When all places are taken, the page says so and when one is free |
+| `DEMO_NOTE` | | A sentence or two of your own for visitors, up to 300 characters, such as “This demo runs on a small free server, so it can be slow.” |
 
 With four places or more, one network can hold half of them at most, so one classroom or one script can't take them all.
 

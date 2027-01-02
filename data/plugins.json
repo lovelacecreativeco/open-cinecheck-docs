@@ -6419,6 +6419,7 @@
   ],
   "public": [],
   "files": [
+   "conversation.pdf",
    "file"
   ],
   "kiosk": [],
@@ -6769,7 +6770,9 @@
    }
   ],
   "public": [],
-  "files": [],
+  "files": [
+   "runs.pdf"
+  ],
   "kiosk": [],
   "email": false,
   "payments": false,
@@ -6911,7 +6914,7 @@
    "rental"
   ],
   "adds": [
-   "A public catalog with dates, free counts and day rates",
+   "A public catalog of all your gear, with dates, free counts and day rates. Untick On the shop on anything you don’t want there",
    "Cart and checkout: booking, waiver or own certificate, invoice with a deposit",
    "About (founders and staff) and locations pages, with search-engine data and a sitemap"
   ],
@@ -6996,6 +6999,24 @@
     "hint": "On the last day. Later than the pick-up time allows a same-day rental."
    },
    {
+    "key": "show_counts",
+    "label": "Show how many are free",
+    "type": "boolean",
+    "default": true,
+    "hint": "Off: the shop says only whether a thing is free for the dates. Somebody who asks for more than there are is told that there aren’t enough, not how many there are."
+   },
+   {
+    "key": "filters",
+    "label": "Customers can also filter by",
+    "type": "fields",
+    "on": [
+     "model",
+     "kit_model"
+    ],
+    "default": "",
+    "hint": "Kind and price are always there. Anything else is a field of your own, like Brand or Mount: add it under Settings → Custom fields, fill it in on your gear, then tick it here. Customers see what it says."
+   },
+   {
     "key": "max_days",
     "label": "Longest rental online (days)",
     "type": "number",
@@ -7056,7 +7077,8 @@
     ],
     "label": "On the shop",
     "type": "yesno",
-    "hint": "Offered on the website.",
+    "default": true,
+    "hint": "Customers see it on your website while there is some to rent. Untick to keep it off.",
     "admin": true
    },
    {

@@ -69,6 +69,7 @@ Written by `node scripts/api-docs.ts` from the comment each component starts wit
 | [`ScanWays.svelte`](#scanwayssvelte) | The ways to scan that installed plugins add, as buttons beside a scan box (Tags: hold a phone to a tag). |
 | [`SentEmails.svelte`](#sentemailssvelte) | Emails that went, or are waiting to go: what each said it was about, when, who to and what became of it. |
 | [`ShowMore.svelte`](#showmoresvelte) | Under a long list: how much of it is shown, and a press for the next rows (`more.ts`). |
+| [`SidePage.svelte`](#sidepagesvelte) | A plugin's public page, slid in over the page somebody is on: a cart while they still look around. |
 | [`SortHead.svelte`](#sortheadsvelte) | A column's heading that sorts the list by it: once, once more for the other way round, and a third time to put it back. |
 | [`ThemePicker.svelte`](#themepickersvelte) | Light, dark or the device's own, for this device: a plain form, so it works without JavaScript; with it, choosing is enough. |
 | [`TickAll.svelte`](#tickallsvelte) | The tick in the header of a list with a bulk bar: it ticks every row shown. |
@@ -521,8 +522,8 @@ Snippets: `control`.
 
 [Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/components/FindBox.svelte)
 
-"Find" over any page: Ctrl K (or ⌘ K) opens it, arrow keys and Enter go to what was found. Without JavaScript the
-link that opens it leads to the page of the same name.
+"Find" over any page: Ctrl K (or ⌘ K) opens it, arrow keys and Enter go to what was found. A setting opens its page
+at that setting, with the cursor in it. What was found stands below the words as they are typed. Without JavaScript the link that opens it leads to the page of the same name.
 
 | Prop | Type | Default | What it is |
 | --- | --- | --- | --- |
@@ -562,6 +563,7 @@ What "Find" found, under the kind of thing it is. The page and the box over a pa
 | Prop | Type | Default | What it is |
 | --- | --- | --- | --- |
 | `groups` | `FoundGroup[]` | required | What was found (`find` in src/lib/server/find.ts). |
+| `first` | `string` | none | The address that Enter opens: its row is marked. |
 
 It takes no snippets.
 
@@ -1181,6 +1183,7 @@ use it.
 | --- | --- | --- | --- |
 | `data` | `PageData` | required | What `loadPublic` gave. |
 | `form` | `ActionData` | required | The answer to the last post. |
+| `drawer` | `boolean` | `false` | It is slid in over another page, whose head stays: the plugin's page is told, and draws itself narrow. |
 
 It takes no snippets.
 
@@ -1310,6 +1313,24 @@ It takes no snippets.
 
 ```svelte
 <ShowMore more={data.more} many="rentals" />
+```
+
+## `SidePage.svelte`
+
+[Source](https://github.com/lovelacecreativeco/open-cinecheck/blob/main/src/lib/components/SidePage.svelte)
+
+A plugin's public page, slid in over the page somebody is on: a cart while they still look around. `openSide` and
+`sideways` in `$lib/side-page` open it, and the layout draws it. The plugin's component gets `drawer`, to draw itself
+narrow. Its forms are sent from here, and the page under it follows what they change.
+
+| Prop | Type | Default | What it is |
+| --- | --- | --- | --- |
+| `side` | `Side` | required | The page's address and what stands on top of it. |
+
+It takes no snippets.
+
+```svelte
+{#if page.state.side}<SidePage side={page.state.side} />{/if}
 ```
 
 ## `SortHead.svelte`

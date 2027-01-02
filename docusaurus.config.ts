@@ -42,7 +42,7 @@ const config: Config = {
     }],
   ],
   themeConfig: {
-    image: 'img/social.png',
+    image: 'img/social.jpg',
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: true},
     docs: {sidebar: {hideable: true, autoCollapseCategories: true}},
     tableOfContents: {minHeadingLevel: 2, maxHeadingLevel: 3},

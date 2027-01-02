@@ -21,7 +21,7 @@ Code: [`src/routes/demo/+page.server.ts`](https://github.com/lovelacecreativeco/
 
 **Load.** The two kinds to choose from; for a visitor who chose, the people they can sign in as and a picture that opens their copy on a phone. Anyone may open it.
 
-It returns `ended`, `mine`, `minutes`, `next`, `phone`.
+It returns `ended`, `mine`, `minutes`, `next`, `note`, `phone`.
 
 ### `?/start`
 
